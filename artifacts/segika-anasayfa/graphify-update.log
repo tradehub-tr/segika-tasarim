@@ -1,8 +1,0 @@
-Updating code graph in . (no LLM needed)...
-[graphify watch] 69 file(s) not classified (no supported extension or shebang), skipped: .DS_Store, Aspekta-500.otf, AspektaVF.woff2, LICENSE, baseline.sha256, cookieconsent.css (+63 more)
-[graphify watch] Incremental: re-extracting 87 of 497 scanned files that changed since the last build.
-  AST cache: 0/19 files served from cache (0%); 19 to extract
-[graphify watch] Rebuilt: 573 nodes, 858 edges, 88 communities
-[graphify watch] graph.json, graph.html and GRAPH_REPORT.md updated in graphify-out
-Code graph updated. For doc/paper/image changes run /graphify --update in your AI assistant.
-Tip: set GEMINI_API_KEY or GOOGLE_API_KEY to use Gemini for semantic extraction.

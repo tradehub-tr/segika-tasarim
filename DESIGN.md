@@ -1,12 +1,12 @@
 # Segika tasarım ve uygulama rehberi
 
-**Durum** · Ana site, V2 ve beş önizleme grubu ortak yeşil paleti kullanıyor. 66 mevcut sayfa bu renk sistemine bağlı. Bölüm 3 ortak tema değerlerini, Bölüm 4–9 yerleşim ve geliştirme sözleşmesini gösterir. Ortak bir karar değişirse bu dosya ile CSS, HTML ve test kanıtı aynı değişiklikte güncellenir.
+**Durum** · Tek statik site, 12 sayfa ve ortak yeşil palet. Yayın kökü `site/`. Bölüm 3 ortak tema değerlerini, Bölüm 4–9 yerleşim ve geliştirme sözleşmesini gösterir. Ortak bir karar değişirse bu dosya ile CSS, HTML ve test kanıtı aynı değişiklikte güncellenir.
 
 ## 1. Amaç ve kapsam
 
 Segika, SGK süreçlerini yürüten İK, bordro ve mali müşavirlik ekiplerine SGK teşvik hesaplama, sağlık raporu onayı, kimlik bildirimi, İŞKUR çizelgesi ve SGK raporları için araçlar sunar. Ana sayfanın görevi bu işleri ziyaretçiye kendi kullandığı terimlerle anlatmak ve ihtiyacına uygun teklif istemesini sağlamaktır.
 
-Kök proje statik HTML, CSS ve tarayıcı JavaScript’idir. Teklif formu ana sayfada yer alır. Genel satış eylemleri buraya bağlanır. Kampanya ve iletişim sayfalarındaki mevcut kayıt ve iletişim formları kendi akışlarıyla çalışır. `v2/` düzeninin yazı tipi ve bileşenleri ile `renk-*/` önizleme yolları kendi yapılarıyla çalışır. Bu sayfalarda da aynı ana yeşil ve kontrast kuralları kullanılır.
+Kök proje statik HTML, CSS ve tarayıcı JavaScript’idir. Teklif formu ana sayfada yer alır. Genel satış eylemleri buraya bağlanır. Kampanya ve iletişim sayfalarındaki mevcut kayıt ve iletişim formları kendi akışlarıyla çalışır. Sayfalar `site/` altında, ortak varlıklar `site/assets/` altında bulunur.
 
 Başarı ölçütleri:
 
@@ -50,7 +50,7 @@ Ana eylem rengi Spotify yeşili `#1ED760`. Yeşil, ana eylemler ve ürün panosu
 | Hafif ikon zemini | `--sg-wash` | `#213D2B` | `#E0F4E6` |
 | Açılış ışığı ve pano gölgesi | `--sg-hero-glow`, `--sg-shadow` | `#1C3D2A`, `#030C07` | `#C8EAD2`, `#748F7C` |
 
-Ortak palet `assets/green-palette.css` içinde tanımlıdır. Kök ve önizleme düzenleri paleti `assets/theme-green.css` üzerinden, V2 kendi stil dosyasından kullanır. İki temayı kullanacak sayfada `<html lang="tr" data-brand="segika-green">` ve aynı stil dosyasını kullanın. Ortak kabuk dosyası mevcut bileşen değişkenlerini palete bağlar. V2, Aspekta tipografisi ve mevcut bileşenleriyle renk değişkenlerini kendi CSS’inde eşler. İç sayfalardaki makale, karşılaştırma ve form alanları iki temada da açık yeşil kâğıt yüzeyini kullanır. Başlangıç, fiyatlandırma, danışmanlık, kapanış ve kabuk görünümü seçilen tema ile değişir. Kök iç sayfa, `data-green-pages` ve `assets/green-pages.css` ile bu düzeni etkinleştirir. `assets/styles.css` ortak düzeni, `assets/light.css` mevcut açık tema kurallarını taşır. Yükleme sırası ortak CSS, açık tema, yeşil tema, iç sayfa uyarlaması ve sayfaya özel CSS. Sayfa CSS’inde renk rolü için `--sg-*` değişkenini çağırın.
+Ortak palet `assets/css/palette.css` içinde tanımlıdır ve ortak bileşen CSS’inden önce yüklenir. İki temayı kullanacak sayfada `<html lang="tr" data-brand="segika-green">` ve aynı stil dosyasını kullanın. Ortak kabuk dosyası mevcut bileşen değişkenlerini palete bağlar. İç sayfalardaki makale, karşılaştırma ve form alanları iki temada da açık yeşil kâğıt yüzeyini kullanır. Başlangıç, fiyatlandırma, danışmanlık, kapanış ve kabuk görünümü seçilen tema ile değişir. Kök iç sayfa, `data-green-pages` ve `assets/css/pages.css` ile bu düzeni etkinleştirir. `assets/css/base.css` ortak düzeni, `assets/css/light-mode.css` mevcut açık tema kurallarını taşır. Yükleme sırası ortak CSS, açık tema, yeşil tema, iç sayfa uyarlaması ve sayfaya özel CSS. Sayfa CSS’inde renk rolü için `--sg-*` değişkenini çağırın.
 
 Tema tercihi `localStorage` içinde `segika-tema`, açık değer `acik`. Kök `html.theme-light` açık modu etkinleştirir. Erişim yoksa içerik varsayılan koyu temada çalışır. Kabuk, tarayıcı çubuğu rengini etkin temanın `--sg-page` değeriyle eşler.
 
@@ -64,7 +64,7 @@ Ortak tipografi `--fh` Red Hat Display başlık, `--fb` Figtree gövde, mevcut P
 | 641–959 px | Ana akış tek sütun. Kısa modül listeleri yer olduğunda iki sütun | 24 px | 64–80 px |
 | 960 px ve üstü | Hero ve teklif bölümünde iki sütun. Hero yaklaşık 1:1, teklif formu daha geniş kolon | 24 px ve 1240 px azami kapsayıcı | 80–112 px |
 
-Bu eşikler yeni ana sayfa içeriği içindir. Ortak menü `assets/styles.css` içinde 1060 px ve altında mobil yerleşime geçer. İçerik eşikleri menü eşiğinden bağımsızdır. Ana sayfa yeni kolonlarda `minmax(0, 1fr)` kullanır, uzun metinlerde satırın kırılmasına izin verir ve 320 px’de teklif butonu yazısını kesmez. Gövde açıklamaları yaklaşık 45–70 karakter genişliğinde tutulur. Yeni bileşenlerin boşlukları için 4, 8, 12, 16, 24, 32, 48, 64, 80 ve 112 px referans alınır. Girdilerde yaklaşık 12 px yarıçap, kartta ortak `--r`, CTA’da mevcut hap biçimi kullanılır.
+Bu eşikler yeni ana sayfa içeriği içindir. Ortak menü `assets/css/base.css` içinde 1060 px ve altında mobil yerleşime geçer. İçerik eşikleri menü eşiğinden bağımsızdır. Ana sayfa yeni kolonlarda `minmax(0, 1fr)` kullanır, uzun metinlerde satırın kırılmasına izin verir ve 320 px’de teklif butonu yazısını kesmez. Gövde açıklamaları yaklaşık 45–70 karakter genişliğinde tutulur. Yeni bileşenlerin boşlukları için 4, 8, 12, 16, 24, 32, 48, 64, 80 ve 112 px referans alınır. Girdilerde yaklaşık 12 px yarıçap, kartta ortak `--r`, CTA’da mevcut hap biçimi kullanılır.
 
 Bölüm aralığı `--home-section-space: clamp(3rem, 7.8vw, 7rem)` ve ekranda 48–112 px arası ölçeklenir. Açılıştaki H1 ortak ölçeğe özel istisnadır, `clamp(2.45rem, 5.8vw, 5.65rem)` kullanır. Yeşil ana buton koyu yazıyla kullanılır. Açık zeminde metin bağlantıları koyu yeşil `--sg-accent` ile görünür. İki temada da bir alan hata verdiğinde kenarı ve düzeltme metni `--sg-error` ile belirir. İş ortaklarının logoları açık, sabit zemin üzerinde kendi renkleriyle görünür.
 
@@ -122,7 +122,8 @@ Sayfada bir `h1` ve bir `main#main` kullanın. Bölüm başlıkları `h2`, modü
 | `/tesvik.html` | Teşvik programı tanıtımı, sade üst bilgi | Ürün ayrıntıları, SSS ve genel teklif bağlantısı |
 | `/duyuru.html` | Tek odaklı duyuru, sade üst bilgi | Duyurudan ilgili ürüne ve teklife geçiş |
 | `/tesekkurler.html` | Talep sonrası durum ekranı | Taslağı tekrar açma ve sonraki bağlantılar |
-| `/404.html` | Hata mesajı, geri dönüş ve teklif bağlantısı | Alt klasördeki yanlış adreslerde site kökünü ve tasarım arşivini ayırt eder |
+| `/gizlilik.html`, `/kullanim-kosullari.html`, `/cerez-politikasi.html` | Ortak yasal sayfa düzeni | Tam metin, yasal sayfalar arası geçiş ve çerez tercihleri |
+| `/404.html` | Hata mesajı, geri dönüş ve teklif bağlantısı | Alt klasördeki yanlış adreslerde site köküne dönüş sağlar |
 
 Tam üst bilgi ürünler, fiyatlandırma, kurum, hesap girişi, tema ve teklif bağlantısını taşır. Sade kampanya üst bilgisi yalnız Segika ve tema düğmesini taşır. Ortak alt bilgi teklif, kurumsal bağlantılar ve yasal alanları taşır. Genel çerez ve gizlilik pencereleri açık veya koyu yüzeyle aynı temayı izler.
 
@@ -146,32 +147,30 @@ Tam üst bilgi ürünler, fiyatlandırma, kurum, hesap girişi, tema ve teklif b
 | E-posta uygulaması açılmadı | Form ve girilmiş bilgiler sayfada kalır. Tekrar açma ve `tel:+902129099941` alternatifleri görünür |
 | JavaScript yok | Teklif bölümü ve doğrulanmış telefon/e-posta iletişim seçenekleri çalışır. Form, kişisel alanları GET sorgusuna düşürmez |
 
-Alıcı `sgk@turksab.com`, konu “Segika teklif talebi”. “E-posta taslağını hazırla” taslağı yerelde oluşturur. “Taslağı aç” eylemi mailto adresini e-posta uygulamasına iletir. Gövde alanları URL’ye güvenli biçimde kodlanır. Ana sayfa teklifinin sonucu başka bir sayfaya otomatik yönlendirilmez. Form bilgileri depolamaya veya analitiğe eklenmez. Mevcut `assets/layout.js` içindeki `data-lead` işleyicisi otomatik teşekkür sayfası yönlendirmesi yapıyor. Ana sayfa `data-lead` yerine `#home-offer-form` ve `assets/home.js` ile tek bir işleyiciye bağlanır. Kullanıcı gizlilik metnini açıp kapattıktan sonra onay kutusunu kendisi işaretler. Mevcut kampanya formları kendi sözleşmeleriyle çalışır.
+Alıcı `sgk@turksab.com`, konu “Segika teklif talebi”. “E-posta taslağını hazırla” taslağı yerelde oluşturur. “Taslağı aç” eylemi mailto adresini e-posta uygulamasına iletir. Gövde alanları URL’ye güvenli biçimde kodlanır. Ana sayfa teklifinin sonucu başka bir sayfaya otomatik yönlendirilmez. Form bilgileri depolamaya veya analitiğe eklenmez. Mevcut `assets/js/layout.js` içindeki `data-lead` işleyicisi otomatik teşekkür sayfası yönlendirmesi yapıyor. Ana sayfa `data-lead` yerine `#home-offer-form` ve `assets/js/home.js` ile tek bir işleyiciye bağlanır. Kullanıcı gizlilik metnini açıp kapattıktan sonra onay kutusunu kendisi işaretler. Mevcut kampanya formları kendi sözleşmeleriyle çalışır.
 
 ## 7. Hareket, medya ve metin
 
 - Geçiş kullanımı menü açma ve buton durumuyla sınırlı. 120–200 ms. Açılıştaki iş akışı ilk görünümde anlaşılır. Döngüde kayan bant, otomatik sayıcı, WebGL ve açılış bekleme ekranı planlanmaz.
 - `prefers-reduced-motion: reduce` etkinken ana sayfa kaydırma ve görsel geçişler anlık olur. İçerik, ilk boyamadan itibaren ve JavaScript çalışmadan okunur.
-- Entegrasyon varlıkları `assets/int/` içinden. Markayı yalnız logo taşıyorsa alternatif metin marka adı, yanında aynı metin varsa boş `alt`. Boyutlar HTML’de tanımlanır. Kullanım bölümündeki `assets/case/mali.webp` mevcut dosyadır. Kaynağı ve lisansı `assets/GORSEL-KAYNAK.txt` içindedir. İlk ekranın örnek panosu semantik HTML ile çizilir. Fotoğraf ve logolar ekran aşağısında gecikmeli yüklenir.
+- Entegrasyon varlıkları `assets/media/integrations/` içinden. Markayı yalnız logo taşıyorsa alternatif metin marka adı, yanında aynı metin varsa boş `alt`. Boyutlar HTML’de tanımlanır. Kullanım bölümündeki `assets/media/sectors/mali.webp` mevcut dosyadır. Kaynağı ve lisansı `assets/media/GORSEL-KAYNAK.txt` içindedir. İlk ekranın örnek panosu semantik HTML ile çizilir. Fotoğraf ve logolar ekran aşağısında gecikmeli yüklenir.
 - Ürün modülleri Segika’nın yayındaki ve yerel kaynak adlarıyla yazılır. “Hatasız”, “eksiksiz”, garantili teşvik ya da teyitsiz tasarruf vaadi kullanılmaz. Teşvik kodları, fiyat, müşteri ve işlem sayısı güncel kaynak ve içerik sorumlusu onayı gerektirir. Örnek panoya kişisel veri girilmez.
-- SEO için `lang="tr"`, tekil `title`, kısa gerçek bir açıklama, yeşil Segika favicon’u, `site-green.webmanifest` ve amaca uygun Open Graph. Yeşil Segika ikonları `assets/brand-green/` altında ortak kullanım içindir. Kök sayfa mevcut canonical ve Open Graph URL’si olan `https://www.segika.com/` değerini korur. Bu yerel değişikliğin yayın adresi, yayın aşamasında teyit edilir.
+- SEO için `lang="tr"`, tekil `title`, kısa gerçek bir açıklama, yeşil Segika favicon’u, `site.webmanifest` ve amaca uygun Open Graph. Yeşil Segika ikonları `assets/media/brand/` altında ortak kullanım içindir. Kök sayfa mevcut canonical ve Open Graph URL’si olan `https://www.segika.com/` değerini korur. Bu yerel değişikliğin yayın adresi, yayın aşamasında teyit edilir.
 
 ## 8. Sayfaları paralel geliştirme
 
 | Dosya veya arayüz | Sahiplik | Kullanım ve değişiklik |
 | --- | --- | --- |
 | `DESIGN.md` | Ortak tasarım sorumlusu | Herkes referans alır. Global karar değişiyorsa sonuç aynı değişiklikte yansır |
-| `index.html`, `assets/home.css`, `assets/home.js` | Ana sayfa geliştiricisi | Sayfaya özgü kurallar `body[data-home-offer]` altında. Ana sayfa JS yalnız burada yüklenir |
+| `index.html`, `assets/css/home.css`, `assets/js/home.js` | Ana sayfa geliştiricisi | Sayfaya özgü kurallar `body[data-home-offer]` altında. Ana sayfa JS yalnız burada yüklenir |
 | Her iç sayfanın kendi HTML ve stil dosyası | O sayfanın geliştiricisi | Benzersiz `data-page`; yerel sınıf öneki ve bölüm ID’leri. Gerekmeyen yerel CSS başka sayfaya eklenmez |
-| `assets/green-palette.css` | Ortak tasarım sorumlusu | Tek renk kaynağı. Yeşil ana eylem, açık/koyu zeminler, sabit açık yüzeyler, yazı, odak ve hata renkleri |
-| `assets/theme-green.css` | Ortak tasarım sorumlusu | Sayfaların ortak renkleri, temel buton, menü, alt bilgi, yasal ve çerez penceresi stilleri |
-| `assets/green-pages.css` | İç sayfa tasarım sorumlusu | İç sayfalarda ortak sahneler, fiyat kartları, kâğıt yüzeyler, formlar ve karşılaştırma |
-| `assets/styles.css`, `assets/light.css`, `assets/layout.js` | Ortak kabuk sorumlusu | Ortak header, footer, logo, responsive menü, tema ve token. `data-brand="segika-green"` ortak yeşil kabuk ve teklif CTA’sını seçer. Ana sayfadaki `data-home-offer` hedefi sayfa içi yapar. Ana sayfa telefon seçeneğini formda, iç sayfalar destek seçeneğini WhatsApp panelinde sunar |
-| `assets/gizlilik.js`, `assets/cerez.js`, `assets/kosullar.js` | Ortak kabuk ve içerik sorumluları | Mevcut modal/veri kaynakları. Hukuki metin ve iletişim hedefi değişikliği içerik onayına bağlı |
-| `v2/` | V2 sayfa sahipleri | 12 sayfa, mevcut bileşenler ve ortak palete bağlanan V2 değişkenleri. Fiyat ve üç hukuki sayfa dahil |
-| `renk-*/` | Önizleme sahipleri | 5 klasördeki 45 sayfa. Klasör adları mevcut adresleri korur. Ortak yeşil palet ve önizleme uyarlaması kullanılır |
+| `assets/css/palette.css` | Ortak tasarım sorumlusu | Tek renk kaynağı. Yeşil ana eylem, açık/koyu zeminler, sabit açık yüzeyler, yazı, odak ve hata renkleri |
+| `assets/css/theme.css` | Ortak tasarım sorumlusu | Sayfaların ortak renkleri, temel buton, menü, alt bilgi, yasal ve çerez penceresi stilleri |
+| `assets/css/pages.css` | İç sayfa tasarım sorumlusu | İç sayfalarda ortak sahneler, fiyat kartları, kâğıt yüzeyler, formlar ve karşılaştırma |
+| `assets/css/base.css`, `assets/css/light-mode.css`, `assets/js/layout.js` | Ortak kabuk sorumlusu | Ortak header, footer, logo, responsive menü, tema ve token. `data-brand="segika-green"` ortak yeşil kabuk ve teklif CTA’sını seçer. Ana sayfadaki `data-home-offer` hedefi sayfa içi yapar. Ana sayfa telefon seçeneğini formda, iç sayfalar destek seçeneğini WhatsApp panelinde sunar |
+| `site/` altındaki üç yasal HTML sayfası | İçerik sorumluları | Her yasal metnin tek kaynağı `[data-legal-copy]`. Ortak pencere aynı sayfadaki metni yükler |
 
-Yeni standart iç sayfada header ve footer yuvaları için mevcut çalışan bir kök sayfayı temel alın. Ortak stil sırası `styles.css`, gerekli `m-*.css`, `light.css`, `theme-green.css`, gerekiyorsa `green-pages.css`, ardından sayfaya özel stil. Kabuk `assets/layout.js` ile bağlanır ve mevcut kök sayfa ile aynı tema başlangıcı korunur. Sayfaya özel ana yapının en küçük örneği:
+Yeni standart iç sayfada header ve footer yuvaları için mevcut çalışan bir kök sayfayı temel alın. Ortak stil sırası `base.css`, gerekli mobil stiller, `light-mode.css`, `palette.css`, `theme.css`, gerekiyorsa `pages.css`, ardından sayfaya özel stil. Kabuk `assets/js/layout.js` ile bağlanır ve mevcut kök sayfa ile aynı tema başlangıcı korunur. Sayfaya özel ana yapının en küçük örneği:
 
 ```html
 <!doctype html>
@@ -182,10 +181,11 @@ Yeni standart iç sayfada header ve footer yuvaları için mevcut çalışan bir
   <meta name="theme-color" content="#101713">
   <title>Sayfa başlığı | Segika</title>
   <!-- Tema başlangıcı ve ortak yazı tipleri için index.html örneğini kullanın. -->
-  <link rel="stylesheet" href="assets/styles.css">
-  <link rel="stylesheet" href="assets/m-c.css">
-  <link rel="stylesheet" href="assets/light.css">
-  <link rel="stylesheet" href="assets/theme-green.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/mobile-overlays.css">
+  <link rel="stylesheet" href="assets/css/light-mode.css">
+  <link rel="stylesheet" href="assets/css/palette.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
 </head>
 <body data-page="ornek-sayfa" data-layout="full">
   <div id="header-slot"></div>
@@ -198,7 +198,7 @@ Yeni standart iç sayfada header ve footer yuvaları için mevcut çalışan bir
     </section>
   </main>
   <div id="footer-slot"></div>
-  <script src="assets/layout.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
 </body>
 </html>
 ```
@@ -217,8 +217,8 @@ Bir ortak ihtiyaç doğduğunda geliştirici, değişecek bileşen ve örnek say
 | Satış bağlantıları | Header, açılış, içerik içi CTA’lar ve footer aynı `#teklif` hedefine ulaşır. Üye giriş hedefi ayrı |
 | Form | Boş, hatalı, geçerli sentetik veri; alıcı, konu, Türkçe gövde ve yeniden açma. Gerçek e-posta gönderilmez |
 | Semantik ve kontrast | Tek H1, landmark’lar, kontrol adları ve görünür odak. Ölçülen tema ve etkileşim durumları kaydedilir |
-| Kaynak sınırı | 9 kök rota, 12 V2 rota ve 45 önizleme rotası kaynak farkı ve tarayıcıda hesaplanan renklerle doğrulanır |
+| Kaynak sınırı | 12 sayfa, varlık yolları ve tarayıcıda hesaplanan renklerle doğrulanır |
 | Ağırlık ve hata | Sayfada kaynak hatası ve görünür konsol hatası yok. Ekran üstü içerik haricî animasyon paketine bağlı değil |
 | Teslim | Uygulama ve test sonrasında Graphify. Aynı son kaynak manifestiyle Claude ve Codex kararları ortak `artifacts/segika-anasayfa/review.md` dosyasında |
 
-Yerel statik önizleme proje kökünden `python3 -m http.server 8765 --bind 127.0.0.1`. Ana rota `http://127.0.0.1:8765/`. Test kanıtında tarayıcı, genişlik, tema, test tarihi ve çalıştırılan akış yazılır. Üretim yayını ayrı işlemdir.
+Yerel statik önizleme depo kökünden `python3 -m http.server 8765 --bind 127.0.0.1 --directory site`. Ana rota `http://127.0.0.1:8765/`. Test kanıtında tarayıcı, genişlik, tema, test tarihi ve çalıştırılan akış yazılır. Üretim yayını ayrı işlemdir.

@@ -1,0 +1,394 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const { randomUUID } = require('node:crypto');
+const path = require('node:path');
+const { chromium } = require(process.env.SEGIKA_PLAYWRIGHT || 'playwright');
+const axe = require(process.env.SEGIKA_AXE_CORE || 'axe-core');
+
+const source = process.env.SEGIKA_SOURCE || path.resolve(__dirname, '..');
+const output = path.join(source, 'artifacts/segika-anasayfa');
+const root = process.env.SEGIKA_QA_URL || 'http://127.0.0.1:8765';
+const params = new Map(process.argv.slice(2).map((argument) => {
+  const [key, ...rhs] = argument.split('=');
+  return [key, rhs.join('=')];
+}));
+const section = '/';
+const routes = (params.get('--routes') || 'index,hizmetler,hakkimizda,landing,tesvik,ucretsiz-deneme,duyuru,tesekkurler,gizlilik,kullanim-kosullari,cerez-politikasi,404').split(',');
+const widths = (params.get('--widths') || '320,390,1440').split(',').map(Number);
+const themes = (params.get('--themes') || 'dark,light').split(',');
+const label = params.get('--label') || 'current';
+const screenshots = params.has('--screenshots');
+
+const compactAxe = (results) => results.violations.map(({ id, impact, nodes }) => ({
+  id, impact, nodes: nodes.map(({ target, failureSummary }) => ({ target, failureSummary })),
+}));
+
+async function launchPage(browser, spec) {
+  const { route, theme, width } = spec;
+  const page = await browser.newPage({
+    viewport: { width, height: width <= 320 ? 680 : width < 1000 ? 844 : 950 },
+    hasTouch: width < 700,
+    reducedMotion: 'reduce',
+  });
+  if (route !== '404') {
+    const now = Date.now();
+    await page.context().addCookies([{
+      url: root, name: 'cc_cookie',
+      value: encodeURIComponent(JSON.stringify({
+        categories: ['necessary'], revision: 0, data: null,
+        consentTimestamp: new Date(now).toISOString(), consentId: randomUUID(),
+        services: { necessary: [], functionality: [], analytics: [], marketing: [] },
+        languageCode: 'tr', lastConsentTimestamp: new Date(now).toISOString(),
+        expirationTime: now + 86400000,
+      })),
+    }]);
+  }
+  await page.addInitScript((light) => {
+    try { if (light) localStorage.setItem('segika-tema', 'acik'); } catch {}
+  }, theme === 'light');
+  await page.route((url) => /^https?:$/.test(url.protocol) && url.origin !== root, (handle) => handle.abort());
+  return page;
+}
+
+async function readPageMetrics(page) {
+  return page.evaluate(() => {
+    const bounds = (element) => {
+      const rect = element.getBoundingClientRect();
+      return [Math.round(rect.left), Math.round(rect.top), Math.round(rect.right), Math.round(rect.bottom)];
+    };
+    const value = (selector, properties) => {
+      const el = document.querySelector(selector);
+      if (!el) return null;
+      const style = getComputedStyle(el);
+      return Object.fromEntries(properties.map((property) => [property, style[property]]));
+    };
+    const elementOverflows = [...document.querySelectorAll('main :is(h1,h2,h3,p,a,button,input,select,article,.fcard)')].flatMap((el) => {
+      const [left, top, right, bottom] = bounds(el);
+      if (right <= left || bottom <= top || (left >= -1 && right <= innerWidth + 1)) return [];
+      if (getComputedStyle(el).visibility === 'hidden' || el.closest('[hidden],[aria-hidden="true"],[inert],.sr-only')) return [];
+      let ancestor = el.parentElement;
+      while (ancestor && ancestor !== document.body && ancestor !== document.documentElement) {
+        if (/^(scroll|auto|clip|hidden)$/.test(getComputedStyle(ancestor).overflowX)) return [];
+        ancestor = ancestor.parentElement;
+      }
+      return [{ tag: el.tagName.toLowerCase(), id: el.id, cls: el.className, text: el.textContent.trim().slice(0, 55), left, right }];
+    });
+    const anchor = [...document.querySelectorAll('a[href]')];
+    const brokenAnchors = anchor.flatMap((a) => {
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || !url.hash) return [];
+      if (a.closest('.skip') || a.matches('[data-cc],[data-modal],[aria-controls]')) return [];
+      const id = decodeURIComponent(url.hash.slice(1));
+      return document.getElementById(id) || id === 'top' ? [] : [{ id, text: a.textContent.trim().slice(0, 55) }];
+    });
+    return {
+      brand: document.documentElement.dataset.brand ?? null,
+      mode: document.documentElement.classList.contains('theme-light') ? 'light' : 'dark',
+      documentWidth: document.documentElement.scrollWidth,
+      bodyWidth: document.body.scrollWidth,
+      viewportWidth: innerWidth,
+      h1: [...document.querySelectorAll('h1')].map((h) => [h.textContent.trim(), bounds(h)]),
+      main: document.querySelectorAll('main').length,
+      brokenAnchors,
+      elementOverflows,
+      palette: {
+        body: value('body', ['backgroundColor', 'color']),
+        hero: value('main > section, .card', ['backgroundColor', 'backgroundImage', 'color']),
+        header: value('header', ['backgroundColor', 'color']),
+        cta: value('main .btn-o, .btn-p', ['backgroundColor', 'backgroundImage', 'color']),
+        card: value('.fcard, .sv-pc', ['backgroundColor', 'backgroundImage', 'color']),
+        cookie: value('.cm', ['backgroundColor', 'color']),
+      },
+      quoteLinks: anchor.filter((a) => /teklif/i.test(a.textContent) && !a.matches('[data-cc],[data-modal]')).map((a) => {
+        return { text: a.textContent.trim().replace(/\s+/g, ' '), href: a.getAttribute('href') };
+      }),
+    };
+  });
+}
+
+async function audit(browser, spec) {
+  const { route, theme, width } = spec;
+  const page = await launchPage(browser, spec);
+  const errors = [];
+  page.on('pageerror', (error) => errors.push({ type: 'javascript', message: error.message }));
+  page.on('response', (response) => {
+    if (response.url().startsWith(root) && response.status() >= 400) {
+      errors.push({ type: 'http', status: response.status(), url: response.url().replace(root, '') });
+    }
+  });
+  try {
+    const url = root + section + (route === 'index' ? '' : route + '.html');
+    const response = await page.goto(url, { waitUntil: 'load' });
+    assert.equal(response.status(), 200);
+    await page.waitForSelector('main h1', { timeout: 5000 });
+    if (route !== '404') await dismiss(page);
+    await page.evaluate(async () => {
+      const images = [...document.images];
+      await Promise.all(images.map(async (image) => {
+        image.loading = 'eager';
+        await image.decode().catch(() => {});
+      }));
+    });
+    await page.addScriptTag({ content: axe.source });
+    const results = await page.evaluate(async () => axe.run());
+    const metrics = await readPageMetrics(page);
+    if (screenshots && (width === 390 || width === 1440)) {
+      const dir = path.join(output, 'sitewide-screenshots');
+      await fs.mkdir(dir, { recursive: true });
+      await page.screenshot({
+        path: path.join(dir, `${route}-${theme}-${width}.jpg`),
+        type: 'jpeg', quality: 62, fullPage: true, animations: 'disabled', timeout: 10000,
+      });
+    }
+    return { ...spec, url, ...metrics, errors, violations: compactAxe(results), incomplete: results.incomplete.map(({ id, nodes }) => ({ id, count: nodes.length })) };
+  } catch (error) {
+    return { ...spec, errors, failure: error.stack };
+  } finally {
+    await page.close();
+  }
+}
+
+async function dismiss(page) {
+  await page.waitForFunction(() => window.CookieConsent?.validConsent?.(), null, { timeout: 8000, polling: 100 });
+  assert(!(await page.locator('html').getAttribute('class') || '').includes('show--consent'));
+}
+
+async function prices(browser) {
+  const page = await launchPage(browser, { route: 'hizmetler', width: 390, theme: 'dark' });
+  try {
+    await page.goto(root + '/hizmetler.html#fiyatlandirma', { waitUntil: 'load' });
+    await dismiss(page);
+    await page.locator('[data-emp]').waitFor();
+    const read = () => page.locator('.sv-price-grid [data-tier]').evaluateAll((elements) => elements.map((el) => Number(el.getAttribute('data-price'))));
+    assert.deepEqual(await read(), [1600, 1850, 2600]);
+    await page.locator('[data-emp-step="1"]').click();
+    assert.deepEqual(await read(), [2550, 3000, 4250]);
+    const radio = page.getByRole('radio', { name: '50 çalışana kadar' });
+    await radio.focus();
+    await page.keyboard.press('End');
+    assert.deepEqual(await read(), [10150, 11850, 16900]);
+    assert.equal(await page.getByRole('radio', { name: '500 çalışana kadar' }).getAttribute('aria-checked'), 'true');
+    assert.equal(await page.locator('[data-emp-step="1"]').isDisabled(), true);
+    await page.keyboard.press('Home');
+    assert.deepEqual(await read(), [1600, 1850, 2600]);
+    assert.equal(await page.locator('[data-emp-step="-1"]').isDisabled(), true);
+    const tab = page.locator('.pr-seg button[data-i="0"]');
+    await tab.click();
+    assert.equal(await tab.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.sv-price-grid').getAttribute('data-sel'), '0');
+    return { check: 'prices', values: { initial: [1600, 1850, 2600], step50: [2550, 3000, 4250], last500: [10150, 11850, 16900] }, keyboard: ['End', 'Home'] };
+  } finally {
+    await page.close();
+  }
+}
+
+async function legacyLead(browser, route) {
+  const page = await launchPage(browser, { route, width: 390, theme: 'dark' });
+  try {
+    await page.addInitScript(() => {
+      window.segikaQAMail = [];
+      document.addEventListener('segika:maildraft', (event) => {
+        event.preventDefault();
+        window.segikaQAMail.push(event.detail);
+      }, true);
+    });
+    await page.goto(root + '/' + route + '.html', { waitUntil: 'load' });
+    await dismiss(page);
+    const form = page.locator('form[data-lead]').first();
+    const expectedInvalid = await form.locator('[required]').evaluateAll((fields) => fields.filter((field) => !field.validity.valid).length);
+    await form.locator('button[type=submit]').click();
+    assert.equal(await form.locator('[required][aria-invalid=true]').count(), expectedInvalid);
+    assert.equal(await page.evaluate(() => document.activeElement.id), await form.locator('input[required]').first().getAttribute('id'));
+    await form.locator('input[required]').first().fill('Deneme İpek');
+    await form.locator('input[type=email]').fill('test@example.invalid');
+    await form.locator('input[type=tel]').fill('05551234567');
+    const select = form.locator('[role=combobox]').first();
+    let selected = null;
+    if (await select.count()) {
+      await select.click();
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('Enter');
+      assert.equal(await select.getAttribute('aria-expanded'), 'false');
+      selected = (await select.textContent()).trim();
+      const element = form.locator('select').first();
+      assert.equal(await element.inputValue(), selected);
+    }
+    await form.locator('input[type=checkbox][required]').check();
+    await form.locator('button[type=submit]').click();
+    await page.waitForFunction(() => window.segikaQAMail.length === 1);
+    const draft = await page.evaluate(() => window.segikaQAMail[0]);
+    assert(draft.startsWith('mailto:'));
+    assert.match(decodeURIComponent(draft), /test@example.invalid/);
+    const message = page.locator('.fcard.done .okbox').first();
+    await message.waitFor({ state: 'visible' });
+    return { check: 'lead', route, selected, draftEventIntercepted: true, target: draft.split('?')[0] };
+  } finally {
+    await page.close();
+  }
+}
+
+async function fallback404(browser) {
+  const page = await launchPage(browser, { route: '404', width: 390, theme: 'dark' });
+  try {
+    const html = await fs.readFile(path.join(source, 'site', '404.html'), 'utf8');
+    const urls = [
+      root + '/qa-olmayan/bir/alt/sayfa.html',
+      root + '/v2/qa-olmayan/bir/alt/sayfa.html',
+      'https://qa-segika.github.io/segika-onizleme/olmayan/bir/sayfa.html',
+      'https://qa-segika.github.io/segika-onizleme/eski/olmayan/bir/sayfa.html',
+    ];
+    const hrefs = [];
+    await page.route('**/*', async (handler) => {
+      const url = handler.request().url();
+      if (urls.includes(url)) return handler.fulfill({ status: 404, contentType: 'text/html; charset=utf-8', body: html });
+      if (url.startsWith('https://qa-segika.github.io/segika-onizleme/')) {
+        const localResponse = await fetch(url.replace('https://qa-segika.github.io/segika-onizleme/', root + '/'));
+        return handler.fulfill({ status: localResponse.status, contentType: localResponse.headers.get('content-type'), body: Buffer.from(await localResponse.arrayBuffer()) });
+      }
+      if (!url.startsWith(root)) return handler.abort();
+      return handler.continue();
+    });
+    for (const [i,url] of urls.entries()) {
+      const response = await page.goto(url, { waitUntil: 'load' });
+      assert.equal(response.status(), 404);
+      const href = await page.getByRole('link', { name: /ana sayfaya dön/i }).getAttribute('href');
+      const expected = (i >= 2 ? '/segika-onizleme/' : '/') + 'index.html';
+      assert.equal(href, expected);
+      hrefs.push({ url, href });
+    }
+    return { check: '404 deep path (simulated HTTP 404)', hrefs };
+  } finally {
+    await page.close();
+  }
+}
+
+async function quoteNavigation(browser) {
+  const page = await launchPage(browser, { route: 'hakkimizda', width: 390, theme: 'dark' });
+  try {
+    await page.goto(root + '/hakkimizda.html', { waitUntil: 'load' });
+    await dismiss(page);
+    const burger = page.locator('.burger');
+    await burger.click();
+    assert.equal(await burger.getAttribute('aria-expanded'), 'true');
+    await page.keyboard.press('Escape');
+    assert.equal(await burger.getAttribute('aria-expanded'), 'false');
+    assert.equal(await burger.evaluate((el) => document.activeElement === el), true);
+    await burger.click();
+    const link = page.locator('#mnav').getByRole('link', { name: 'Teklif alın', exact: true });
+    assert.equal(await link.getAttribute('href'), 'index.html#teklif');
+    await Promise.all([page.waitForURL(root+'/index.html#teklif'), link.click()]);
+    await page.locator('#home-offer-form').waitFor({ state: 'visible' });
+    const offer = page.locator('#teklif');
+    const visible = await offer.evaluate((el) => ({ top: el.getBoundingClientRect().top, height: document.querySelector('#hdr').offsetHeight }));
+    assert(visible.top >= visible.height);
+    return { check: 'cross-page quote CTA and mobile navigation', from: 'hakkimizda', to: 'index.html#teklif', ...visible };
+  } finally { await page.close(); }
+}
+
+async function landingFormOverlays(browser) {
+  const page = await launchPage(browser, { route: 'landing', width: 390, theme: 'dark' });
+  try {
+    await page.goto(root + '/landing.html', { waitUntil: 'load' });
+    await dismiss(page);
+    const formCard = page.locator('#kayit');
+    const sticky = page.locator('.sticky');
+    const whatsApp = page.locator('.waw .wa-fab');
+    await formCard.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await sticky.waitFor({ state: 'hidden' });
+    await whatsApp.waitFor({ state: 'hidden' });
+    assert.equal(await sticky.evaluate((el) => getComputedStyle(el).visibility), 'hidden');
+    await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+    await sticky.waitFor({ state: 'visible' });
+    await whatsApp.waitFor({ state: 'visible' });
+    return { check: 'landing mobile form overlays', hiddenWhileFormIntersects: true, visibleOutsideForm: true };
+  } finally { await page.close(); }
+}
+
+async function legalPages(browser) {
+  const page = await launchPage(browser, { route: 'index', width: 390, theme: 'dark' });
+  try {
+    const documents = [
+      ['gizlilik', 'gizlilik.html'],
+      ['kosullar', 'kullanim-kosullari.html'],
+      ['cerez', 'cerez-politikasi.html'],
+    ];
+    for (const [, file] of documents) {
+      await page.goto(root + '/' + file);
+      assert((await page.locator('main [data-legal-copy]').innerText()).length > 300);
+    }
+    await page.goto(root + '/');
+    await dismiss(page);
+    for (const [id, file] of documents) {
+      const source = await (await page.request.get(root + '/' + file)).text();
+      const expected = await page.evaluate(html => new DOMParser().parseFromString(html,'text/html').querySelector('[data-legal-copy]').textContent.trim(), source);
+      const link = page.locator(`.ftr [data-modal="${id}"]`);
+      assert.equal(await link.getAttribute('href'), file);
+      await link.click();
+      await page.waitForFunction(text => document.querySelector('dialog.pmodal[open] .pm-body')?.textContent.trim() === text, expected);
+      await page.keyboard.press('Escape');
+      await page.locator('dialog.pmodal').waitFor({state:'hidden'});
+    }
+    return {check:'legal pages and shared modal content',documents:documents.length};
+  } finally {
+    await page.close();
+  }
+}
+
+async function flows(browser) {
+  if (params.has('--skip-flows')) return [];
+  const tasks = [
+    ['prices', () => prices(browser)],
+    ['404', () => fallback404(browser)],
+    ['quote navigation', () => quoteNavigation(browser)],
+    ['legal pages', () => legalPages(browser)],
+    ['landing form overlays', () => landingFormOverlays(browser)],
+    ...['hizmetler','hakkimizda','landing','ucretsiz-deneme'].map((route) => ['lead-' + route, () => legacyLead(browser, route)]),
+  ];
+  const results = [];
+  for (const [check, task] of tasks) {
+    try { results.push(await task()); }
+    catch (error) { results.push({ check, error: error.stack }); }
+  }
+  return results;
+}
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.SEGIKA_CHROME || undefined, headless: true });
+  const specs = params.has('--flows-only') ? [] : routes.flatMap((route) => widths.flatMap((width) => themes.map((theme) => ({ route, width, theme }))));
+  const rows = [];
+  const parallel = Number(params.get('--parallel') || 1);
+  for (let i = 0; i < specs.length; i += parallel) {
+    const batch = await Promise.all(specs.slice(i, i + parallel).map((spec) => audit(browser, spec)));
+    rows.push(...batch);
+    for (const row of batch) {
+      console.error(`${row.route} ${row.theme} ${row.width}: ${row.failure?.split('\n')[0] ?? 'ok'} x=${row.documentWidth ?? '-'} overflow=${row.elementOverflows?.length ?? '-'} localErrors=${row.errors.length} axe=${row.violations?.map((v) => v.id + '(' + v.nodes.length + ')').join(',') ?? '-'}`);
+    }
+  }
+  const version = browser.version();
+  const out = path.join(output, `sitewide-qa-${label}.json`);
+  const save = (interactions) => {
+    const summary = {
+      browserCases: rows.length,
+      layoutFailures: rows.filter((row) => row.failure || row.documentWidth !== row.viewportWidth || row.elementOverflows.length || row.h1.length !== 1 || row.main !== 1).length,
+      unexpectedModes: rows.filter((row) => !row.failure && row.mode !== row.theme).length,
+      missingGreenBrand: rows.filter((row) => !row.failure && row.brand !== 'segika-green').length,
+      casesWithPageErrors: rows.filter((row) => row.errors.length).length,
+      casesWithMissingHashTargets: rows.filter((row) => row.brokenAnchors?.length).length,
+      casesWithAxeViolations: rows.filter((row) => row.violations?.length).length,
+      interactionsPassed: interactions.filter((entry) => !entry.error).length,
+      interactionsFailed: interactions.filter((entry) => entry.error).length,
+    };
+    return fs.writeFile(out, JSON.stringify({ version, label, root, scope: 'Local assets and reduced motion. No outbound link navigation or actual mail is sent.', summary, audit: rows, interactions }, null, 2) + '\n');
+  };
+  await save([]);
+  const interactions = await flows(browser);
+  await browser.close();
+  await save(interactions);
+  console.error(out);
+  if (rows.some(row=>row.failure || row.documentWidth !== row.viewportWidth || row.elementOverflows?.length || row.errors.length || row.violations?.length || row.brokenAnchors?.length || row.h1?.length !== 1 || row.mode !== row.theme || row.brand !== 'segika-green') ||
+      interactions.some(entry => entry.error)) process.exitCode = 1;
+  for (const entry of interactions) console.error(entry.check, entry.route || '', entry.error ? entry.error.split('\n')[0] : 'ok');
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

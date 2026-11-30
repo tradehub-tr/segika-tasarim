@@ -1,16 +1,13 @@
-# Segika yeşil site incelemesi
+# Segika tek site ve yeşil tasarım incelemesi
 
-Kapsam: Segika’nın 9 kök sayfası, 12 V2 sayfası, 5 önizleme klasöründeki 45 sayfa, ortak yeşil renk dosyası ve DESIGN.md. Önceki aşamada kurulan teklif ve kampanya akışları renk geçişinde regresyon kontrolünden geçti. Yerel klasör Git kullanmadığı için son sürüm SHA-256 manifestiyle tanımlanır.
+Kapsam: `site/` altındaki tek yeşil Segika tasarımı, 12 HTML sayfası, ayrılmış CSS/JS/medya/bağımlılıklar, yasal içeriğin tek kaynağı ve tasarım rehberi.
 
 ## Sürüm ve kanıt
 
-- [Başlangıç manifesti](baseline.sha256), [son kaynak manifesti](final-source.sha256), [104 dosyanın değişim listesi](changed-files.txt). Son manifest SHA-256 `7bd6b410e2434e02ea9a1a94b8767a10a4bce7211e5641752c2328cf12b86bb3`. 502 dosyanın hash’i doğrulandı. 66 HTML dosyası kapsamda.
-- [Bütün sayfalar renk denetimi](color-coverage-qa.json) ve [tekrarlanabilir koşu](color-coverage-audit.cjs). 66 sayfa × 320 ve 1440 px, 132/132. Chrome’da ortak #1ED760 değeri ve görünür boyama kontrol edildi. Yatay taşma, yerel kaynak veya betik hatası görülmedi.
-- [Kök ayrıntılı denetimi](root-colors-qa.json). Açık/koyu 36/36, 6 hedefli durum, axe ve kalan eski bordo renklerin denetimi. [Hizmetler örneği](root-colors-services-dark.jpg).
-- [V2 ayrıntılı denetimi](v2-colors-qa.json). 24/24, fiyat seçici ve kampanya e-posta taslağı geçti. [Beş önizleme grubu](variant-colors-qa.json). 90/90, 5 kampanya akışı, Bordo klasöründe açık mod ve üç seçili axe kontrast taraması geçti.
-- [Yerel iç içe 404](color-404-qa.json). HTTP 404 ve doğru ana sayfa yolu kök ve V2 için doğrulandı. Eski [kök site testleri](sitewide-qa-final.json) ve [ana sayfa işlevleri](browser-qa.json) önceki sürümün kanıtıdır.
-- [Graphify yapısal dizini](../../graphify-out/graph.json), [rapor](../../graphify-out/GRAPH_REPORT.md), [güncelleme](graphify-update.log), [sorgu örneği](graph-query.txt). 573 düğüm, 858 kenar. CSS ve HTML tarayıcı renk matrisi ve doğrudan inceleme ile kontrol edildi.
-- Orca yerel önizleme: http://127.0.0.1:8765/ ve http://127.0.0.1:8765/v2/. Haricî istekler renk matrisinde engellendi. Posta taslağı sentetik veriyle yakalandı. Gerçek e-posta gönderimi, fiziksel telefon ve üretim yayını bu incelemenin dışındadır.
+- [Son kaynak manifesti](final-source.sha256). SHA-256 `dfc25fe1074f2498950df48d1367381249e5f700bb49be1c6379b33cd271565e`. 79 kaynak dosyası. [Önceki mimari ve renk denetimi](https://github.com/tradehub-tr/segika-tasarim/blob/b5394f45d8c68547dcc38f930b813734d1d7422c/artifacts/segika-anasayfa/review.md) tarihsel kayıttır.
+- [Tarayıcı kanıtı](sitewide-qa-current.json) ve [test betiği](../../tests/browser-audit.cjs). 12 sayfa × 320, 390 ve 1440 px × iki tema, 72/72. Axe, yerel istek, betik, bağlantı hedefi ve yatay taşma hatası yok. 9 etkileşim geçti. Hukuki sayfalar ve açılır pencerelerin aynı metni kullanması, fiyat seçici, mobil menü, teklif yönlendirmesi, sabit kontrol ve dört sentetik form doğrulandı.
+- CSS içindeki 25 yerel varlık başvurusu, kaynak SHA-256’ları ve JavaScript sözdizimi doğrulandı. Graphify son testlerden sonra yerelde yenilendi. `graphify-out/graph.json`, `graphify-out/GRAPH_REPORT.md` ve `/tmp/segika-clean-graph-query.txt` inceleme kanıtı. 88 düğüm, 118 kenar.
+- GitHub Pages proje adresi ve üretim bağlamı 404 testinde simüle edildi. Gerçek e-posta ve fiziksel cihaz testi bu kapsamın dışındadır.
 
 ## Bulgular ve düzeltmeler
 
@@ -27,6 +24,9 @@ Kapsam: Segika’nın 9 kök sayfası, 12 V2 sayfası, 5 önizleme klasöründek
 - SEG-COLORS-02 · Orta · Kök fiyat ve tablo başlıklarında eski renk ile bazı dekoratif ikonlarda farklı palet kalmıştı. `assets/green-pages.css` marka vurgularını yeşile, uyarıyı semantik durum rengine bağladı. Kök 36/36 axe taraması ve hedefli renk/partner logosu kontrolleriyle kapatıldı.
 - SEG-COLORS-03 · Orta · V2 bağlamına özel 404 eski marka tonunda kalmıştı. `404.html` ortak paleti kullanıyor, içerik ve dönüş bağlantıları ilgili siteyi gösteriyor. HTTP 404 ve hesaplanan yeşil düğme kök ve V2 derin yollarında test edildi.
 
+- SEG-STRUCT-01 · Orta · CSS içe aktarmasının yeni klasör düzeninde bazı erişilebilirlik taramalarında ek 404 isteği oluşturduğu görüldü. Palet bağlantısı 12 sayfada açıkça tanımlandı. Son 72 tarayıcı durumunda yerel HTTP hatası yok.
+- SEG-STRUCT-02 · Orta · Mevcut yasal alt başlıklar tam sayfa içinde seviye atlıyordu. Yasal bölüme erişilebilir bir bölüm başlığı eklendi. Son 18 yasal sayfa/tema/genişlik durumunda axe ihlali yok.
+
 ## Claude
 
 2026-11-30 · İNCELEME TAMAMLANAMADI. Orca oturumu 9e21abba-6e8b-46cc-ae06-c7f2105845f5 haftalık Claude kullanım kotası nedeniyle uygulamaya başlayamadı. Bu durum kaydı Codex tarafından Orca uyarısından aktarıldı.
@@ -39,4 +39,7 @@ Kapsam: Segika’nın 9 kök sayfası, 12 V2 sayfası, 5 önizleme klasöründek
 2026-11-30 · Tarihsel **ONAY** · `e65274adab8245764036d17a32e46e73ddb52d2d56b3937f631565bfe414a377`. Bu karar önceki 9 kök sayfa kapsamı içindi. Codex final kaynakları ve 25 dosyalık kapsamı Graphify güncellemesinden sonra inceledi. Site geneli tema, teklif ve mevcut kampanya rotaları, 404, mobil form ve menü etkileşimleri, 54 sayfa matrisi, 8 etkileşim ile ana sayfa ve kırılma noktası testleri doğrulandı. Kapsamda açık Codex bulgusu yok. Aynı son sürümde Claude onayı bekleniyor.
 
 
-2026-11-30 · **ONAY** · `7bd6b410e2434e02ea9a1a94b8767a10a4bce7211e5641752c2328cf12b86bb3`. Codex ortak tokenları, kök/V2/önizleme CSS bağlarını, 404 renk ve rota sözleşmesini, 66 sayfalık kapsamı ve son tarayıcı kanıtını Graphify güncellemesinden sonra incelendiği sürümle eşleştirdi. Kapsamda açık Codex bulgusu yok. Claude’un bağımsız kararı bekleniyor.
+2026-11-30 · Tarihsel **ONAY** · `7bd6b410e2434e02ea9a1a94b8767a10a4bce7211e5641752c2328cf12b86bb3`. Önceki 66 sayfalık paylaşım. Codex ortak tokenları, kök/V2/önizleme CSS bağlarını, 404 renk ve rota sözleşmesini, 66 sayfalık kapsamı ve son tarayıcı kanıtını Graphify güncellemesinden sonra incelendiği sürümle eşleştirdi. Kapsamda açık Codex bulgusu yok. Claude’un bağımsız kararı bekleniyor.
+
+
+2026-11-30 · **ONAY** · `dfc25fe1074f2498950df48d1367381249e5f700bb49be1c6379b33cd271565e`. Codex, Graphify yenilemesi sonrası tek site sayfalarını, klasör ayrımını, ortak hukuki içerik akışını ve son tarayıcı kanıtlarını aynı sürümde inceledi. Kapsamda açık Codex bulgusu yok. Claude bağımsız kararı bekliyor.

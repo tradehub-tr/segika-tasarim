@@ -1,0 +1,300 @@
+/* Legacy inner pages share the home palette. Their article and comparison surfaces
+   retain dark text on paper, while hero, pricing and closing sections follow mode. */
+html[data-green-pages] main {
+  --bg: var(--sg-paper);
+  --bg-2: var(--sg-paper-subtle);
+  --card: var(--sg-paper-surface);
+  --ink: var(--sg-paper-ink);
+  --muted: var(--sg-paper-muted);
+  --line: var(--sg-paper-line);
+  --o1: var(--sg-paper-focus);
+  --o2: var(--sg-paper-accent);
+  --peach: linear-gradient(180deg, var(--card), var(--bg-2));
+  background: var(--bg);
+  color: var(--muted);
+  color-scheme: light;
+}
+
+html[data-green-pages] main :focus-visible { outline-color: var(--o1); }
+
+html[data-green-pages] main :is(.phero, .sv-hero, .splash, .close-cta, .sv-close, .dark, .sv-price, .sv-cons) {
+  --cream: var(--sg-ink);
+  --muted-d: var(--sg-muted);
+  --line-d: var(--sg-line);
+  --o1: var(--sg-focus);
+  --o2: var(--sg-accent);
+  background: var(--sg-page);
+  color: var(--sg-muted);
+}
+
+html[data-green-pages] main :is(.phero, .sv-hero, .splash, .close-cta, .sv-close) {
+  background: radial-gradient(ellipse at 76% 84%, var(--sg-hero-glow) 0%, transparent 68%), var(--sg-page);
+}
+
+html[data-green-pages] main :is(.phero, .sv-hero, .splash, .close-cta, .sv-close)::before,
+html[data-green-pages] main .close-cta::after {
+  background: none;
+}
+
+html[data-green-pages] main :is(.phero, .sv-hero, .splash, .sv-close) h1 {
+  color: var(--sg-ink);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+html[data-green-pages] main :is(.close-cta, .sv-close) h2 { color: var(--sg-ink); }
+
+html[data-green-pages] main :is(.phero, .sv-hero, .splash, .close-cta, .sv-close)
+  :is(.sub, .splash-sub, .sv-panel-h small, .ticks li, .fnote),
+html[data-green-pages] main :is(.sv-hero-txt, .sv-close-in) > p {
+  color: var(--sg-muted);
+}
+
+html[data-green-pages] main :is(.grad, .sv-hero h1 em, .sv-met-grid b) {
+  color: var(--o2);
+  background: none;
+}
+
+html[data-green-pages] main :is(.phero, .sv-hero, .splash, .sv-cons, .sv-price, .dark) .kick {
+  color: var(--sg-accent) !important;
+}
+
+html[data-green-pages] main .ticks li::before,
+html[data-green-pages] main :is(.okbox .o, .ty-ic, .emp-btn, .badge-o) {
+  background: var(--sg-action);
+  color: var(--sg-action-ink);
+  box-shadow: none;
+}
+
+html[data-green-pages] main :is(.warn:not(.warn-l), .splash-tag, .ty .demo-note) {
+  color: var(--sg-ink) !important;
+  background: var(--sg-surface);
+  border: 1px solid var(--sg-line);
+}
+
+html[data-green-pages] main :is(.sv-panel, .sv-cc, .cn-panels, .cn-tab, .sv-pc, .dark .plan) {
+  background: var(--sg-surface);
+  border: 1px solid var(--sg-line);
+  box-shadow: none;
+}
+
+html[data-green-pages] main :is(.sv-pc.feat, .cn-tab.on, .cn-tab:hover, .dark .plan.feat) {
+  background: var(--sg-wash);
+  border-color: var(--sg-accent);
+}
+
+html[data-green-pages] main :is(.sv-pc, .cn-tab)::before { content: none; }
+
+html[data-green-pages] main .dark .plan {
+  --ink: var(--sg-ink);
+  --muted: var(--sg-muted);
+  color: var(--sg-muted);
+}
+
+html[data-green-pages] main :is(.dark .plan .pl, .dark .plan.feat .kick) { color: var(--sg-ink); }
+html[data-green-pages] main :is(.dark, .phero) .fnote { color: var(--sg-muted); }
+html[data-green-pages] main .ig-t.api {
+  background: var(--sg-surface);
+  border: 1px solid var(--sg-line);
+}
+
+html[data-green-pages] main .ig-t.api b { color: var(--sg-ink); }
+html[data-green-pages] main .ig-t.api small { color: var(--sg-accent); background: var(--sg-wash); }
+
+
+html[data-green-pages] main :is(.sv-panel-h, .cn-ph, .cn-list li, .sv-cc li, .sv-cc details) {
+  border-color: var(--sg-line);
+}
+
+html[data-green-pages] main :is(.sv-pc p, .sv-pc small, .sv-cc p, .sv-cc li, .cn-t small, .cn-ph span,
+  .cn-list li, .emp-val, .emp-num, .emp-note, .emp-unit) {
+  color: var(--sg-muted);
+}
+
+html[data-green-pages] main :is(.emp-note a, .cn-tab.on em, .cn-list li svg) { color: var(--sg-accent); }
+
+html[data-green-pages] main :is(.sv-act, .sv-contact .fcard, .sticky, .sv-map) {
+  background: var(--bg-2);
+  color: var(--ink);
+}
+
+html[data-green-pages] main :is(.fcard, .sticky) {
+  --ink: var(--sg-paper-ink);
+  --muted: var(--sg-paper-muted);
+  --line: var(--sg-paper-line);
+  --o1: var(--sg-paper-focus);
+  --o2: var(--sg-paper-accent);
+  color-scheme: light;
+  border: 1px solid var(--line);
+}
+
+html[data-green-pages] main .fcard { color: var(--muted); }
+
+html[data-green-pages] main :is(.fld input, .fld select, .dd-btn, .dd-list) {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--sg-paper-control);
+}
+
+html[data-green-pages] main :is(.dd-btn.ph .dd-v, .dd-chev, .fcard .fcall, .fcard .ftrust) {
+  color: var(--muted);
+}
+
+html[data-green-pages] main .dd-list li.on { background: var(--bg-2); }
+html[data-green-pages] main :is(.fld .err, .cons-err) { color: var(--sg-paper-error); }
+html[data-green-pages] main :is(.fld.bad input, .fld.bad select, .fld.bad .dd-btn) { border-color: var(--sg-paper-error); }
+
+html[data-green-pages] main :is(.sv-glass, .btn-ghost) {
+  background: var(--sg-field);
+  color: var(--sg-ink);
+  border: 1px solid var(--sg-control-line);
+  box-shadow: none;
+}
+
+html[data-green-pages] main :is(.sv-glass, .btn-ghost):hover { background: var(--sg-wash); }
+
+html[data-green-pages] main .emp-ctl { background: var(--sg-subtle); }
+html[data-green-pages] main .emp-rail::before { background: var(--sg-control-line); }
+html[data-green-pages] main .emp-dot { background: var(--sg-surface); border-color: var(--sg-control-line); }
+html[data-green-pages] main .emp-stop[aria-checked="true"] .emp-dot { border-color: var(--sg-accent); }
+html[data-green-pages] main .emp-stop[aria-checked="true"] .emp-num { color: var(--sg-ink); }
+
+html[data-green-pages] main :is(.tt-list code, .tt-note [data-icon], .cmp thead th.cmp-s),
+html[data-green-pages] main .cmp td.cmp-s::before {
+  color: var(--sg-paper-accent);
+}
+
+html[data-green-pages] main .pk-g th { color: var(--sg-paper-accent) !important; }
+html[data-green-pages] main .warn.warn-l [data-icon] { color: var(--sg-paper-error); }
+
+html[data-green-pages] main .sv-tabbar button:is([aria-selected="true"], [aria-pressed="true"]),
+html[data-green-pages] main .tt-seg button[aria-selected="true"] i {
+  color: var(--sg-action-ink);
+}
+
+html[data-green-pages] main .sv-tabbar button:is([aria-selected="true"], [aria-pressed="true"])::before {
+  background: var(--sg-action);
+}
+
+html[data-green-pages] main .tt-seg button[aria-selected="true"] i {
+  background: color-mix(in srgb, var(--sg-action-ink) 12%, transparent);
+}
+
+html[data-green-pages] main img[src^="assets/media/3d/"] {
+  filter: grayscale(1) sepia(1) hue-rotate(82deg) saturate(1.5);
+}
+
+html[data-green-pages] main .cn-panel > .cn-cta { color: var(--sg-action-ink); }
+
+html[data-green-pages] main .mf-core {
+  background: var(--sg-surface);
+  color: var(--sg-ink);
+  border: 1px solid var(--sg-line);
+  box-shadow: 0 20px 60px -40px var(--sg-shadow);
+}
+
+html[data-green-pages] main .mf-ring.plasma-ball {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 0 .65rem;
+  background: radial-gradient(circle at 30% 25%, var(--sg-wash), var(--sg-page)) !important;
+  border: 1px solid var(--sg-accent);
+  filter: none;
+}
+
+html[data-green-pages] main .mf-ring.plasma-ball::after {
+  content: "S";
+  color: var(--sg-accent);
+  font: 700 2.7rem/1 "Poppins", var(--fh);
+}
+
+html[data-green-pages] main .sv-cc summary::after { border-color: var(--sg-accent); }
+html[data-green-pages] main .mf-core small { color: var(--sg-muted); }
+html[data-green-pages] main .mf-live { background: var(--sg-wash); color: var(--sg-accent); border-color: var(--sg-line); }
+html[data-green-pages] main .mf-live i { animation: none; background: var(--sg-accent); box-shadow: none; }
+html[data-green-pages] main .mf-flow { animation: none; stroke: var(--sg-action); }
+html[data-green-pages] main .ig-t.imp small { color: var(--sg-paper-accent); }
+
+html[data-green-pages] main .sv-logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  max-width: 27rem;
+}
+
+html[data-green-pages] main .sv-logos span {
+  display: grid;
+  place-items: center;
+  min-height: 2.2rem;
+  padding: .2rem .5rem;
+  border-radius: .5rem;
+  background: var(--sg-paper);
+}
+
+html[data-green-pages] main .sv-logos img {
+  filter: none;
+  opacity: 1;
+  max-width: min(100%, 4.2rem);
+  max-height: 1.35rem;
+}
+
+html[data-green-pages] main .trust-row {
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, .7fr) minmax(0, 1fr);
+}
+
+html[data-green-pages] main .trust-row .reel {
+  overflow: visible;
+  mask-image: none;
+}
+
+html[data-green-pages] main .trust-row .reel-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: .5rem;
+  width: auto;
+  padding: 0;
+  animation: none;
+}
+
+html[data-green-pages] main .trust-row .reel-track .rl {
+  display: grid;
+  place-items: center;
+  height: 3rem;
+  padding: .3rem .5rem;
+  border-radius: .55rem;
+  background: var(--sg-paper);
+  color: var(--sg-paper-ink);
+}
+
+html[data-green-pages] main .trust-row .reel-track .rl img {
+  max-width: 100%;
+  filter: none;
+  opacity: 1;
+}
+
+html[data-green-pages] main .trust-row .reel-track .rl-t {
+  font-size: .8rem;
+  text-align: center;
+}
+
+html[data-green-pages] main .trust-row :is(.reel:not(.reel-badges) .reel-track > :nth-child(n + 8),
+  .reel-badges .reel-track > :nth-child(n + 4)) { display: none; }
+
+@media (max-width: 960px) {
+  html[data-green-pages] main .trust-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+html[data-green-pages] .ftr .ftr-bot > span { color: var(--sg-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-green-pages] { scroll-behavior: auto; }
+  html[data-green-pages] main *, html[data-green-pages] main *::before, html[data-green-pages] main *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
