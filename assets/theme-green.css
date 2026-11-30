@@ -1,0 +1,189 @@
+@import url("green-palette.css?v=1");
+
+/* Adapt the shared layout to the page palette. */
+html[data-brand="segika-green"] body,
+html[data-brand="segika-green"] :is(.dark, .ftr, .hdr, .mega-promo) {
+  --bg: var(--sg-page);
+  --bg-2: var(--sg-subtle);
+  --card: var(--sg-surface);
+  --dark: var(--sg-page);
+  --dark-2: var(--sg-surface);
+  --ink: var(--sg-ink);
+  --cream: var(--sg-ink);
+  --muted: var(--sg-muted);
+  --muted-d: var(--sg-muted);
+  --ink-l: var(--sg-ink);
+  --soft-l: var(--sg-muted);
+  --line: var(--sg-line);
+  --line-d: var(--sg-line);
+  --o1: var(--sg-accent);
+  --o2: var(--sg-accent);
+  --grad: linear-gradient(90deg, var(--sg-action), var(--sg-action-hover));
+  --grad-v: linear-gradient(180deg, var(--sg-action-hover), var(--sg-action));
+}
+
+html[data-brand="segika-green"] :focus-visible {
+  outline: 2px solid var(--sg-focus);
+  outline-offset: 3px;
+}
+
+html[data-brand="segika-green"] :is(.btn-o, .skip) {
+  background: var(--sg-action);
+  color: var(--sg-action-ink);
+  box-shadow: none;
+}
+
+html[data-brand="segika-green"] .btn-o:hover { background: var(--sg-action-hover); }
+html[data-brand="segika-green"] .btn-o:active { background: var(--sg-action-pressed); transform: none; }
+html[data-brand="segika-green"] .btn-o:focus-visible,
+html[data-brand="segika-green"] .skip:focus-visible {
+  outline: 2px solid var(--sg-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--sg-page);
+}
+
+html[data-brand="segika-green"] .btn-w {
+  background: var(--sg-field);
+  color: var(--sg-ink);
+  border-color: var(--sg-control-line);
+}
+
+html[data-brand="segika-green"] .hdr,
+html[data-brand="segika-green"].theme-light .hdr.darkbg {
+  background: var(--sg-page);
+  color: var(--sg-ink);
+  border-bottom: 1px solid var(--sg-line);
+}
+
+html[data-brand="segika-green"] .hdr:is(.light, .darkbg) .logo { color: inherit; }
+html[data-brand="segika-green"] .hdr :is(.menu > li > a, .menu > li > button):is(:hover, [aria-current]) { color: var(--sg-accent); }
+html[data-brand="segika-green"] .hdr.open { background: var(--sg-page); color: var(--sg-ink); }
+html[data-brand="segika-green"] .mnav { background: var(--sg-page); }
+html[data-brand="segika-green"] .hdr :is(.burger, .tema-btn),
+html[data-brand="segika-green"] .pmodal .pm-x {
+  color: var(--sg-ink);
+  background: var(--sg-surface);
+  border-color: var(--sg-control-line);
+  box-shadow: inset 0 0 0 1px var(--sg-control-line);
+}
+
+html[data-brand="segika-green"] :is(.mega, .mega-promo, .pmodal) { background: var(--sg-surface); color: var(--sg-ink); }
+html[data-brand="segika-green"] .mega ul a:hover { background: var(--sg-wash); }
+html[data-brand="segika-green"] .ftr { background: var(--sg-page); color: var(--sg-muted); }
+html[data-brand="segika-green"] .ftr-bot { border-color: var(--sg-line); }
+html[data-brand="segika-green"] .soc a { color: var(--sg-ink); background: var(--sg-surface); }
+
+html[data-brand="segika-green"] #cc-main {
+  --cc-bg: var(--sg-surface);
+  --cc-primary-color: var(--sg-ink);
+  --cc-secondary-color: var(--sg-muted);
+  --cc-btn-primary-bg: var(--sg-action);
+  --cc-btn-primary-color: var(--sg-action-ink);
+  --cc-btn-primary-hover-bg: var(--sg-action-hover);
+  --cc-btn-primary-hover-color: var(--sg-action-ink);
+  --cc-btn-secondary-bg: var(--sg-subtle);
+  --cc-btn-secondary-color: var(--sg-ink);
+  --cc-btn-secondary-hover-bg: var(--sg-wash);
+  --cc-btn-secondary-hover-color: var(--sg-ink);
+  --cc-btn-secondary-border-color: var(--sg-control-line);
+  --cc-separator-border-color: var(--sg-line);
+  --cc-toggle-on-bg: var(--sg-action);
+  --cc-toggle-off-bg: var(--sg-control-line);
+  --cc-toggle-readonly-bg: var(--sg-accent);
+  --cc-cookie-category-block-bg: var(--sg-subtle);
+  --cc-cookie-category-block-border: var(--sg-line);
+  --cc-cookie-category-block-hover-bg: var(--sg-wash);
+  --cc-cookie-category-block-hover-border: var(--sg-control-line);
+  --cc-section-category-border: var(--sg-line);
+  --cc-overlay-bg: rgb(7 21 12 / 60%);
+  --cc-footer-bg: var(--sg-subtle);
+  --cc-footer-color: var(--sg-muted);
+  --cc-footer-border-color: var(--sg-line);
+  --cc-link-color: var(--sg-accent);
+}
+
+/* The shared legacy cookie styles use a repeated ID for specificity. */
+html[data-brand="segika-green"] #cc-main#cc-main :is(.cm__btn, .pm__btn):not(.cm__btn--secondary, .pm__btn--secondary) {
+  background: var(--sg-action);
+  color: var(--sg-action-ink);
+  box-shadow: none;
+}
+
+html[data-brand="segika-green"] #cc-main#cc-main :is(.cm__btn, .pm__btn):not(.cm__btn--secondary, .pm__btn--secondary):hover {
+  background: var(--sg-action-hover);
+  box-shadow: none;
+  transform: none;
+}
+
+html[data-brand="segika-green"] #cc-main#cc-main :is(.cm__btn--secondary, .pm__btn--secondary) {
+  background: var(--sg-field);
+  color: var(--sg-ink);
+  border-color: var(--sg-control-line);
+}
+
+html[data-brand="segika-green"] #cc-main#cc-main :is(.cm__btn--secondary, .pm__btn--secondary):hover {
+  background: var(--sg-wash);
+  border-color: var(--sg-control-line);
+}
+
+html[data-brand="segika-green"] #cc-main#cc-main .cm__btn[data-role="show"] {
+  background: transparent;
+  color: var(--sg-ink);
+}
+
+html[data-brand="segika-green"] #cc-main#cc-main .cm__btn[data-role="show"]:hover { color: var(--sg-accent); }
+html[data-brand="segika-green"] #cc-main#cc-main :is(.cm__desc, .pm__section-desc) { color: var(--sg-muted); }
+
+html[data-brand="segika-green"] #cc-main#cc-main .cm__footer {
+  background: var(--sg-subtle);
+  border-color: var(--sg-line);
+}
+
+html[data-brand="segika-green"] #cc-main#cc-main :is(.cc-ic, .pm__badge) {
+  color: var(--sg-accent);
+  background: var(--sg-wash);
+}
+
+html[data-brand="segika-green"] #cc-main#cc-main .pm__section-arrow { background: var(--sg-wash) !important; }
+html[data-brand="segika-green"] #cc-main#cc-main .pm__section-arrow svg { stroke: var(--sg-accent) !important; }
+
+
+html[data-brand="segika-green"] .hdr-lp .tema-btn { margin-left: auto; }
+html[data-brand="segika-green"] .hdr-lp .hdr-main .container { justify-content: space-between; }
+
+html[data-brand="segika-green"] .home-footer-call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 2rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--sg-line);
+}
+
+html[data-brand="segika-green"] .home-footer-call p { color: var(--sg-ink); margin: 0; font: 600 1.15rem var(--fh); }
+html[data-brand="segika-green"] .ftr h3 { color: var(--sg-ink); font-size: 1rem; font-weight: 700; }
+html[data-brand="segika-green"] .ftr .ftr-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-brand="segika-green"] .ftr-cols a,
+html[data-brand="segika-green"] .ftr-bot { color: var(--sg-muted); }
+html[data-brand="segika-green"] .ftr a:not(.btn):hover { color: var(--sg-ink); }
+html[data-brand="segika-green"] .ftr-bot nav { flex-wrap: wrap; }
+html[data-brand="segika-green"] .ftr-bot nav a { display: inline-flex; align-items: center; min-height: 44px; }
+html[data-brand="segika-green"] .ftr-bot > span { color: var(--sg-muted); font-size: .85rem; }
+
+@media (max-width: 760px) {
+  html[data-brand="segika-green"] .sticky:not(.show),
+  html[data-brand="segika-green"] body.has-sticky:has(.sticky:not(.show)) .waw,
+  html[data-brand="segika-green"] body:has(.fcard:focus-within) .waw {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-brand="segika-green"] { scroll-behavior: auto; }
+  html[data-brand="segika-green"] *, html[data-brand="segika-green"] *::before, html[data-brand="segika-green"] *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}

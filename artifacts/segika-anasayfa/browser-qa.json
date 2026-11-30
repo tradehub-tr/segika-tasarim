@@ -1,0 +1,196 @@
+{
+  "browser": "158.0.8127.38",
+  "checks": [
+    {
+      "label": "layout",
+      "width": 320,
+      "height": 680,
+      "theme": "dark",
+      "ctas": 6
+    },
+    {
+      "label": "layout",
+      "width": 320,
+      "height": 680,
+      "theme": "light",
+      "ctas": 6
+    },
+    {
+      "label": "mobile menu and anchor",
+      "width": 320,
+      "height": 680
+    },
+    {
+      "label": "layout",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "ctas": 6
+    },
+    {
+      "label": "axe",
+      "width": 390,
+      "theme": "dark",
+      "violations": 0
+    },
+    {
+      "label": "layout",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "ctas": 6
+    },
+    {
+      "label": "axe",
+      "width": 390,
+      "theme": "light",
+      "violations": 0
+    },
+    {
+      "label": "mobile menu and anchor",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "label": "layout",
+      "width": 768,
+      "height": 900,
+      "theme": "dark",
+      "ctas": 6
+    },
+    {
+      "label": "layout",
+      "width": 768,
+      "height": 900,
+      "theme": "light",
+      "ctas": 6
+    },
+    {
+      "label": "mobile menu and anchor",
+      "width": 768,
+      "height": 900
+    },
+    {
+      "label": "layout",
+      "width": 960,
+      "height": 900,
+      "theme": "dark",
+      "ctas": 6
+    },
+    {
+      "label": "layout",
+      "width": 960,
+      "height": 900,
+      "theme": "light",
+      "ctas": 6
+    },
+    {
+      "label": "layout",
+      "width": 1061,
+      "height": 800,
+      "theme": "dark",
+      "ctas": 6
+    },
+    {
+      "label": "layout",
+      "width": 1061,
+      "height": 800,
+      "theme": "light",
+      "ctas": 6
+    },
+    {
+      "label": "layout",
+      "width": 1440,
+      "height": 950,
+      "theme": "dark",
+      "ctas": 6
+    },
+    {
+      "label": "axe",
+      "width": 1440,
+      "theme": "dark",
+      "violations": 0
+    },
+    {
+      "label": "layout",
+      "width": 1440,
+      "height": 950,
+      "theme": "light",
+      "ctas": 6
+    },
+    {
+      "label": "axe",
+      "width": 1440,
+      "theme": "light",
+      "violations": 0
+    },
+    {
+      "label": "desktop header and footer CTA"
+    },
+    {
+      "label": "layout",
+      "width": 667,
+      "height": 375,
+      "theme": "dark",
+      "ctas": 6
+    },
+    {
+      "label": "layout",
+      "width": 667,
+      "height": 375,
+      "theme": "light",
+      "ctas": 6
+    },
+    {
+      "label": "mobile menu and anchor",
+      "width": 667,
+      "height": 375
+    },
+    {
+      "label": "palette computed styles, initial cookie and preferences axe",
+      "theme": "dark",
+      "palette": {
+        "page": "rgb(16, 23, 19)",
+        "header": "rgb(16, 23, 19)",
+        "cookie": "rgb(25, 40, 32)",
+        "action": "rgb(30, 215, 96)",
+        "actionInk": "rgb(7, 21, 12)",
+        "cookieAction": "rgb(30, 215, 96)",
+        "cookieInk": "rgb(7, 21, 12)",
+        "cookieDesc": "rgb(176, 197, 183)",
+        "card": "rgb(25, 40, 32)",
+        "themeColor": "#101713"
+      },
+      "errors": 0
+    },
+    {
+      "label": "palette computed styles, initial cookie and preferences axe",
+      "theme": "light",
+      "palette": {
+        "page": "rgb(245, 250, 246)",
+        "header": "rgb(245, 250, 246)",
+        "cookie": "rgb(255, 255, 255)",
+        "action": "rgb(30, 215, 96)",
+        "actionInk": "rgb(7, 21, 12)",
+        "cookieAction": "rgb(30, 215, 96)",
+        "cookieInk": "rgb(7, 21, 12)",
+        "cookieDesc": "rgb(61, 87, 73)",
+        "card": "rgb(255, 255, 255)",
+        "themeColor": "#f5faf6"
+      },
+      "errors": 0
+    },
+    {
+      "label": "axe draft-ready state",
+      "violations": 0
+    },
+    {
+      "label": "reduced motion, keyboard skip, modules and offer targets, empty/invalid/valid fields, KVKK modal, draft URI, edit and theme persistence"
+    },
+    {
+      "label": "no JavaScript: content, contact and no personal data submit"
+    }
+  ],
+  "violations": [],
+  "errors": []
+}

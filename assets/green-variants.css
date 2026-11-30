@@ -1,0 +1,77 @@
+/* Older previews share the green palette and retain their own page content and interactions. */
+html[data-green-variant] .hdr-util {
+  background: var(--sg-field);
+  color: var(--sg-ink);
+}
+
+html[data-green-variant] .hdr-util :is(nav, .tk-txt, .tk-go) { color: var(--sg-muted); }
+
+html[data-green-variant] .tk-tag {
+  background: var(--sg-wash);
+  color: var(--sg-accent);
+}
+
+html[data-green-variant] main .hero {
+  --cream: var(--sg-ink);
+  --muted-d: var(--sg-muted);
+  --ink-l: var(--sg-ink);
+  --line-d: var(--sg-line);
+  --o2: var(--sg-accent);
+  background: radial-gradient(ellipse at 76% 84%, var(--sg-hero-glow) 0%, transparent 68%), var(--sg-page);
+  color: var(--sg-muted);
+}
+
+html[data-green-variant] main .hero::before { background: none; }
+
+html[data-green-variant] .hero :is(.sub, .hproof, .tm-score, .tm-link) { color: var(--sg-muted); }
+html[data-green-variant] .hero :is(.hproof b, .node b, .orb .orb-word) { color: var(--sg-ink); }
+
+html[data-green-variant] .hero :is(.node, .orb) {
+  background: var(--sg-surface);
+  border-color: var(--sg-line);
+  box-shadow: 0 20px 40px -24px var(--sg-shadow);
+}
+
+html[data-green-variant] .hero .node small { color: var(--sg-muted); }
+html[data-green-variant] .hero .node .pill { background: var(--sg-wash); color: var(--sg-accent); }
+html[data-green-variant] .hero .dia .lines path { stroke: var(--sg-action); }
+
+html[data-green-variant] .hero .trust-row .reel:not(.reel-badges) .reel-track > :nth-child(8),
+html[data-green-variant] .hero .trust-row .reel:not(.reel-badges) .reel-track > :nth-child(9) { display: grid; }
+
+html[data-green-variant] .trust-row .bdg2 { width: 100%; max-width: 8rem; }
+html[data-green-variant] .bdg-svg text { fill: var(--sg-paper-ink); }
+html[data-green-variant] main .mf-ring.plasma-ball:has(canvas)::after { content: none; }
+
+html[data-green-variant] .ftr .nl form { background: var(--sg-surface); }
+html[data-green-variant] .ftr .nl > p { color: var(--sg-muted) !important; }
+
+html[data-green-variant] .ftr .nl :is(input, select) {
+  background: var(--sg-field);
+  color: var(--sg-ink);
+}
+
+html[data-green-variant] .ftr .nl input::placeholder { color: var(--sg-muted); }
+html[data-green-variant] .ftr .nl small { color: var(--sg-muted); }
+
+html[data-green-variant]:not([data-green-pages]) {
+  --forest: var(--sg-surface);
+  --green: var(--sg-action);
+  --mint: var(--sg-accent);
+  --glow: var(--sg-hero-glow);
+  --ink: var(--sg-ink);
+  --muted: var(--sg-muted);
+  --page: var(--sg-page);
+}
+
+html[data-green-variant]:not([data-green-pages]) :is(.card, .logo, .btn-s) { color: var(--sg-ink); }
+
+html[data-green-variant]:not([data-green-pages]) .btn-p {
+  background: var(--sg-action);
+  color: var(--sg-action-ink);
+}
+
+html[data-green-variant]:not([data-green-pages]) .btn-p:hover { background: var(--sg-action-hover); }
+html[data-green-variant]:not([data-green-pages]) .btn-s { box-shadow: inset 0 0 0 1px var(--sg-control-line); }
+html[data-green-variant]:not([data-green-pages]) :is(.lead, nav a, nav h2) { color: var(--sg-muted); }
+html[data-green-variant]:not([data-green-pages]) a:focus-visible { outline-color: var(--sg-focus); }

@@ -1,0 +1,52 @@
+/* Segika's shared green palette for pages that opt in with data-brand. */
+html[data-brand="segika-green"] {
+  color-scheme: dark;
+  --sg-action: #1ed760;
+  --sg-action-hover: #40e87a;
+  --sg-action-pressed: #19bd53;
+  --sg-action-ink: #07150c;
+  --sg-page: #101713;
+  --sg-subtle: #142019;
+  --sg-surface: #192820;
+  --sg-field: #111d16;
+  --sg-ink: #eff7f0;
+  --sg-muted: #b0c5b7;
+  --sg-accent: #65e991;
+  --sg-focus: #65e991;
+  --sg-error: #ffb4ab;
+  --sg-line: #344b3d;
+  --sg-control-line: #6b8876;
+  --sg-wash: #213d2b;
+  --sg-hero-glow: #1c3d2a;
+  --sg-shadow: #030c07;
+
+  --sg-paper: #f5faf6;
+  --sg-paper-subtle: #e9f4ec;
+  --sg-paper-surface: #fff;
+  --sg-paper-ink: #11271b;
+  --sg-paper-muted: #3d5749;
+  --sg-paper-line: #cbded0;
+  --sg-paper-focus: #08743a;
+  --sg-paper-accent: #126533;
+  --sg-paper-control: #6a8272;
+  --sg-paper-error: #a12432;
+  --sg-paper-wash: #e0f4e6;
+}
+
+html[data-brand="segika-green"].theme-light {
+  color-scheme: light;
+  --sg-page: var(--sg-paper);
+  --sg-subtle: var(--sg-paper-subtle);
+  --sg-surface: var(--sg-paper-surface);
+  --sg-field: #fbfefb;
+  --sg-ink: var(--sg-paper-ink);
+  --sg-muted: var(--sg-paper-muted);
+  --sg-accent: var(--sg-paper-accent);
+  --sg-focus: var(--sg-paper-focus);
+  --sg-error: var(--sg-paper-error);
+  --sg-line: var(--sg-paper-line);
+  --sg-control-line: var(--sg-paper-control);
+  --sg-wash: var(--sg-paper-wash);
+  --sg-hero-glow: #c8ead2;
+  --sg-shadow: #748f7c;
+}
