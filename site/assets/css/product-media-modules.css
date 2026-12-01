@@ -1,0 +1,72 @@
+/* Modül sayfaları: resmi uygulama ekranı ve tanıtım videosu bölümü.
+   Cihaz çerçevesi (.sg-product-media, .sg-device, .sg-device-screen) product-media.css'ten gelir;
+   bu dosya yalnız modül bölümü düzenini, ek ekran ızgarasını ve video galerisini ekler. */
+
+.sg-pm {
+  padding: clamp(56px, 8vw, 96px) 0;
+  border-top: 1px solid var(--sg-line);
+  background: var(--sg-bg, transparent);
+  color: var(--sg-ink);
+}
+.sg-pm-head { max-width: 62ch; margin: 0 0 clamp(28px, 4vw, 44px); }
+.sg-pm-head h2 {
+  margin: 0 0 12px;
+  color: var(--sg-ink);
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.sg-pm-head p { margin: 0; color: var(--sg-muted); line-height: 1.6; }
+
+/* Yalnız ekran veya yalnız video: tek kolon, okunur genişlik */
+.sg-product-media.sg-pm-single { grid-template-columns: minmax(0, 1fr); max-width: 980px; }
+@media (min-width: 960px) {
+  .sg-product-media.sg-pm-single { grid-template-columns: minmax(0, 1fr); }
+  .sg-product-media.sg-pm-single .sg-product-figure--video { padding-top: 0; }
+}
+
+/* Ek ekranlar */
+.sg-pm-more {
+  list-style: none;
+  margin: clamp(36px, 5vw, 56px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: clamp(28px, 3vw, 40px) clamp(20px, 2.4vw, 32px);
+}
+.sg-pm-more .sg-device--laptop { margin-bottom: 14px; }
+.sg-pm-more .sg-product-figure figcaption { font-size: .88rem; }
+
+/* Video galerisi (Tanıtım Videoları ve Broşür) */
+.sg-pm-gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: clamp(32px, 4vw, 48px) clamp(20px, 2.6vw, 36px);
+}
+.sg-pm-gallery > li { min-width: 0; }
+.sg-pm-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--sg-line);
+  border-radius: 999px;
+  color: var(--sg-muted);
+  font-size: .74rem;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+.sg-pm .sg-product-links a { color: var(--sg-accent); }
+.sg-pm .sg-product-links a:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 2px; border-radius: 2px; }
+
+@media (max-width: 640px) {
+  .sg-pm { padding: 48px 0; }
+  .sg-pm-more { gap: 28px; }
+}
+
+/* Tarayıcı kaynağı oynatamazsa yedek bağlantı notu */
+.sg-pm-fallback { display: none; margin: 8px 0 0; color: var(--sg-ink); font-weight: 600; }
+.sg-pm-video-failed .sg-pm-fallback { display: block; }

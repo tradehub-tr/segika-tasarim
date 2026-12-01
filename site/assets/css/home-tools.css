@@ -169,3 +169,8 @@
   .home-volume-main > div + div { border-left: 0; border-top: 1px solid var(--sg-line); }
   .home-volume-more summary { justify-content: space-between; }
 }
+
+/* Dönem düğmeleri: fareyle üzerine gelince yalnız renk değil zemin de değişir; klavye odağı belirgin halka alır. */
+.period-switch button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--sg-ink) 9%, transparent); }
+.period-switch button[aria-pressed="true"]:hover { background: var(--sg-action-hover); }
+.period-switch button:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 2px; }

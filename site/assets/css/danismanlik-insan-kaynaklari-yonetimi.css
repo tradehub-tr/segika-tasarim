@@ -1,0 +1,516 @@
+/* İnsan Kaynakları Yönetimi (site/danismanlik/insan-kaynaklari-yonetimi/index.html).
+   Tüm kurallar body[data-page="danismanlik-insan-kaynaklari-yonetimi"] altında, sınıf öneki iky-.
+   İmza: açılışta organizasyon şeması. Kök birim "İK Yönetimi" beş alana dallanır; fare ya da
+   odakla bir dal seçildiğinde bağlantı çizgisi ve aralık numarası yeşile döner (tek vurgu).
+   Aynı aralık numaraları başlık listesinde grup etiketi olarak tekrar eder. */
+
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] {
+  --iky-ease: cubic-bezier(.2, .8, .2, 1);
+  --iky-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-kick {
+  margin: 0 0 14px;
+  font: 600 .78rem/1.3 var(--iky-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sg-paper-accent);
+}
+
+/* ---------- Açılış ---------- */
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-hero { padding-bottom: clamp(64px, 8vw, 112px); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-hero .iky-kick { color: var(--sg-accent); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+}
+
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-hero h1 {
+  max-width: 10ch;
+  margin: 0;
+  font-size: clamp(2.6rem, 6.2vw, 5.6rem);
+  line-height: .95;
+  letter-spacing: -.05em;
+  font-weight: 600;
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-dot { color: var(--sg-action); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-lead {
+  max-width: 54ch;
+  margin: clamp(20px, 2.4vw, 28px) 0 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--sg-muted);
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(28px, 3.4vw, 40px);
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] :is(.iky-acts, .iky-close-acts) .btn-o {
+  background: var(--sg-action);
+  color: var(--sg-action-ink);
+  box-shadow: none;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] :is(.iky-acts, .iky-close-acts) .btn-o:hover { background: var(--sg-action-hover); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] :is(.iky-acts, .iky-close-acts) .btn-o:active { background: var(--sg-action-pressed); }
+
+/* ---------- Organizasyon şeması (imza) ---------- */
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-org {
+  --o-paper: var(--sg-paper-surface);
+  --o-ink: var(--sg-paper-ink);
+  --o-muted: var(--sg-paper-muted);
+  --o-line: var(--sg-paper-line);
+  --o-wire: var(--sg-line);
+  --o-x: 34px;                 /* dalların çıktığı dikey çizginin konumu */
+  position: relative;
+  min-width: 0;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-root {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 16px 22px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--o-line);
+  background: var(--sg-paper-subtle);
+  color: var(--o-ink);
+  box-shadow: 0 24px 48px -32px var(--sg-shadow);
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-root-k,
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-root-n {
+  font: 600 .72rem/1.3 var(--iky-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .72;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-root-t {
+  font: 600 clamp(1.35rem, 2vw, 1.7rem)/1.15 var(--fh);
+  letter-spacing: -.02em;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 22px 0 0 calc(var(--o-x) + 30px);
+  list-style: none;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li {
+  position: relative;
+  min-width: 0;
+}
+/* Her dal çizgisi üç parçadır: üst yarı (li::before), bağlantı (li::after) ve bir sonraki dala
+   inen alt yarı (a::before). Seçilen dala kökten gelen yol yeşile döner. */
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li::before,
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li::after,
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li:not(:last-child) > a::before {
+  content: "";
+  position: absolute;
+  background: var(--o-wire);
+  transition: background-color .2s var(--iky-ease);
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li::before { left: -30px; top: 0; bottom: 50%; width: 2px; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li:first-child::before { top: -22px; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li::after { left: -30px; top: 50%; width: 30px; height: 2px; margin-top: -1px; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li:not(:last-child) > a::before { left: -31px; top: 50%; bottom: -13px; width: 2px; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li:is(:hover, :focus-within)::before,
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li:is(:hover, :focus-within)::after,
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li:has(~ li:is(:hover, :focus-within))::before,
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li:has(~ li:is(:hover, :focus-within)) > a::before { background: var(--sg-action); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches a {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 14px;
+  align-items: baseline;
+  padding: 14px 18px 15px;
+  border: 1px solid var(--o-line);
+  border-radius: 12px;
+  background: var(--o-paper);
+  color: var(--o-ink);
+  box-shadow: 0 18px 40px -32px var(--sg-shadow);
+  transition: border-color .2s var(--iky-ease);
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-br-no {
+  grid-row: 1 / span 2;
+  min-width: 4.4em;
+  padding: 4px 0;
+  border-radius: 6px;
+  background: var(--sg-paper-subtle);
+  color: var(--o-ink);
+  font: 600 .74rem/1.2 var(--iky-mono);
+  letter-spacing: .02em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  transition: background-color .2s var(--iky-ease), color .2s var(--iky-ease);
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-br-t {
+  font: 600 1.08rem/1.25 var(--fh);
+  letter-spacing: -.015em;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-br-k {
+  grid-column: 2;
+  color: var(--o-muted);
+  font-size: .86rem;
+  line-height: 1.4;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches a:is(:hover, :focus-visible) { border-color: var(--o-ink); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches a:is(:hover, :focus-visible) .iky-br-no {
+  background: var(--sg-action);
+  color: var(--sg-action-ink);
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches a:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-root { animation: iky-in .5s var(--iky-ease) .1s both; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li {
+    animation: iky-grow .55s var(--iky-ease) both;
+    animation-delay: calc(.25s + var(--i) * .09s);
+  }
+}
+@keyframes iky-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes iky-grow { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Giriş ---------- */
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-intro { padding-block: clamp(64px, 8vw, 112px); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-intro-in {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-photo {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--r, 24px);
+  background: var(--bg-2);
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 50%;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-intro-txt { max-width: 62ch; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-intro h2 {
+  margin: 0 0 20px;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-intro-txt > p { margin: 0 0 16px; color: var(--muted); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-intro-txt > .iky-intro-lead {
+  margin-bottom: 22px;
+  padding-left: 18px;
+  border-left: 3px solid var(--sg-action);
+  color: var(--ink);
+  font: 500 clamp(1.2rem, 1.8vw, 1.45rem)/1.4 var(--fh);
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+
+/* ---------- Başlık listesi ---------- */
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-list {
+  padding-block: clamp(64px, 8vw, 112px);
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+  scroll-margin-top: 72px;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] :is(.iky-list, .iky-grp):focus { outline: none; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-list-head { margin-bottom: clamp(36px, 5vw, 64px); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-list-head h2 {
+  max-width: 22ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-grp {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(20px, 4vw, 64px);
+  padding: 28px 0 8px;
+  border-top: 2px solid var(--ink);
+  scroll-margin-top: 88px;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-grp + .iky-grp { margin-top: clamp(32px, 4vw, 56px); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-grp-meta { position: sticky; top: 96px; align-self: start; min-width: 0; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-grp-no {
+  margin: 0 0 6px;
+  color: var(--sg-paper-accent);
+  font: 600 .82rem/1.2 var(--iky-mono);
+  letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-grp-meta h3 {
+  margin: 0;
+  color: var(--ink);
+  font: 600 clamp(1.4rem, 2.2vw, 1.9rem)/1.1 var(--fh);
+  letter-spacing: -.03em;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: iky;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-items li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 6px 12px;
+  padding: 0 0 22px;
+  counter-increment: iky;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-items li + li { padding-top: 22px; border-top: 1px solid var(--line); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-items li::before {
+  content: counter(iky, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  color: var(--sg-paper-control);
+  font: 600 .86rem/1.9 var(--iky-mono);
+  font-variant-numeric: tabular-nums;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-items h4 {
+  margin: 0;
+  color: var(--ink);
+  font: 600 clamp(1.08rem, 1.5vw, 1.25rem)/1.3 var(--fh);
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-items p { grid-column: 2; max-width: 66ch; margin: 0; color: var(--muted); }
+
+/* ---------- İşlem hacmi ---------- */
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol { padding-block: clamp(64px, 8vw, 112px); border-top: 1px solid var(--line); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-head { max-width: 46ch; margin-bottom: clamp(28px, 4vw, 48px); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-head h2 {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-head > p:last-child { margin: 0; color: var(--muted); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 2px solid var(--ink);
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 22px 20px 24px 0;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid dt {
+  color: var(--muted);
+  font: 600 .74rem/1.35 var(--iky-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid dd { display: grid; gap: 6px; margin: 0; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid b {
+  color: var(--ink);
+  font: 600 clamp(1.9rem, 3.4vw, 2.9rem)/1 var(--fh);
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid dd span { color: var(--muted); font-size: .92rem; line-height: 1.4; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid sup a {
+  display: inline-block;
+  min-width: 24px;
+  padding: 0 4px;
+  color: var(--sg-paper-accent);
+  text-decoration: none;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-note { max-width: 70ch; margin: 18px 0 0; color: var(--muted); font-size: .86rem; }
+
+/* ---------- Diğer danışmanlıklar ---------- */
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-more { padding-block: clamp(64px, 8vw, 112px); border-top: 1px solid var(--line); background: var(--bg-2); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-more-head { max-width: 52ch; margin-bottom: clamp(28px, 4vw, 48px); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-more-head h2 {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-more-head > p:last-child { margin: 0; color: var(--muted); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, .7fr);
+  gap: 16px;
+  align-items: stretch;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib {
+  min-width: 0;
+  padding: 22px 22px 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib-no {
+  margin: 0 0 8px;
+  color: var(--sg-paper-accent);
+  font: 600 .74rem/1.3 var(--iky-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib h3 { margin: 0; font: 600 1.25rem/1.25 var(--fh); letter-spacing: -.02em; }
+@media (min-width: 641px) {
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-more-grid > article { display: grid; grid-template-rows: auto auto 1fr; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib h3 { min-block-size: 2lh; }
+  @supports (grid-template-rows: subgrid) {
+    body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-more-grid > article { grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+    body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib h3 { min-block-size: 0; }
+  }
+}
+@media (min-width: 1101px) {
+  @supports (grid-template-rows: subgrid) {
+    body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-more-grid > .iky-sib--all { grid-row: span 3; }
+  }
+}
+
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib h3 a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .22em;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib h3 a::after { content: "\00a0→"; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib h3 a:hover { text-decoration-color: var(--sg-paper-accent); color: var(--sg-paper-accent); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib details { margin-top: 10px; border-top: 1px solid var(--line); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib summary::-webkit-details-marker { display: none; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib summary::after {
+  content: "+";
+  font: 500 1.3rem/1 var(--iky-mono);
+  color: var(--sg-paper-accent);
+  transition: transform .2s var(--iky-ease);
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib details[open] summary::after { transform: rotate(45deg); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib summary:focus-visible { outline: 2px solid var(--o1); outline-offset: 2px; border-radius: 6px; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib ul { margin: 0 0 14px; padding: 0; list-style: none; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib ul li { padding: 8px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .94rem; line-height: 1.4; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib--all {
+  display: grid;
+  gap: 6px;
+  align-content: space-between;
+  min-height: 100%;
+  padding-bottom: 22px;
+  background: var(--sg-paper-ink);
+  border-color: var(--sg-paper-ink);
+  color: var(--sg-paper-surface);
+  transition: transform .2s var(--iky-ease);
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib--all .iky-sib-no { color: var(--sg-action); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib-t { font: 600 1.25rem/1.25 var(--fh); letter-spacing: -.02em; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib-go {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 18px;
+  border-radius: 50%;
+  background: var(--sg-action);
+  color: var(--sg-action-ink);
+  transition: transform .2s var(--iky-ease);
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib--all:hover .iky-sib-go { transform: translateX(4px); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib--all:focus-visible { outline: 2px solid var(--o1); outline-offset: 3px; }
+
+/* ---------- Kapanış ---------- */
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-close { padding: clamp(72px, 9vw, 120px) 0; text-align: left; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-close-in { display: grid; gap: 18px; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-close h2 {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-close p { max-width: 52ch; margin: 0; font-size: 1.1rem; }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-close-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 14px;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-close-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sg-ink);
+  font: 600 1rem var(--iky-mono);
+  text-decoration: underline;
+  text-decoration-color: var(--sg-line);
+  text-underline-offset: .3em;
+}
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-close-link:hover { text-decoration-color: var(--sg-accent); color: var(--sg-accent); }
+
+/* ---------- Duyarlı yerleşim ---------- */
+@media (max-width: 1100px) {
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib--all { grid-column: 1 / -1; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib--all .iky-sib-go { margin-top: 0; }
+}
+@media (max-width: 959px) {
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] :is(.iky-hero-in, .iky-intro-in, .iky-grp) { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-org { max-width: 560px; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-photo { max-width: 420px; aspect-ratio: 4 / 3; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-grp-meta { position: static; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 640px) {
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-hero h1 { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] :is(.iky-acts, .iky-close-acts) .btn { flex: 1 1 100%; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-org { --o-x: 20px; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches { padding-left: 28px; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li::before,
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li::after { left: -20px; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li::after { width: 20px; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches li:not(:last-child) > a::before { left: -21px; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-branches a { padding: 12px 14px; gap: 2px 12px; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-br-no { min-width: 3.9em; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-photo { max-width: none; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-items li { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid > div,
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid > div + div { padding: 18px 0; border-left: 0; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-vol-grid > div + div { border-top: 1px solid var(--line); }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-more-grid { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib { padding: 18px 16px 6px; }
+  body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-sib--all { padding-bottom: 18px; }
+}
+
+/* Girişte hazır (stok) portre kullanılmaz; fotoğraf yokken metin tüm genişliği alır. */
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-intro-in:not(:has(.iky-photo)) { grid-template-columns: minmax(0, 1fr); }
+body[data-page="danismanlik-insan-kaynaklari-yonetimi"] .iky-intro-in:not(:has(.iky-photo)) .iky-intro-txt { max-width: 72ch; }

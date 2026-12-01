@@ -1,0 +1,57 @@
+Segika ürün medyası
+
+Uygulama ekranları resmi Segika sayfalarından alınmıştır. Kişi, firma ve hesap verisi içeren alanlar türevlerde maskelenmiştir.
+
+Ekranlar ve kapaklar
+calisan-maas-hesaplama.webp  https://www.segika.com/wp-content/uploads/2025/08/sgk-maas-hesaplama-1000x509-1.jpg
+calisan-tazminat-hesaplama.webp  https://www.segika.com/wp-content/uploads/2025/08/sgk-tazminat-hesaplama-1000x782-1.jpg
+myk-belge-sorgulama.webp  https://www.segika.com/wp-content/uploads/2026/02/segika-mesleki-yeterlilik-kurumu-belge-sorgulama-1403x848-1.jpg
+sgk-araclari-ise-giris-cikis.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-ise-giris-cikis-listesi-1280x824-1.png
+sgk-asgari-ucret-destegi.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-asgari-ucret-destegi-raporu-1000x616-1.jpg
+sgk-deneme-ve-is-guvencesi-takibi.webp  https://www.segika.com/wp-content/uploads/2025/12/sgk-deneme-suresi-takibi-ve-is-guvencesi-takibi-950x643-1.jpg
+sgk-e-borcu-yoktur.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-borcu-yoktur-yazisi-857x365-1.jpg
+sgk-emanet-goruntule.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-emanet-listesi-1000x896-1.jpg
+sgk-hizmet-listesi.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-hizmet-listesi-100x560-1.jpg
+sgk-is-kazasi-sorgulama.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-is-kazasi-gorgulama-1000x413-1.jpg
+sgk-ise-giris-cikis-sorgulama.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-ise-giris-cikis-listesi-1000x897-1.jpg
+sgk-iskur-isgucu-cizelgesi-uygulama.webp  https://www.segika.com/wp-content/uploads/2025/08/sgk-iskur-isgucu-cizelgesi-raporu-1278x1741-1.png
+sgk-iskur-isgucu-cizelgesi.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-iskur-isgucu-cizelgesi-raporu-1000x815-1.jpg
+sgk-isveren-borc-goruntuleme.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-borc-raporu-1000x756-1.jpg
+sgk-kimlik-bildirimi-isyerleri.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-otomatik-kimlik-bildirimi-1000x528-1.jpg
+sgk-kimlik-bildirimi.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-otomatik-kimlik-bildirimi-1280x781-1.png
+sgk-logo-bordro-entegrasyonu.webp  https://www.segika.com/wp-content/uploads/2025/08/sgk-tesvik-entegrasyon-1000x524-1-800x419.jpg
+sgk-mufredat-karti.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-mufredat-karti-1000x669-1.jpg
+sgk-onay-bekleyen-saglik-raporlari.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-onay-bekleyen-saglik-raporu-800.jpg
+sgk-onayli-saglik-raporlari.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-onayli-saglik-raporu-800.jpg
+sgk-otomatik-is-kazasi-bildirimi.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-is-kazasi-takibi-917x520-1.jpg
+sgk-potansiyel-tesvik-sorgulama.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-tesvik-potansiyel-tesvik-sorgulama-1000x760-1.jpg
+sgk-saglik-raporu-otomatik-onaylama.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-saglik-raporu-otomatik-onaylama-824x639-1.jpg
+sgk-tahakkuk-raporu-excel.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-tesvik-tahakkuk-raporu-excel-1000x728-1.jpg
+sgk-tahakkuk-raporu.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-tesvik-tahakkuk-raporu-1000x616-1.jpg
+sgk-tesvik-donemsel-rapor.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-tesvik-hesaplama-donemsel-rapor-1000x593-1.jpg
+sgk-tesvik-grup-firma-raporu.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-tesvik-hesaplama-grup-firma-raporu-1000x608-1.jpg
+sgk-tesvik-hesaplama-ozeti.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-tesvik-hesaplama-ozeti-1000x983-1.jpg
+sgk-tesvik-hesaplama.webp  https://www.segika.com/wp-content/uploads/2025/08/sgk-tesvik-programi-1280x813-1.png
+sgk-tesvik-icmal-raporu.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-tesvik-hesaplama-icmal-raporu-1000x622-1.jpg
+sgk-tesvik-kanun-maddeleri.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-tesvik-hesaplama-kanun-maddeleri-533-301.jpg
+sgk-tesvik-simulasyonu.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-tesvik-simulasyonu-800x435-1.jpg
+sgk-tesvikli-personel-listesi.webp  https://www.segika.com/wp-content/uploads/2025/07/sgk-tesvikli-personel-listesi-1000x480-1.jpg
+sgk-vizite-saglik-raporu-bildirimi.webp  https://www.segika.com/wp-content/uploads/2025/08/sgk-vizite-programi-1280x669-1.png
+tanitim-poster.webp  https://www.segika.com/wp-content/uploads/2026/02/segika-sgk-otomasyon-programi.webm#t=9
+
+Videolar
+iskur-tanitim.mp4  https://www.segika.com/wp-content/uploads/2026/02/segika-otomatik-iskur-is-gucu-cizelgesi-bildirimi.webm
+iskur-tanitim.webp  https://www.segika.com/wp-content/uploads/2026/02/segika-otomatik-iskur-is-gucu-cizelgesi-bildirimi.webm (kapak karesi)
+kimlik-tanitim.mp4  https://www.segika.com/wp-content/uploads/2026/02/segika-otomatik-kimlik-bildirimi.webm
+kimlik-tanitim.webp  https://www.segika.com/wp-content/uploads/2026/02/segika-otomatik-kimlik-bildirimi.webm (kapak karesi)
+is-kazasi-tanitim.mp4  https://www.segika.com/wp-content/uploads/2026/02/segika-sgk-otomatik-is-kazasi-bildirimi.webm
+is-kazasi-tanitim.webp  https://www.segika.com/wp-content/uploads/2026/02/segika-sgk-otomatik-is-kazasi-bildirimi.webm (kapak karesi)
+saglik-raporu-tanitim.mp4  https://www.segika.com/wp-content/uploads/2026/02/segika-sgk-otomatik-saglik-raporu-onaylama.webm
+saglik-raporu-tanitim.webp  https://www.segika.com/wp-content/uploads/2026/02/segika-sgk-otomatik-saglik-raporu-onaylama.webm (kapak karesi)
+segika-tanitim.mp4  https://www.segika.com/wp-content/uploads/2026/02/segika-sgk-otomasyon-programi.webm
+Deneme süresi ve iş güvencesi takibi  https://www.segika.com/wp-content/uploads/2026/02/segika-deneme-suresi-ve-is-guvencesi-takibi.webm
+deneme-suresi-ve-is-guvencesi-takibi-poster.webp  https://www.segika.com/wp-content/uploads/2026/02/segika-deneme-suresi-ve-is-guvencesi-takibi.webm (kapak karesi)
+MYK analizi ve takibi  https://www.segika.com/wp-content/uploads/2026/02/segika-mesleki-yeterlilik-kurumu-analizi-ve-takibi.webm
+mesleki-yeterlilik-kurumu-analizi-ve-takibi-poster.webp  https://www.segika.com/wp-content/uploads/2026/02/segika-mesleki-yeterlilik-kurumu-analizi-ve-takibi.webm (kapak karesi)
+
+laptop-frame.webp  ImageGen ile üretilen fotoğrafik dizüstü kasası.

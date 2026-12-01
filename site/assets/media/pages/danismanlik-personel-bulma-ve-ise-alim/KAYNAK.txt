@@ -1,0 +1,6 @@
+Personel Bulma ve İşe Alım sayfa görselleri (1 Aralık 2026'da indirildi, webp'ye çevrildi)
+Kaynak sayfa: https://www.segika.com/danismanlik/personel-bulma-ve-ise-alim/
+aday-sirasi-800.webp, aday-sirasi-480.webp <- https://www.segika.com/wp-content/uploads/2025/08/sgk-personel-bulma-ise-alim-800.jpg
+(canlı sayfanın og:image görseli, alt metni "Personel Bulma ve İşe Alım Hizmetleri")
+Görsel Segika'nın kamuya açık sayfasında yayımlanan tanıtım fotoğrafıdır; kişisel veri ya da ürün ekranı içermez.
+OG görseli (assets/media/og/danismanlik-personel-bulma-ve-ise-alim.jpg) aynı fotoğraf ve sitenin yazı tipleriyle yerelde üretildi.

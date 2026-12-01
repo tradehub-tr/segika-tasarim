@@ -1,0 +1,471 @@
+/* İş ve Sosyal Güvenlik Hukuku Danışmanlığı
+   (site/danismanlik/is-ve-sosyal-guvenlik-hukuku-danismanligi/index.html).
+   Tüm kurallar body[data-page="danismanlik-isg-hukuku"] altında, sınıf öneki isg-.
+   Konsept "fihrist": canlı sayfadaki 11 hizmet başlığı bir hukuk metninin içindekiler
+   dizini gibi sade iki haneli numaralarla dizilir (sitenin ortak küçük "01" biçimi; § yok).
+   Vurgu dizindeki etkin satırdadır. Masaüstünde dizin yapışkan kalır,
+   okunan başlık yeşil çizgiyle işaretlenir (sayfa içi küçük betik, aria-current).
+   Renkler --sg-* ve green-pages kâğıt değişkenlerinden gelir. */
+
+body[data-page="danismanlik-isg-hukuku"] {
+  --isg-ease: cubic-bezier(.2, .8, .2, 1);
+  --isg-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+body[data-page="danismanlik-isg-hukuku"] .isg-kick {
+  margin: 0 0 14px;
+  font: 600 .78rem/1.3 var(--isg-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sg-paper-accent);
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-n {
+  font: 600 .78rem/1 var(--isg-mono);
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Açılış ---------- */
+body[data-page="danismanlik-isg-hukuku"] .isg-hero { padding-bottom: clamp(64px, 8vw, 112px); }
+body[data-page="danismanlik-isg-hukuku"] .isg-hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: end;
+}
+
+body[data-page="danismanlik-isg-hukuku"] .isg-hero h1 {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 5.6vw, 5.2rem);
+  line-height: .98;
+  letter-spacing: -.045em;
+  font-weight: 600;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-motto {
+  margin: clamp(18px, 2.2vw, 26px) 0 0;
+  color: var(--sg-ink);
+  font: 300 clamp(1.3rem, 2.2vw, 1.85rem)/1.25 var(--fh);
+  letter-spacing: -.02em;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-lead {
+  max-width: 56ch;
+  margin: 16px 0 0;
+  font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--sg-muted);
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(26px, 3.2vw, 38px);
+}
+body[data-page="danismanlik-isg-hukuku"] :is(.isg-acts, .isg-close-acts) .btn-o {
+  background: var(--sg-action);
+  color: var(--sg-action-ink);
+  box-shadow: none;
+}
+body[data-page="danismanlik-isg-hukuku"] :is(.isg-acts, .isg-close-acts) .btn-o:hover { background: var(--sg-action-hover); }
+body[data-page="danismanlik-isg-hukuku"] :is(.isg-acts, .isg-close-acts) .btn-o:active { background: var(--sg-action-pressed); }
+
+body[data-page="danismanlik-isg-hukuku"] .isg-photo {
+  position: relative;
+  max-width: 440px;
+  margin: 0 0 0 auto;
+  width: 100%;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: var(--r, 24px);
+  background: var(--sg-subtle);
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-photo figcaption {
+  position: absolute;
+  left: -20px;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--sg-paper-line);
+  border-radius: 4px 14px 14px 14px;
+  background: var(--sg-paper-surface);
+  color: var(--sg-paper-ink);
+  font: 500 .95rem/1.35 var(--fb);
+  box-shadow: 0 24px 48px -28px var(--sg-shadow);
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-tag {
+  flex: none;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--sg-paper-wash);
+  color: var(--sg-paper-accent);
+  font: 600 .7rem/1 var(--isg-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-page="danismanlik-isg-hukuku"] .isg-photo { animation: isg-in .7s var(--isg-ease) .1s both; }
+  body[data-page="danismanlik-isg-hukuku"] .isg-photo figcaption { animation: isg-in .6s var(--isg-ease) .45s both; }
+}
+@keyframes isg-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Neden ---------- */
+body[data-page="danismanlik-isg-hukuku"] .isg-why { padding-block: clamp(64px, 8vw, 112px); }
+body[data-page="danismanlik-isg-hukuku"] .isg-why-in {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 20px clamp(32px, 5vw, 72px);
+  align-items: end;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-why .isg-kick { grid-column: 1 / -1; }
+body[data-page="danismanlik-isg-hukuku"] .isg-why-big {
+  margin: 0;
+  color: var(--ink);
+  font: 500 clamp(1.45rem, 2.7vw, 2.35rem)/1.22 var(--fh);
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-why-big mark {
+  background: linear-gradient(transparent 62%, var(--sg-paper-wash) 62%);
+  color: inherit;
+  box-shadow: inset 0 -2px 0 var(--sg-action);
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-why-side {
+  margin: 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+
+/* ---------- Kapsam ve fihrist ---------- */
+body[data-page="danismanlik-isg-hukuku"] .isg-scope {
+  padding-block: clamp(64px, 8vw, 112px);
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 72px;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-scope:focus { outline: none; }
+body[data-page="danismanlik-isg-hukuku"] .isg-scope-head h2 {
+  max-width: 20ch;
+  margin: 0 0 clamp(32px, 5vw, 56px);
+  color: var(--ink);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-scope-in {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-index {
+  position: sticky;
+  top: 96px;
+  min-width: 0;
+  padding: 18px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px 18px 18px 18px;
+  background: var(--card);
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-index-h {
+  margin: 0 0 8px 10px;
+  color: var(--muted);
+  font: 600 .72rem/1 var(--isg-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-index ol { margin: 0; padding: 0; list-style: none; }
+body[data-page="danismanlik-isg-hukuku"] .isg-index a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.25;
+  transition: background-color .18s var(--isg-ease), color .18s var(--isg-ease);
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-index a .isg-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 24px;
+  border-radius: 6px;
+  color: var(--sg-paper-accent);
+  transition: background-color .18s var(--isg-ease), color .18s var(--isg-ease);
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-index a:hover { background: var(--bg-2); color: var(--ink); }
+body[data-page="danismanlik-isg-hukuku"] .isg-index a[aria-current] { color: var(--ink); font-weight: 600; background: var(--sg-paper-wash); }
+body[data-page="danismanlik-isg-hukuku"] .isg-index a[aria-current] .isg-n { background: var(--sg-action); color: var(--sg-action-ink); }
+
+body[data-page="danismanlik-isg-hukuku"] .isg-items {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-items > li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 6px 20px;
+  padding: clamp(22px, 2.6vw, 30px) 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 110px;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-items > li:focus { outline: none; }
+body[data-page="danismanlik-isg-hukuku"] .isg-items > li:target h3 { color: var(--sg-paper-accent); }
+body[data-page="danismanlik-isg-hukuku"] .isg-items .isg-n {
+  grid-row: 1 / span 2;
+  padding-top: .4em;
+  color: var(--sg-paper-accent);
+  font-size: .85rem;
+  white-space: nowrap;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-items h3 {
+  margin: 0;
+  color: var(--ink);
+  font: 600 clamp(1.2rem, 1.8vw, 1.45rem)/1.25 var(--fh);
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-items p { max-width: 62ch; margin: 0; color: var(--muted); }
+
+/* ---------- İşlem hacmi ---------- */
+body[data-page="danismanlik-isg-hukuku"] .isg-vol { padding-block: clamp(64px, 8vw, 104px); }
+body[data-page="danismanlik-isg-hukuku"] .isg-vol-in {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-vol-head h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-vol-head > p:last-child { margin: 14px 0 0; color: var(--muted); }
+body[data-page="danismanlik-isg-hukuku"] .isg-vol-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-top: 2px solid var(--ink);
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-vol-grid > div {
+  padding: 20px 20px 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-vol-grid > div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+body[data-page="danismanlik-isg-hukuku"] .isg-vol-grid dt {
+  color: var(--sg-paper-accent);
+  font: 600 .74rem/1 var(--isg-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-vol-grid dd { margin: 10px 0 0; }
+body[data-page="danismanlik-isg-hukuku"] .isg-vol-grid b {
+  display: block;
+  color: var(--ink);
+  font: 600 clamp(2rem, 3.6vw, 3rem)/1 var(--fh);
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-vol-grid dd span { display: block; margin-top: 8px; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+body[data-page="danismanlik-isg-hukuku"] .isg-vol-note { grid-column: 2; margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+
+/* ---------- Diğer danışmanlık alanları ---------- */
+body[data-page="danismanlik-isg-hukuku"] .isg-more {
+  padding-block: clamp(64px, 8vw, 104px);
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-more-head { max-width: 60ch; margin-bottom: clamp(28px, 4vw, 44px); }
+body[data-page="danismanlik-isg-hukuku"] .isg-more-head h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-more-head > p:last-child { margin: 14px 0 0; color: var(--muted); }
+body[data-page="danismanlik-isg-hukuku"] .isg-more-head a {
+  color: var(--sg-paper-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  white-space: nowrap;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-card {
+  display: grid;
+  gap: 14px;
+  padding: clamp(22px, 2.6vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 4px 18px 18px 18px;
+  background: var(--card);
+  min-width: 0;
+}
+/* Bölüm numarası: sitenin tek biçimi; küçük, ince, soluk eş aralıklı etiket. */
+body[data-page="danismanlik-isg-hukuku"] .isg-card-no {
+  margin: 0;
+  color: var(--sg-paper-muted);
+  font: 600 .78rem/1 var(--isg-mono);
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font: 600 clamp(1.3rem, 2vw, 1.6rem)/1.2 var(--fh);
+  letter-spacing: -.02em;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-card details { border-top: 1px solid var(--line); }
+body[data-page="danismanlik-isg-hukuku"] .isg-card summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-card summary::-webkit-details-marker { display: none; }
+body[data-page="danismanlik-isg-hukuku"] .isg-card summary::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font: 500 1.1rem/1 var(--isg-mono);
+  transition: transform .2s var(--isg-ease), background-color .2s var(--isg-ease);
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-card details[open] summary::after { transform: rotate(45deg); background: var(--sg-paper-wash); }
+body[data-page="danismanlik-isg-hukuku"] .isg-card summary:focus-visible { outline: 2px solid var(--o1); outline-offset: 3px; border-radius: 6px; }
+body[data-page="danismanlik-isg-hukuku"] .isg-card ul {
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+  columns: 2 14rem;
+  column-gap: 20px;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-card li {
+  break-inside: avoid;
+  padding: 7px 0 7px 16px;
+  position: relative;
+  color: var(--muted);
+  font-size: .94rem;
+  line-height: 1.4;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-card li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .95em;
+  width: 6px;
+  height: 1.5px;
+  background: var(--sg-paper-accent);
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-card-go {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--sg-paper-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .25em;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-card-go::after { content: "→"; transition: transform .2s var(--isg-ease); }
+body[data-page="danismanlik-isg-hukuku"] .isg-card-go:hover { text-decoration-thickness: 2.5px; }
+body[data-page="danismanlik-isg-hukuku"] .isg-card-go:hover::after { transform: translateX(4px); }
+
+/* ---------- Kapanış ---------- */
+body[data-page="danismanlik-isg-hukuku"] .isg-close { padding: clamp(72px, 9vw, 120px) 0; text-align: left; }
+body[data-page="danismanlik-isg-hukuku"] .isg-close-in { display: grid; gap: 18px; }
+body[data-page="danismanlik-isg-hukuku"] .isg-close h2 {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-close p { max-width: 54ch; margin: 0; font-size: 1.1rem; }
+body[data-page="danismanlik-isg-hukuku"] .isg-close-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 14px;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-close-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sg-ink);
+  font: 600 1rem var(--isg-mono);
+  text-decoration: underline;
+  text-decoration-color: var(--sg-line);
+  text-underline-offset: .3em;
+}
+body[data-page="danismanlik-isg-hukuku"] .isg-close-link:hover { color: var(--sg-accent); text-decoration-color: var(--sg-accent); }
+
+/* ---------- Duyarlı yerleşim ---------- */
+@media (max-width: 959px) {
+  body[data-page="danismanlik-isg-hukuku"] :is(.isg-hero-in, .isg-why-in, .isg-scope-in, .isg-vol-in) { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="danismanlik-isg-hukuku"] .isg-photo { margin: 0; max-width: 520px; }
+  body[data-page="danismanlik-isg-hukuku"] .isg-photo img { aspect-ratio: 5 / 4; }
+  body[data-page="danismanlik-isg-hukuku"] .isg-photo figcaption { left: 16px; right: 16px; bottom: 16px; }
+  body[data-page="danismanlik-isg-hukuku"] .isg-index { position: static; }
+  body[data-page="danismanlik-isg-hukuku"] .isg-index ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+  body[data-page="danismanlik-isg-hukuku"] .isg-index a { min-height: 44px; }
+  body[data-page="danismanlik-isg-hukuku"] .isg-vol-note { grid-column: 1; }
+  body[data-page="danismanlik-isg-hukuku"] .isg-more-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  body[data-page="danismanlik-isg-hukuku"] .isg-hero h1 { font-size: clamp(2.1rem, 10vw, 2.7rem); }
+  body[data-page="danismanlik-isg-hukuku"] .isg-acts .btn { flex: 1 1 100%; justify-content: center; }
+  body[data-page="danismanlik-isg-hukuku"] .isg-index ol { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="danismanlik-isg-hukuku"] .isg-items > li { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="danismanlik-isg-hukuku"] .isg-items .isg-n { grid-row: auto; padding-top: 0; }
+  body[data-page="danismanlik-isg-hukuku"] .isg-vol-grid { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="danismanlik-isg-hukuku"] .isg-vol-grid > div:nth-child(even) { padding-left: 0; border-left: 0; }
+  body[data-page="danismanlik-isg-hukuku"] .isg-card ul { columns: 1; }
+  body[data-page="danismanlik-isg-hukuku"] .isg-photo figcaption { font-size: .88rem; }
+}
+
+/* Açılışta hazır (stok) portre kullanılmaz; fotoğraf yokken metin tüm genişliği alır. */
+body[data-page="danismanlik-isg-hukuku"] .isg-hero-in:not(:has(.isg-photo)) { grid-template-columns: minmax(0, 1fr); }

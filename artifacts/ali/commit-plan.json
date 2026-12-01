@@ -1,0 +1,60 @@
+{
+  "instruction": "Commit ve push kullanıcıya aittir. Aşağıdaki gruplar sırayla stage edilmelidir; git add . kullanılmaz.",
+  "reason": "Sayfalar birbirine bağlandığı için tüm HTML ve URL eşlemeleri aynı commit grubundadır.",
+  "groups": [
+    {
+      "order": 1,
+      "message": "feat: Ali sayfaları için ortak arayüz ve veri altyapısını ekle",
+      "files": [
+        "site/assets/css/ali-pages-base.css",
+        "site/assets/css/ali-pages.css",
+        "site/assets/js/ali-ui.js",
+        "site/assets/js/ali-pages.js",
+        "site/assets/data/ali-live-facts.json"
+      ]
+    },
+    {
+      "order": 2,
+      "message": "feat: teşvik ve vizite kapsamındaki 21 sayfayı mevcut URLlerle tamamla",
+      "files": [
+        "site/assets/data/ali-pages-content.json",
+        "site/assets/js/ali-tesvik-programi.js",
+        "scripts/build-ali-pages.py",
+        "seo/ali-pages.json",
+        "seo/routes.json",
+        "site/sgk-tesvik-programi/index.html",
+        "site/program-ozellikleri/sgk-tesvik-hesaplama/index.html",
+        "site/program-ozellikleri/sgk-tesvik-raporlari/index.html",
+        "site/program-ozellikleri/sgk-tesvik-simulasyonu/index.html",
+        "site/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/index.html",
+        "site/program-ozellikleri/sgk-entegrasyonu/index.html",
+        "site/program-ozellikleri/sektorler/index.html",
+        "site/kategori/sgk-tesvikleri/index.html",
+        "site/sgk-tesvikleri/14857-sgk-tesvik/index.html",
+        "site/sgk-tesvikleri/2828-sgk-tesvik/index.html",
+        "site/sgk-tesvikleri/3294-sgk-tesvik/index.html",
+        "site/sgk-tesvikleri/5510-sgk-tesvik/index.html",
+        "site/sgk-tesvikleri/5746-sgk-tesvik/index.html",
+        "site/sgk-tesvikleri/6111-sgk-tesvik/index.html",
+        "site/sgk-tesvikleri/6322-sgk-tesvik/index.html",
+        "site/konu/sgk-tesvik-hesaplama/index.html",
+        "site/sgk-vizite-programi/index.html",
+        "site/program-ozellikleri/sgk-saglik-raporu-takibi/index.html",
+        "site/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/index.html",
+        "site/program-ozellikleri/sgk-is-kazasi-takibi/index.html",
+        "site/konu/sgk-vizite-sistemi/index.html"
+      ]
+    },
+    {
+      "order": 3,
+      "message": "test: Ali sayfalarının tarayıcı kontrollerini ve kaynak incelemesini ekle",
+      "files": [
+        "tests/ali-pages-audit.cjs",
+        "tests/ali-interactions-audit.cjs",
+        "artifacts/ali/all-pages-qa.json",
+        "artifacts/ali/source-review.json",
+        "artifacts/ali/commit-plan.json"
+      ]
+    }
+  ]
+}
