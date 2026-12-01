@@ -18,6 +18,8 @@ html[data-brand="segika-green"] {
   --sg-control-line: #6b8876;
   --sg-wash: #213d2b;
   --sg-hero-glow: #1c3d2a;
+  --sg-hero-glow-clear: #1c3d2a00;
+  --sg-page-clear: #10171300;
   --sg-shadow: #030c07;
 
   --sg-paper: #f5faf6;
@@ -48,5 +50,7 @@ html[data-brand="segika-green"].theme-light {
   --sg-control-line: var(--sg-paper-control);
   --sg-wash: var(--sg-paper-wash);
   --sg-hero-glow: #c8ead2;
+  --sg-hero-glow-clear: #c8ead200;
+  --sg-page-clear: #f5faf600;
   --sg-shadow: #748f7c;
 }

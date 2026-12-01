@@ -25,7 +25,7 @@ Başarı ölçütleri:
 
 \* İlk üç ölçütte 5 yüksek, sonuncuda 1 başka ürüne taşınması en zor fikirdir.
 
-**Seçim** · SGK iş akışı panosu. Masaüstünde ürün vaadi ve teklif butonunun yanında sağlık raporu, kimlik bildirimi, İŞKUR ve teşvik işlerinin dört satırda okunması imza kompozisyonudur. Mobilde aynı satırlar, teklif butonundan sonra gelir. Örnek panelin başlığı “Örnek SGK iş akışı” olur. Gerçek müşteri verisi, işlem sonucu ve ürün ekran görüntüsü izlenimi veren öğeler kullanılmaz. Form konuyu iş türüne göre seçilebilir tutar. Hareket, butona basma ve menüyü açma gibi eylemleri kısa bir geçişle görünür kılar.
+**Seçim** · SGK iş akışı panosu, 1 Aralık 2026’dan itibaren “yeşil çizgili döküm kâğıdı” olarak. Bordro ve SGK dökümlerinin basıldığı yeşil bantlı, kenarı delikli sürekli form, Segika yeşiliyle aynı dünyadan gelir. Masaüstünde başlığın yanında hafif eğik bir döküm kâğıdı durur; satırlar yazıcıdan çıkar gibi soldan sağa basılır, eski satırlar yukarı kayar, teşvik toplamı birikerek artar. Bu, “SGK işleri kendi kendine yürüsün” vaadinin tek imza hareketidir. Rakamlar ve saatler temsilîdir, kâğıtta “Temsilî” yazar. Döngü “Dökümü duraklat” ile durur, ekran dışında ve sekme gizliyken bekler. Azaltılmış harekette ve JavaScript kapalıyken yedi satırın tamamı ve son toplam sabit görünür. Döküm yazı tipi IBM Plex Mono.
 
 Görsel hiyerarşi ilk ekranda üç seviyedir: ürün vaadi, teklif eylemi, açıklayıcı iş akışı. Diğer bölümler başlık, kısa giriş ve kendi içeriğiyle devam eder. Ortak marka işareti Segika yazısı ve yeşil noktadır. Öncelik anlamlı başlıklar, gerçek ürün terimleri, belirgin bölüm sınırları ve rahat satır aralığıdır.
 
@@ -74,10 +74,15 @@ Normal metinde en az 4.5:1, büyük metin ve anlam taşıyan sınır ve gösterg
 
 | Bölüm | İçerik ve amaç | Eylem |
 | --- | --- | --- |
-| Üst bilgi | Segika markası, ana menü, tema düğmesi, ayrı üye girişi | “Teklif alın” → `#teklif` |
-| Açılış | “SGK işlerinizi tek panelden yönetin” başlığı, bir cümle ürün açıklaması, örnek SGK iş akışı | “Teklif alın” → `#teklif`, “Modülleri inceleyin” → `#moduller` |
+| Üst bilgi | Canlı segika.com menüsünün isim, sıra ve adresleriyle birebir kopyası, ek öğe yok. Kayıt `tests/fixtures/live-nav.json`, test “header menu matches live segika.com menu”. Üst öğeler canlıdaki gibi bağlantıdır, yanlarındaki ok düğmesi paneli açar. Paneller Dub “Resources” düzenindedir: alt öğeli üst öğeler büyük harfli başlıkla sütun olur, satırlar ikon kutusu ve addan oluşur, alt öğesiz üst öğeler alttaki gri şeride iner. Program Özellikleri üç sütun (Teşvik / Vizite, Kimlik, İşkur / Araçlar, İK), şeritte MYK ve Tanıtım Videoları; Rehber iki sütun, şeritte üç tekil öğe. Okuma sırası canlı sırayla aynıdır. Canlıda “#” olan öğeler başlık metnidir, bağlantı değil. Panel sayfa içerik hizasına oturur. Görünüm Dub tarzı: kayan vurgu hapı, panel boyutuna kayan ortak zemin. Üye girişi 1320 px altında yalnız mobil menüde | “Üye Girişi” → `app.segika.com/login`, “Ücretsiz Deneyin” → `ucretsiz-deneme.html` |
+| Açılış | “SGK işleri kendi kendine yürüsün.” başlığı, ürün açıklaması ve temsilî SGK işlem dökümü (yedi satır, 191 çalışan, 605.943,32 TL teşvik) | “Teklif alın” → `#teklif`, “Modülleri inceleyin” → `#moduller` |
+| Entegrasyonlar | Açılışın altındaki sabit kullanım bilgisi ve tek logo sırası. Logolar masaüstünde metnin iki yanında, mobilde altında akar. Azaltılmış harekette logolar sabittir | “Segika’yı kullanan sektörleri inceleyin”, “Akışı duraklat” |
 | Modüller | SGK Teşvik, SGK Vizite, Kimlik Bildirimi, İŞKUR Bildirimi ve SGK Araçları ve Raporlar. Her başlığa ürünün yaptığı işi anlatan kısa metin | Satış eylemi formda, bilgi eylemi gerçek hizmet bölümünde |
-| Kullanım ve entegrasyon | SGK ve bordro ekipleri için kullanım bağlamı. Entegrasyonlar kaynakla doğrulanmış mevcut varlıklarla, sabit sırada | Gerekiyorsa doğrulanmış hizmet bağlantısı |
+| Örnek senaryolar | Önizleme sitesindeki (ahmeetseker/segika-onizleme fd91388) “Segika ile neler başarılıyor” bölümü birebir: beş sektör kartı (Mali Müşavirlik, Tekstil Üretimi, Lojistik, Perakende, İnşaat), açılan kartta “Örnek senaryo” etiketi, sonuç rakamı, alıntı ve kişi. Masaüstünde fareyle ya da odakla genişler, 900 px altında dikey akordeon. Kart yazısı iki temada da açık renktedir | “Ücretsiz kayıt olun” → `landing.html`, “Fiyatları görün” → `hizmetler.html#fiyatlandirma` |
+| Duyuru şeridi | Önizlemedeki üst şerit: üç duyuru 5 sn’de bir döner (Ücretsiz kayıt, Otomasyon, Fiyatlar), duraklat düğmesi, fare/odak/kaydırma/gizli sekme/azaltılmış harekette durur. “Üye Girişi” şeritte yalnız 1320 px altında | Duyuru bağlantıları: `landing.html`, `hizmetler.html#kimlik`, fiyatlandırma sayfası |
+| Alt bilgi | v2 önizlemeden tam genişlik ipek yüzeyli footer. Üst kenar sayfa zemininden yumuşakça başlar (`.ftr-fade`, `--sg-page-clear`). Sırayla: kapanış çağrısı “Şimdi SGK süreçlerinde kontrol sizde” (sayfada kendi kapanış bölümü yoksa), “Bilgi alın, sizi arayalım” e-posta formu (sunucu yok, e-posta taslağı açar), canlı footer’ın dört sütunu ve sosyal bağlantılar, yasal satır, dev “Segika.” yazısı. Koyu temada v2’nin koyu yeşili, açık temada açık yeşil ipek; renkler `--ftr-*` değişkenlerinden | Kapanış “Teklif alın” → `#teklif` |
+| Tema geçişi | Codemure “Ink Bleed” (MIT) orijinal kodu, `assets/vendor/ink-bleed/ink-bleed.js` (esbuild paketi, GSAP 3.15.1, html2canvas-pro 2.6.4). İki temanın sayfa görüntüsü boştayken alınır, geçişte WebGL shader tıklanan noktadan mürekkep yayar (1,4 sn). Uyarlamalar: tema sınıfı ve palet renkleri, görüntü alınırken site geçiş ve animasyonlarının kapatılması. Hareketli bölgeler (`data-ink-live`: döküm kâğıdı, iki logo bandı) görüntüye girmez, geçiş boyunca canlı kalır. Paket boşta yüklenir; yüklenmeden önce, WebGL2 yoksa ya da azaltılmış harekette tema anında ya da kısa renk geçişiyle değişir. Görüntü uyumu için açılış ışıması gerçek öğede (`.home-hero-glow`) ve saydam uç rengi `--sg-hero-glow-clear` ile çizilir | Tema düğmesi, klavyede düğmenin ortasından |
+| Kullanım | SGK ve bordro ekipleri için kullanım bağlamı | “Teklif alın” → `#teklif` |
 | Teklif | “Teklif alın” başlığı, ne olacağını anlatan metin, başvuru alanları, telefon alternatifi | “E-posta taslağını hazırla” |
 | Alt bilgi | Ortak ürün, iletişim ve yasal bağlantılar. Ana sayfada teklif CTA’sı formu tekrar açar | “Teklif alın” → `#teklif` |
 
@@ -85,10 +90,11 @@ Masaüstü:
 
 ```text
 [ Logo | Menü                         Tema | Üye girişi | Teklif alın ]
-[ H1 ve ürün açıklaması                 | Örnek SGK iş akışı            ]
-[ Teklif alın     Modülleri inceleyin    | 4 okunabilir iş satırı       ]
+[ H1 ve ürün açıklaması                 | Teşvik hesaplama özeti        ]
+[ Teklif alın     Modülleri inceleyin    | Temsilî işlem durumları       ]
+[ Akan logolar         | Sabit kullanım bilgisi       | Akan logolar    ]
 [ Modüller                             | Modüller                       ]
-[ İK ve bordro kullanımı              | Entegrasyonlar                  ]
+[ İK ve bordro kullanımı                                                ]
 [ Teklif açıklaması ve telefon        | Teklif formu                   ]
 [ Alt bilgi ve yasal bağlantılar                                        ]
 ```
@@ -101,9 +107,11 @@ Mobil:
 [ Ürün açıklaması ]
 [ Teklif alın ]
 [ Modülleri inceleyin ]
-[ Örnek SGK iş akışı ]
+[ Teşvik hesaplama özeti ve işlem durumları ]
+[ Kullanım bilgisi ve sektör bağlantısı ]
+[ Entegrasyon logoları ]
 [ Modül listesi ]
-[ Kullanım ve entegrasyonlar ]
+[ Kullanım ]
 [ Teklif açıklaması ]
 [ Form ve oluşan durum ]
 [ Telefon ve alt bilgi ]
@@ -153,7 +161,7 @@ Alıcı `sgk@turksab.com`, konu “Segika teklif talebi”. “E-posta taslağı
 
 - Geçiş kullanımı menü açma ve buton durumuyla sınırlı. 120–200 ms. Açılıştaki iş akışı ilk görünümde anlaşılır. Döngüde kayan bant, otomatik sayıcı, WebGL ve açılış bekleme ekranı planlanmaz.
 - `prefers-reduced-motion: reduce` etkinken ana sayfa kaydırma ve görsel geçişler anlık olur. İçerik, ilk boyamadan itibaren ve JavaScript çalışmadan okunur.
-- Entegrasyon varlıkları `assets/media/integrations/` içinden. Markayı yalnız logo taşıyorsa alternatif metin marka adı, yanında aynı metin varsa boş `alt`. Boyutlar HTML’de tanımlanır. Kullanım bölümündeki `assets/media/sectors/mali.webp` mevcut dosyadır. Kaynağı ve lisansı `assets/media/GORSEL-KAYNAK.txt` içindedir. İlk ekranın örnek panosu semantik HTML ile çizilir. Fotoğraf ve logolar ekran aşağısında gecikmeli yüklenir.
+- Entegrasyon varlıkları `assets/media/integrations/` içinden. Her logonun alternatif metni marka adıdır. Hareketli şeritteki tekrar erişilebilirlik ağacından gizlenir. Boyutlar HTML’de tanımlanır. Kullanım bölümündeki `assets/media/sectors/mali.webp` mevcut dosyadır ve gecikmeli yüklenir. Kaynağı ve lisansı `assets/media/GORSEL-KAYNAK.txt` içindedir. İlk ekranın örnek panosu semantik HTML ile çizilir.
 - Ürün modülleri Segika’nın yayındaki ve yerel kaynak adlarıyla yazılır. “Hatasız”, “eksiksiz”, garantili teşvik ya da teyitsiz tasarruf vaadi kullanılmaz. Teşvik kodları, fiyat, müşteri ve işlem sayısı güncel kaynak ve içerik sorumlusu onayı gerektirir. Örnek panoya kişisel veri girilmez.
 - SEO için `lang="tr"`, tekil `title`, kısa gerçek bir açıklama, yeşil Segika favicon’u, `site.webmanifest` ve amaca uygun Open Graph. Yeşil Segika ikonları `assets/media/brand/` altında ortak kullanım içindir. Kök sayfa mevcut canonical ve Open Graph URL’si olan `https://www.segika.com/` değerini korur. Bu yerel değişikliğin yayın adresi, yayın aşamasında teyit edilir.
 

@@ -19,15 +19,15 @@
 <script>try { if (localStorage.getItem("segika-tema") === "acik") document.documentElement.classList.add("theme-light"); } catch {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Red+Hat+Display:wght@400;500;600;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Red+Hat+Display:wght@400;500;600;700&family=Poppins:wght@700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css?v=green1">
 <link rel="stylesheet" href="assets/css/mobile-overlays.css?v=green1">
 <link rel="stylesheet" href="assets/css/light-mode.css?v=green1">
-<link rel="stylesheet" href="assets/css/palette.css?v=1">
-<link rel="stylesheet" href="assets/css/theme.css?v=3">
-<link rel="stylesheet" href="assets/css/home.css?v=3">
-<script src="assets/js/layout.js?v=20261201routes1" defer></script>
-<script src="assets/js/home.js?v=1" defer></script>
+<link rel="stylesheet" href="assets/css/palette.css?v=3">
+<link rel="stylesheet" href="assets/css/theme.css?v=18">
+<link rel="stylesheet" href="assets/css/home.css?v=13">
+<script src="assets/js/layout.js?v=20261201nl3" defer></script>
+<script src="assets/js/home.js?v=3" defer></script>
 </head>
 <body data-page="home" data-layout="full" data-home-offer>
 <div id="header-slot">
@@ -39,25 +39,70 @@
 </div>
 <main id="main" tabindex="-1">
   <section class="home-hero dark" aria-labelledby="home-title">
+    <div class="home-hero-glow" aria-hidden="true"></div>
     <div class="container home-hero-grid">
       <div class="home-intro">
-        <h1 id="home-title">SGK işlerinizi tek panelden yönetin</h1>
-        <p>Segika ile çalışan bazında teşvik hesaplayın, sağlık raporlarını onaylayın, kimlik ve İŞKUR bildirimlerini yürütün.</p>
+        <p class="home-intro-kicker">SGK otomasyon yazılımı</p>
+        <h1 id="home-title">SGK işleri kendi kendine yürüsün.</h1>
+        <p>Teşvik hesaplamadan sağlık raporu onayına, kimlik bildiriminden İŞKUR çizelgesine kadar rutin SGK işlerini sistem sizin yerinize yapar.</p>
         <div class="home-actions">
           <a class="btn btn-o btn-lg" href="#teklif">Teklif alın</a>
           <a class="home-text-link" href="#moduller">Modülleri inceleyin</a>
         </div>
       </div>
-      <figure class="home-board">
-        <figcaption><strong>Örnek SGK iş akışı</strong><span>Bordro ekibinin aylık işleri</span></figcaption>
-        <ul>
-          <li><span class="home-board-icon" data-icon="heart" aria-hidden="true"></span><span><strong>Sağlık raporu</strong><small>İş göremezlik bildirimi</small></span><span class="home-board-action">Onayla</span></li>
-          <li><span class="home-board-icon" data-icon="id" aria-hidden="true"></span><span><strong>Kimlik bildirimi</strong><small>Emniyet ve Jandarma</small></span><span class="home-board-action">Bildir</span></li>
-          <li><span class="home-board-icon" data-icon="brief" aria-hidden="true"></span><span><strong>İŞKUR çizelgesi</strong><small>Aylık işgücü çizelgesi</small></span><span class="home-board-action">Hazırla</span></li>
-          <li><span class="home-board-icon" data-icon="calc" aria-hidden="true"></span><span><strong>SGK teşvik</strong><small>Çalışan bazında teşvikler</small></span><span class="home-board-action">Hesapla</span></li>
-        </ul>
+      <figure class="home-print" aria-labelledby="home-print-title" data-ink-live>
+        <div class="home-print-sheet">
+          <div class="home-print-head">
+            <strong id="home-print-title">SGK işlem dökümü · Kasım 2026</strong>
+            <span>Temsilî</span>
+          </div>
+          <div class="home-print-window">
+            <ol class="home-print-rows" role="list">
+              <li data-amount="463828.23" data-workers="174"><time datetime="09:02">09:02</time><span class="home-print-op"><b>05510 teşviki</b><small>174 çalışan</small></span><span class="home-print-out">463.828,23 TL</span></li>
+              <li><time datetime="09:04">09:04</time><span class="home-print-op"><b>Vizite</b><small>3 rapor, SMS onayı olmadan</small></span><span class="home-print-out">Onaylandı</span></li>
+              <li data-amount="109008.63" data-workers="11"><time datetime="09:05">09:05</time><span class="home-print-op"><b>06111 teşviki</b><small>11 çalışan</small></span><span class="home-print-out">109.008,63 TL</span></li>
+              <li><time datetime="09:07">09:07</time><span class="home-print-op"><b>Kimlik bildirimi</b><small>2 işe giriş, Emniyet</small></span><span class="home-print-out">İletildi</span></li>
+              <li data-amount="33106.46" data-workers="6"><time datetime="09:08">09:08</time><span class="home-print-op"><b>14857 teşviki</b><small>6 çalışan</small></span><span class="home-print-out">33.106,46 TL</span></li>
+              <li><time datetime="09:10">09:10</time><span class="home-print-op"><b>İŞKUR çizelgesi</b><small>Kasım dönemi</small></span><span class="home-print-out">Hazırlandı</span></li>
+              <li><time datetime="09:11">09:11</time><span class="home-print-op"><b>İş kazası bildirimi</b><small>Son gün 4 Aralık</small></span><span class="home-print-out">Hatırlatıldı</span></li>
+            </ol>
+          </div>
+          <div class="home-print-total">
+            <span>Hesaplanan teşvik<small><span data-print-workers>191</span> çalışan</small></span>
+            <strong><span data-print-total>605.943,32</span> TL</strong>
+          </div>
+        </div>
+        <button type="button" class="home-print-toggle" hidden>Dökümü duraklat</button>
       </figure>
     </div>
+    <section class="home-integrations" aria-labelledby="home-integrations-title">
+      <div class="container home-integrations-head">
+        <h2 id="home-integrations-title">Entegrasyonlar</h2>
+        <button type="button" class="home-integrations-toggle" aria-controls="home-integrations-logos" hidden>Akışı duraklat</button>
+      </div>
+      <div class="home-integrations-content">
+        <div class="home-integrations-proof">
+          <p class="home-proof-volume"><strong>1,7 Mn+</strong> çalışan / ay</p>
+          <p class="home-proof-companies">20.000+ firmanın tercihi</p>
+          <a class="home-proof-link" href="hizmetler.html#sektorler">Segika’yı kullanan sektörleri inceleyin <span data-icon="up" data-size="16" aria-hidden="true"></span></a>
+        </div>
+        <div class="home-integrations-window" id="home-integrations-logos" data-ink-live>
+          <div class="home-integrations-track">
+            <ul class="home-integrations-list" role="list">
+              <li><img src="assets/media/integrations/luca.png" alt="Luca" width="104" height="36" decoding="async"></li>
+              <li><img src="assets/media/integrations/logo.svg" alt="Logo" width="104" height="36" decoding="async"></li>
+              <li><img src="assets/media/integrations/mikro.svg" alt="Mikro" width="104" height="36" decoding="async"></li>
+              <li><img src="assets/media/integrations/eta.png" alt="ETA" width="104" height="36" decoding="async"></li>
+              <li><img src="assets/media/integrations/zirve.svg" alt="Zirve" width="104" height="36" decoding="async"></li>
+              <li><img src="assets/media/integrations/orca.png" alt="Orca Yazılım" width="104" height="36" decoding="async"></li>
+              <li><img class="home-integration-sap" src="assets/media/integrations/sap.svg" alt="SAP" width="104" height="36" decoding="async"></li>
+              <li><img src="assets/media/integrations/canias.svg" alt="Canias" width="104" height="36" decoding="async"></li>
+              <li>Web API</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
   </section>
 
   <section class="home-section container" id="moduller" aria-labelledby="home-modules-title" tabindex="-1">
@@ -74,6 +119,20 @@
     </ul>
   </section>
 
+  <section class="section" aria-labelledby="h-cases">
+    <div class="container">
+      <div class="head fu"><h2 id="h-cases">Segika ile neler başarılıyor</h2><p>Mali müşavirlik ofislerinden çok şubeli üreticilere, her ölçekte somut kazanç.</p></div>
+      <div class="cases fu">
+        <button class="case active" aria-expanded="true"><span class="art a1"></span><span class="lab">Mali Müşavirlik</span><span class="body"><span class="cchip">Örnek senaryo</span><span class="num">4 saat<small>2 günlük iş yerine</small></span><span class="q">“Ay sonu teşvik kontrolü iki günümüzü alıyordu. Şimdi 120 firmanın taramasını bir öğleden sonra bitiriyoruz.”</span><span class="who">Serbest Muhasebeci Mali Müşavir · İstanbul · 120 firma</span></span></button>
+        <button class="case" aria-expanded="false"><span class="art a2"></span><span class="lab">Tekstil Üretimi</span><span class="body"><span class="cchip">Örnek senaryo</span><span class="num">₺22 bin<small>aylık ek teşvik</small></span><span class="q">“Yıllardır daha düşük bir teşvik koduyla bildirim yaptığımızı ilk raporda gördük.”</span><span class="who">Genel Müdür · 85 çalışan</span></span></button>
+        <button class="case" aria-expanded="false"><span class="art a3"></span><span class="lab">Lojistik</span><span class="body"><span class="cchip">Örnek senaryo</span><span class="num">0<small>kimlik bildirimi cezası</small></span><span class="q">“Kimlik bildirimlerini artık düşünmüyoruz. Giriş yapılan her personel kendiliğinden bildiriliyor.”</span><span class="who">İK Müdürü · 4 şube</span></span></button>
+        <button class="case" aria-expanded="false"><span class="art a4"></span><span class="lab">Perakende</span><span class="body"><span class="cchip">Örnek senaryo</span><span class="num">%100<small>otomatik vizite onayı</small></span><span class="q">“Mağazalardan gelen raporları tek tek onaylamayı bıraktık.”</span><span class="who">Bordro Uzmanı · 32 mağaza</span></span></button>
+        <button class="case" aria-expanded="false"><span class="art a5"></span><span class="lab">İnşaat</span><span class="body"><span class="cchip">Örnek senaryo</span><span class="num">3 dk<small>600 çalışan taraması</small></span><span class="q">“Şantiye giriş-çıkışları yoğun; teşvik kontrolü artık dakikalar sürüyor.”</span><span class="who">Finans Müdürü · 600 çalışan</span></span></button>
+      </div>
+    </div>
+    <div class="container sec-cta fu"><a class="btn btn-o" href="landing.html">Ücretsiz kayıt olun <span data-icon="up" data-size="14"></span></a><a class="link" href="hizmetler.html#fiyatlandirma">Fiyatları görün <span data-icon="up" data-size="14"></span></a></div>
+  </section>
+
   <section class="home-use" aria-labelledby="home-use-title">
     <div class="container home-use-grid">
       <div class="home-use-image"><img src="assets/media/sectors/mali.webp" alt="Masa üzerinde hesap makinesi ve mali tablolar" loading="lazy" decoding="async" width="720" height="480"></div>
@@ -82,17 +141,6 @@
         <p>İşyerinizin bordrosunu yürütüyor veya birden çok firmaya hizmet veriyorsanız, teklif talebinizde takip ettiğiniz çalışan aralığını ve ilgilendiğiniz paketi belirtebilirsiniz.</p>
         <a class="btn btn-o" href="#teklif">Teklif alın</a>
       </div>
-    </div>
-    <div class="container home-integrations">
-      <h3>Entegrasyonlar</h3>
-      <ul aria-label="Segika entegrasyonları">
-        <li><img src="assets/media/integrations/luca.png" alt="Luca" width="92" height="34" loading="lazy"></li>
-        <li><img src="assets/media/integrations/logo.svg" alt="Logo" width="92" height="34" loading="lazy"></li>
-        <li><img src="assets/media/integrations/mikro.svg" alt="Mikro" width="92" height="34" loading="lazy"></li>
-        <li><img src="assets/media/integrations/zirve.svg" alt="Zirve" width="92" height="34" loading="lazy"></li>
-        <li><img src="assets/media/integrations/sap.svg" alt="SAP" width="82" height="34" loading="lazy"></li>
-        <li>Web API</li>
-      </ul>
     </div>
   </section>
 
@@ -165,6 +213,14 @@
         </div>
       </div>
     </div>
+  </section>
+  <section class="section" style="padding-top:20px" aria-labelledby="h-int">
+    <div class="head fu container"><h2 id="h-int">Sorunsuz entegrasyon</h2><p>Luca, Zirve, Orca, Mikro, Logo, ETA, SAP ve Canias ile entegrasyonu bir kez kurmanız yeterli; diğer yazılımlar Web API ile bağlanır.</p><a class="link" href="hizmetler.html#yazilim">Entegrasyonları inceleyin <span data-icon="up" data-size="14"></span></a></div>
+    <div class="irows" data-ink-live role="group" aria-label="Entegrasyonlar. Tam entegrasyon: Luca, Logo, Mikro, Eta, Web API ve özel entegrasyon. Veri alma: Zirve, Orca, SAP, Canias">
+      <div class="irow" aria-hidden="true"><span class="it lg"><img src="assets/media/integrations/luca.png" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/logo.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/mikro.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/eta.png" alt="" loading="lazy" decoding="async"></span><span class="it lg api"><img src="assets/media/3d/link.png" alt="" loading="lazy" decoding="async"><b>Web API</b></span><span class="it lg txt"><b>Özel</b><small>entegrasyon</small></span><span class="it lg"><img src="assets/media/integrations/luca.png" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/logo.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/mikro.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/eta.png" alt="" loading="lazy" decoding="async"></span><span class="it lg api"><img src="assets/media/3d/link.png" alt="" loading="lazy" decoding="async"><b>Web API</b></span><span class="it lg txt"><b>Özel</b><small>entegrasyon</small></span><span class="it lg"><img src="assets/media/integrations/luca.png" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/logo.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/mikro.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/eta.png" alt="" loading="lazy" decoding="async"></span><span class="it lg api"><img src="assets/media/3d/link.png" alt="" loading="lazy" decoding="async"><b>Web API</b></span><span class="it lg txt"><b>Özel</b><small>entegrasyon</small></span><span class="it lg"><img src="assets/media/integrations/luca.png" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/logo.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/mikro.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/eta.png" alt="" loading="lazy" decoding="async"></span><span class="it lg api"><img src="assets/media/3d/link.png" alt="" loading="lazy" decoding="async"><b>Web API</b></span><span class="it lg txt"><b>Özel</b><small>entegrasyon</small></span></div>
+      <div class="irow rev" aria-hidden="true"><span class="it lg"><img src="assets/media/integrations/zirve.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/orca.png" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/sap.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/canias.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/zirve.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/orca.png" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/sap.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/canias.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/zirve.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/orca.png" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/sap.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/canias.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/zirve.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/orca.png" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/sap.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/canias.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/zirve.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/orca.png" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/sap.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/canias.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/zirve.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/orca.png" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/sap.svg" alt="" loading="lazy" decoding="async"></span><span class="it lg"><img src="assets/media/integrations/canias.svg" alt="" loading="lazy" decoding="async"></span></div>
+    </div>
+    <div class="container sec-cta fu"><a class="btn btn-o" href="landing.html">Ücretsiz kayıt olun <span data-icon="up" data-size="14"></span></a><a class="link" href="hizmetler.html#fiyatlandirma">Fiyatları görün <span data-icon="up" data-size="14"></span></a></div>
   </section>
 </main>
 <div id="footer-slot">
