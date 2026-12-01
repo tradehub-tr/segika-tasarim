@@ -165,6 +165,68 @@ tahakkuk sayfasında kanun kodlarına göre tutarlar, maaş sayfasında brütten
 MYK sayfasında belge durumu. Tutar taşıyan satırlar sağda rakam, diğerleri damga gösterir.
 Tüm sayfaların başlığında `TEMSİLİ` yazar.
 
+## 1g. Sistem geneli erişilebilirlik ve tasarım denetimi
+
+34 rota, iki tema, 320/390/1440 px. Proje denetimine ek olarak dört bağımsız geçiş yapıldı.
+
+**Geçiş 1 · WCAG 2.2 kural taraması** — axe-core 4.13, `wcag2a/2aa/21a/21aa/22aa/best-practice`
+etiketleriyle, 136 ölçüm. **0 ihlal.** "İnceleme gerektirir" çıkanların tamamı mevcut sayfalarda:
+`aria-valid-attr-value` (ortak `.dd-btn` combobox, 5 rota), `aria-prohibited-attr`
+(fiyatlandırmada `<span aria-label>` — rolsüz generic öğede `aria-label` yasak, gerçek bulgu),
+`th-has-data-cells` (fiyatlandırma tablosu), `video-caption` (tanıtım sayfası, belgelenmiş).
+
+**Geçiş 2 · Klavye ve odak** — WCAG 2.2'nin otomatik test edilemeyen maddeleri elle kodlandı.
+İlk tur üç şüphe üretti, üçü de doğrulamada **testin yanlış alarmı** çıktı:
+- *2.4.11 Odak örtülmesi:* skip link sabit üst bilginin altında görünüyordu. `elementFromPoint`
+  ile ölçüldüğünde z-index 200 ile üstte çizildiği doğrulandı. Sorun yok.
+- *Odak göstergesi yok:* kart bağlantılarında `outline: none`. Halka ata öğede:
+  `.bp-card:has(a:focus-visible)` 2 px `--sg-focus` veriyor, eşleşme doğrulandı. Sorun yok.
+- *2.5.8 Hedef boyutu:* kart bağlantıları 21–22 px ölçüldü. Gerçek tıklama alanı `h3 a::after`
+  ile tüm kart: 388×238 ile 1192×285 arası. Beş noktadan isabet testiyle doğrulandı. Sorun yok.
+
+**Geçiş 3 · Kontrast** — 72 ölçüm, iki tema. Tüm ürün sayfası bileşenleri eşiği geçti; en düşük
+değerler 5,17–5,59 (gerekli 4,5). Döküm kâğıdının kendi paleti her iki temada sabit açık kâğıt
+olduğu için ayrıca doğrudan hesaplandı: ana metin 14,83/13,24 · yardımcı metin 6,26/5,59 ·
+damga 6,17/5,51 (kâğıt/şerit zeminine karşı). Hepsi geçiyor.
+
+**Geçiş 4 · Yeniden akış ve metin aralığı** — 1.4.10 testinde **gerçek bir hata bulundu ve
+düzeltildi** (aşağıda). 1.4.12 metin aralığı testinde ürün sayfalarında içerik kaybı yok.
+
+### Bu denetimde bulunup düzeltilen hata
+
+`.bp-charts` ızgarası `minmax(0, 1fr)` taşımıyordu. Izgara hücresinin varsayılan `min-width`
+değeri `auto` olduğu için, geniş tablo içeren grafik kutusu 320 pikselde içeriğinin minimum
+genişliğine (614 px) açılıyordu. `body { overflow-x: clip }` sayfayı kaydırmadığı için bu
+**sessiz bir içerik kaybıydı**: kutunun sağ tarafı kırpılıyor ve hiçbir şekilde ulaşılamıyordu.
+`grid-template-columns: minmax(0, 1fr)` ve `.bp-chart { min-width: 0 }` ile düzeltildi;
+320 ve 390 pikselde altı grafikli sayfa yeniden ölçüldü, kutular artık görünüm alanına sığıyor,
+geniş tablolar kendi kapsayıcılarında kayıyor.
+
+**Proje denetimi bu hatayı neden yakalamadı:** `tests/browser-audit.cjs` taşma kontrolü yalnız
+`main :is(h1,h2,h3,p,a,button,input,select,article,.fcard)` seçicisine bakıyor. Taşan öğe bir
+`<figure>` olduğu için listeye girmiyordu. Seçicinin kapsayıcı öğeleri de içerecek biçimde
+genişletilmesi önerilir; bu değişiklik ortak test dosyasını etkilediği ve başka sayfalarda
+mevcut bulgular yüzeye çıkabileceği için uygulanmadı, öneri olarak bırakıldı.
+
+### Tasarım dili tutarlılığı
+
+Çalışma zamanında ana sayfa bileşenleriyle karşılaştırıldı — kart, ikon çipi, mono etiket ve
+bölüm başlığı **birebir aynı** hesaplanmış değerleri üretiyor (20 px köşe, 24px/24px/0 iç boşluk,
+46 px çip, 14 px çip köşesi, IBM Plex Mono 11,84 px / 0,71 px harf aralığı, H2 41,6 px Red Hat
+Display −1,456 px). `bora-pages.css` içindeki dokuz sabit rengin tamamı `home.css`'te de bulunan
+döküm kâğıdı paletidir; kaçak renk yok. Birincil CTA 38 örnekte de "Teklif alın"; iletişim
+mekanizması 22 sayfanın tamamında aynı konumda (3.2.6).
+
+### Mevcut sayfalarda görülen, bu işin dışındaki bulgular
+
+| Bulgu | Yer | Not |
+| --- | --- | --- |
+| Hesaplayıcı radyo düğmeleri 13×13 px | `/` | WCAG 2.2 · 2.5.8 (24×24 gerekir) |
+| İki CTA butonu 320 px'de 7'şer piksel kırpılıyor | `/landing.html` | `.close-cta` `overflow: hidden` |
+| `<span aria-label>` rolsüz generic öğede | `/program-ozellikleri/fiyatlandirma/` | ARIA'da yasak |
+| Kâğıt yüzey açık temada sayfa zeminiyle 1,02 kontrast | ana sayfa ve ürün sayfaları | Sınır çizgisi ve delikler ayırıyor; ihlal değil, gözlem |
+| Aynı dokuz döküm rengi iki CSS dosyasında tekrarlıyor | `home.css` + `bora-pages.css` | `palette.css`'e token olarak taşınması önerilir |
+
 ## 2. Kabul denetimi
 
 `SEGIKA_QA_OUTPUT=… npm run audit --silent -- --label=bora`, yerel önizleme `127.0.0.1:8765`.

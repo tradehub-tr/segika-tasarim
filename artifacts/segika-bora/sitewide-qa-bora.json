@@ -1,6 +1,6 @@
 {
   "version": "159.0.8154.6",
-  "label": "print2",
+  "label": "denetim",
   "root": "http://127.0.0.1:8765",
   "scope": "Local assets and reduced motion. No outbound link navigation or actual mail is sent.",
   "summary": {
@@ -10685,7 +10685,7 @@
       "brand": "segika-green",
       "mode": "dark",
       "documentWidth": 320,
-      "bodyWidth": 448,
+      "bodyWidth": 320,
       "viewportWidth": 320,
       "h1": [
         [
@@ -10742,7 +10742,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 67
+          "count": 77
         }
       ]
     },
@@ -10754,7 +10754,7 @@
       "brand": "segika-green",
       "mode": "light",
       "documentWidth": 320,
-      "bodyWidth": 448,
+      "bodyWidth": 320,
       "viewportWidth": 320,
       "h1": [
         [
@@ -10811,7 +10811,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 66
+          "count": 76
         }
       ]
     },
@@ -10823,7 +10823,7 @@
       "brand": "segika-green",
       "mode": "dark",
       "documentWidth": 390,
-      "bodyWidth": 448,
+      "bodyWidth": 390,
       "viewportWidth": 390,
       "h1": [
         [
@@ -10880,7 +10880,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 67
+          "count": 72
         }
       ]
     },
@@ -10892,7 +10892,7 @@
       "brand": "segika-green",
       "mode": "light",
       "documentWidth": 390,
-      "bodyWidth": 448,
+      "bodyWidth": 390,
       "viewportWidth": 390,
       "h1": [
         [
@@ -10949,7 +10949,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 66
+          "count": 71
         }
       ]
     },
@@ -11099,7 +11099,7 @@
       "brand": "segika-green",
       "mode": "dark",
       "documentWidth": 320,
-      "bodyWidth": 630,
+      "bodyWidth": 320,
       "viewportWidth": 320,
       "h1": [
         [
@@ -11156,7 +11156,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 67
+          "count": 76
         }
       ]
     },
@@ -11168,7 +11168,7 @@
       "brand": "segika-green",
       "mode": "light",
       "documentWidth": 320,
-      "bodyWidth": 630,
+      "bodyWidth": 320,
       "viewportWidth": 320,
       "h1": [
         [
@@ -11225,7 +11225,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 66
+          "count": 75
         }
       ]
     },
@@ -11237,7 +11237,7 @@
       "brand": "segika-green",
       "mode": "dark",
       "documentWidth": 390,
-      "bodyWidth": 630,
+      "bodyWidth": 390,
       "viewportWidth": 390,
       "h1": [
         [
@@ -11294,7 +11294,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 67
+          "count": 75
         }
       ]
     },
@@ -11306,7 +11306,7 @@
       "brand": "segika-green",
       "mode": "light",
       "documentWidth": 390,
-      "bodyWidth": 630,
+      "bodyWidth": 390,
       "viewportWidth": 390,
       "h1": [
         [
@@ -11363,7 +11363,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 66
+          "count": 74
         }
       ]
     },
