@@ -1,6 +1,9 @@
 /* SEGİKA masterpage + kaydırma davranışları.
    <body data-page="home|landing|services|trial|tesvik|thanks|about|duyuru" data-layout="full|lp"> */
 (function () {
+  const siteRoot = new URL("../../", document.currentScript.src);
+  const sitePath = (path) => new URL(path, siteRoot).href;
+  const pricingPath = "program-ozellikleri/fiyatlandirma/";
   const APP = "https://app.segika.com";
   const WA = "https://wa.me/905551427171";
   const PHONE = "+90 555 142 71 71";
@@ -52,7 +55,7 @@
     <text x="100" y="118" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="800" font-size="31" letter-spacing="-1" fill="#141216" ${big.length > 7 ? 'textLength="150" lengthAdjust="spacingAndGlyphs"' : ""}>${big}</text>
     <text x="100" y="150" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="800" font-size="27" fill="#141216">${small}</text>
   </svg>`;
-  const logo = (light) => `<a class="logo${light ? " light" : ""}" href="index.html" aria-label="Segika ana sayfa">Segika<i></i></a>`;
+  const logo = (light) => `<a class="logo${light ? " light" : ""}" href="${sitePath("")}" aria-label="Segika ana sayfa">Segika<i></i></a>`;
 
   const products = [
     ["calc", "SGK Teşvik Programı", "Dakikalar içinde eksiksiz ve hatasız teşvik", "hizmetler.html#tesvik"],
@@ -83,21 +86,21 @@
       <div class="hdr-main"><div class="container">
         ${logo()}
         <nav aria-label="Ana menü" style="flex:1"><ul class="menu">
-          <li><a href="index.html"${cur("home")}>Ana Sayfa</a></li>
+          <li><a href="${sitePath("")}"${cur("home")}>Ana Sayfa</a></li>
           <li><button type="button" aria-expanded="false" aria-controls="mg1"${page === "services" ? ' style="color:var(--o1)"' : ""}>Hizmetler ${icon("chev", 14, "chev")}</button>
-            <div class="mega" id="mg1"><div><h5>Program modülleri</h5><ul>${products.map(([i, t, d, h]) => `<li><a href="${h}"><span class="mi">${icon(i, 18)}</span><span><strong>${t}</strong><span>${i === "calc" ? "Çalışan bazında teşvik hesaplayın" : d}</span></span></a></li>`).join("")}</ul>
-              <a class="link" href="hizmetler.html" style="margin:14px 10px 0">Tüm hizmetleri ve fiyatları inceleyin ${icon("up", 14)}</a></div>
-              <div style="display:grid;gap:18px;align-content:start"><div><h5>Danışmanlık</h5><ul>${consulting.map(([t, h]) => `<li><a href="${h}"><strong>${t}</strong></a></li>`).join("")}</ul></div>
+            <div class="mega" id="mg1"><div><h5>Program modülleri</h5><ul>${products.map(([i, t, d, h]) => `<li><a href="${sitePath(h)}"><span class="mi">${icon(i, 18)}</span><span><strong>${t}</strong><span>${i === "calc" ? "Çalışan bazında teşvik hesaplayın" : d}</span></span></a></li>`).join("")}</ul>
+              <a class="link" href="${sitePath("hizmetler.html")}" style="margin:14px 10px 0">Tüm hizmetleri ve fiyatları inceleyin ${icon("up", 14)}</a></div>
+              <div style="display:grid;gap:18px;align-content:start"><div><h5>Danışmanlık</h5><ul>${consulting.map(([t, h]) => `<li><a href="${sitePath(h)}"><strong>${t}</strong></a></li>`).join("")}</ul></div>
               <div class="mega-promo"><h4>SGK işlerinizi otomasyona bırakın</h4><p>Sağlık raporu onayı, kimlik bildirimi, İŞKUR çizelgesi ve teşvik hesaplama tek panelde.</p><a class="btn btn-o" href="${offer}" style="align-self:flex-start">Teklif alın</a></div></div></div></li>
-          <li><a href="hizmetler.html#fiyatlandirma">Fiyatlandırma</a></li>
-          <li><a href="hakkimizda.html"${cur("about")}>Hakkımızda</a></li>
+          <li><a href="${sitePath(pricingPath)}"${cur("pricing")}>Fiyatlandırma</a></li>
+          <li><a href="${sitePath("hakkimizda.html")}"${cur("about")}>Hakkımızda</a></li>
         </ul></nav>
         <div class="hdr-cta"><a class="btn hdr-login" href="${APP}/login"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Giriş Yap</a><a class="btn btn-o" href="${offer}">Teklif alın</a></div>
         ${themeButton}
         <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menüyü aç"><span class="bl" aria-hidden="true"></span><span class="bl" aria-hidden="true"></span></button>
       </div></div>
       <div class="mnav" id="mnav"><div class="container">
-        <a href="index.html"${cur("home")}>Ana Sayfa</a><details><summary>Hizmetler ${icon("chev", 18)}</summary><a href="hizmetler.html">Tüm hizmetler</a>${products.map(([, t, , h]) => `<a href="${h}">${t}</a>`).join("")}${consulting.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}</details><a href="hizmetler.html#fiyatlandirma">Fiyatlandırma</a><a href="hakkimizda.html"${cur("about")}>Hakkımızda</a>
+        <a href="${sitePath("")}"${cur("home")}>Ana Sayfa</a><details><summary>Hizmetler ${icon("chev", 18)}</summary><a href="${sitePath("hizmetler.html")}">Tüm hizmetler</a>${products.map(([, t, , h]) => `<a href="${sitePath(h)}">${t}</a>`).join("")}${consulting.map(([t, h]) => `<a href="${sitePath(h)}">${t}</a>`).join("")}</details><a href="${sitePath(pricingPath)}"${cur("pricing")}>Fiyatlandırma</a><a href="${sitePath("hakkimizda.html")}"${cur("about")}>Hakkımızda</a>
         <div class="row"><a class="btn btn-w" href="${APP}/login">Üye Girişi</a><a class="btn btn-o" href="${offer}">Teklif alın</a></div>
       </div></div>
     </header>`;
@@ -105,13 +108,13 @@
 
   function footer(offer) {
     const soc = `<div class="soc"><a href="https://www.linkedin.com/company/sgktesvik/" aria-label="LinkedIn" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.1ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.4H3.5V9h3.6v11.4Z"/></svg></a><a href="https://www.instagram.com/sgktesvikcom/" aria-label="Instagram" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a><a href="https://www.facebook.com/sgktesvikcom" aria-label="Facebook" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V5h-3c-2.8 0-4 1.8-4 4.3V11H7v4h3v7h4v-7h3l1-4h-4V9.6c0-.4.3-.6.6-.6Z"/></svg></a><a href="${WA}" aria-label="WhatsApp" rel="noopener">${icon("phone", 16)}</a></div>`;
-    const bot = `<div class="container ftr-bot">${soc}<nav aria-label="Yasal"><a href="gizlilik.html" data-modal="gizlilik">Gizlilik ve KVKK</a><a href="kullanim-kosullari.html" data-modal="kosullar">Kullanım Koşulları</a><a href="cerez-politikasi.html" data-modal="cerez">Çerez Politikası</a><a href="#cerez-ayarlari" data-cc="show-preferencesModal">Çerez Ayarları</a></nav><span>© 2026 Segika · Bir TÜRKSAB çözümü</span></div>`;
-    const col = (t, items) => `<div><h3>${t}</h3><ul>${items.map(([a, h]) => `<li><a href="${h}">${a}</a></li>`).join("")}</ul></div>`;
+    const bot = `<div class="container ftr-bot">${soc}<nav aria-label="Yasal"><a href="${sitePath("gizlilik.html")}" data-modal="gizlilik">Gizlilik ve KVKK</a><a href="${sitePath("kullanim-kosullari.html")}" data-modal="kosullar">Kullanım Koşulları</a><a href="${sitePath("cerez-politikasi.html")}" data-modal="cerez">Çerez Politikası</a><a href="#cerez-ayarlari" data-cc="show-preferencesModal">Çerez Ayarları</a></nav><span>© 2026 Segika · Bir TÜRKSAB çözümü</span></div>`;
+    const col = (t, items) => `<div><h3>${t}</h3><ul>${items.map(([a, h]) => `<li><a href="${sitePath(h)}">${a}</a></li>`).join("")}</ul></div>`;
     return `<footer class="ftr"><div class="container">
       <div class="home-footer-call"><p>İhtiyacınıza uygun Segika paketini görüşelim.</p><a class="btn btn-o" href="${offer}">Teklif alın</a></div>
       <div class="ftr-cols">
         ${col("Hizmetler", products.map(([, t, , h]) => [t, h]))}
-        ${col("Segika", [["Ana Sayfa", "index.html"], ["Hakkımızda", "hakkimizda.html"], ["Hizmetler", "hizmetler.html"], ["SGK Teşvik Hesaplama", "tesvik.html"], ["Fiyatlandırma", "hizmetler.html#fiyatlandirma"], ["Duyuru", "duyuru.html"], ["Üye Girişi", APP + "/login"]])}
+        ${col("Segika", [["Ana Sayfa", ""], ["Hakkımızda", "hakkimizda.html"], ["Hizmetler", "hizmetler.html"], ["SGK Teşvik Hesaplama", "tesvik.html"], ["Fiyatlandırma", pricingPath], ["Duyuru", "duyuru.html"], ["Üye Girişi", APP + "/login"]])}
       </div>
       </div>${bot}</footer>`;
   }
@@ -121,7 +124,7 @@
     const page = b.dataset.page || "home";
     const layout = b.dataset.layout || "full";
     const homeOffer = page === "home" && b.hasAttribute("data-home-offer");
-    const offer = homeOffer ? "#teklif" : "index.html#teklif";
+    const offer = homeOffer ? "#teklif" : sitePath("#teklif");
     document.getElementById("header-slot").outerHTML = header(page, layout, offer);
     document.getElementById("footer-slot").outerHTML = footer(offer);
     document.querySelectorAll("[data-badge]").forEach((el) => { const [big, small, band] = el.dataset.badge.split("|"); el.innerHTML = badgeSvg(big, small, band); });
@@ -193,7 +196,7 @@
       }
 
       try {
-        const response = await fetch(doc.page, { signal: load.signal });
+        const response = await fetch(sitePath(doc.page), { signal: load.signal });
         if (!response.ok) throw new Error("Yasal metin bulunamadı");
         const html = new DOMParser().parseFromString(await response.text(), "text/html");
         const article = html.querySelector("[data-legal-copy]");
@@ -204,7 +207,7 @@
       } catch {
         if (load.signal.aborted) return;
         const link = document.createElement("a");
-        link.href = doc.page;
+        link.href = sitePath(doc.page);
         link.textContent = "Yasal metin sayfasını açın";
         body.replaceChildren("Metin yüklenemedi. ", link);
       }
@@ -223,7 +226,7 @@
     // Çerez izni (vanilla-cookieconsent 3.1.0, MIT, assets/vendor). İlk ziyarette bant çıkar; tercih 182 gün saklanır.
     // Footer'daki "Çerez Ayarları" (data-cc="show-preferencesModal") tercih penceresini açar.
     (() => {
-      const V = "assets/vendor/cookieconsent/";
+      const V = sitePath("assets/vendor/cookieconsent/");
       const css = document.createElement("link"); css.rel = "stylesheet"; css.href = V + "cookieconsent.css?v=3.1.0"; document.head.appendChild(css);
       const js = document.createElement("script"); js.src = V + "cookieconsent.umd.js?v=3.1.0"; js.defer = true;
       js.onload = () => window.CookieConsent && window.CookieConsent.run({
@@ -235,12 +238,12 @@
             title: '<span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle cx="12.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="16" cy="12" r="1" fill="currentColor"/></svg></span>Çerez tercihiniz',
             description: "Zorunlu çerezler sitenin çalışması içindir. İzin verirseniz deneyiminizi geliştiren ek çerezler de kullanırız; seçiminizi sayfa altındaki “Çerez Ayarları”ndan değiştirebilirsiniz.",
             acceptAllBtn: "Kabul et", acceptNecessaryBtn: "Yalnızca zorunlu", showPreferencesBtn: "Tercihleri yönet",
-            footer: '<a href="cerez-politikasi.html" data-modal="cerez">Çerez Politikası</a><a href="gizlilik.html" data-modal="gizlilik">Gizlilik ve KVKK</a>',
+            footer: `<a href="${sitePath("cerez-politikasi.html")}" data-modal="cerez">Çerez Politikası</a><a href="${sitePath("gizlilik.html")}" data-modal="gizlilik">Gizlilik ve KVKK</a>`,
           },
           preferencesModal: {
             title: "Çerez tercihleri", acceptAllBtn: "Tümünü kabul et", acceptNecessaryBtn: "Tümünü reddet", savePreferencesBtn: "Seçimimi kaydet", closeIconLabel: "Kapat",
             sections: [
-              { title: "Çerezleri nasıl kullanıyoruz?", description: "Çerezleri, tarayıcınızda bilgi saklamak veya tarayıcınızdan bilgi toplamak amacıyla kullanıyoruz. Bu bilgiler çoğunlukla sitenin istediğiniz şekilde çalışmasını sağlar. Ayrıntılar için <a href=\"cerez-politikasi.html\" data-modal=\"cerez\">Çerez Politikası</a>’nı okuyabilirsiniz." },
+              { title: "Çerezleri nasıl kullanıyoruz?", description: `Çerezleri, tarayıcınızda bilgi saklamak veya tarayıcınızdan bilgi toplamak amacıyla kullanıyoruz. Bu bilgiler çoğunlukla sitenin istediğiniz şekilde çalışmasını sağlar. Ayrıntılar için <a href="${sitePath("cerez-politikasi.html")}" data-modal="cerez">Çerez Politikası</a>’nı okuyabilirsiniz.` },
               { title: "Zorunlu çerezler <span class=\"pm__badge\">Her zaman açık</span>", description: "Web sitesinin çalışması için gereklidir ve devre dışı bırakılamaz. Gizlilik tercihlerinizi belirlemek, oturum açmak veya form doldurmak gibi işlemleriniz doğrultusunda ayarlanır.", linkedCategory: "necessary" },
               { title: "İşlevsel çerezler", description: "Sitenin gelişmiş işlevsellik ve kişiselleştirme sunmasını sağlar. İzin vermezseniz bu hizmetlerin bazıları doğru çalışmayabilir.", linkedCategory: "functionality" },
               { title: "Performans çerezleri", description: "Ziyaret sayısını ve etkinlikleri ölçerek sitenin performansını iyileştirmemize yardımcı olur. İzin vermezseniz sitenin performansını izleyemeyiz.", linkedCategory: "analytics" },
@@ -652,7 +655,7 @@
       if (f.dispatchEvent(new CustomEvent("segika:maildraft", { detail: href, cancelable: true }))) {
         try { sessionStorage.setItem("segika:draft", href); } catch (err) {}
         location.href = href;
-        setTimeout(() => { location.assign(f.dataset.next || "tesekkurler.html"); }, 1200);
+        setTimeout(() => { location.assign(f.dataset.next || sitePath("tesekkurler.html")); }, 1200);
       }
     }));
 
