@@ -1,0 +1,32 @@
+--- a/site/assets/css/theme.css
++++ b/site/assets/css/theme.css
+@@ -404,7 +404,8 @@
+ #mm-program { width: min(1120px, calc(100vw - 32px)); }
+ #mm-rehber { width: min(720px, calc(100vw - 32px)); }
+ #mm-danismanlik { width: 400px; }
+-.mm-panel ul { list-style: none; margin: 0; padding: 0; }
++/* :where() özgüllüğü .mm-panel düzeyinde tutar; .mm-strip ve .mm-solo iç boşluğu ezilmez. */
++.mm-panel :where(ul) { list-style: none; margin: 0; padding: 0; }
+ .mm-panel a { color: inherit; text-decoration: none; }
+ .mm-panel a:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: -2px; }
+ .mm-cols { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; }
+@@ -456,14 +457,16 @@
+   display: flex;
+   flex-wrap: wrap;
+   gap: 4px 8px;
+-  padding: 10px 14px;
++  padding: 12px;
+   border-top: 1px solid var(--sg-line);
+   border-radius: 0 0 17px 17px;
+   background: var(--sg-subtle);
+ }
+-.mm-strip > li { flex: 1 1 0; min-width: 200px; }
++/* Hücreler eşit genişlikte; uzun etiket kırılırsa aynı sıradaki satırlar eşit yükseklikte kalır. */
++.mm-strip > li { display: flex; flex: 1 1 0; min-width: 200px; }
++.mm-strip .mm-row { flex: 1; }
+ .mm-strip .mm-ic { background: var(--sg-surface); }
+-.mm-solo { display: grid; gap: 2px; padding: 10px; }
++.mm-solo { display: grid; gap: 2px; padding: 12px; }
+ 
+ /* Dar masaüstü */
+ @media (max-width: 1320px) {

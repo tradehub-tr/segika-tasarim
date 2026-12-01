@@ -1,0 +1,98 @@
+{
+ "light/1440/mm-rehber": {
+  "firstListFocus": "SGK İdari Para Cezaları",
+  "open": true,
+  "outline": "solid 2px",
+  "inPanel": true,
+  "closedAfterEsc": true
+ },
+ "light/1440/mm-danismanlik": {
+  "firstListFocus": "İş ve Sosyal Güvenlik Hukuku Danışmanlığı",
+  "open": true,
+  "outline": "solid 2px",
+  "inPanel": true,
+  "closedAfterEsc": true
+ },
+ "light/1440/mm-program": {
+  "firstListFocus": "MYK Analizi ve Takibi",
+  "open": true,
+  "outline": "solid 2px",
+  "inPanel": true,
+  "closedAfterEsc": true
+ },
+ "light/1061/mm-rehber": {
+  "firstListFocus": "SGK İdari Para Cezaları",
+  "open": true,
+  "outline": "solid 2px",
+  "inPanel": true,
+  "closedAfterEsc": true
+ },
+ "light/1061/mm-danismanlik": {
+  "firstListFocus": "İş ve Sosyal Güvenlik Hukuku Danışmanlığı",
+  "open": true,
+  "outline": "solid 2px",
+  "inPanel": true,
+  "closedAfterEsc": true
+ },
+ "light/1061/mm-program": {
+  "firstListFocus": "MYK Analizi ve Takibi",
+  "open": true,
+  "outline": "solid 2px",
+  "inPanel": true,
+  "closedAfterEsc": true
+ },
+ "dark/1440/mm-rehber": {
+  "firstListFocus": "SGK İdari Para Cezaları",
+  "open": true,
+  "outline": "solid 2px",
+  "inPanel": true,
+  "closedAfterEsc": true
+ },
+ "dark/1440/mm-danismanlik": {
+  "firstListFocus": "İş ve Sosyal Güvenlik Hukuku Danışmanlığı",
+  "open": true,
+  "outline": "solid 2px",
+  "inPanel": true,
+  "closedAfterEsc": true
+ },
+ "dark/1440/mm-program": {
+  "firstListFocus": "MYK Analizi ve Takibi",
+  "open": true,
+  "outline": "solid 2px",
+  "inPanel": true,
+  "closedAfterEsc": true
+ },
+ "dark/1061/mm-rehber": {
+  "firstListFocus": "SGK İdari Para Cezaları",
+  "open": true,
+  "outline": "solid 2px",
+  "inPanel": true,
+  "closedAfterEsc": true
+ },
+ "dark/1061/mm-danismanlik": {
+  "firstListFocus": "İş ve Sosyal Güvenlik Hukuku Danışmanlığı",
+  "open": true,
+  "outline": "solid 2px",
+  "inPanel": true,
+  "closedAfterEsc": true
+ },
+ "dark/1061/mm-program": {
+  "firstListFocus": "MYK Analizi ve Takibi",
+  "open": true,
+  "outline": "solid 2px",
+  "inPanel": true,
+  "closedAfterEsc": true
+ },
+ "mobile/320": {
+  "navDisplay": "none",
+  "overflow": 0,
+  "panelsVisible": 0,
+  "burgerOpen": "true"
+ },
+ "mobile/390": {
+  "navDisplay": "none",
+  "overflow": 0,
+  "panelsVisible": 0,
+  "burgerOpen": "true"
+ }
+}

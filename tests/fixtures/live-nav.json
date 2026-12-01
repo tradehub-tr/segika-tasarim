@@ -1,0 +1,268 @@
+{
+ "source": "https://www.segika.com/",
+ "captured": "2026-12-01",
+ "menu": [
+  {
+   "name": "Program Özellikleri",
+   "path": "/kategori/program-ozellikleri/",
+   "items": [
+    {
+     "name": "SGK Teşvik Hesaplama",
+     "path": "/sgk-tesvik-programi/",
+     "items": [
+      {
+       "name": "SGK Teşvik Programı",
+       "path": "/sgk-tesvik-programi/"
+      },
+      {
+       "name": "SGK Teşvik Hesaplama",
+       "path": "/program-ozellikleri/sgk-tesvik-hesaplama/"
+      },
+      {
+       "name": "SGK Teşvik Raporları",
+       "path": "/program-ozellikleri/sgk-tesvik-raporlari/"
+      },
+      {
+       "name": "SGK Teşvik Simülasyonu",
+       "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/"
+      },
+      {
+       "name": "SGK Potansiyel Teşvik Sorgulama",
+       "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/"
+      },
+      {
+       "name": "SGK Entegrasyonu",
+       "path": "/program-ozellikleri/sgk-entegrasyonu/"
+      },
+      {
+       "name": "Sektörel Faydalar",
+       "path": "/program-ozellikleri/sektorler/"
+      }
+     ]
+    },
+    {
+     "name": "SGK Vizite Sistemi",
+     "path": "/sgk-vizite-programi/",
+     "items": [
+      {
+       "name": "SGK Vizite Programı",
+       "path": "/sgk-vizite-programi/"
+      },
+      {
+       "name": "SGK Sağlık Raporu Takibi",
+       "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/"
+      },
+      {
+       "name": "SGK Sağlık Raporu Otomatik Onaylama",
+       "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/"
+      },
+      {
+       "name": "SGK İş Kazası Takibi",
+       "path": "/program-ozellikleri/sgk-is-kazasi-takibi/"
+      }
+     ]
+    },
+    {
+     "name": "Otomatik Kimlik Bildirimi",
+     "path": "/kimlik-bildirimi-programi/",
+     "items": [
+      {
+       "name": "Kimlik Bildirimi Programı",
+       "path": "/kimlik-bildirimi-programi/"
+      },
+      {
+       "name": "Emniyet ve Jandarma Kimlik Bildirimi",
+       "path": "/program-ozellikleri/otomatik-kimlik-bildirimi/"
+      }
+     ]
+    },
+    {
+     "name": "Otomatik İşkur Bildirimi",
+     "path": "/iskur-bildirimi-programi/",
+     "items": [
+      {
+       "name": "İşkur Bildirimi Programı",
+       "path": "/iskur-bildirimi-programi/"
+      },
+      {
+       "name": "İşkur İşgücü Çizelgesi",
+       "path": "/program-ozellikleri/iskur-isgucu-cizelgesi/"
+      },
+      {
+       "name": "İşkur İşgücü Çizelgesi Otomatik Bildirimi",
+       "path": "/program-ozellikleri/iskur-isgucu-cizelgesi-otomatik-bildirimi/"
+      }
+     ]
+    },
+    {
+     "name": "SGK Araçları ve Raporlar",
+     "path": "/sgk-araclari-ve-raporlar/",
+     "items": [
+      {
+       "name": "SGK Araçları ve Raporlar",
+       "path": "/sgk-araclari-ve-raporlar/"
+      },
+      {
+       "name": "SGK İşe Giriş Çıkış Listesi",
+       "path": "/program-ozellikleri/sgk-ise-giris-cikis-listesi/"
+      },
+      {
+       "name": "SGK Hizmet Listesi",
+       "path": "/program-ozellikleri/sgk-hizmet-listesi/"
+      },
+      {
+       "name": "SGK Tahakkuk Raporu",
+       "path": "/program-ozellikleri/sgk-tahakkuk-raporu/"
+      },
+      {
+       "name": "SGK Teşvik Raporları",
+       "path": "/program-ozellikleri/sgk-tesvik-raporlari/"
+      },
+      {
+       "name": "SGK Yardımcı Araçlar ve Raporlar",
+       "path": "/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/"
+      },
+      {
+       "name": "İnsan Kaynakları Raporları",
+       "path": "/program-ozellikleri/insan-kaynaklari-raporlari/"
+      }
+     ]
+    },
+    {
+     "name": "İnsan Kaynakları Araçları",
+     "path": null,
+     "items": [
+      {
+       "name": "Deneme ve İş Güvencesi Takibi",
+       "path": "/program-ozellikleri/deneme-ve-is-guvencesi-takibi/"
+      },
+      {
+       "name": "Çalışan Tazminat Hesaplama",
+       "path": "/program-ozellikleri/calisan-tazminat-hesaplama/"
+      },
+      {
+       "name": "Çalışan Maaş Hesaplama",
+       "path": "/program-ozellikleri/calisan-maas-hesaplama/"
+      },
+      {
+       "name": "İnsan Kaynakları Raporları",
+       "path": "/program-ozellikleri/insan-kaynaklari-raporlari/"
+      }
+     ]
+    },
+    {
+     "name": "MYK Analizi ve Takibi",
+     "path": "/program-ozellikleri/myk-analizi-ve-takibi/"
+    },
+    {
+     "name": "Tanıtım Videoları ve Brüşür",
+     "path": "/program-ozellikleri/tanitim-videolari-ve-brosur/"
+    }
+   ]
+  },
+  {
+   "name": "Danışmanlık Hizmetleri",
+   "path": "/danismanlik-hizmetleri/",
+   "items": [
+    {
+     "name": "İş ve Sosyal Güvenlik Hukuku Danışmanlığı",
+     "path": "/danismanlik/is-ve-sosyal-guvenlik-hukuku-danismanligi/"
+    },
+    {
+     "name": "İnsan Kaynakları Yönetimi",
+     "path": "/danismanlik/insan-kaynaklari-yonetimi/"
+    },
+    {
+     "name": "Personel Bulma ve İşe Alım",
+     "path": "/danismanlik/personel-bulma-ve-ise-alim/"
+    }
+   ]
+  },
+  {
+   "name": "Fiyatlandırma",
+   "path": "/program-ozellikleri/fiyatlandirma/"
+  },
+  {
+   "name": "SGK İşveren Rehberi",
+   "path": "/kategori/sgk-isveren-rehberi/",
+   "items": [
+    {
+     "name": "İşveren Yükümlülükleri",
+     "path": null,
+     "items": [
+      {
+       "name": "İş Yerini Bildirme Yükümlülüğü",
+       "path": "/sgk-isveren-rehberi/is-yerini-bildirme-yukumlulugu/"
+      },
+      {
+       "name": "Sigortalıyı Bildirme Yükümlülüğü",
+       "path": "/sgk-isveren-rehberi/sigortaliyi-bildirme-yukumlulugu/"
+      },
+      {
+       "name": "Sigortalının İşten Ayrılması",
+       "path": "/sgk-isveren-rehberi/sigortalinin-isten-ayrilmasi/"
+      },
+      {
+       "name": "Sigorta Primleri Ödeme Yükümlülüğü",
+       "path": "/sgk-isveren-rehberi/sigorta-primleri-odeme-yukumlulugu/"
+      },
+      {
+       "name": "Hastalık ve Geçici İş Göremezlik",
+       "path": "/sgk-isveren-rehberi/hastalik-ve-gecici-is-goremezlik/"
+      },
+      {
+       "name": "İş Kazası ve Meslek Hastalığı",
+       "path": "/sgk-isveren-rehberi/is-kazasi-ve-meslek-hastaligi/"
+      },
+      {
+       "name": "Alt İşverenle Çalışmak",
+       "path": "/sgk-isveren-rehberi/alt-isverenle-calismak/"
+      },
+      {
+       "name": "Geçici İş Devri",
+       "path": "/sgk-isveren-rehberi/gecici-is-devri/"
+      }
+     ]
+    },
+    {
+     "name": "İş Yeri Denetimi",
+     "path": null,
+     "items": [
+      {
+       "name": "İş Yeri Denetimi",
+       "path": "/sgk-isveren-rehberi/is-yeri-denetimi/"
+      },
+      {
+       "name": "İş Yeri Denetim Nedenleri",
+       "path": "/sgk-isveren-rehberi/is-yeri-denetim-nedenleri/"
+      },
+      {
+       "name": "İş Yeri Denetim Şekilleri",
+       "path": "/sgk-isveren-rehberi/is-yeri-denetim-sekilleri/"
+      },
+      {
+       "name": "İş Yeri Denetim Sonuçlarına İtiraz",
+       "path": "/sgk-isveren-rehberi/is-yeri-denetim-sonuclarina-itiraz/"
+      }
+     ]
+    },
+    {
+     "name": "SGK İdari Para Cezaları",
+     "path": "/sgk-isveren-rehberi/sgk-idari-para-cezalari/"
+    },
+    {
+     "name": "SGK Kontrol Listesi",
+     "path": "/sgk-isveren-rehberi/sgk-kontrol-listesi/"
+    },
+    {
+     "name": "SGK Teşvikleri",
+     "path": "/kategori/sgk-tesvikleri/"
+    }
+   ]
+  },
+  {
+   "name": "İletişim",
+   "path": "/iletisim/"
+  }
+ ]
+}
