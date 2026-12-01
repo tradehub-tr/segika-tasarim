@@ -1,0 +1,13 @@
+Segika tanıtım videoları
+========================
+Kaynak      : Segika ürün ekibi (segika.com üzerinde yayında olan tanıtım kayıtları)
+Biçim       : WebM, 1920x1080, ses içerir
+Poster      : Her videodan ffmpeg ile alınan tek kare, 960 px genişlik, JPEG
+Kullanım    : Yalnız Segika tanıtım sitesi içinde
+
+ALTYAZI NOTU
+Videolarda konuşma sesi vardır. WCAG 1.2.2 gereği yayına çıkmadan önce her video için
+Türkçe altyazı dosyası (.vtt) hazırlanmalı ve <video> içine
+<track kind="captions" srclang="tr" label="Türkçe" src="...vtt" default> olarak eklenmelidir.
+Altyazı eklenene kadar axe denetimi bu videoları "inceleme gerektirir" (video-caption)
+olarak işaretler; bu bir ihlal değildir ve CI'yi düşürmez.

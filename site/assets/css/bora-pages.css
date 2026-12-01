@@ -483,6 +483,31 @@ body[data-bp] .bp-note { margin-top: 1rem; margin-bottom: 0; color: var(--sg-mut
 body[data-bp] .bp-media { display: grid; gap: var(--bp-gap); margin: 0; padding: 0; list-style: none; }
 body[data-bp] .bp-media .bp-card small { color: var(--sg-muted); font-size: .88rem; }
 
+/* Video kartı: oynatıcı kartın üst kenarına yaslanır, altında kart anatomisi sürer.
+   Otomatik oynatma yok, preload="none" ile tıklanana kadar veri indirilmez. */
+body[data-bp] .bp-vid {
+  display: block;
+  width: calc(100% + 2 * var(--bp-pad));
+  margin: calc(-1 * var(--bp-pad)) calc(-1 * var(--bp-pad)) 0;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background: var(--sg-subtle);
+  border-bottom: 1px solid var(--sg-line);
+  object-fit: cover;
+}
+body[data-bp] .bp-card--video .bp-card-top { margin-top: var(--bp-pad); }
+body[data-bp] .bp-card--video .bp-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  color: var(--sg-accent);
+  font-size: .95rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+body[data-bp] .bp-vid:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: -2px; }
+
 /* ===== Sıradaki adım: her sayfanın son içerik bloğu ===== */
 body[data-bp] .bp-next { padding-block: var(--bp-space); background: var(--sg-subtle); border-top: 1px solid var(--sg-line); }
 /* İki açık renkli şerit yan yana gelirse araya çift kenar çizgisi düşmesin. */
@@ -542,7 +567,8 @@ body[data-bp] .bp-cta-tel {
 
 @media (min-width: 960px) {
   body[data-bp] .bp-hero-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-  body[data-bp] :is(.bp-steps--3, .bp-media) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Videolar iki kolonda kalır: üçe bölününce oynatıcı küçülür. */
+  body[data-bp] .bp-steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   body[data-bp] .bp-steps--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   body[data-bp] .bp-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   body[data-bp] .bp-metrics--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; }

@@ -1,6 +1,6 @@
 {
   "version": "159.0.8154.6",
-  "label": "son2",
+  "label": "video",
   "root": "http://127.0.0.1:8765",
   "scope": "Local assets and reduced motion. No outbound link navigation or actual mail is sent.",
   "summary": {
@@ -11985,6 +11985,10 @@
         {
           "id": "color-contrast",
           "count": 46
+        },
+        {
+          "id": "video-caption",
+          "count": 7
         }
       ]
     },
@@ -12054,6 +12058,10 @@
         {
           "id": "color-contrast",
           "count": 45
+        },
+        {
+          "id": "video-caption",
+          "count": 7
         }
       ]
     },
@@ -12123,6 +12131,10 @@
         {
           "id": "color-contrast",
           "count": 46
+        },
+        {
+          "id": "video-caption",
+          "count": 7
         }
       ]
     },
@@ -12192,6 +12204,10 @@
         {
           "id": "color-contrast",
           "count": 45
+        },
+        {
+          "id": "video-caption",
+          "count": 7
         }
       ]
     },
@@ -12261,6 +12277,10 @@
         {
           "id": "color-contrast",
           "count": 46
+        },
+        {
+          "id": "video-caption",
+          "count": 7
         }
       ]
     },
@@ -12330,6 +12350,10 @@
         {
           "id": "color-contrast",
           "count": 45
+        },
+        {
+          "id": "video-caption",
+          "count": 7
         }
       ]
     },

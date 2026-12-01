@@ -85,6 +85,35 @@ değerler kullanıldı: çıktı biçimi (`PDF · Excel`), kapsam (`11 modül`) 
 Izgara paritesi üç kırılımda da doğrulandı (1440 / 840 / 390 px): son satırda tek kart kalırsa
 satırı kaplar ve metni genişler, iki kartlık ızgara üçüncü kolonu boş bırakmaz.
 
+## 1d. Tanıtım videolarının depoya alınması
+
+Yedi `.webm` tanıtım videosu `site/assets/media/video/` altına alındı ve sayfaya gömülü oynatıcı
+olarak eklendi (önceki kararda canlı adrese bağlanıyorlardı).
+
+| Video | Süre | Boyut |
+| --- | --- | --- |
+| SGK Otomasyon Programı | 1:58 | 15,4 MB |
+| Otomatik Sağlık Raporu Onaylama | 0:50 | 5,9 MB |
+| Otomatik İş Kazası Bildirimi | 0:39 | 2,9 MB |
+| Otomatik Kimlik Bildirimi | 0:45 | 5,0 MB |
+| Otomatik İşkur İşgücü Çizelgesi Bildirimi | 0:38 | 1,9 MB |
+| MYK Analizi ve Takibi | 0:58 | 5,2 MB |
+| Deneme Süresi ve İş Güvencesi Takibi | 0:55 | 6,3 MB |
+
+Toplam 43 MB video + 0,3 MB poster. Depo boyutunu kalıcı olarak artırır.
+
+- Poster kareleri `ffmpeg` ile üretildi. Sabit bir zaman noktası yerine altı aday kare denenip
+  en çok detay içeren seçildi; %35 noktası birkaç videoda boş geçiş karesine denk geliyordu.
+- Oynatıcı `controls preload="none"` ile çalışır: tıklanana kadar video verisi indirilmez.
+  Otomatik oynatma ve döngü yok.
+- Döküm şeridinde gerçek süre yazar; kart anatomisi diğer kartlarla aynı.
+- Broşür PDF'i sağlanmadığı için o kart canlı adrese bağlanmaya devam ediyor.
+
+**Yayın öncesi yapılması gereken:** videolarda konuşma sesi var. WCAG 1.2.2 gereği her video için
+Türkçe `.vtt` altyazı dosyası hazırlanıp `<track kind="captions" srclang="tr" default>` olarak
+eklenmelidir. Denetim bu durumu `video-caption` kuralıyla **"inceleme gerektirir"** olarak
+işaretliyor (6 ölçümde) — bu bir ihlal değil, CI'yi düşürmüyor. Ayrıntı `assets/media/video/KAYNAK.txt`.
+
 ## 2. Kabul denetimi
 
 `SEGIKA_QA_OUTPUT=… npm run audit --silent -- --label=bora`, yerel önizleme `127.0.0.1:8765`.
