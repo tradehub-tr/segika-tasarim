@@ -58,8 +58,14 @@ kalıbı olduğu için şablon hissini azaltmak yerine artırırdı.
 ```
 browserCases 210 · layoutFailures 0 · unexpectedModes 0 · missingGreenBrand 0
 casesWithPageErrors 0 · casesWithMissingHashTargets 0 · casesWithAxeViolations 0
-interactionsPassed 10 · interactionsFailed 0
+interactionsPassed 12 · interactionsFailed 0
 ```
+
+Yukarıdaki sonuç `origin/main` birleştirildikten **sonra** alınmıştır. Ahmet'in dalı ortak kabuğu
+değiştirdiği için (`palette.css`, `theme.css`, `layout.js`, header tam genişlik) birleşme sonrası
+şu bağımlılıklar ayrıca doğrulandı: `layout.js` içindeki `data-icon` genişleticisi, `#header-slot`
+ve `#footer-slot` enjeksiyonu, ve `bora-pages.css`'in kullandığı 14 `--sg-*` tokenının tamamı.
+Akış kontrolü sayısı 10'dan 12'ye çıktı; main'in eklediği menü ve açılış akışı kontrolleri de geçiyor.
 
 Kapsam: 35 rota × {koyu, açık} × {320, 390, 1440} px, `reducedMotion: reduce`, dış istekler engelli.
 SEO rota envanteri kontrolü 24 eşlenmiş rotanın yönlendirmesiz HTTP 200 döndüğünü, `canonical` = `og:url` =

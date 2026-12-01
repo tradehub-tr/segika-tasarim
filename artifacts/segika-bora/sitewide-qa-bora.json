@@ -1,6 +1,6 @@
 {
   "version": "159.0.8154.6",
-  "label": "v3",
+  "label": "merge",
   "root": "http://127.0.0.1:8765",
   "scope": "Local assets and reduced motion. No outbound link navigation or actual mail is sent.",
   "summary": {
@@ -11,7 +11,7 @@
     "casesWithPageErrors": 0,
     "casesWithMissingHashTargets": 0,
     "casesWithAxeViolations": 0,
-    "interactionsPassed": 10,
+    "interactionsPassed": 12,
     "interactionsFailed": 0
   },
   "audit": [
@@ -27,12 +27,12 @@
       "viewportWidth": 320,
       "h1": [
         [
-          "SGK işlerinizi tek panelden yönetin",
+          "SGK işleri kendi kendine yürüsün.",
           [
-            16,
-            112,
+            14,
+            143,
             304,
-            190
+            221
           ]
         ]
       ],
@@ -45,8 +45,8 @@
           "color": "rgb(176, 197, 183)"
         },
         "hero": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "backgroundImage": "radial-gradient(at 72% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
           "color": "rgb(176, 197, 183)"
         },
         "header": {
@@ -69,30 +69,18 @@
         {
           "text": "Teklif alın",
           "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
         }
       ],
       "errors": [],
       "violations": [],
       "incomplete": [
         {
+          "id": "aria-valid-attr-value",
+          "count": 1
+        },
+        {
           "id": "color-contrast",
-          "count": 3
+          "count": 98
         }
       ]
     },
@@ -108,12 +96,12 @@
       "viewportWidth": 320,
       "h1": [
         [
-          "SGK işlerinizi tek panelden yönetin",
+          "SGK işleri kendi kendine yürüsün.",
           [
-            16,
-            112,
+            14,
+            143,
             304,
-            190
+            221
           ]
         ]
       ],
@@ -126,8 +114,8 @@
           "color": "rgb(61, 87, 73)"
         },
         "hero": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "backgroundImage": "radial-gradient(at 72% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
           "color": "rgb(61, 87, 73)"
         },
         "header": {
@@ -150,30 +138,18 @@
         {
           "text": "Teklif alın",
           "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
         }
       ],
       "errors": [],
       "violations": [],
       "incomplete": [
         {
+          "id": "aria-valid-attr-value",
+          "count": 1
+        },
+        {
           "id": "color-contrast",
-          "count": 3
+          "count": 97
         }
       ]
     },
@@ -189,12 +165,12 @@
       "viewportWidth": 390,
       "h1": [
         [
-          "SGK işlerinizi tek panelden yönetin",
+          "SGK işleri kendi kendine yürüsün.",
           [
-            16,
-            112,
-            317,
-            190
+            14,
+            143,
+            374,
+            221
           ]
         ]
       ],
@@ -207,8 +183,8 @@
           "color": "rgb(176, 197, 183)"
         },
         "hero": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "backgroundImage": "radial-gradient(at 72% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
           "color": "rgb(176, 197, 183)"
         },
         "header": {
@@ -231,30 +207,18 @@
         {
           "text": "Teklif alın",
           "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
         }
       ],
       "errors": [],
       "violations": [],
       "incomplete": [
         {
+          "id": "aria-valid-attr-value",
+          "count": 1
+        },
+        {
           "id": "color-contrast",
-          "count": 3
+          "count": 93
         }
       ]
     },
@@ -270,12 +234,12 @@
       "viewportWidth": 390,
       "h1": [
         [
-          "SGK işlerinizi tek panelden yönetin",
+          "SGK işleri kendi kendine yürüsün.",
           [
-            16,
-            112,
-            317,
-            190
+            14,
+            143,
+            374,
+            221
           ]
         ]
       ],
@@ -288,8 +252,8 @@
           "color": "rgb(61, 87, 73)"
         },
         "hero": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "backgroundImage": "radial-gradient(at 72% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
           "color": "rgb(61, 87, 73)"
         },
         "header": {
@@ -312,30 +276,18 @@
         {
           "text": "Teklif alın",
           "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
         }
       ],
       "errors": [],
       "violations": [],
       "incomplete": [
         {
+          "id": "aria-valid-attr-value",
+          "count": 1
+        },
+        {
           "id": "color-contrast",
-          "count": 3
+          "count": 92
         }
       ]
     },
@@ -351,12 +303,12 @@
       "viewportWidth": 1440,
       "h1": [
         [
-          "SGK işlerinizi tek panelden yönetin",
+          "SGK işleri kendi kendine yürüsün.",
           [
-            124,
-            144,
-            684,
-            395
+            119,
+            199,
+            729,
+            467
           ]
         ]
       ],
@@ -369,8 +321,8 @@
           "color": "rgb(176, 197, 183)"
         },
         "hero": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "backgroundImage": "radial-gradient(at 72% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
           "color": "rgb(176, 197, 183)"
         },
         "header": {
@@ -393,30 +345,18 @@
         {
           "text": "Teklif alın",
           "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
         }
       ],
       "errors": [],
       "violations": [],
       "incomplete": [
         {
+          "id": "aria-valid-attr-value",
+          "count": 1
+        },
+        {
           "id": "color-contrast",
-          "count": 3
+          "count": 91
         }
       ]
     },
@@ -432,12 +372,12 @@
       "viewportWidth": 1440,
       "h1": [
         [
-          "SGK işlerinizi tek panelden yönetin",
+          "SGK işleri kendi kendine yürüsün.",
           [
-            124,
-            144,
-            684,
-            395
+            119,
+            199,
+            729,
+            467
           ]
         ]
       ],
@@ -450,8 +390,8 @@
           "color": "rgb(61, 87, 73)"
         },
         "hero": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "backgroundImage": "radial-gradient(at 72% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
           "color": "rgb(61, 87, 73)"
         },
         "header": {
@@ -474,30 +414,18 @@
         {
           "text": "Teklif alın",
           "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "#teklif"
         }
       ],
       "errors": [],
       "violations": [],
       "incomplete": [
         {
+          "id": "aria-valid-attr-value",
+          "count": 1
+        },
+        {
           "id": "color-contrast",
-          "count": 3
+          "count": 90
         }
       ]
     },
@@ -553,18 +481,6 @@
       },
       "quoteLinks": [
         {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
           "text": "özel teklif alın",
           "href": "../../hizmetler.html#iletisim"
         },
@@ -606,7 +522,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 25
+          "count": 61
         },
         {
           "id": "th-has-data-cells",
@@ -666,18 +582,6 @@
       },
       "quoteLinks": [
         {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
           "text": "özel teklif alın",
           "href": "../../hizmetler.html#iletisim"
         },
@@ -719,7 +623,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 25
+          "count": 60
         },
         {
           "id": "th-has-data-cells",
@@ -779,18 +683,6 @@
       },
       "quoteLinks": [
         {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
           "text": "özel teklif alın",
           "href": "../../hizmetler.html#iletisim"
         },
@@ -832,7 +724,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 25
+          "count": 61
         },
         {
           "id": "th-has-data-cells",
@@ -892,18 +784,6 @@
       },
       "quoteLinks": [
         {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
           "text": "özel teklif alın",
           "href": "../../hizmetler.html#iletisim"
         },
@@ -945,7 +825,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 25
+          "count": 60
         },
         {
           "id": "th-has-data-cells",
@@ -1005,18 +885,6 @@
       },
       "quoteLinks": [
         {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
           "text": "özel teklif alın",
           "href": "../../hizmetler.html#iletisim"
         },
@@ -1058,7 +926,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 20
+          "count": 56
         },
         {
           "id": "th-has-data-cells",
@@ -1118,18 +986,6 @@
       },
       "quoteLinks": [
         {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
           "text": "özel teklif alın",
           "href": "../../hizmetler.html#iletisim"
         },
@@ -1171,7 +1027,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 20
+          "count": 55
         },
         {
           "id": "th-has-data-cells",
@@ -1232,18 +1088,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "./#teklif"
         },
         {
@@ -1305,10 +1149,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -1320,7 +1160,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 104
+          "count": 137
         }
       ]
     },
@@ -1377,18 +1217,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "./#teklif"
         },
         {
@@ -1450,10 +1278,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -1465,7 +1289,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 104
+          "count": 136
         }
       ]
     },
@@ -1522,18 +1346,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "./#teklif"
         },
         {
@@ -1595,10 +1407,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -1610,7 +1418,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 105
+          "count": 138
         }
       ]
     },
@@ -1667,18 +1475,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "./#teklif"
         },
         {
@@ -1740,10 +1536,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -1755,7 +1547,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 105
+          "count": 137
         }
       ]
     },
@@ -1812,18 +1604,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "./#teklif"
         },
         {
@@ -1885,10 +1665,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -1900,7 +1676,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 69
+          "count": 102
         }
       ]
     },
@@ -1957,18 +1733,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "./#teklif"
         },
         {
@@ -2030,10 +1794,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -2045,7 +1805,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 69
+          "count": 101
         }
       ]
     },
@@ -2102,18 +1862,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "./#teklif"
         },
         {
@@ -2131,10 +1879,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -2146,7 +1890,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 42
         }
       ]
     },
@@ -2203,18 +1947,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "./#teklif"
         },
         {
@@ -2232,10 +1964,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -2247,7 +1975,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 41
         }
       ]
     },
@@ -2304,18 +2032,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "./#teklif"
         },
         {
@@ -2333,10 +2049,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -2348,7 +2060,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 42
         }
       ]
     },
@@ -2405,18 +2117,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "./#teklif"
         },
         {
@@ -2434,10 +2134,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -2449,7 +2145,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 41
         }
       ]
     },
@@ -2506,18 +2202,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "./#teklif"
         },
         {
@@ -2535,10 +2219,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -2550,7 +2230,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 42
         }
       ]
     },
@@ -2607,18 +2287,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "./#teklif"
         },
         {
@@ -2636,10 +2304,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -2651,7 +2315,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 41
         }
       ]
     },
@@ -2705,12 +2369,7 @@
         },
         "cookie": null
       },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
+      "quoteLinks": [],
       "errors": [],
       "violations": [],
       "incomplete": [
@@ -2720,7 +2379,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 35
+          "count": 67
         }
       ]
     },
@@ -2774,12 +2433,7 @@
         },
         "cookie": null
       },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
+      "quoteLinks": [],
       "errors": [],
       "violations": [],
       "incomplete": [
@@ -2789,7 +2443,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 35
+          "count": 66
         }
       ]
     },
@@ -2843,12 +2497,7 @@
         },
         "cookie": null
       },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
+      "quoteLinks": [],
       "errors": [],
       "violations": [],
       "incomplete": [
@@ -2858,7 +2507,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 35
+          "count": 67
         }
       ]
     },
@@ -2912,12 +2561,7 @@
         },
         "cookie": null
       },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
+      "quoteLinks": [],
       "errors": [],
       "violations": [],
       "incomplete": [
@@ -2927,7 +2571,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 35
+          "count": 66
         }
       ]
     },
@@ -2981,12 +2625,7 @@
         },
         "cookie": null
       },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
+      "quoteLinks": [],
       "errors": [],
       "violations": [],
       "incomplete": [
@@ -2996,7 +2635,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 35
+          "count": 67
         }
       ]
     },
@@ -3050,12 +2689,7 @@
         },
         "cookie": null
       },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
+      "quoteLinks": [],
       "errors": [],
       "violations": [],
       "incomplete": [
@@ -3065,7 +2699,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 35
+          "count": 66
         }
       ]
     },
@@ -3147,10 +2781,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -3158,7 +2788,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 16
+          "count": 48
         }
       ]
     },
@@ -3240,10 +2870,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -3251,7 +2877,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 16
+          "count": 47
         }
       ]
     },
@@ -3333,10 +2959,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -3344,7 +2966,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 16
+          "count": 48
         }
       ]
     },
@@ -3426,10 +3048,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -3437,7 +3055,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 16
+          "count": 47
         }
       ]
     },
@@ -3519,10 +3137,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -3530,7 +3144,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 16
+          "count": 48
         }
       ]
     },
@@ -3612,10 +3226,6 @@
         {
           "text": "Teklif alın",
           "href": "./#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -3623,7 +3233,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 16
+          "count": 47
         }
       ]
     },
@@ -3692,7 +3302,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 8
+          "count": 43
         }
       ]
     },
@@ -3761,7 +3371,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 8
+          "count": 42
         }
       ]
     },
@@ -3830,7 +3440,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 8
+          "count": 43
         }
       ]
     },
@@ -3899,7 +3509,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 8
+          "count": 42
         }
       ]
     },
@@ -3968,7 +3578,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 8
+          "count": 43
         }
       ]
     },
@@ -4037,7 +3647,7 @@
         },
         {
           "id": "color-contrast",
-          "count": 8
+          "count": 42
         }
       ]
     },
@@ -4102,7 +3712,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 44
         }
       ]
     },
@@ -4167,7 +3777,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 43
         }
       ]
     },
@@ -4232,7 +3842,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 44
         }
       ]
     },
@@ -4297,7 +3907,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 43
         }
       ]
     },
@@ -4362,7 +3972,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 44
         }
       ]
     },
@@ -4427,7 +4037,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 43
         }
       ]
     },
@@ -4481,18 +4091,6 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -4500,7 +4098,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 6
+          "count": 42
         }
       ]
     },
@@ -4554,18 +4152,6 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -4573,7 +4159,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 6
+          "count": 41
         }
       ]
     },
@@ -4627,18 +4213,6 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -4646,7 +4220,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 6
+          "count": 42
         }
       ]
     },
@@ -4700,18 +4274,6 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -4719,7 +4281,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 6
+          "count": 41
         }
       ]
     },
@@ -4773,18 +4335,6 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -4792,7 +4342,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 6
+          "count": 42
         }
       ]
     },
@@ -4846,18 +4396,6 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
@@ -4865,7 +4403,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 6
+          "count": 41
         }
       ]
     },
@@ -4911,23 +4449,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 36
+        }
+      ]
     },
     {
       "route": "gizlilik",
@@ -4971,23 +4502,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 35
+        }
+      ]
     },
     {
       "route": "gizlilik",
@@ -5031,23 +4555,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 36
+        }
+      ]
     },
     {
       "route": "gizlilik",
@@ -5091,23 +4608,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 35
+        }
+      ]
     },
     {
       "route": "gizlilik",
@@ -5151,23 +4661,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 36
+        }
+      ]
     },
     {
       "route": "gizlilik",
@@ -5211,23 +4714,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 35
+        }
+      ]
     },
     {
       "route": "kullanim-kosullari",
@@ -5271,23 +4767,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 36
+        }
+      ]
     },
     {
       "route": "kullanim-kosullari",
@@ -5331,23 +4820,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 35
+        }
+      ]
     },
     {
       "route": "kullanim-kosullari",
@@ -5391,23 +4873,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 36
+        }
+      ]
     },
     {
       "route": "kullanim-kosullari",
@@ -5451,23 +4926,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 35
+        }
+      ]
     },
     {
       "route": "kullanim-kosullari",
@@ -5511,23 +4979,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 36
+        }
+      ]
     },
     {
       "route": "kullanim-kosullari",
@@ -5571,23 +5032,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 35
+        }
+      ]
     },
     {
       "route": "cerez-politikasi",
@@ -5631,23 +5085,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 36
+        }
+      ]
     },
     {
       "route": "cerez-politikasi",
@@ -5691,23 +5138,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 35
+        }
+      ]
     },
     {
       "route": "cerez-politikasi",
@@ -5751,23 +5191,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 36
+        }
+      ]
     },
     {
       "route": "cerez-politikasi",
@@ -5811,23 +5244,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 35
+        }
+      ]
     },
     {
       "route": "cerez-politikasi",
@@ -5871,23 +5297,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 36
+        }
+      ]
     },
     {
       "route": "cerez-politikasi",
@@ -5931,23 +5350,16 @@
         {
           "text": "Teklif alın",
           "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
         }
       ],
       "errors": [],
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 35
+        }
+      ]
     },
     {
       "route": "404",
@@ -6346,18 +5758,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -6374,7 +5774,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 45
         }
       ]
     },
@@ -6427,18 +5827,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -6455,7 +5843,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 44
         }
       ]
     },
@@ -6508,18 +5896,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -6536,7 +5912,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 45
         }
       ]
     },
@@ -6589,18 +5965,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -6617,7 +5981,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 44
         }
       ]
     },
@@ -6670,18 +6034,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -6698,7 +6050,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 45
         }
       ]
     },
@@ -6751,18 +6103,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -6779,7 +6119,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 44
         }
       ]
     },
@@ -6832,18 +6172,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -6860,7 +6188,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 45
         }
       ]
     },
@@ -6913,18 +6241,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -6941,7 +6257,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 44
         }
       ]
     },
@@ -6994,18 +6310,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -7022,7 +6326,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 45
         }
       ]
     },
@@ -7075,18 +6379,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -7103,7 +6395,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 44
         }
       ]
     },
@@ -7156,18 +6448,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -7184,7 +6464,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 45
         }
       ]
     },
@@ -7237,18 +6517,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -7265,7 +6533,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 44
         }
       ]
     },
@@ -7318,18 +6586,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -7346,7 +6602,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 45
         }
       ]
     },
@@ -7399,18 +6655,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -7427,7 +6671,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 44
         }
       ]
     },
@@ -7480,18 +6724,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -7508,7 +6740,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 45
         }
       ]
     },
@@ -7561,18 +6793,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -7589,7 +6809,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 44
         }
       ]
     },
@@ -7642,18 +6862,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -7670,7 +6878,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 45
         }
       ]
     },
@@ -7723,18 +6931,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../#teklif"
         },
         {
@@ -7751,7 +6947,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 9
+          "count": 44
         }
       ]
     },
@@ -7804,18 +7000,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -7832,7 +7016,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -7885,18 +7069,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -7913,7 +7085,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -7966,18 +7138,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -7994,7 +7154,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -8047,18 +7207,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -8075,7 +7223,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -8128,18 +7276,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -8156,7 +7292,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -8209,18 +7345,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -8237,7 +7361,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -8290,18 +7414,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -8318,7 +7430,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -8371,18 +7483,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -8399,7 +7499,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -8452,18 +7552,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -8480,7 +7568,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -8533,18 +7621,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -8561,7 +7637,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -8614,18 +7690,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -8642,7 +7706,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -8695,18 +7759,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -8723,7 +7775,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -8776,18 +7828,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -8804,7 +7844,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -8857,18 +7897,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -8885,7 +7913,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -8938,18 +7966,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -8966,7 +7982,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -9019,18 +8035,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -9047,7 +8051,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -9100,18 +8104,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -9128,7 +8120,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -9181,18 +8173,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -9209,7 +8189,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -9262,18 +8242,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -9290,7 +8258,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -9343,18 +8311,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -9371,7 +8327,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -9424,18 +8380,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -9452,7 +8396,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -9505,18 +8449,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -9533,7 +8465,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -9586,18 +8518,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -9614,7 +8534,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -9667,18 +8587,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -9695,7 +8603,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -9748,18 +8656,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -9776,7 +8672,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -9829,18 +8725,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -9857,7 +8741,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -9910,18 +8794,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -9938,7 +8810,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -9991,18 +8863,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -10019,7 +8879,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -10072,18 +8932,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -10100,7 +8948,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -10153,18 +9001,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -10181,7 +9017,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -10234,18 +9070,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -10262,7 +9086,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -10315,18 +9139,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -10343,7 +9155,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -10396,18 +9208,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -10424,7 +9224,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -10477,18 +9277,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -10505,7 +9293,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -10558,18 +9346,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -10586,7 +9362,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -10639,18 +9415,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -10667,7 +9431,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -10720,18 +9484,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -10748,7 +9500,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 14
+          "count": 50
         }
       ]
     },
@@ -10801,18 +9553,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -10829,7 +9569,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 14
+          "count": 49
         }
       ]
     },
@@ -10882,18 +9622,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -10910,7 +9638,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 14
+          "count": 50
         }
       ]
     },
@@ -10963,18 +9691,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -10991,7 +9707,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 14
+          "count": 49
         }
       ]
     },
@@ -11044,18 +9760,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -11072,7 +9776,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -11125,18 +9829,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -11153,7 +9845,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -11206,18 +9898,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -11234,7 +9914,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -11287,18 +9967,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -11315,7 +9983,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -11368,18 +10036,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -11396,7 +10052,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -11449,18 +10105,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -11477,7 +10121,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -11530,18 +10174,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -11558,7 +10190,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -11611,18 +10243,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -11639,7 +10259,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -11692,18 +10312,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -11720,7 +10328,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -11773,18 +10381,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -11801,7 +10397,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -11854,18 +10450,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -11882,7 +10466,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -11935,18 +10519,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -11963,7 +10535,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -12016,18 +10588,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -12044,7 +10604,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -12097,18 +10657,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -12125,7 +10673,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -12178,18 +10726,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -12206,7 +10742,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -12259,18 +10795,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -12287,7 +10811,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -12340,18 +10864,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -12368,7 +10880,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -12421,18 +10933,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -12449,7 +10949,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -12502,18 +11002,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -12530,7 +11018,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -12583,18 +11071,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -12611,7 +11087,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -12664,18 +11140,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -12692,7 +11156,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -12745,18 +11209,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -12773,7 +11225,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -12826,18 +11278,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -12854,7 +11294,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -12907,18 +11347,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -12935,7 +11363,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -12988,18 +11416,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -13016,7 +11432,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -13069,18 +11485,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -13097,7 +11501,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -13150,18 +11554,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -13178,7 +11570,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -13231,18 +11623,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -13259,7 +11639,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -13312,18 +11692,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -13340,7 +11708,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -13393,18 +11761,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -13421,7 +11777,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -13474,18 +11830,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -13502,7 +11846,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -13555,18 +11899,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -13583,7 +11915,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -13636,18 +11968,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -13664,7 +11984,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -13717,18 +12037,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -13745,7 +12053,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -13798,18 +12106,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -13826,7 +12122,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -13879,18 +12175,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -13907,7 +12191,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -13960,18 +12244,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -13988,7 +12260,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 46
         }
       ]
     },
@@ -14041,18 +12313,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -14069,7 +12329,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 10
+          "count": 45
         }
       ]
     },
@@ -14122,18 +12382,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -14146,7 +12394,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -14199,18 +12447,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -14223,7 +12459,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -14276,18 +12512,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -14300,7 +12524,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -14353,18 +12577,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -14377,7 +12589,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -14430,18 +12642,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -14454,7 +12654,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -14507,18 +12707,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -14531,7 +12719,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -14584,18 +12772,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -14608,7 +12784,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -14661,18 +12837,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -14685,7 +12849,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -14738,18 +12902,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -14762,7 +12914,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -14815,18 +12967,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -14839,7 +12979,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -14892,18 +13032,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -14916,7 +13044,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -14969,18 +13097,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -14993,7 +13109,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -15046,18 +13162,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -15070,7 +13174,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -15123,18 +13227,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -15147,7 +13239,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -15200,18 +13292,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -15224,7 +13304,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -15277,18 +13357,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -15301,7 +13369,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -15354,18 +13422,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -15378,7 +13434,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -15431,18 +13487,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -15455,7 +13499,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -15508,18 +13552,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -15532,7 +13564,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -15585,18 +13617,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -15609,7 +13629,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -15662,18 +13682,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -15686,7 +13694,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -15739,18 +13747,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -15763,7 +13759,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -15816,18 +13812,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -15840,7 +13824,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -15893,18 +13877,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -15917,7 +13889,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -15970,18 +13942,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -15994,7 +13954,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -16047,18 +14007,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -16071,7 +14019,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -16124,18 +14072,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -16148,7 +14084,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -16201,18 +14137,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -16225,7 +14149,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -16278,18 +14202,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -16302,7 +14214,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -16355,18 +14267,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -16379,7 +14279,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -16432,18 +14332,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -16456,7 +14344,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -16509,18 +14397,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -16533,7 +14409,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -16586,18 +14462,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -16610,7 +14474,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -16663,18 +14527,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -16687,7 +14539,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     },
@@ -16740,18 +14592,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -16764,7 +14604,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 40
         }
       ]
     },
@@ -16817,18 +14657,6 @@
       "quoteLinks": [
         {
           "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        },
-        {
-          "text": "Teklif alın",
           "href": "../../#teklif"
         },
         {
@@ -16841,7 +14669,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 4
+          "count": 39
         }
       ]
     }
@@ -16876,6 +14704,18 @@
         "/konu/raporlar/",
         "/konu/sgk-otomasyon/",
         "/konu/sgk-yardimci-araclar/"
+      ]
+    },
+    {
+      "check": "header menu matches live segika.com menu",
+      "topItems": 5
+    },
+    {
+      "check": "hero integration loop, fixed proof and sector link",
+      "seamlessWidths": [
+        320,
+        1440,
+        2560
       ]
     },
     {
@@ -16928,7 +14768,7 @@
       "check": "cross-page quote CTA and mobile navigation",
       "from": "hakkimizda",
       "to": "/#teklif",
-      "top": 91.8125,
+      "top": 91.640625,
       "height": 69
     },
     {
