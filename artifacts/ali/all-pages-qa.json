@@ -1,0 +1,1108 @@
+{
+  "testedOn": "2026-12-01",
+  "host": "macOS",
+  "status": "ready-for-user-review",
+  "pages": [
+    {
+      "title": "SGK Teşvik Programı",
+      "path": "/sgk-tesvik-programi/",
+      "preview": "http://127.0.0.1:8765/sgk-tesvik-programi/",
+      "file": "site/sgk-tesvik-programi/index.html"
+    },
+    {
+      "title": "SGK Teşvik Hesaplama",
+      "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "preview": "http://127.0.0.1:8765/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "file": "site/program-ozellikleri/sgk-tesvik-hesaplama/index.html"
+    },
+    {
+      "title": "SGK Teşvik Raporları",
+      "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+      "preview": "http://127.0.0.1:8765/program-ozellikleri/sgk-tesvik-raporlari/",
+      "file": "site/program-ozellikleri/sgk-tesvik-raporlari/index.html"
+    },
+    {
+      "title": "SGK Teşvik Simülasyonu",
+      "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+      "preview": "http://127.0.0.1:8765/program-ozellikleri/sgk-tesvik-simulasyonu/",
+      "file": "site/program-ozellikleri/sgk-tesvik-simulasyonu/index.html"
+    },
+    {
+      "title": "SGK Potansiyel Teşvik Sorgulama",
+      "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+      "preview": "http://127.0.0.1:8765/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+      "file": "site/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/index.html"
+    },
+    {
+      "title": "SGK Entegrasyonu",
+      "path": "/program-ozellikleri/sgk-entegrasyonu/",
+      "preview": "http://127.0.0.1:8765/program-ozellikleri/sgk-entegrasyonu/",
+      "file": "site/program-ozellikleri/sgk-entegrasyonu/index.html"
+    },
+    {
+      "title": "Sektörel Faydalar",
+      "path": "/program-ozellikleri/sektorler/",
+      "preview": "http://127.0.0.1:8765/program-ozellikleri/sektorler/",
+      "file": "site/program-ozellikleri/sektorler/index.html"
+    },
+    {
+      "title": "SGK Teşvikleri",
+      "path": "/kategori/sgk-tesvikleri/",
+      "preview": "http://127.0.0.1:8765/kategori/sgk-tesvikleri/",
+      "file": "site/kategori/sgk-tesvikleri/index.html"
+    },
+    {
+      "title": "14857 SGK Teşvik",
+      "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+      "preview": "http://127.0.0.1:8765/sgk-tesvikleri/14857-sgk-tesvik/",
+      "file": "site/sgk-tesvikleri/14857-sgk-tesvik/index.html"
+    },
+    {
+      "title": "2828 SGK Teşvik",
+      "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+      "preview": "http://127.0.0.1:8765/sgk-tesvikleri/2828-sgk-tesvik/",
+      "file": "site/sgk-tesvikleri/2828-sgk-tesvik/index.html"
+    },
+    {
+      "title": "3294 SGK Teşvik",
+      "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+      "preview": "http://127.0.0.1:8765/sgk-tesvikleri/3294-sgk-tesvik/",
+      "file": "site/sgk-tesvikleri/3294-sgk-tesvik/index.html"
+    },
+    {
+      "title": "5510 SGK Teşvik",
+      "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+      "preview": "http://127.0.0.1:8765/sgk-tesvikleri/5510-sgk-tesvik/",
+      "file": "site/sgk-tesvikleri/5510-sgk-tesvik/index.html"
+    },
+    {
+      "title": "5746 SGK Teşvik",
+      "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+      "preview": "http://127.0.0.1:8765/sgk-tesvikleri/5746-sgk-tesvik/",
+      "file": "site/sgk-tesvikleri/5746-sgk-tesvik/index.html"
+    },
+    {
+      "title": "6111 SGK Teşvik",
+      "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+      "preview": "http://127.0.0.1:8765/sgk-tesvikleri/6111-sgk-tesvik/",
+      "file": "site/sgk-tesvikleri/6111-sgk-tesvik/index.html"
+    },
+    {
+      "title": "6322 SGK Teşvik",
+      "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+      "preview": "http://127.0.0.1:8765/sgk-tesvikleri/6322-sgk-tesvik/",
+      "file": "site/sgk-tesvikleri/6322-sgk-tesvik/index.html"
+    },
+    {
+      "title": "SGK Teşvik Hesaplama",
+      "path": "/konu/sgk-tesvik-hesaplama/",
+      "preview": "http://127.0.0.1:8765/konu/sgk-tesvik-hesaplama/",
+      "file": "site/konu/sgk-tesvik-hesaplama/index.html"
+    },
+    {
+      "title": "SGK Vizite Programı",
+      "path": "/sgk-vizite-programi/",
+      "preview": "http://127.0.0.1:8765/sgk-vizite-programi/",
+      "file": "site/sgk-vizite-programi/index.html"
+    },
+    {
+      "title": "SGK Sağlık Raporu Takibi",
+      "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+      "preview": "http://127.0.0.1:8765/program-ozellikleri/sgk-saglik-raporu-takibi/",
+      "file": "site/program-ozellikleri/sgk-saglik-raporu-takibi/index.html"
+    },
+    {
+      "title": "SGK Sağlık Raporu Otomatik Onaylama",
+      "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+      "preview": "http://127.0.0.1:8765/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+      "file": "site/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/index.html"
+    },
+    {
+      "title": "SGK İş Kazası Takibi",
+      "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+      "preview": "http://127.0.0.1:8765/program-ozellikleri/sgk-is-kazasi-takibi/",
+      "file": "site/program-ozellikleri/sgk-is-kazasi-takibi/index.html"
+    },
+    {
+      "title": "SGK Vizite Sistemi",
+      "path": "/konu/sgk-vizite-sistemi/",
+      "preview": "http://127.0.0.1:8765/konu/sgk-vizite-sistemi/",
+      "file": "site/konu/sgk-vizite-sistemi/index.html"
+    }
+  ],
+  "summary": {
+    "implementedPages": 21,
+    "responsiveCases": 2142,
+    "interactionChecks": 93,
+    "allPassed": true,
+    "consoleErrors": 0
+  },
+  "layoutAudits": [
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "routeCount": 21,
+      "responsiveCases": 714,
+      "routes": [
+        {
+          "path": "/sgk-tesvik-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-entegrasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sektorler/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/kategori/sgk-tesvikleri/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-vizite-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-vizite-sistemi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        }
+      ],
+      "exceptions": [],
+      "passed": true
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "routeCount": 21,
+      "responsiveCases": 714,
+      "routes": [
+        {
+          "path": "/sgk-tesvik-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-entegrasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sektorler/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/kategori/sgk-tesvikleri/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-vizite-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-vizite-sistemi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        }
+      ],
+      "exceptions": [],
+      "passed": true
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "routeCount": 21,
+      "responsiveCases": 714,
+      "routes": [
+        {
+          "path": "/sgk-tesvik-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-entegrasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sektorler/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/kategori/sgk-tesvikleri/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-vizite-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-vizite-sistemi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        }
+      ],
+      "exceptions": [],
+      "passed": true
+    }
+  ],
+  "interactionAudits": [
+    {
+      "browser": "chromium",
+      "checks": [
+        {
+          "name": "Report workplace filter recalculates total",
+          "passed": true
+        },
+        {
+          "name": "Report period filter recalculates rows",
+          "passed": true
+        },
+        {
+          "name": "CSV reflects selected period and workplace",
+          "passed": true
+        },
+        {
+          "name": "Simulation multiplies user assumptions",
+          "passed": true
+        },
+        {
+          "name": "Distribution preserves remainder",
+          "passed": true
+        },
+        {
+          "name": "Unit and site controls update output",
+          "passed": true
+        },
+        {
+          "name": "Empty simulation input produces accessible error",
+          "passed": true
+        },
+        {
+          "name": "Negative simulation input rejected",
+          "passed": true
+        },
+        {
+          "name": "Zero is a valid simulation value",
+          "passed": true
+        },
+        {
+          "name": "Range keyboard and number field synchronize",
+          "passed": true
+        },
+        {
+          "name": "Out-of-range unit rejected",
+          "passed": true
+        },
+        {
+          "name": "Calculation methods support tab keyboard navigation",
+          "passed": true
+        },
+        {
+          "name": "Bulk candidate example changes content",
+          "passed": true
+        },
+        {
+          "name": "Integration choice updates device content",
+          "passed": true
+        },
+        {
+          "name": "Sector selector updates relevant narrative",
+          "passed": true
+        },
+        {
+          "name": "Escape cancels selection",
+          "passed": true
+        },
+        {
+          "name": "Home/Enter commits first sector",
+          "passed": true
+        },
+        {
+          "name": "Vizite switches to accident workflow",
+          "passed": true
+        },
+        {
+          "name": "Health report filter shows one matching record",
+          "passed": true
+        },
+        {
+          "name": "Manual approval preserves SMS distinction",
+          "passed": true
+        },
+        {
+          "name": "Accident workflow distinguishes official reporting",
+          "passed": true
+        },
+        {
+          "name": "/kategori/sgk-tesvikleri/ empty search",
+          "passed": true
+        },
+        {
+          "name": "/kategori/sgk-tesvikleri/ reset search",
+          "passed": true
+        },
+        {
+          "name": "/konu/sgk-tesvik-hesaplama/ empty search",
+          "passed": true
+        },
+        {
+          "name": "/konu/sgk-tesvik-hesaplama/ reset search",
+          "passed": true
+        },
+        {
+          "name": "/konu/sgk-vizite-sistemi/ empty search",
+          "passed": true
+        },
+        {
+          "name": "/konu/sgk-vizite-sistemi/ reset search",
+          "passed": true
+        },
+        {
+          "name": "Search normalizes Turkish characters",
+          "passed": true
+        },
+        {
+          "name": "Original incentive demo still synchronizes devices",
+          "passed": true
+        },
+        {
+          "name": "FAQ remains keyboard operable",
+          "passed": true
+        },
+        {
+          "name": "No JavaScript exceptions",
+          "passed": true,
+          "detail": []
+        }
+      ],
+      "passed": true,
+      "exceptions": []
+    },
+    {
+      "browser": "firefox",
+      "checks": [
+        {
+          "name": "Report workplace filter recalculates total",
+          "passed": true
+        },
+        {
+          "name": "Report period filter recalculates rows",
+          "passed": true
+        },
+        {
+          "name": "CSV reflects selected period and workplace",
+          "passed": true
+        },
+        {
+          "name": "Simulation multiplies user assumptions",
+          "passed": true
+        },
+        {
+          "name": "Distribution preserves remainder",
+          "passed": true
+        },
+        {
+          "name": "Unit and site controls update output",
+          "passed": true
+        },
+        {
+          "name": "Empty simulation input produces accessible error",
+          "passed": true
+        },
+        {
+          "name": "Negative simulation input rejected",
+          "passed": true
+        },
+        {
+          "name": "Zero is a valid simulation value",
+          "passed": true
+        },
+        {
+          "name": "Range keyboard and number field synchronize",
+          "passed": true
+        },
+        {
+          "name": "Out-of-range unit rejected",
+          "passed": true
+        },
+        {
+          "name": "Calculation methods support tab keyboard navigation",
+          "passed": true
+        },
+        {
+          "name": "Bulk candidate example changes content",
+          "passed": true
+        },
+        {
+          "name": "Integration choice updates device content",
+          "passed": true
+        },
+        {
+          "name": "Sector selector updates relevant narrative",
+          "passed": true
+        },
+        {
+          "name": "Escape cancels selection",
+          "passed": true
+        },
+        {
+          "name": "Home/Enter commits first sector",
+          "passed": true
+        },
+        {
+          "name": "Vizite switches to accident workflow",
+          "passed": true
+        },
+        {
+          "name": "Health report filter shows one matching record",
+          "passed": true
+        },
+        {
+          "name": "Manual approval preserves SMS distinction",
+          "passed": true
+        },
+        {
+          "name": "Accident workflow distinguishes official reporting",
+          "passed": true
+        },
+        {
+          "name": "/kategori/sgk-tesvikleri/ empty search",
+          "passed": true
+        },
+        {
+          "name": "/kategori/sgk-tesvikleri/ reset search",
+          "passed": true
+        },
+        {
+          "name": "/konu/sgk-tesvik-hesaplama/ empty search",
+          "passed": true
+        },
+        {
+          "name": "/konu/sgk-tesvik-hesaplama/ reset search",
+          "passed": true
+        },
+        {
+          "name": "/konu/sgk-vizite-sistemi/ empty search",
+          "passed": true
+        },
+        {
+          "name": "/konu/sgk-vizite-sistemi/ reset search",
+          "passed": true
+        },
+        {
+          "name": "Search normalizes Turkish characters",
+          "passed": true
+        },
+        {
+          "name": "Original incentive demo still synchronizes devices",
+          "passed": true
+        },
+        {
+          "name": "FAQ remains keyboard operable",
+          "passed": true
+        },
+        {
+          "name": "No JavaScript exceptions",
+          "passed": true,
+          "detail": []
+        }
+      ],
+      "passed": true,
+      "exceptions": []
+    },
+    {
+      "browser": "webkit",
+      "checks": [
+        {
+          "name": "Report workplace filter recalculates total",
+          "passed": true
+        },
+        {
+          "name": "Report period filter recalculates rows",
+          "passed": true
+        },
+        {
+          "name": "CSV reflects selected period and workplace",
+          "passed": true
+        },
+        {
+          "name": "Simulation multiplies user assumptions",
+          "passed": true
+        },
+        {
+          "name": "Distribution preserves remainder",
+          "passed": true
+        },
+        {
+          "name": "Unit and site controls update output",
+          "passed": true
+        },
+        {
+          "name": "Empty simulation input produces accessible error",
+          "passed": true
+        },
+        {
+          "name": "Negative simulation input rejected",
+          "passed": true
+        },
+        {
+          "name": "Zero is a valid simulation value",
+          "passed": true
+        },
+        {
+          "name": "Range keyboard and number field synchronize",
+          "passed": true
+        },
+        {
+          "name": "Out-of-range unit rejected",
+          "passed": true
+        },
+        {
+          "name": "Calculation methods support tab keyboard navigation",
+          "passed": true
+        },
+        {
+          "name": "Bulk candidate example changes content",
+          "passed": true
+        },
+        {
+          "name": "Integration choice updates device content",
+          "passed": true
+        },
+        {
+          "name": "Sector selector updates relevant narrative",
+          "passed": true
+        },
+        {
+          "name": "Escape cancels selection",
+          "passed": true
+        },
+        {
+          "name": "Home/Enter commits first sector",
+          "passed": true
+        },
+        {
+          "name": "Vizite switches to accident workflow",
+          "passed": true
+        },
+        {
+          "name": "Health report filter shows one matching record",
+          "passed": true
+        },
+        {
+          "name": "Manual approval preserves SMS distinction",
+          "passed": true
+        },
+        {
+          "name": "Accident workflow distinguishes official reporting",
+          "passed": true
+        },
+        {
+          "name": "/kategori/sgk-tesvikleri/ empty search",
+          "passed": true
+        },
+        {
+          "name": "/kategori/sgk-tesvikleri/ reset search",
+          "passed": true
+        },
+        {
+          "name": "/konu/sgk-tesvik-hesaplama/ empty search",
+          "passed": true
+        },
+        {
+          "name": "/konu/sgk-tesvik-hesaplama/ reset search",
+          "passed": true
+        },
+        {
+          "name": "/konu/sgk-vizite-sistemi/ empty search",
+          "passed": true
+        },
+        {
+          "name": "/konu/sgk-vizite-sistemi/ reset search",
+          "passed": true
+        },
+        {
+          "name": "Search normalizes Turkish characters",
+          "passed": true
+        },
+        {
+          "name": "Original incentive demo still synchronizes devices",
+          "passed": true
+        },
+        {
+          "name": "FAQ remains keyboard operable",
+          "passed": true
+        },
+        {
+          "name": "No JavaScript exceptions",
+          "passed": true,
+          "detail": []
+        }
+      ],
+      "passed": true,
+      "exceptions": []
+    }
+  ],
+  "staticAudit": {
+    "routes": 21,
+    "uniqueLocalRequests": 41,
+    "http200": true,
+    "brokenAnchors": [],
+    "duplicateIds": [],
+    "terminology": true,
+    "deterministicGenerator": true,
+    "uniqueTitles": 21,
+    "reachableFromFirstProduct": 21
+  },
+  "additionalChecks": {
+    "webKitTouch": {
+      "viewport": [
+        320,
+        844
+      ],
+      "reportPeriodSelection": true,
+      "expectedTotal": "96.000 TL",
+      "nativeSelects": 0,
+      "overflow": false
+    },
+    "javaScriptDisabled": {
+      "engine": "webkit",
+      "viewport": [
+        320,
+        800
+      ],
+      "representativeLayouts": [
+        "product",
+        "listing",
+        "simulation",
+        "article"
+      ],
+      "contentVisible": true,
+      "overflow": false
+    },
+    "visualReview": {
+      "representativeLayouts": [
+        "reports",
+        "simulation",
+        "sectors",
+        "article",
+        "listing",
+        "vizite"
+      ],
+      "screenshots": 12,
+      "widths": [
+        320,
+        1440
+      ]
+    },
+    "inputFocusRevision": {
+      "description": "Dış outline kaldırıldı; klavye odağı ve hata rengi alanın iç kenarında korunur.",
+      "browserResults": [
+        {
+          "browser": "chromium",
+          "hover": {
+            "outline": "none",
+            "shadow": "none"
+          },
+          "focus": {
+            "outline": "none",
+            "shadow": "rgb(8, 116, 58) 0px 0px 0px 1px inset",
+            "border": "rgb(8, 116, 58)"
+          },
+          "search": true,
+          "invalid": {
+            "outline": "none",
+            "shadow": "rgb(255, 180, 171) 0px 0px 0px 1px inset",
+            "border": "rgb(255, 180, 171)",
+            "error": "#ffb4ab"
+          },
+          "passed": true
+        },
+        {
+          "browser": "firefox",
+          "hover": {
+            "outline": "none",
+            "shadow": "none"
+          },
+          "focus": {
+            "outline": "none",
+            "shadow": "rgb(8, 116, 58) 0px 0px 0px 1px inset",
+            "border": "rgb(8, 116, 58)"
+          },
+          "search": true,
+          "invalid": {
+            "outline": "none",
+            "shadow": "rgb(255, 180, 171) 0px 0px 0px 1px inset",
+            "border": "rgb(255, 180, 171)",
+            "error": "#ffb4ab"
+          },
+          "passed": true
+        },
+        {
+          "browser": "webkit",
+          "hover": {
+            "outline": "none",
+            "shadow": "none"
+          },
+          "focus": {
+            "outline": "none",
+            "shadow": "rgb(8, 116, 58) 0px 0px 0px 1px inset",
+            "border": "rgb(8, 116, 58)"
+          },
+          "search": true,
+          "invalid": {
+            "outline": "none",
+            "shadow": "rgb(255, 180, 171) 0px 0px 0px 1px inset",
+            "border": "rgb(255, 180, 171)",
+            "error": "#ffb4ab"
+          },
+          "passed": true
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Engine tests were run on macOS using Chromium, Firefox and WebKit.",
+    "No physical iPhone, Android or Windows device was tested.",
+    "Example screens and calculators do not connect to SGK or perform actual eligibility calculations."
+  ],
+  "sourceSha256": {
+    "site/assets/css/ali-pages-base.css": "58d087d787bef40f46f9c53e81555529f10ecce29479d83628175b2ca24b1526",
+    "site/assets/css/ali-pages.css": "75dde48a7a6d66aeea301993b55103333aea86e73747d91a100a27da95a1412b",
+    "site/assets/js/ali-ui.js": "a404a257a45459e0c3ef2a0dbdd1ed53903579756196bcd478189a21d567e3e3",
+    "site/assets/js/ali-pages.js": "3fac286cf4995ae083775d059b2d725dd643fd024bf848b85e4de72ca9e60af0",
+    "site/assets/data/ali-live-facts.json": "31b44e843a4cb13c8c6749806266d9fe55b5359c7da8b11f7f7d9623642deafc",
+    "site/assets/data/ali-pages-content.json": "b50c7dbb0ea183942c2fa4b0b9f3f228fe1c3c0f86629e161f872e0304a550a7",
+    "site/assets/js/ali-tesvik-programi.js": "ddec980cb0796a48df9c2be9d6bdcc843190caa3d12692b4631003edd7e475c7",
+    "scripts/build-ali-pages.py": "d1d1c36b86a3e406257525ceeae34a00cfbb8c22844fd28e905d5f9f3f8e2d9a",
+    "seo/ali-pages.json": "99e385e2c02bdd76c129fc0b32809863c931c4f6399ed0d755fe28d258d96b1e",
+    "seo/routes.json": "9f325e4d31172b1daf48d8891e93722dcba0d57c242e30ef9810a96f990f24aa",
+    "site/sgk-tesvik-programi/index.html": "9ae45748c0ff1598452fecc7844c66a9c57402ff79cbfade5a14c85366e0df80",
+    "site/program-ozellikleri/sgk-tesvik-hesaplama/index.html": "d3ce1592a31c398c7d0438e19299f4b394f3800ff9993fca5fd4a961db49b3e5",
+    "site/program-ozellikleri/sgk-tesvik-raporlari/index.html": "f7988e4b2260f34ea458384c507a59c7b401a3cd819784abe76d18aa3c4fbf49",
+    "site/program-ozellikleri/sgk-tesvik-simulasyonu/index.html": "8839ca76e1d69cfbaae783f5cd2276e379013725217ae15fe695134fed53a85b",
+    "site/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/index.html": "a6904417cbec6cc4284001ff9a7d44d0a0fbc78b91fcfe3fd5cbab64004f4d2c",
+    "site/program-ozellikleri/sgk-entegrasyonu/index.html": "9ad370c413b443614e71ad3d24096d118a72e6aff9d45eb4070887e8b49b5155",
+    "site/program-ozellikleri/sektorler/index.html": "b337e5f73b9585af847bf9f65f1527818a4a09e37b619f1f73a42e27066a8974",
+    "site/kategori/sgk-tesvikleri/index.html": "2ccfc4f3b8abb4121c4dd6704b1049a3319b36ecb0b8a8f13455a794435822a9",
+    "site/sgk-tesvikleri/14857-sgk-tesvik/index.html": "52a6e65485268c21a590b1e0354ae612b91d9b17e8d2849805aa52838eb6f219",
+    "site/sgk-tesvikleri/2828-sgk-tesvik/index.html": "0038d92fe0439657e7d884ee15743509b4ecd93a97ee5c0bfe8fc97818d4b264",
+    "site/sgk-tesvikleri/3294-sgk-tesvik/index.html": "566d5ddedd536d7d0c4d3e562de53e928d936d70e88c7554914195c8d028dcdb",
+    "site/sgk-tesvikleri/5510-sgk-tesvik/index.html": "c5d03ff187191a82a09d5efad67571ea4708d2ae3b1ad59992bc203efa6782e2",
+    "site/sgk-tesvikleri/5746-sgk-tesvik/index.html": "c5c3edc811d06fd73f8a74670341d13f1defcca2f20f6034219fb2a373e90943",
+    "site/sgk-tesvikleri/6111-sgk-tesvik/index.html": "5120cae4fc05ff2b77351dd1c3b803438673c68ea263881935e4856c1589dd19",
+    "site/sgk-tesvikleri/6322-sgk-tesvik/index.html": "405c43ba62eb0847a86f5994909ca3a14d30eafbb4e2b63b553e78a0fbd3809b",
+    "site/konu/sgk-tesvik-hesaplama/index.html": "b5dd01a7bc6415cd869c7370df5b71b5bbbecd5c08c5410809312ad969b29afd",
+    "site/sgk-vizite-programi/index.html": "babd62eb1b9e73570d9e74e0fb7d75caef39771dd0d52dcc1161c5752ce3a299",
+    "site/program-ozellikleri/sgk-saglik-raporu-takibi/index.html": "ae1b1499d0340569613a639c40174ede18b5b66435aa2a0d0ea46b68f1aa820e",
+    "site/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/index.html": "8cd6b65abad85cf80f73ef4064127429533bdef12d8cc7f2880e4486f11994fb",
+    "site/program-ozellikleri/sgk-is-kazasi-takibi/index.html": "c417f9440b8aad19e368d899d4ee1f2cfeedf1d7f428620c189f4fd050918a69",
+    "site/konu/sgk-vizite-sistemi/index.html": "d48b84f8ee7ae52d94f9bd22974f985c5eb6bfdea145a86df2d4dbd3cc071c3b",
+    "tests/ali-pages-audit.cjs": "ff36e9bf005008b0b55135994c5c8f06b557449415b16c8dcea8a7415bd2395e",
+    "tests/ali-interactions-audit.cjs": "3dff9d200d72bed0be52c5d831b423d75482b4950e124fd612bbf72585d8c807",
+    "artifacts/ali/source-review.json": "ad3c65b61c14a042e24072bda866e44e8563ab929af48cda3257cdba124a9506",
+    "artifacts/ali/commit-plan.json": "66ed7315aada8a91a9b00811f87226806cc5690aa69a6050e326924acb2bcb0f"
+  }
+}
