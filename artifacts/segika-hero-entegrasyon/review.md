@@ -98,6 +98,26 @@ Ahmet’in bu çalışma alanındaki son görevlendirme talimatı doğrultusunda
 - Önizlemedeki “Şimdi SGK süreçlerinde kontrol sizde” kapanışı önce ayrı bölüm olarak denendi; arka planı eski pembe tema görseli olduğu için footer içine, ipek yüzeye taşındı. Kendi kapanış bölümü olan sayfalarda tekrar etmez.
 - Testlerde yasal pencere seçicileri, formdaki gizlilik bağlantısıyla çakışmasın diye daraltıldı. Tam `npm run audit` geçti; footer’da axe ihlali yok (iki tema, 390 ve 1440 px).
 
+### Rapor panosu ve paket hesaplayıcı
+
+- “İK ekipleri ve mali müşavirler için” bölümü Ahmet’in isteğiyle kaldırıldı.
+- `Downloads/SEGİKA-Tasarım.html` içindeki rapor panosu (HTML, veri, ECharts kodu) ve senaryo hesaplayıcısı alındı, `home-tools.css/js` olarak eklendi. Palet `--sg-*` değişkenlerine çevrildi; ECharts 5.5.1 yerel ve tembel yükleniyor; workplace seçimi sitenin özel açılır listesinden hariç tutuldu (koyu temada kontrast hatası veriyordu); kaydırılabilir tablolara klavye odağı eklendi.
+- Hesaplayıcı geliştirildi: gerçek paket fiyatları, 500+ özel teklif, üç paket karşılaştırması, teklif formuna paket/çalışan aktarımı. Uydurma tutar çarpımı kaldırıldı.
+- Doğrulama: 6 ay filtresi, paket değişimi (₺10.400 → ₺6.250, 180 çalışan), 500+ durumu, form aktarımı; 1440 koyu/açık ve 390’da axe ihlali ve taşma yok. Tam `npm run audit` geçti.
+
+### Ortak açılır liste ve işlem hacmi bölümü
+
+- Ahmet: “Drop downların hepsi her yerde aynı olsun, design md yazalım.” Sitenin `.dd` bileşeni artık her `<select>` için çalışır (teklif formu ve rapor filtresi dahil; önceden tarayıcı listesi görünüyordu). Görünüm `theme.css` “Açılır listeler”de `--sg-*` ile iki temada tek kural; yeşil iç sayfalarda kâğıt form yüzeyinin renkleri. Koddan değer verilince düğme yazısı güncellenir. Kural DESIGN.md “Açılır listeler”de.
+- Bulunan sorunlar: rapor panosunun kırpması listeyi kesiyordu (kaldırıldı); iç sayfalarda koyu temada yer tutucu kontrastı 2,19 idi (kâğıt renkleri).
+- İşlem hacmi bölümü eklendi (rakamlar Ahmet’in görüntüsünden; kaynak dosyalarda yok). Not: açılıştaki “1,7 Mn+ / 20.000+” ile aynı rakamlar.
+- Tam `npm run audit` geçti, axe ihlali yok.
+
+### Teklif formunun kaldırılması
+
+- Ahmet’in isteğiyle ana sayfadaki teklif formu bölümü kaldırıldı. `#teklif` çapası footer bilgi formuna taşındı; sitedeki tüm “Teklif alın” bağlantıları oraya gider. `home.js` form yoksa çıkar. Hesaplayıcının seçimi bilgi formunun e-posta taslağına not olarak eklenir. Testlerdeki iki form beklemesi footer formuna çevrildi.
+- Sınır: footer formu yalnız e-posta alır; ad, telefon, paket ve çalışan aralığı alanları artık yok.
+- Tam `npm run audit` geçti.
+
 <!-- CODEX BÖLÜMÜ BAŞLANGIÇ: yalnız Codex düzenler -->
 ### Codex kararı
 

@@ -25,7 +25,7 @@ Başarı ölçütleri:
 
 \* İlk üç ölçütte 5 yüksek, sonuncuda 1 başka ürüne taşınması en zor fikirdir.
 
-**Seçim** · SGK iş akışı panosu, 1 Aralık 2026’dan itibaren “yeşil çizgili döküm kâğıdı” olarak. Bordro ve SGK dökümlerinin basıldığı yeşil bantlı, kenarı delikli sürekli form, Segika yeşiliyle aynı dünyadan gelir. Masaüstünde başlığın yanında hafif eğik bir döküm kâğıdı durur; satırlar yazıcıdan çıkar gibi soldan sağa basılır, eski satırlar yukarı kayar, teşvik toplamı birikerek artar. Bu, “SGK işleri kendi kendine yürüsün” vaadinin tek imza hareketidir. Rakamlar ve saatler temsilîdir, kâğıtta “Temsilî” yazar. Döngü “Dökümü duraklat” ile durur, ekran dışında ve sekme gizliyken bekler. Azaltılmış harekette ve JavaScript kapalıyken yedi satırın tamamı ve son toplam sabit görünür. Döküm yazı tipi IBM Plex Mono.
+**Seçim** · SGK iş akışı panosu, 1 Aralık 2026’dan itibaren “yeşil çizgili döküm kâğıdı” olarak. Bordro ve SGK dökümlerinin basıldığı yeşil bantlı, kenarı delikli sürekli form, Segika yeşiliyle aynı dünyadan gelir. Masaüstünde başlığın yanında hafif eğik bir döküm kâğıdı durur; satırlar yazıcıdan çıkar gibi soldan sağa basılır, eski satırlar yukarı kayar, teşvik toplamı birikerek artar. Bu, “SGK işleri kendi kendine yürüsün” vaadinin tek imza hareketidir. Rakamlar ve saatler temsilidir, kâğıtta “Temsili” yazar. Döngü “Dökümü duraklat” ile durur, ekran dışında ve sekme gizliyken bekler. Azaltılmış harekette ve JavaScript kapalıyken yedi satırın tamamı ve son toplam sabit görünür. Döküm yazı tipi IBM Plex Mono.
 
 Görsel hiyerarşi ilk ekranda üç seviyedir: ürün vaadi, teklif eylemi, açıklayıcı iş akışı. Diğer bölümler başlık, kısa giriş ve kendi içeriğiyle devam eder. Ortak marka işareti Segika yazısı ve yeşil noktadır. Öncelik anlamlı başlıklar, gerçek ürün terimleri, belirgin bölüm sınırları ve rahat satır aralığıdır.
 
@@ -70,14 +70,37 @@ Bölüm aralığı `--home-section-space: clamp(3rem, 7.8vw, 7rem)` ve ekranda 4
 
 Normal metinde en az 4.5:1, büyük metin ve anlam taşıyan sınır ve göstergelerde en az 3:1 kontrast doğrulanır. Odak çizgisi 2 px ve 3 px dışarı yerleşir. Klavye odağı araç çubuğu, kart, buton ve hata durumlarında görünür. Hedefler en az 44 × 44 CSS piksel tasarlanır.
 
+### Yazım
+
+Görünür metinde şapkalı harf kullanılmaz: “temsili”, “harici” (“temsilî”, “haricî” değil). Yeni metin ve bileşenlerde de bu yazım izlenir.
+
+### Açılır listeler
+
+Sitede tek bir açılır liste bileşeni vardır. Her `<select>` sayfa açılırken `layout.js` tarafından aynı bileşene çevrilir: görünür düğme (`.dd-btn`, `role="combobox"`) ve seçenek listesi (`.dd-list`, `role="listbox"`). Asıl `<select>` formda gizli kalır; değer, `required`, doğrulama ve form gönderimi onunla çalışır. Tarayıcının kendi listesi (macOS mavi seçim penceresi) hiçbir yerde görünmez.
+
+| Parça | Kural |
+| --- | --- |
+| Düğme | 48 px yükseklik (araç çubuğunda 40 px), 12 px köşe, `--sg-field` zemin, `--sg-control-line` kenar, `--sg-ink` yazı. Fareyle kenar `--sg-ink`; açıkken ve klavye odağında kenar `--sg-action` ve 4 px yeşil halka. Ok simgesi açıkken 180° döner |
+| Liste | Düğmenin 6 px altında, 14 px köşe, `--sg-surface` zemin, `--sg-line` kenar, yumuşak gölge, en fazla 300 px yükseklik ve kaydırma |
+| Seçenek | En az 42 px yükseklik, 9 px köşe. Üzerindeki seçenek hafif koyulaşır; seçili olan kalın yazılır ve solunda `--sg-accent` onay işareti çıkar |
+| Hata | `aria-invalid="true"` olduğunda düğme kenarı `--sg-error` |
+| Klavye | Aşağı/yukarı ok, Home/End, Enter/Boşluk seçer, Escape kapatır, harf yazınca o harfle başlayan seçeneğe gider |
+| Koddan değer verme | `select.value` atandıktan sonra `change` olayı gönderilir; düğme yazısı kendiliğinden güncellenir |
+
+Yeni bir sayfada ya da bölümde ayrı açılır liste stili yazılmaz. Renkler iki temada da `--sg-*` değişkenlerinden gelir (`theme.css` “Açılır listeler”). Yeşil iç sayfalarda form alanları her iki temada açık kâğıt yüzeyinde olduğu için aynı bileşen o yüzeyin renklerini alır. Liste, kırpan (`overflow: hidden`) bir kutunun içinde kalıyorsa kutunun kırpması kaldırılır, liste kesilmez. Tarayıcının kendi listesinin gerçekten gerektiği istisna bir durumda `<select data-native>` yazılır ve gerekçe bu dosyaya eklenir.
+
 ## 5. Ana sayfa
 
 | Bölüm | İçerik ve amaç | Eylem |
 | --- | --- | --- |
 | Üst bilgi | Canlı segika.com menüsünün isim, sıra ve adresleriyle birebir kopyası, ek öğe yok. Kayıt `tests/fixtures/live-nav.json`, test “header menu matches live segika.com menu”. Üst öğeler canlıdaki gibi bağlantıdır, yanlarındaki ok düğmesi paneli açar. Paneller Dub “Resources” düzenindedir: alt öğeli üst öğeler büyük harfli başlıkla sütun olur, satırlar ikon kutusu ve addan oluşur, alt öğesiz üst öğeler alttaki gri şeride iner. Program Özellikleri üç sütun (Teşvik / Vizite, Kimlik, İşkur / Araçlar, İK), şeritte MYK ve Tanıtım Videoları; Rehber iki sütun, şeritte üç tekil öğe. Okuma sırası canlı sırayla aynıdır. Canlıda “#” olan öğeler başlık metnidir, bağlantı değil. Panel sayfa içerik hizasına oturur. Görünüm Dub tarzı: kayan vurgu hapı, panel boyutuna kayan ortak zemin. Üye girişi 1320 px altında yalnız mobil menüde | “Üye Girişi” → `app.segika.com/login`, “Ücretsiz Deneyin” → `ucretsiz-deneme.html` |
-| Açılış | “SGK işleri kendi kendine yürüsün.” başlığı, ürün açıklaması ve temsilî SGK işlem dökümü (yedi satır, 191 çalışan, 605.943,32 TL teşvik) | “Teklif alın” → `#teklif`, “Modülleri inceleyin” → `#moduller` |
+| Açılış | “SGK işleri kendi kendine yürüsün.” başlığı, ürün açıklaması ve temsili SGK işlem dökümü (yedi satır, 191 çalışan, 605.943,32 TL teşvik) | “Teklif alın” → `#teklif`, “Modülleri inceleyin” → `#moduller` |
 | Entegrasyonlar | Açılışın altındaki sabit kullanım bilgisi ve tek logo sırası. Logolar masaüstünde metnin iki yanında, mobilde altında akar. Azaltılmış harekette logolar sabittir | “Segika’yı kullanan sektörleri inceleyin”, “Akışı duraklat” |
-| Modüller | SGK Teşvik, SGK Vizite, Kimlik Bildirimi, İŞKUR Bildirimi ve SGK Araçları ve Raporlar. Her başlığa ürünün yaptığı işi anlatan kısa metin | Satış eylemi formda, bilgi eylemi gerçek hizmet bölümünde |
+| Modüller | Kart ızgarası (masaüstünde 6 sütun: SGK Teşvik geniş kart, diğer dördü eşit; tablette 2, telefonda 1 sütun). Her kartta ikon, mono yazıyla kısa etiket, başlık, açıklama ve altta açılıştaki döküm kâğıdı dilinde temsili bir çıktı satırı (tutar ya da damga). Kartın tamamı tıklanır; fareyle kart 6 px yükselir, ikon yeşile döner ve eğilir, ok belirir, damga düzelir. “Kartlardaki çıktılar temsilidir” notu | Kart bağlantıları `hizmetler.html#…` |
+| İşlem hacmi | “Her ay, binlerce işletmenin yanında.” Rakamlar Ahmet’in 1 Aralık ekran görüntüsünden (kaynak sitede yok): 1,7 milyon+ çalışan işlem hacmi, 61 bin+ sicil, 20 bin+ firma; açılır panelde yedi ayrıntı ve teşvik dipnotu. Büyük rakamlar ekrana girince number-flow ile basamak basamak döner (fiyat sayfasıyla aynı kütüphane); değerler HTML’de yazılı, azaltılmış harekette sabit. Açılan paneldeki satırlar 40 ms arayla yerine oturur | “Diğer işlem hacimlerini inceleyin” |
+| Rapor panosu | `Downloads/SEGİKA-Tasarım.html` #raporlama bölümünden: dönem (yıllık/6/3 ay) ve iş yeri filtresi, özet rakamlar, aylık çubuk+çizgi grafik, iş yeri halka grafiği, iş yeri ve aylık tablolar. Tek temsili veri seti, tüm görünümler birlikte güncellenir. ECharts 5.5.1 (`assets/vendor/echarts`, Apache-2.0) bölüm yaklaşınca yüklenir; renkler `--sg-*` değişkenlerinden, tema değişince yeniden çizilir. Grafik yüklenmezse tablolar tüm veriyi verir | “Tüm iş yerlerini göster” |
+| Teklif bağlantıları | 1 Aralık 2026’dan itibaren ana sayfada ayrı teklif formu yok. Sitedeki tüm “Teklif alın” bağlantıları (`#teklif`, iç sayfalardan `./#teklif`) footer’daki “Bilgi alın, sizi arayalım” e-posta formuna gider; hesaplayıcıdan gelindiğinde seçilen paket ve çalışan sayısı e-posta taslağına eklenir | — |
+| Paket hesaplayıcı | Aynı dosyadaki senaryo aracından geliştirildi: “çalışan başına örnek tutar” çarpımı yerine fiyatlandırma sayfasının gerçek paket fiyatları (`pricing.js` ile aynı tablo). Çalışan kaydırıcısı 1–500+, paket seçimi, aralık, aylık/yıllık/çalışan başı tutar, aynı aralıkta üç paket karşılaştırması; 500+ “Özel teklif”. Teklif düğmesi formdaki paket ve çalışan aralığını doldurur | “Bu paket için teklif alın” → `#teklif` |
 | Örnek senaryolar | Önizleme sitesindeki (ahmeetseker/segika-onizleme fd91388) “Segika ile neler başarılıyor” bölümü birebir: beş sektör kartı (Mali Müşavirlik, Tekstil Üretimi, Lojistik, Perakende, İnşaat), açılan kartta “Örnek senaryo” etiketi, sonuç rakamı, alıntı ve kişi. Masaüstünde fareyle ya da odakla genişler, 900 px altında dikey akordeon. Kart yazısı iki temada da açık renktedir | “Ücretsiz kayıt olun” → `landing.html`, “Fiyatları görün” → `hizmetler.html#fiyatlandirma` |
 | Duyuru şeridi | Önizlemedeki üst şerit: üç duyuru 5 sn’de bir döner (Ücretsiz kayıt, Otomasyon, Fiyatlar), duraklat düğmesi, fare/odak/kaydırma/gizli sekme/azaltılmış harekette durur. “Üye Girişi” şeritte yalnız 1320 px altında | Duyuru bağlantıları: `landing.html`, `hizmetler.html#kimlik`, fiyatlandırma sayfası |
 | Alt bilgi | v2 önizlemeden tam genişlik ipek yüzeyli footer. Üst kenar sayfa zemininden yumuşakça başlar (`.ftr-fade`, `--sg-page-clear`). Sırayla: kapanış çağrısı “Şimdi SGK süreçlerinde kontrol sizde” (sayfada kendi kapanış bölümü yoksa), “Bilgi alın, sizi arayalım” e-posta formu (sunucu yok, e-posta taslağı açar), canlı footer’ın dört sütunu ve sosyal bağlantılar, yasal satır, dev “Segika.” yazısı. Koyu temada v2’nin koyu yeşili, açık temada açık yeşil ipek; renkler `--ftr-*` değişkenlerinden | Kapanış “Teklif alın” → `#teklif` |
@@ -91,7 +114,7 @@ Masaüstü:
 ```text
 [ Logo | Menü                         Tema | Üye girişi | Teklif alın ]
 [ H1 ve ürün açıklaması                 | Teşvik hesaplama özeti        ]
-[ Teklif alın     Modülleri inceleyin    | Temsilî işlem durumları       ]
+[ Teklif alın     Modülleri inceleyin    | Temsili işlem durumları       ]
 [ Akan logolar         | Sabit kullanım bilgisi       | Akan logolar    ]
 [ Modüller                             | Modüller                       ]
 [ İK ve bordro kullanımı                                                ]
@@ -226,7 +249,7 @@ Bir ortak ihtiyaç doğduğunda geliştirici, değişecek bileşen ve örnek say
 | Form | Boş, hatalı, geçerli sentetik veri; alıcı, konu, Türkçe gövde ve yeniden açma. Gerçek e-posta gönderilmez |
 | Semantik ve kontrast | Tek H1, landmark’lar, kontrol adları ve görünür odak. Ölçülen tema ve etkileşim durumları kaydedilir |
 | Kaynak sınırı | 12 sayfa, varlık yolları ve tarayıcıda hesaplanan renklerle doğrulanır |
-| Ağırlık ve hata | Sayfada kaynak hatası ve görünür konsol hatası yok. Ekran üstü içerik haricî animasyon paketine bağlı değil |
+| Ağırlık ve hata | Sayfada kaynak hatası ve görünür konsol hatası yok. Ekran üstü içerik harici animasyon paketine bağlı değil |
 | Teslim | Uygulama ve test sonrasında Graphify. Aynı son kaynak manifestiyle Claude ve Codex kararları ortak `artifacts/segika-anasayfa/review.md` dosyasında |
 
 Yerel statik önizleme depo kökünden `python3 -m http.server 8765 --bind 127.0.0.1 --directory site`. Ana rota `http://127.0.0.1:8765/`. Test kanıtında tarayıcı, genişlik, tema, test tarihi ve çalıştırılan akış yazılır. Üretim yayını ayrı işlemdir.

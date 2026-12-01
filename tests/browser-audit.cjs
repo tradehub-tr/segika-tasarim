@@ -194,7 +194,7 @@ async function prices(browser) {
     await page.keyboard.press('Escape');
     const quote = page.locator('#fiyatlandirma .sv-pc').first().getByRole('link', { name: 'Teklif alın' });
     await Promise.all([page.waitForURL(root + '/#teklif'), quote.click()]);
-    await page.locator('#home-offer-form').waitFor();
+    await page.locator('#teklif .nl-form').waitFor();
     return { check: 'prices, nested legal links and quote CTA', route: pricing, values: { initial: [1600, 1850, 2600], step50: [2550, 3000, 4250], last500: [10150, 11850, 16900] }, keyboard: ['End', 'Home'] };
   } finally {
     await page.close();
@@ -296,7 +296,7 @@ async function quoteNavigation(browser) {
     const link = page.locator('main').getByRole('link', { name: 'Teklif alın', exact: true }).first();
     assert.equal(await link.evaluate((el) => el.href), root + '/#teklif');
     await Promise.all([page.waitForURL(root + '/#teklif'), link.click()]);
-    await page.locator('#home-offer-form').waitFor({ state: 'visible' });
+    await page.locator('#teklif .nl-form').waitFor({ state: 'visible' });
     const offer = page.locator('#teklif');
     const visible = await offer.evaluate((el) => ({ top: el.getBoundingClientRect().top, height: document.querySelector('#hdr').offsetHeight }));
     assert(visible.top >= visible.height);
@@ -395,7 +395,7 @@ async function integrationLoop(browser) {
     await dismiss(page);
     assert.equal(await page.locator('.home-hero h1').innerText(), 'SGK işleri kendi kendine yürüsün.');
     const sheet = page.getByRole('figure', { name: /SGK işlem dökümü/ });
-    await sheet.getByText('Temsilî').waitFor();
+    await sheet.getByText('Temsili').waitFor();
     assert.equal(await sheet.locator('.home-print-rows > li').count(), 7);
     const printToggle = sheet.getByRole('button', { name: 'Dökümü duraklat' });
     await printToggle.press('Enter');

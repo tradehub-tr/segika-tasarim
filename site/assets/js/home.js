@@ -1,5 +1,6 @@
 (() => {
   const form = document.getElementById("home-offer-form");
+  if (!form) return; // Teklif formu ana sayfadan kaldırıldı (1 Aralık 2026); teklif bağlantıları footer bilgi formuna gider.
   const ready = document.getElementById("home-offer-ready");
   const name = document.getElementById("teklif-ad");
   const phone = document.getElementById("teklif-tel");

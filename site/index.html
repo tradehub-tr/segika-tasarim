@@ -24,12 +24,13 @@
 <link rel="stylesheet" href="assets/css/mobile-overlays.css?v=green1">
 <link rel="stylesheet" href="assets/css/light-mode.css?v=green1">
 <link rel="stylesheet" href="assets/css/palette.css?v=3">
-<link rel="stylesheet" href="assets/css/theme.css?v=18">
-<link rel="stylesheet" href="assets/css/home.css?v=13">
-<link rel="stylesheet" href="assets/css/home-tools.css?v=1">
-<script src="assets/js/layout.js?v=20261201nl3" defer></script>
-<script src="assets/js/home.js?v=3" defer></script>
-<script src="assets/js/home-tools.js?v=1" defer></script>
+<link rel="stylesheet" href="assets/css/theme.css?v=20">
+<link rel="stylesheet" href="assets/css/home.css?v=16">
+<link rel="stylesheet" href="assets/css/home-tools.css?v=4">
+<script src="assets/js/layout.js?v=20261201ftr3" defer></script>
+<script src="assets/js/home.js?v=4" defer></script>
+<script src="assets/vendor/number-flow/number-flow.min.js?v=0.6.2" defer></script>
+<script src="assets/js/home-tools.js?v=5" defer></script>
 </head>
 <body data-page="home" data-layout="full" data-home-offer>
 <div id="header-slot">
@@ -56,7 +57,7 @@
         <div class="home-print-sheet">
           <div class="home-print-head">
             <strong id="home-print-title">SGK işlem dökümü · Kasım 2026</strong>
-            <span>Temsilî</span>
+            <span>Temsili</span>
           </div>
           <div class="home-print-window">
             <ol class="home-print-rows" role="list">
@@ -112,13 +113,71 @@
       <h2 id="home-modules-title">SGK ve bordro işlerinize uygun modüller</h2>
       <p>Her ay tekrarlanan işleri ve takip ettiğiniz kayıtları bir arada görün.</p>
     </div>
-    <ul class="home-modules">
-      <li><span data-icon="calc" aria-hidden="true"></span><div><h3><a href="hizmetler.html#tesvik">SGK Teşvik</a></h3><p>Çalışanlarınız için yararlanabileceğiniz teşvikleri hesaplayın.</p></div></li>
-      <li><span data-icon="heart" aria-hidden="true"></span><div><h3><a href="hizmetler.html#vizite">SGK Vizite</a></h3><p>İş göremezlik raporlarını belirlediğiniz kurallara göre onaylayın.</p></div></li>
-      <li><span data-icon="id" aria-hidden="true"></span><div><h3><a href="hizmetler.html#kimlik">Kimlik Bildirimi</a></h3><p>Emniyet ve Jandarma bildirimlerini işyerinizin bağlı olduğu birime göre yürütün.</p></div></li>
-      <li><span data-icon="brief" aria-hidden="true"></span><div><h3><a href="hizmetler.html#iskur">İŞKUR Bildirimi</a></h3><p>SGK bilgilerinizden aylık işgücü çizelgesi hazırlayın.</p></div></li>
-      <li><span data-icon="chart" aria-hidden="true"></span><div><h3><a href="hizmetler.html#araclar">SGK Araçları ve Raporlar</a></h3><p>Hizmet listesi, tahakkuk ve işe giriş-çıkış kayıtlarını takip edin.</p></div></li>
+    <ul class="home-modules" role="list">
+      <li class="home-module is-wide">
+        <div class="home-module-top"><span class="home-module-ic" data-icon="calc" aria-hidden="true"></span><span class="home-module-tag">05510 · 06111 · 14857</span></div>
+        <h3><a href="hizmetler.html#tesvik">SGK Teşvik</a></h3>
+        <p>Çalışanlarınız için yararlanabileceğiniz teşvikleri kanun kanun hesaplayın.</p>
+        <div class="home-module-slip"><span class="sr-only">Örnek çıktı: </span><span>174 çalışan</span><b class="is-amount">463.828,23 TL</b></div>
+        <span class="home-module-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+      <li class="home-module">
+        <div class="home-module-top"><span class="home-module-ic" data-icon="heart" aria-hidden="true"></span><span class="home-module-tag">Sağlık raporu</span></div>
+        <h3><a href="hizmetler.html#vizite">SGK Vizite</a></h3>
+        <p>İş göremezlik raporlarını belirlediğiniz kurallara göre onaylayın.</p>
+        <div class="home-module-slip"><span class="sr-only">Örnek çıktı: </span><span>3 rapor</span><b class="is-stamp">Onaylandı</b></div>
+        <span class="home-module-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+      <li class="home-module">
+        <div class="home-module-top"><span class="home-module-ic" data-icon="id" aria-hidden="true"></span><span class="home-module-tag">KBS</span></div>
+        <h3><a href="hizmetler.html#kimlik">Kimlik Bildirimi</a></h3>
+        <p>Emniyet ve Jandarma bildirimlerini işyerinizin bağlı olduğu birime göre yürütün.</p>
+        <div class="home-module-slip"><span class="sr-only">Örnek çıktı: </span><span>2 işe giriş</span><b class="is-stamp">İletildi</b></div>
+        <span class="home-module-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+      <li class="home-module">
+        <div class="home-module-top"><span class="home-module-ic" data-icon="brief" aria-hidden="true"></span><span class="home-module-tag">İşgücü çizelgesi</span></div>
+        <h3><a href="hizmetler.html#iskur">İŞKUR Bildirimi</a></h3>
+        <p>SGK bilgilerinizden aylık işgücü çizelgesi hazırlayın.</p>
+        <div class="home-module-slip"><span class="sr-only">Örnek çıktı: </span><span>Kasım dönemi</span><b class="is-stamp">Hazırlandı</b></div>
+        <span class="home-module-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+      <li class="home-module">
+        <div class="home-module-top"><span class="home-module-ic" data-icon="chart" aria-hidden="true"></span><span class="home-module-tag">Raporlar</span></div>
+        <h3><a href="hizmetler.html#araclar">SGK Araçları ve Raporlar</a></h3>
+        <p>Hizmet listesi, tahakkuk ve işe giriş-çıkış kayıtlarını takip edin.</p>
+        <div class="home-module-slip"><span class="sr-only">Örnek çıktı: </span><span>Tahakkuk raporu</span><b class="is-stamp">Hazırlandı</b></div>
+        <span class="home-module-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
     </ul>
+    <p class="home-modules-note">Kartlardaki çıktılar temsilidir.</p>
+  </section>
+
+  <section class="home-volume" aria-labelledby="home-volume-title">
+    <div class="container">
+      <div class="home-volume-head">
+        <h2 id="home-volume-title">Her ay, binlerce işletmenin yanında</h2>
+        <p>Segika ve altyapı sağladığı iş ortaklarının aylık işlem hacmi.</p>
+      </div>
+      <dl class="home-volume-main" data-volume>
+        <div><dt>çalışan işlem hacmi</dt><dd><span class="home-volume-n" data-to="1.7" data-dec="1">1,7</span><span class="home-volume-u"> milyon+</span></dd></div>
+        <div><dt>sicil için işlem</dt><dd><span class="home-volume-n" data-to="61">61</span><span class="home-volume-u"> bin+</span></dd></div>
+        <div><dt>firma için işlem</dt><dd><span class="home-volume-n" data-to="20">20</span><span class="home-volume-u"> bin+</span></dd></div>
+      </dl>
+      <details class="home-volume-more">
+        <summary><span>Diğer işlem hacimlerini inceleyin</span><span class="home-volume-plus" aria-hidden="true"></span></summary>
+        <dl class="home-volume-grid">
+          <div><dt>aylık teşvik tutarı<sup>*</sup></dt><dd>360 milyon+ TL</dd></div>
+          <div><dt>iş kazası takibi</dt><dd>21 bin+ sicil</dd></div>
+          <div><dt>otomatik onaylama</dt><dd>16 bin+ sicil</dd></div>
+          <div><dt>otomatik rapor onayı</dt><dd>8 bin+ rapor</dd></div>
+          <div><dt>iş kazası tespiti</dt><dd>4 bin+ kayıt</dd></div>
+          <div><dt>kimlik bildirimi</dt><dd>5 bin+ sicil</dd></div>
+          <div><dt>kimlik bildirimi</dt><dd>6 bin+ personel</dd></div>
+        </dl>
+        <p class="home-volume-note"><sup>*</sup> Teşvik toplamı 6111, 3294 ve 2828 teşviklerini kapsar; 05510, 14857, 05746 ve x6322 hariçtir.</p>
+      </details>
+    </div>
   </section>
 
   <section class="home-report" id="raporlama" aria-labelledby="home-report-title">
@@ -164,7 +223,7 @@
             <button class="reset-workplace" type="button">Tüm iş yerlerini göster</button>
           </div>
         </div>
-        <div class="analytics-table-wrap">
+        <div class="analytics-table-wrap" tabindex="0" role="region" aria-label="İş yeri özeti tablosu">
           <table class="analytics-table">
             <caption>Seçili dönemin iş yeri özeti</caption>
             <thead><tr><th scope="col">İş yeri</th><th scope="col">Hesaplanan</th><th scope="col">Önceki yıl</th><th scope="col">Değişim</th></tr></thead>
@@ -173,7 +232,7 @@
         </div>
         <details class="monthly-data">
           <summary>Aylık verileri tablo olarak inceleyin</summary>
-          <div class="analytics-table-wrap">
+          <div class="analytics-table-wrap" tabindex="0" role="region" aria-label="Aylık tutarlar tablosu">
             <table class="monthly-table analytics-table">
               <caption>Grafikte gösterilen aylık tutarlar</caption>
               <thead><tr><th scope="col">Ay</th><th scope="col">Hesaplanan</th><th scope="col">Önceki yıl</th><th scope="col">Potansiyel</th></tr></thead>
@@ -181,7 +240,7 @@
             </table>
           </div>
         </details>
-        <p class="analytics-note">Tüm tutarlar temsilîdir. Potansiyel serisi örnek karşılaştırma senaryosudur; hak kazanımı veya tasarruf taahhüdü içermez.</p>
+        <p class="analytics-note">Tüm tutarlar temsilidir. Potansiyel serisi örnek karşılaştırma senaryosudur; hak kazanımı veya tasarruf taahhüdü içermez.</p>
       </div>
     </div>
   </section>
@@ -216,7 +275,7 @@
             <h3>Aynı aralıkta paketler</h3>
             <div data-calc-compare></div>
           </div>
-          <a class="btn btn-o home-calc-cta" href="#teklif">Bu paket için teklif alın</a>
+          <a class="btn btn-o home-calc-cta" href="#teklif">Bu paket için bilgi alın</a>
         </div>
       </div>
     </div>
@@ -236,76 +295,6 @@
     <div class="container sec-cta fu"><a class="btn btn-o" href="landing.html">Ücretsiz kayıt olun <span data-icon="up" data-size="14"></span></a><a class="link" href="hizmetler.html#fiyatlandirma">Fiyatları görün <span data-icon="up" data-size="14"></span></a></div>
   </section>
 
-  <section class="home-section home-offer dark" id="teklif" aria-labelledby="home-offer-title" tabindex="-1">
-    <div class="container home-offer-grid">
-      <div class="home-section-heading">
-        <h2 id="home-offer-title">Teklif alın</h2>
-        <p id="home-offer-help">Form, bilgilerinizle bir e-posta taslağı hazırlar. Talebiniz, taslağı gönderdiğinizde bize ulaşır.</p>
-        <p class="home-contact">Telefonla görüşmek için <a href="tel:+902129099941">0212 909 99 41</a> numarasını arayın.</p>
-      </div>
-      <div class="home-offer-card">
-        <p class="home-offer-fallback">Talebinizi <a href="mailto:sgk@turksab.com?subject=Segika%20teklif%20talebi">sgk@turksab.com</a> adresine e-posta ile iletebilirsiniz.</p>
-        <form id="home-offer-form" aria-labelledby="home-offer-title" aria-describedby="home-offer-help" hidden>
-          <div class="home-fields">
-            <div class="home-field home-field-wide">
-              <label for="teklif-ad">Ad soyad (zorunlu)</label>
-              <input id="teklif-ad" autocomplete="name" required maxlength="120" data-error="teklif-ad-hata" data-label="Ad soyad">
-              <span id="teklif-ad-hata" class="home-error" hidden>Adınızı ve soyadınızı yazın.</span>
-            </div>
-            <div class="home-field">
-              <label for="teklif-tel">Telefon (zorunlu)</label>
-              <input id="teklif-tel" type="tel" inputmode="tel" autocomplete="tel" required maxlength="32" data-error="teklif-tel-hata" data-label="Telefon">
-              <span id="teklif-tel-hata" class="home-error" hidden>En az 10 rakam içeren geçerli bir telefon numarası yazın.</span>
-            </div>
-            <div class="home-field">
-              <label for="teklif-email">E-posta (zorunlu)</label>
-              <input id="teklif-email" type="email" autocomplete="email" required maxlength="254" data-error="teklif-email-hata" data-label="E-posta">
-              <span id="teklif-email-hata" class="home-error" hidden>Geçerli bir e-posta adresi yazın.</span>
-            </div>
-            <div class="home-field home-field-wide">
-              <label for="teklif-firma">Firma veya ofis adı</label>
-              <input id="teklif-firma" autocomplete="organization" maxlength="160" data-label="Firma veya ofis adı">
-            </div>
-            <div class="home-field">
-              <label for="teklif-paket">İlgilendiğiniz paket</label>
-              <select id="teklif-paket" data-label="İlgilendiğiniz paket">
-                <option value="">Seçin</option>
-                <option>SGK Otomasyon</option>
-                <option>SGK Teşvik</option>
-                <option>SGK Teşvik ve Otomasyon</option>
-                <option>Danışmanlık</option>
-              </select>
-            </div>
-            <div class="home-field">
-              <label for="teklif-calisan">Çalışan sayısı</label>
-              <select id="teklif-calisan" data-label="Çalışan sayısı">
-                <option value="">Seçin</option>
-                <option>1–25</option>
-                <option>26–100</option>
-                <option>101–500</option>
-                <option>500'den fazla</option>
-                <option>Birden çok firma</option>
-              </select>
-            </div>
-          </div>
-          <div class="home-consent">
-            <a href="gizlilik.html" data-modal="gizlilik">KVKK aydınlatma metni</a>
-            <label><input id="teklif-onay" type="checkbox" required data-error="teklif-onay-hata"><span>Aydınlatma metnini okudum ve teklif talebim için benimle iletişime geçilmesini kabul ediyorum. (zorunlu)</span></label>
-            <span id="teklif-onay-hata" class="home-error" hidden>Devam etmek için onay kutusunu işaretleyin.</span>
-          </div>
-          <button class="btn btn-o" type="submit">E-posta taslağını hazırla</button>
-        </form>
-        <div id="home-offer-ready" hidden>
-          <h3 id="home-offer-ready-title" tabindex="-1">E-posta taslağınız hazır</h3>
-          <p>Taslağı açın ve e-posta uygulamanızda gönderin. E-posta uygulamanız yoksa telefonla bize ulaşabilirsiniz.</p>
-          <div class="home-actions">
-            <a class="btn btn-o" id="home-offer-mail" href="mailto:sgk@turksab.com">Taslağı aç</a>
-            <button class="btn btn-w" id="home-offer-edit" type="button">Bilgileri düzenle</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
   <section class="section" style="padding-top:20px" aria-labelledby="h-int">
     <div class="head fu container"><h2 id="h-int">Sorunsuz entegrasyon</h2><p>Luca, Zirve, Orca, Mikro, Logo, ETA, SAP ve Canias ile entegrasyonu bir kez kurmanız yeterli; diğer yazılımlar Web API ile bağlanır.</p><a class="link" href="hizmetler.html#yazilim">Entegrasyonları inceleyin <span data-icon="up" data-size="14"></span></a></div>
     <div class="irows" data-ink-live role="group" aria-label="Entegrasyonlar. Tam entegrasyon: Luca, Logo, Mikro, Eta, Web API ve özel entegrasyon. Veri alma: Zirve, Orca, SAP, Canias">

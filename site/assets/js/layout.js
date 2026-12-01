@@ -274,7 +274,7 @@
       <div class="ftr-shade" aria-hidden="true"></div>
       <div class="ftr-wrap">
         ${document.querySelector("main .sv-close, main .close-cta") ? "" : `<div class="ftr-close"><h2><span class="ftr-close-a">Şimdi SGK süreçlerinde</span><br>kontrol sizde</h2><p>Bildirim, onay ve raporlama ihtiyaçlarınız için teklif alın.</p><a class="btn btn-o ftr-close-btn" href="${offer}">Teklif alın ${icon("up", 16)}</a></div>`}
-        <div class="ftr-nl nl"><h2 class="nl-t" id="ftr-nl-t">Bilgi alın, sizi arayalım</h2><p>E-postanızı bırakın, Segika ekibi sizinle iletişime geçsin.</p>
+        <div class="ftr-nl nl" id="teklif" tabindex="-1"><h2 class="nl-t" id="ftr-nl-t">Bilgi alın, sizi arayalım</h2><p>E-postanızı bırakın, Segika ekibi sizinle iletişime geçsin.</p>
           <form class="nl-form" novalidate aria-labelledby="ftr-nl-t"><label class="sr-only" for="nlm">E-posta adresiniz</label><input id="nlm" type="email" required placeholder="E-posta adresiniz" autocomplete="email"><button class="btn btn-o" type="submit">Bilgi al</button></form>
           <p class="nl-msg" role="status" aria-live="polite"></p>
           <small>Bilgileriniz yalnızca size dönüş yapmak için kullanılır. Ayrıntılar <a href="${sitePath("gizlilik.html")}" data-modal="gizlilik">Gizlilik Politikası</a>’nda.</small></div>
@@ -844,7 +844,7 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
       const ok = em.checkValidity() && em.value.trim() !== "";
       em.setAttribute("aria-invalid", String(!ok));
       if (!ok) { msg.className = "nl-msg bad"; msg.textContent = "Geçerli bir e-posta adresi girin."; em.focus(); return; }
-      const href = "mailto:sgk@turksab.com?subject=" + encodeURIComponent("Segika bilgi talebi") + "&body=" + encodeURIComponent("Merhaba,\r\n\r\nSegika hakkında bilgi almak istiyorum.\r\n\r\nE-posta: " + em.value.replace(/[\r\n]+/g, " ").trim());
+      const href = "mailto:sgk@turksab.com?subject=" + encodeURIComponent("Segika bilgi talebi") + "&body=" + encodeURIComponent("Merhaba,\r\n\r\nSegika hakkında bilgi almak istiyorum." + (f.dataset.note ? "\r\n" + f.dataset.note : "") + "\r\n\r\nE-posta: " + em.value.replace(/[\r\n]+/g, " ").trim());
       msg.className = "nl-msg ok"; msg.textContent = "E-posta taslağınız açılıyor; gönderdiğinizde talebiniz bize ulaşır.";
       if (f.dispatchEvent(new CustomEvent("segika:maildraft", { detail: href, cancelable: true }))) location.href = href;
     }));
@@ -1009,7 +1009,8 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
     // Açılır liste: asıl <select> formda gizli kalır (değer, required, doğrulama),
     // üstüne WAI-ARIA "select-only combobox" deseninde düğme + liste kurulur.
     document.querySelectorAll("select").forEach((sel, n) => {
-      if (sel.closest(".dd, #home-offer-form")) return;
+      // Tek açılır liste bileşeni: sitedeki her <select> aynı görünür (DESIGN.md "Açılır listeler").
+      if (sel.closest(".dd") || sel.hasAttribute("data-native")) return;
       const id = "dd" + n, ph = [...sel.options].find((o) => o.value === ""), opts = [...sel.options].filter((o) => o.value !== "");
       const wrap = document.createElement("div"); wrap.className = "dd";
       sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel);
@@ -1046,6 +1047,7 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
       sel.addEventListener("focus", () => btn.focus());
       new MutationObserver(() => { const inv = sel.getAttribute("aria-invalid"); if (inv) btn.setAttribute("aria-invalid", inv); }).observe(sel, { attributes: true, attributeFilter: ["aria-invalid"] });
       if (sel.form) sel.form.addEventListener("reset", () => setTimeout(sync, 0));
+      sel.addEventListener("change", sync); // değer koddan değişince (ör. hesaplayıcı) düğme yazısı da güncellensin
       sync();
     });
 

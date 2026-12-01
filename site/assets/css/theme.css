@@ -683,3 +683,35 @@ html[data-brand="segika-green"] .ftr-silk .ftr-close-btn:hover { background: var
 html[data-brand="segika-green"] .ftr-silk .ftr-close-btn:active { background: var(--sg-action-pressed); scale: .97; }
 html[data-brand="segika-green"] .ftr-silk .ftr-close-btn svg { transition: translate .25s var(--silk-ease); }
 html[data-brand="segika-green"] .ftr-silk .ftr-close-btn:hover svg { translate: 2px -2px; }
+
+/* ===== Açılır listeler: sitedeki tek bileşen (layout.js .dd), iki temada yeşil palet. DESIGN.md "Açılır listeler". ===== */
+html[data-brand="segika-green"] .dd-btn {
+  height: 48px; padding: 0 14px 0 16px; border: 1px solid var(--sg-control-line); border-radius: 12px;
+  background: var(--sg-field); color: var(--sg-ink); font: 400 1rem var(--fb);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+html[data-brand="segika-green"] .dd-btn:hover { border-color: var(--sg-ink); }
+html[data-brand="segika-green"] :is(.dd-btn:focus-visible, .dd.open .dd-btn) { outline: none; border-color: var(--sg-action); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sg-action) 22%, transparent); }
+html[data-brand="segika-green"] .dd-btn[aria-invalid="true"], html[data-brand="segika-green"] .fld.bad .dd-btn { border-color: var(--sg-error); }
+html[data-brand="segika-green"] :is(.dd-btn.ph .dd-v, .dd-chev) { color: var(--sg-muted); }
+html[data-brand="segika-green"] .dd-list {
+  top: calc(100% + 6px); padding: 6px; border: 1px solid var(--sg-line); border-radius: 14px;
+  background: var(--sg-surface); box-shadow: 0 24px 48px -24px var(--sg-shadow), 0 4px 12px -6px color-mix(in srgb, var(--sg-shadow) 60%, transparent);
+  scrollbar-color: var(--sg-control-line) transparent;
+}
+html[data-brand="segika-green"] .dd-list li { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 8px 12px; border-radius: 9px; color: var(--sg-ink); font-size: 1rem; }
+html[data-brand="segika-green"] .dd-list li::before { content: ""; flex: none; width: 16px; height: 16px; }
+html[data-brand="segika-green"] .dd-list li.on { background: color-mix(in srgb, var(--sg-ink) 7%, transparent); color: var(--sg-ink); }
+html[data-brand="segika-green"] .dd-list li[aria-selected="true"] { color: var(--sg-ink); font-weight: 600; }
+html[data-brand="segika-green"] .dd-list li[aria-selected="true"]::before { background: var(--sg-accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5 10 17.5 19 7' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5 10 17.5 19 7' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* Yeşil iç sayfalarda formlar iki temada da açık kâğıt yüzeyindedir (DESIGN.md Bölüm 3): bileşen aynı,
+   renkleri o formun kâğıt değişkenlerinden gelir. */
+html[data-brand="segika-green"][data-green-pages] main .dd-btn { background: var(--card); color: var(--ink); border-color: var(--sg-paper-control); }
+html[data-brand="segika-green"][data-green-pages] main :is(.dd-btn.ph .dd-v, .dd-chev) { color: var(--muted); }
+html[data-brand="segika-green"][data-green-pages] main .dd-list { background: var(--card); border-color: var(--sg-paper-line); }
+html[data-brand="segika-green"][data-green-pages] main .dd-list li { color: var(--ink); }
+html[data-brand="segika-green"][data-green-pages] main .dd-list li.on { background: var(--bg-2); }
+html[data-brand="segika-green"][data-green-pages] main .dd-list li[aria-selected="true"]::before { background: var(--sg-paper-accent); }
+/* Araç çubuğu gibi dar yerlerde küçük boy */
+html[data-brand="segika-green"] .analytics-toolbar .dd { width: min(220px, 60vw); }
+html[data-brand="segika-green"] .analytics-toolbar .dd-btn { height: 40px; font-size: .92rem; }
