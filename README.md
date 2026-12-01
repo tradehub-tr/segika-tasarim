@@ -36,7 +36,7 @@ Fiyatlandırma `/program-ozellikleri/fiyatlandirma/`, teklif formu `/#teklif` al
 
 Canlı URL envanteri `seo/routes.json` dosyasında. `sourceInXml` tarama günündeki XML üyeliğini kaydeder. Bir sayfa yeni tasarıma taşındığında `file` alanına `site/` altındaki çıktı yolu eklenir. Sondaki eğik çizgili adresler kendi dizinindeki `index.html` dosyasına karşılık gelir. Tarayıcı denetimi bu eşlemelerin yönlendirmesiz HTTP 200 döndüğünü, canonical ve Open Graph URL'lerinin eşleştiğini ve indekslemeyi engelleyen meta etiketi bulunmadığını kontrol eder.
 
-İlk aşamada ana sayfa ve fiyatlandırma eşlendi. İkinci aşamada kimlik bildirimi, İŞKUR bildirimi ve SGK araçları bölümlerinin 22 rotası taşındı; toplam 24 rota eşlenmiş durumda ([taşıma kaydı](artifacts/segika-bora/review.md)). Dosyada bulunan diğer sayfalar, yönlendirmeler ve medya adresleri sonraki taşıma adımlarını izlemek için kayıtlıdır. Canlı sunucu yapılandırması ve XML haritası tüm içerik hazır olduğunda doğrulanacak.
+Ana sayfa, fiyatlandırma, Bora’nın 22 ürün ve konu rotası ile Metin’in 22 rehber ve hukuki rotası dahil toplam 46 rota eşlendi. [Ürün taşıma kaydı](artifacts/segika-bora/review.md) · [SGK İşveren Rehberi](http://127.0.0.1:8765/kategori/sgk-isveren-rehberi/) · [Kurallar](http://127.0.0.1:8765/kategori/kurallar/). Dosyada bulunan diğer sayfalar, yönlendirmeler ve medya adresleri sonraki taşıma adımlarını izlemek için kayıtlıdır. Canlı sunucu yapılandırması ve XML haritası tüm içerik hazır olduğunda doğrulanacak.
 
 Tarayıcı denetimi 8765 numaralı yerel önizlemeyi kullanır. Yerelde:
 

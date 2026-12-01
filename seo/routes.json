@@ -322,7 +322,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/alt-isverenle-calismak/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/alt-isverenle-calismak/index.html"
     },
     {
       "path": "/sgk-isveren-rehberi/gecici-is-devri/",
@@ -330,7 +331,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/gecici-is-devri/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/gecici-is-devri/index.html"
     },
     {
       "path": "/sgk-isveren-rehberi/hastalik-ve-gecici-is-goremezlik/",
@@ -338,7 +340,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/hastalik-ve-gecici-is-goremezlik/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/hastalik-ve-gecici-is-goremezlik/index.html"
     },
     {
       "path": "/sgk-isveren-rehberi/is-kazasi-ve-meslek-hastaligi/",
@@ -346,7 +349,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/is-kazasi-ve-meslek-hastaligi/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/is-kazasi-ve-meslek-hastaligi/index.html"
     },
     {
       "path": "/sgk-isveren-rehberi/is-yeri-denetim-nedenleri/",
@@ -354,7 +358,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/is-yeri-denetim-nedenleri/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/is-yeri-denetim-nedenleri/index.html"
     },
     {
       "path": "/sgk-isveren-rehberi/is-yeri-denetim-sekilleri/",
@@ -362,7 +367,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/is-yeri-denetim-sekilleri/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/is-yeri-denetim-sekilleri/index.html"
     },
     {
       "path": "/sgk-isveren-rehberi/is-yeri-denetim-sonuclarina-itiraz/",
@@ -370,7 +376,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/is-yeri-denetim-sonuclarina-itiraz/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/is-yeri-denetim-sonuclarina-itiraz/index.html"
     },
     {
       "path": "/sgk-isveren-rehberi/is-yeri-denetimi/",
@@ -378,7 +385,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/is-yeri-denetimi/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/is-yeri-denetimi/index.html"
     },
     {
       "path": "/sgk-isveren-rehberi/is-yerini-bildirme-yukumlulugu/",
@@ -386,7 +394,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/is-yerini-bildirme-yukumlulugu/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/is-yerini-bildirme-yukumlulugu/index.html"
     },
     {
       "path": "/sgk-isveren-rehberi/sgk-idari-para-cezalari/",
@@ -394,7 +403,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/sgk-idari-para-cezalari/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/sgk-idari-para-cezalari/index.html"
     },
     {
       "path": "/sgk-isveren-rehberi/sgk-kontrol-listesi/",
@@ -402,7 +412,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/sgk-kontrol-listesi/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/sgk-kontrol-listesi/index.html"
     },
     {
       "path": "/sgk-isveren-rehberi/sgk-rehberi/",
@@ -410,7 +421,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/sgk-rehberi/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/sgk-rehberi/index.html"
     },
     {
       "path": "/sgk-isveren-rehberi/sigorta-primleri-odeme-yukumlulugu/",
@@ -418,7 +430,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/sigorta-primleri-odeme-yukumlulugu/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/sigorta-primleri-odeme-yukumlulugu/index.html"
     },
     {
       "path": "/sgk-isveren-rehberi/sigortalinin-isten-ayrilmasi/",
@@ -426,7 +439,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/sigortalinin-isten-ayrilmasi/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/sigortalinin-isten-ayrilmasi/index.html"
     },
     {
       "path": "/sgk-isveren-rehberi/sigortaliyi-bildirme-yukumlulugu/",
@@ -434,7 +448,8 @@
       "canonical": "https://www.segika.com/sgk-isveren-rehberi/sigortaliyi-bildirme-yukumlulugu/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "sgk-isveren-rehberi/sigortaliyi-bildirme-yukumlulugu/index.html"
     },
     {
       "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
@@ -498,7 +513,8 @@
       "canonical": "https://www.segika.com/cerez-politikasi-ab/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "cerez-politikasi-ab/index.html"
     },
     {
       "path": "/gizlilik/",
@@ -506,7 +522,8 @@
       "canonical": "https://www.segika.com/gizlilik/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "gizlilik/index.html"
     },
     {
       "path": "/kurallar/cerez-ayarlari/",
@@ -514,7 +531,8 @@
       "canonical": "https://www.segika.com/kurallar/cerez-ayarlari/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "kurallar/cerez-ayarlari/index.html"
     },
     {
       "path": "/kurallar/gizlilik-politikasi/",
@@ -522,7 +540,8 @@
       "canonical": "https://www.segika.com/kurallar/gizlilik-politikasi/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "kurallar/gizlilik-politikasi/index.html"
     },
     {
       "path": "/kurallar/kullanim-kosullari/",
@@ -530,7 +549,8 @@
       "canonical": "https://www.segika.com/kurallar/kullanim-kosullari/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": true,
-      "action": "URL’yi koru"
+      "action": "URL’yi koru",
+      "file": "kurallar/kullanim-kosullari/index.html"
     },
     {
       "path": "/author/admin/",
@@ -602,7 +622,8 @@
       "canonical": "https://www.segika.com/kategori/kurallar/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": false,
-      "action": "Arşivi koru"
+      "action": "Arşivi koru",
+      "file": "kategori/kurallar/index.html"
     },
     {
       "path": "/kategori/program-ozellikleri/",
@@ -618,7 +639,8 @@
       "canonical": "https://www.segika.com/kategori/sgk-isveren-rehberi/",
       "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "sourceInXml": false,
-      "action": "Arşivi koru"
+      "action": "Arşivi koru",
+      "file": "kategori/sgk-isveren-rehberi/index.html"
     },
     {
       "path": "/kategori/sgk-tesvikleri/",

@@ -342,12 +342,13 @@ async function legalPages(browser) {
   const page = await launchPage(browser, { route: 'index', width: 390, theme: 'dark' });
   try {
     const documents = [
-      ['gizlilik', 'gizlilik.html'],
-      ['kosullar', 'kullanim-kosullari.html'],
-      ['cerez', 'cerez-politikasi.html'],
+      ['gizlilik', 'kurallar/gizlilik-politikasi/', 'gizlilik.html'],
+      ['kosullar', 'kurallar/kullanim-kosullari/', 'kullanim-kosullari.html'],
+      ['cerez', 'kurallar/cerez-ayarlari/', 'cerez-politikasi.html'],
     ];
-    for (const [, file] of documents) {
-      await page.goto(root + '/' + file);
+    for (const [, file, legacyFile] of documents) {
+      await page.goto(root + '/' + legacyFile);
+      await page.waitForURL(root + '/' + file);
       assert((await page.locator('main [data-legal-copy]').innerText()).length > 300);
     }
     await page.goto(root + '/');

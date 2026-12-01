@@ -1,6 +1,6 @@
 # Segika tasarım ve uygulama rehberi
 
-**Durum** · Tek statik site, 35 sayfa ve ortak yeşil palet. Yayın kökü `site/`. Bölüm 3 ortak tema değerlerini, Bölüm 4–9 yerleşim ve geliştirme sözleşmesini gösterir. Ortak bir karar değişirse bu dosya ile CSS, HTML ve test kanıtı aynı değişiklikte güncellenir.
+**Durum** · Tek statik site, 57 HTML sayfası (üç eski adres yönlendirme sağlar) ve ortak yeşil palet. Yayın kökü `site/`. Bölüm 3 ortak tema değerlerini, Bölüm 4–9 yerleşim ve geliştirme sözleşmesini gösterir. Ortak bir karar değişirse bu dosya ile CSS, HTML ve test kanıtı aynı değişiklikte güncellenir.
 
 ## 1. Amaç ve kapsam
 
@@ -153,7 +153,8 @@ Sayfada bir `h1` ve bir `main#main` kullanın. Bölüm başlıkları `h2`, modü
 | `/tesvik.html` | Teşvik programı tanıtımı, sade üst bilgi | Ürün ayrıntıları, SSS ve genel teklif bağlantısı |
 | `/duyuru.html` | Tek odaklı duyuru, sade üst bilgi | Duyurudan ilgili ürüne ve teklife geçiş |
 | `/tesekkurler.html` | Talep sonrası durum ekranı | Taslağı tekrar açma ve sonraki bağlantılar |
-| `/gizlilik.html`, `/kullanim-kosullari.html`, `/cerez-politikasi.html` | Ortak yasal sayfa düzeni | Tam metin, yasal sayfalar arası geçiş ve çerez tercihleri |
+| `/kategori/sgk-isveren-rehberi/`, `/sgk-isveren-rehberi/…/` | Konu dizini, sayfa içi gezinti ve açık kâğıt yüzeyinde rehberler | İlgili rehberler, resmî kaynaklar ve yerel kontrol listesi |
+| `/kategori/kurallar/`, `/gizlilik/`, `/cerez-politikasi-ab/`, `/kurallar/…/` | Hukuki belgelerin dizini ve tam metinler | Bölüm bağlantıları, eski HTML adreslerinden geçiş ve çerez tercihleri |
 | `/404.html` | Hata mesajı, geri dönüş ve teklif bağlantısı | Alt klasördeki yanlış adreslerde site köküne dönüş sağlar |
 | `/kimlik-bildirimi-programi/`, `/iskur-bildirimi-programi/`, `/sgk-araclari-ve-raporlar/` | Ürün sayfası Tip A: bölüm hub’ı | Breadcrumb, örnek akış panosu, alt modül kartları, işlem hacmi, sıradaki adım |
 | `/program-ozellikleri/` altındaki 13 modül sayfası | Ürün sayfası Tip B: özellik sayfası | Breadcrumb, pano, özet kartı, içerik kartları, konu etiketleri, sıradaki adım |
@@ -164,6 +165,8 @@ Sayfalar aynı iskeleti tekrarlamaz. Bölüm sırası ve bileşen seçimi sayfay
 Ürün sayfaları ortak kart dilini `assets/css/bora-pages.css` ile kurar ve `body[data-bp]` ile etkinleştirir. Bu sayfalar yeni JavaScript yüklemez: sık sorulanlar `details`, bölüm bağları çapa, ikonlar ise `layout.js` içindeki ortak `data-icon` genişleticisiyle çizilir. Her sayfada tek birincil eylem “Teklif alın” → `/#teklif` hedefine gider; ikincil eylem yalnız üst bölüme dönüşü gösterir. Her sayfa, footer’dan önce bir “Sıradaki adım” bloğu taşır; hiçbir ürün sayfası çıkmaz sokak bırakmaz. Özellik sayfaları, kendi konu arşivlerine `.bp-tags` şeridiyle bağlanır. Geniş tablolar `overflow-x: auto` taşıyan, klavyeyle odaklanabilir (`role="region"` + `tabindex="0"`) bir kapsayıcı içinde kaydırılır.
 
 `/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/` sayfasındaki `#borc-sorgulama`, `#emanet-raporu` ve `#mufredat-karti` çapaları canlı adreslerden bağ aldığı için birebir korunur.
+
+Rehber ve hukuki sayfalar ortak kabuk ile `assets/css/rehber.css` kullanır. Rehber dizini konu gruplarına, yazılar ise bölüm bağlantıları ve resmî kaynaklara açılır. Yasal pencereler tam metni `/kurallar/` altındaki üç belgenin `[data-legal-copy]` alanından alır. Eski HTML adresleri ilgili belgeye geçiş sağlar. AB çerez bildirimindeki hizmet envanteri canlı siteye aittir. Her iki çerez sayfasındaki tercih düğmesi sitenin ortak izin panelini açar.
 
 Tam üst bilgi ürünler, fiyatlandırma, kurum, hesap girişi, tema ve teklif bağlantısını taşır. Sade kampanya üst bilgisi yalnız Segika ve tema düğmesini taşır. Ortak alt bilgi teklif, kurumsal bağlantılar ve yasal alanları taşır. Genel çerez ve gizlilik pencereleri açık veya koyu yüzeyle aynı temayı izler.
 
@@ -211,7 +214,7 @@ Alıcı `sgk@turksab.com`, konu “Segika teklif talebi”. “E-posta taslağı
 | `assets/css/pages.css` | İç sayfa tasarım sorumlusu | İç sayfalarda ortak sahneler, fiyat kartları, kâğıt yüzeyler, formlar ve karşılaştırma |
 | `assets/css/bora-pages.css` | Ürün sayfası tasarım sorumlusu | Hub, özellik ve konu arşivi şablonlarının kart dili. Tüm kurallar `body[data-bp]` altında, renkler yalnız `--sg-*` rollerinden. Yeni bir ürün sayfası bu dosyaya kural eklemeden kurulur |
 | `assets/css/base.css`, `assets/css/light-mode.css`, `assets/js/layout.js` | Ortak kabuk sorumlusu | Ortak header, footer, logo, responsive menü, tema ve token. `data-brand="segika-green"` ortak yeşil kabuk ve teklif CTA’sını seçer. Ana sayfadaki `data-home-offer` hedefi sayfa içi yapar. Ana sayfa telefon seçeneğini formda, iç sayfalar destek seçeneğini WhatsApp panelinde sunar |
-| `site/` altındaki üç yasal HTML sayfası | İçerik sorumluları | Her yasal metnin tek kaynağı `[data-legal-copy]`. Ortak pencere aynı sayfadaki metni yükler |
+| `site/kurallar/` altındaki üç yasal belge | İçerik sorumluları | Her yasal metnin tek kaynağı `[data-legal-copy]`. Ortak pencere aynı sayfadaki metni yükler |
 
 Yeni standart iç sayfada header ve footer yuvaları için mevcut çalışan bir kök sayfayı temel alın. Ortak stil sırası `base.css`, gerekli mobil stiller, `light-mode.css`, `palette.css`, `theme.css`, gerekiyorsa `pages.css` veya `bora-pages.css`, ardından sayfaya özel stil. `pages.css` eski `.sv-*` bileşenlerini kullanan sayfalar içindir ve `data-green-pages` ister; `bora-pages.css` yeni ürün sayfalarının kart dilidir ve `body[data-bp]` ister. İkisi aynı sayfada kullanılmaz. Kabuk `assets/js/layout.js` ile bağlanır ve mevcut kök sayfa ile aynı tema başlangıcı korunur. Sayfaya özel ana yapının en küçük örneği:
 
@@ -260,7 +263,7 @@ Bir ortak ihtiyaç doğduğunda geliştirici, değişecek bileşen ve örnek say
 | Satış bağlantıları | Header, açılış, içerik içi CTA’lar ve footer aynı `#teklif` hedefine ulaşır. Üye giriş hedefi ayrı |
 | Form | Boş, hatalı, geçerli sentetik veri; alıcı, konu, Türkçe gövde ve yeniden açma. Gerçek e-posta gönderilmez |
 | Semantik ve kontrast | Tek H1, landmark’lar, kontrol adları ve görünür odak. Ölçülen tema ve etkileşim durumları kaydedilir |
-| Kaynak sınırı | 35 sayfa, varlık yolları ve tarayıcıda hesaplanan renklerle doğrulanır |
+| Kaynak sınırı | Atanmış sayfalar, varlık yolları ve tarayıcıda hesaplanan renklerle doğrulanır |
 | İç bağ ağı | Her ürün sayfası en az bir gelen bağ alır; çıkmaz sokak bırakılmaz. `seo/routes.json` içindeki her `file` eşlemesi yönlendirmesiz HTTP 200 döndürür |
 | Ağırlık ve hata | Sayfada kaynak hatası ve görünür konsol hatası yok. Ekran üstü içerik harici animasyon paketine bağlı değil |
 | Teslim | Uygulama ve test sonrasında Graphify. Aynı son kaynak manifestiyle Claude ve Codex kararları ortak `artifacts/segika-anasayfa/review.md` dosyasında |

@@ -73,7 +73,7 @@
   // Öğe: [ad, adres | null, alt öğeler?]. Adresi null olan öğe canlıda "#" bağlantısıdır; burada yalnız alt listeyi açar.
   const L = (path) => "https://www.segika.com" + path;
   const PO = (slug) => L("/program-ozellikleri/" + slug + "/");
-  const RH = (slug) => L("/sgk-isveren-rehberi/" + slug + "/");
+  const RH = (slug) => sitePath("sgk-isveren-rehberi/" + slug + "/");
   const trialPath = "ucretsiz-deneme.html";
   const navGroups = [
     { id: "mm-program", label: "Program Özellikleri", href: L("/kategori/program-ozellikleri/"), page: "services", items: [
@@ -125,7 +125,7 @@
       ["Personel Bulma ve İşe Alım", L("/danismanlik/personel-bulma-ve-ise-alim/")],
     ] },
     { label: "Fiyatlandırma", href: sitePath(pricingPath), page: "pricing" },
-    { id: "mm-rehber", label: "SGK İşveren Rehberi", href: L("/kategori/sgk-isveren-rehberi/"), items: [
+    { id: "mm-rehber", label: "SGK İşveren Rehberi", href: sitePath("kategori/sgk-isveren-rehberi/"), items: [
       ["İşveren Yükümlülükleri", null, [
         ["İş Yerini Bildirme Yükümlülüğü", RH("is-yerini-bildirme-yukumlulugu")],
         ["Sigortalıyı Bildirme Yükümlülüğü", RH("sigortaliyi-bildirme-yukumlulugu")],
@@ -246,7 +246,7 @@
       ["Tanıtım Videoları ve Broşür", PO("tanitim-videolari-ve-brosur")],
     ]]],
     [["SGK İşveren Rehberi", [
-      ["SGK İşveren Rehberi", L("/kategori/sgk-isveren-rehberi/")],
+      ["SGK İşveren Rehberi", sitePath("kategori/sgk-isveren-rehberi/")],
       ["SGK Teşvikleri", L("/kategori/sgk-tesvikleri/")],
     ]], ["Danışmanlık Hizmetleri", [
       ["İş ve Sosyal Güvenlik Hukuku Danışmanlığı", L("/danismanlik/is-ve-sosyal-guvenlik-hukuku-danismanligi/")],
@@ -257,7 +257,9 @@
       ["Hakkımızda", sitePath("hakkimizda.html")],
       ["Duyurular", L("/kategori/duyurular/")],
       ["İletişim", L("/iletisim/")],
-      ["Çerez Politikası (AB)", sitePath("cerez-politikasi.html"), "cerez"],
+      ["Hukuki belgeler", sitePath("kategori/kurallar/")],
+      ["Çerez Politikası (AB)", sitePath("cerez-politikasi-ab/")],
+      ["Çerez Politikası", sitePath("kurallar/cerez-ayarlari/"), "cerez"],
     ]]],
   ];
 
@@ -277,11 +279,11 @@
         <div class="ftr-nl nl" id="teklif" tabindex="-1"><h2 class="nl-t" id="ftr-nl-t">Bilgi alın, sizi arayalım</h2><p>E-postanızı bırakın, Segika ekibi sizinle iletişime geçsin.</p>
           <form class="nl-form" novalidate aria-labelledby="ftr-nl-t"><label class="sr-only" for="nlm">E-posta adresiniz</label><input id="nlm" type="email" required placeholder="E-posta adresiniz" autocomplete="email"><button class="btn btn-o" type="submit">Bilgi al</button></form>
           <p class="nl-msg" role="status" aria-live="polite"></p>
-          <small>Bilgileriniz yalnızca size dönüş yapmak için kullanılır. Ayrıntılar <a href="${sitePath("gizlilik.html")}" data-modal="gizlilik">Gizlilik Politikası</a>’nda.</small></div>
+          <small>Bilgileriniz yalnızca size dönüş yapmak için kullanılır. Ayrıntılar <a href="${sitePath("kurallar/gizlilik-politikasi/")}" data-modal="gizlilik">Gizlilik Politikası</a>’nda.</small></div>
         <div class="ftr-cols">${cols}<button type="button" class="top-btn" aria-label="Sayfanın başına dön"><svg viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M4.2 2.3v7.3h1.2V2.3l3.36 3.36.84-.855L4.8 0 0 4.8l.84.855L4.2 2.3Z"/></svg></button></div>
         <div class="ftr-base">
           <span class="mono">© 2026 • Segika Tüm Hakları Saklıdır</span>
-          <nav class="ftr-legal" aria-label="Yasal"><a href="${sitePath("kullanim-kosullari.html")}" data-modal="kosullar">Kullanım Koşulları</a><a href="${sitePath("gizlilik.html")}" data-modal="gizlilik">Gizlilik Politikası</a><a href="#cerez-ayarlari" data-cc="show-preferencesModal">Çerez Ayarları</a></nav>
+          <nav class="ftr-legal" aria-label="Yasal"><a href="${sitePath("kurallar/kullanim-kosullari/")}" data-modal="kosullar">Kullanım Koşulları</a><a href="${sitePath("kurallar/gizlilik-politikasi/")}" data-modal="gizlilik">Gizlilik Politikası</a><a href="#cerez-ayarlari" data-cc="show-preferencesModal">Çerez Ayarları</a></nav>
           <span class="ftr-wordmark" aria-hidden="true">Segika<i></i></span>
         </div>
       </div>
@@ -488,9 +490,9 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
 
     // Yasal metin penceresi: Gizlilik/KVKK, Kullanım Koşulları, Çerez Politikası (metinler ilk açılışta yüklenir)
     const DOCS = {
-      gizlilik: { title: "Gizlilik Politikası ve KVKK Aydınlatma Metni", page: "gizlilik.html" },
-      kosullar: { title: "Kullanım Koşulları", page: "kullanim-kosullari.html" },
-      cerez: { title: "Çerez Politikası", page: "cerez-politikasi.html" },
+      gizlilik: { title: "Gizlilik Politikası ve KVKK Aydınlatma Metni", page: "kurallar/gizlilik-politikasi/" },
+      kosullar: { title: "Kullanım Koşulları", page: "kurallar/kullanim-kosullari/" },
+      cerez: { title: "Çerez Politikası", page: "kurallar/cerez-ayarlari/" },
     };
     const dlg = document.createElement("dialog");
     dlg.className = "pmodal"; dlg.setAttribute("aria-labelledby", "pm-title");
@@ -560,12 +562,12 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
             title: '<span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle cx="12.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="16" cy="12" r="1" fill="currentColor"/></svg></span>Çerez tercihiniz',
             description: "Zorunlu çerezler sitenin çalışması içindir. İzin verirseniz deneyiminizi geliştiren ek çerezler de kullanırız; seçiminizi sayfa altındaki “Çerez Ayarları”ndan değiştirebilirsiniz.",
             acceptAllBtn: "Kabul et", acceptNecessaryBtn: "Yalnızca zorunlu", showPreferencesBtn: "Tercihleri yönet",
-            footer: `<a href="${sitePath("cerez-politikasi.html")}" data-modal="cerez">Çerez Politikası</a><a href="${sitePath("gizlilik.html")}" data-modal="gizlilik">Gizlilik ve KVKK</a>`,
+            footer: `<a href="${sitePath("kurallar/cerez-ayarlari/")}" data-modal="cerez">Çerez Politikası</a><a href="${sitePath("kurallar/gizlilik-politikasi/")}" data-modal="gizlilik">Gizlilik ve KVKK</a>`,
           },
           preferencesModal: {
             title: "Çerez tercihleri", acceptAllBtn: "Tümünü kabul et", acceptNecessaryBtn: "Tümünü reddet", savePreferencesBtn: "Seçimimi kaydet", closeIconLabel: "Kapat",
             sections: [
-              { title: "Çerezleri nasıl kullanıyoruz?", description: `Çerezleri, tarayıcınızda bilgi saklamak veya tarayıcınızdan bilgi toplamak amacıyla kullanıyoruz. Bu bilgiler çoğunlukla sitenin istediğiniz şekilde çalışmasını sağlar. Ayrıntılar için <a href="${sitePath("cerez-politikasi.html")}" data-modal="cerez">Çerez Politikası</a>’nı okuyabilirsiniz.` },
+              { title: "Çerezleri nasıl kullanıyoruz?", description: `Çerezleri, tarayıcınızda bilgi saklamak veya tarayıcınızdan bilgi toplamak amacıyla kullanıyoruz. Bu bilgiler çoğunlukla sitenin istediğiniz şekilde çalışmasını sağlar. Ayrıntılar için <a href="${sitePath("kurallar/cerez-ayarlari/")}" data-modal="cerez">Çerez Politikası</a>’nı okuyabilirsiniz.` },
               { title: "Zorunlu çerezler <span class=\"pm__badge\">Her zaman açık</span>", description: "Web sitesinin çalışması için gereklidir ve devre dışı bırakılamaz. Gizlilik tercihlerinizi belirlemek, oturum açmak veya form doldurmak gibi işlemleriniz doğrultusunda ayarlanır.", linkedCategory: "necessary" },
               { title: "İşlevsel çerezler", description: "Sitenin gelişmiş işlevsellik ve kişiselleştirme sunmasını sağlar. İzin vermezseniz bu hizmetlerin bazıları doğru çalışmayabilir.", linkedCategory: "functionality" },
               { title: "Performans çerezleri", description: "Ziyaret sayısını ve etkinlikleri ölçerek sitenin performansını iyileştirmemize yardımcı olur. İzin vermezseniz sitenin performansını izleyemeyiz.", linkedCategory: "analytics" },
