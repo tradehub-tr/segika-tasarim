@@ -1,6 +1,6 @@
 # Segika tasarım ve uygulama rehberi
 
-**Durum** · Tek statik site, 13 sayfa ve ortak yeşil palet. Yayın kökü `site/`. Bölüm 3 ortak tema değerlerini, Bölüm 4–9 yerleşim ve geliştirme sözleşmesini gösterir. Ortak bir karar değişirse bu dosya ile CSS, HTML ve test kanıtı aynı değişiklikte güncellenir.
+**Durum** · Tek statik site, 35 sayfa ve ortak yeşil palet. Yayın kökü `site/`. Bölüm 3 ortak tema değerlerini, Bölüm 4–9 yerleşim ve geliştirme sözleşmesini gösterir. Ortak bir karar değişirse bu dosya ile CSS, HTML ve test kanıtı aynı değişiklikte güncellenir.
 
 ## 1. Amaç ve kapsam
 
@@ -155,6 +155,15 @@ Sayfada bir `h1` ve bir `main#main` kullanın. Bölüm başlıkları `h2`, modü
 | `/tesekkurler.html` | Talep sonrası durum ekranı | Taslağı tekrar açma ve sonraki bağlantılar |
 | `/gizlilik.html`, `/kullanim-kosullari.html`, `/cerez-politikasi.html` | Ortak yasal sayfa düzeni | Tam metin, yasal sayfalar arası geçiş ve çerez tercihleri |
 | `/404.html` | Hata mesajı, geri dönüş ve teklif bağlantısı | Alt klasördeki yanlış adreslerde site köküne dönüş sağlar |
+| `/kimlik-bildirimi-programi/`, `/iskur-bildirimi-programi/`, `/sgk-araclari-ve-raporlar/` | Ürün sayfası Tip A: bölüm hub’ı | Breadcrumb, örnek akış panosu, alt modül kartları, işlem hacmi, sıradaki adım |
+| `/program-ozellikleri/` altındaki 13 modül sayfası | Ürün sayfası Tip B: özellik sayfası | Breadcrumb, pano, özet kartı, içerik kartları, konu etiketleri, sıradaki adım |
+| `/konu/` altındaki 6 arşiv | Ürün sayfası Tip C: sade yönlendirme sayfası | Breadcrumb, kart listesi, teklif bağlantısı |
+
+Sayfalar aynı iskeleti tekrarlamaz. Bölüm sırası ve bileşen seçimi sayfaya göre değişir: kimi sayfa yapışkan raylı liste, kimi numaralı akış, kimi tablo ile ilerler. Tekrar eden dört kartlık işlem hacmi bandı yalnız bölüm hub'larında kalır; özellik sayfalarında yerine o sayfaya ait tekil bir rakam (`.bp-stat`) kullanılır. Editoryal söz bandı (`.bp-say`) kart yüzeyi olmadan tek bir ifadeyi büyük puntoda taşır ve bölümler arasında nefes açar. İki kolonlu ızgarada ilk kart baş kart (`.bp-card--lead`) olarak satırı kaplayabilir; tek kalan son kart da satırı tamamlar, böylece yarım boş satır oluşmaz. Kapanış başlıkları sayfaya göre değişir; buton metni “Teklif alın” olarak sabit kalır.
+
+Ürün sayfaları ortak kart dilini `assets/css/bora-pages.css` ile kurar ve `body[data-bp]` ile etkinleştirir. Bu sayfalar yeni JavaScript yüklemez: sık sorulanlar `details`, bölüm bağları çapa, ikonlar ise `layout.js` içindeki ortak `data-icon` genişleticisiyle çizilir. Her sayfada tek birincil eylem “Teklif alın” → `/#teklif` hedefine gider; ikincil eylem yalnız üst bölüme dönüşü gösterir. Her sayfa, footer’dan önce bir “Sıradaki adım” bloğu taşır; hiçbir ürün sayfası çıkmaz sokak bırakmaz. Özellik sayfaları, kendi konu arşivlerine `.bp-tags` şeridiyle bağlanır. Geniş tablolar `overflow-x: auto` taşıyan, klavyeyle odaklanabilir (`role="region"` + `tabindex="0"`) bir kapsayıcı içinde kaydırılır.
+
+`/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/` sayfasındaki `#borc-sorgulama`, `#emanet-raporu` ve `#mufredat-karti` çapaları canlı adreslerden bağ aldığı için birebir korunur.
 
 Tam üst bilgi ürünler, fiyatlandırma, kurum, hesap girişi, tema ve teklif bağlantısını taşır. Sade kampanya üst bilgisi yalnız Segika ve tema düğmesini taşır. Ortak alt bilgi teklif, kurumsal bağlantılar ve yasal alanları taşır. Genel çerez ve gizlilik pencereleri açık veya koyu yüzeyle aynı temayı izler.
 
@@ -183,8 +192,13 @@ Alıcı `sgk@turksab.com`, konu “Segika teklif talebi”. “E-posta taslağı
 ## 7. Hareket, medya ve metin
 
 - Geçiş kullanımı menü açma ve buton durumuyla sınırlı. 120–200 ms. Açılıştaki iş akışı ilk görünümde anlaşılır. Döngüde kayan bant, otomatik sayıcı, WebGL ve açılış bekleme ekranı planlanmaz.
+- Ürün sayfalarında derinlik için kaydırmaya bağlı CSS animasyonu (`animation-timeline: view()`) kullanılır: açılış panosu metinden yavaş akar, kartlar görüş alanına girerken kısa bir yükselme yapar. Bu, süreye değil kaydırma ilerlemesine bağlı olduğu için yukarıdaki 120–200 ms kuralının dışındadır. Üç koruma zorunludur: `@supports (animation-timeline: view())` ile sarmalanır, `prefers-reduced-motion: no-preference` içine alınır ve yalnız `transform` animasyonu yapılır. Opaklık animasyonu kullanılmaz; böylece animasyon hiç çalışmasa da içerik ilk boyamadan itibaren okunur. JavaScript, kaydırma dinleyicisi ve dış kütüphane kullanılmaz.
+- Yapışkan öğeler saf CSS `position: sticky` ile kurulur: sayfa içi bölüm şeridi sabit üst bilginin altına (`top: 68px`), bölüm rayının sol sütunu ise bölüm boyunca yerinde kalır. Şerit bulunan sayfada çapa boşluğu `body[data-jumpbar]` ile 9,5 rem'e çıkar, böylece hedef başlık şeridin altında kalmaz.
 - `prefers-reduced-motion: reduce` etkinken ana sayfa kaydırma ve görsel geçişler anlık olur. İçerik, ilk boyamadan itibaren ve JavaScript çalışmadan okunur.
 - Entegrasyon varlıkları `assets/media/integrations/` içinden. Her logonun alternatif metni marka adıdır. Hareketli şeritteki tekrar erişilebilirlik ağacından gizlenir. Boyutlar HTML’de tanımlanır. Kullanım bölümündeki `assets/media/sectors/mali.webp` mevcut dosyadır ve gecikmeli yüklenir. Kaynağı ve lisansı `assets/media/GORSEL-KAYNAK.txt` içindedir. İlk ekranın örnek panosu semantik HTML ile çizilir.
+- Ürün sayfalarının açılış görseli, ana sayfanın döküm kâğıdı bileşeninin (`\.home-print`) kardeşidir: `assets/css/bora-pages.css` içindeki `.bp-print`. Ölçüler ve renkler aynıdır; basım animasyonu yoktur ve zebra şerit sabit yükseklikli degrade yerine satır başına verilir, böylece dar ekranda satırla hizasını kaybetmez. Dökümdeki veriler temsilidir ve kâğıdın başlığında “Temsili” yazar.
+- Ürün sayfasındaki grafikler `assets/js/bora-charts.js` ile çizilir ve ana sayfanın rapor panosuyla aynı sözleşmeyi izler: yerel ECharts, SVG renderer, `--sg-*` renkleri, tema değişiminde yeniden çizim, bölüm ekrana yaklaşınca yükleme, `prefers-reduced-motion` açıkken animasyonsuz. Grafiğin veri kaynağı sayfadaki gerçek tablodur; tablo HTML'de açık gelir, grafik çizilince katlanır. Böylece JavaScript ya da ECharts olmadan da veri okunur. Grafik verileri temsiliyse başlıkta `TEMSİLİ VERİ` etiketi bulunur.
+- Tanıtım videoları `assets/media/video/` içinde yerel olarak servis edilir. Gömülü oynatıcı `controls` ve `preload="none"` ile çalışır; otomatik oynatma, döngü ve sessiz arka plan videosu kullanılmaz. Her videonun aynı klasörde bir poster karesi bulunur, böylece tıklanana kadar veri indirilmez. Videolarda konuşma sesi varsa yayına çıkmadan önce `<track kind="captions" srclang="tr">` ile Türkçe altyazı eklenir; kaynak ve altyazı durumu `assets/media/video/KAYNAK.txt` içinde kayıtlıdır.
 - Ürün modülleri Segika’nın yayındaki ve yerel kaynak adlarıyla yazılır. “Hatasız”, “eksiksiz”, garantili teşvik ya da teyitsiz tasarruf vaadi kullanılmaz. Teşvik kodları, fiyat, müşteri ve işlem sayısı güncel kaynak ve içerik sorumlusu onayı gerektirir. Örnek panoya kişisel veri girilmez.
 - SEO için `lang="tr"`, tekil `title`, kısa gerçek bir açıklama, yeşil Segika favicon’u, `site.webmanifest` ve amaca uygun Open Graph. Yeşil Segika ikonları `assets/media/brand/` altında ortak kullanım içindir. Kök sayfa mevcut canonical ve Open Graph URL’si olan `https://www.segika.com/` değerini korur. Bu yerel değişikliğin yayın adresi, yayın aşamasında teyit edilir.
 
@@ -198,10 +212,11 @@ Alıcı `sgk@turksab.com`, konu “Segika teklif talebi”. “E-posta taslağı
 | `assets/css/palette.css` | Ortak tasarım sorumlusu | Tek renk kaynağı. Yeşil ana eylem, açık/koyu zeminler, sabit açık yüzeyler, yazı, odak ve hata renkleri |
 | `assets/css/theme.css` | Ortak tasarım sorumlusu | Sayfaların ortak renkleri, temel buton, menü, alt bilgi, yasal ve çerez penceresi stilleri |
 | `assets/css/pages.css` | İç sayfa tasarım sorumlusu | İç sayfalarda ortak sahneler, fiyat kartları, kâğıt yüzeyler, formlar ve karşılaştırma |
+| `assets/css/bora-pages.css` | Ürün sayfası tasarım sorumlusu | Hub, özellik ve konu arşivi şablonlarının kart dili. Tüm kurallar `body[data-bp]` altında, renkler yalnız `--sg-*` rollerinden. Yeni bir ürün sayfası bu dosyaya kural eklemeden kurulur |
 | `assets/css/base.css`, `assets/css/light-mode.css`, `assets/js/layout.js` | Ortak kabuk sorumlusu | Ortak header, footer, logo, responsive menü, tema ve token. `data-brand="segika-green"` ortak yeşil kabuk ve teklif CTA’sını seçer. Ana sayfadaki `data-home-offer` hedefi sayfa içi yapar. Ana sayfa telefon seçeneğini formda, iç sayfalar destek seçeneğini WhatsApp panelinde sunar |
 | `site/` altındaki üç yasal HTML sayfası | İçerik sorumluları | Her yasal metnin tek kaynağı `[data-legal-copy]`. Ortak pencere aynı sayfadaki metni yükler |
 
-Yeni standart iç sayfada header ve footer yuvaları için mevcut çalışan bir kök sayfayı temel alın. Ortak stil sırası `base.css`, gerekli mobil stiller, `light-mode.css`, `palette.css`, `theme.css`, gerekiyorsa `pages.css`, ardından sayfaya özel stil. Kabuk `assets/js/layout.js` ile bağlanır ve mevcut kök sayfa ile aynı tema başlangıcı korunur. Sayfaya özel ana yapının en küçük örneği:
+Yeni standart iç sayfada header ve footer yuvaları için mevcut çalışan bir kök sayfayı temel alın. Ortak stil sırası `base.css`, gerekli mobil stiller, `light-mode.css`, `palette.css`, `theme.css`, gerekiyorsa `pages.css` veya `bora-pages.css`, ardından sayfaya özel stil. `pages.css` eski `.sv-*` bileşenlerini kullanan sayfalar içindir ve `data-green-pages` ister; `bora-pages.css` yeni ürün sayfalarının kart dilidir ve `body[data-bp]` ister. İkisi aynı sayfada kullanılmaz. Kabuk `assets/js/layout.js` ile bağlanır ve mevcut kök sayfa ile aynı tema başlangıcı korunur. Sayfaya özel ana yapının en küçük örneği:
 
 ```html
 <!doctype html>
@@ -248,7 +263,8 @@ Bir ortak ihtiyaç doğduğunda geliştirici, değişecek bileşen ve örnek say
 | Satış bağlantıları | Header, açılış, içerik içi CTA’lar ve footer aynı `#teklif` hedefine ulaşır. Üye giriş hedefi ayrı |
 | Form | Boş, hatalı, geçerli sentetik veri; alıcı, konu, Türkçe gövde ve yeniden açma. Gerçek e-posta gönderilmez |
 | Semantik ve kontrast | Tek H1, landmark’lar, kontrol adları ve görünür odak. Ölçülen tema ve etkileşim durumları kaydedilir |
-| Kaynak sınırı | 12 sayfa, varlık yolları ve tarayıcıda hesaplanan renklerle doğrulanır |
+| Kaynak sınırı | 35 sayfa, varlık yolları ve tarayıcıda hesaplanan renklerle doğrulanır |
+| İç bağ ağı | Her ürün sayfası en az bir gelen bağ alır; çıkmaz sokak bırakılmaz. `seo/routes.json` içindeki her `file` eşlemesi yönlendirmesiz HTTP 200 döndürür |
 | Ağırlık ve hata | Sayfada kaynak hatası ve görünür konsol hatası yok. Ekran üstü içerik harici animasyon paketine bağlı değil |
 | Teslim | Uygulama ve test sonrasında Graphify. Aynı son kaynak manifestiyle Claude ve Codex kararları ortak `artifacts/segika-anasayfa/review.md` dosyasında |
 
