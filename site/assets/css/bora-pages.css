@@ -106,6 +106,125 @@ body[data-bp] .bp-crumb a { display: inline-flex; align-items: center; min-heigh
 body[data-bp] .bp-crumb a:hover { color: var(--sg-ink); }
 body[data-bp] .bp-crumb [aria-current="page"] { color: var(--sg-ink); font-weight: 500; }
 
+/* ===== Döküm kâğıdı =====
+   Ana sayfanın imza bileşeni (.home-print) ürün sayfalarında da açılış görseli olarak kullanılır.
+   Ölçüler ve renkler home.css ile birebir aynıdır; fark, burada basım animasyonu olmaması:
+   satırların tamamı ilk boyamadan itibaren görünür. Veriler temsilidir, başlıkta öyle yazar. */
+body[data-bp] .bp-print {
+  --pp-paper: #f4f8f1;
+  --pp-band: #dcefdf;
+  --pp-ink: #12261a;
+  --pp-muted: #4a6152;
+  --pp-stamp: #0b6b33;
+  --pp-row: 3.4rem;
+  --pp-margin: clamp(1.6rem, 3vw, 2.2rem);
+  --pp-hole: var(--sg-page);
+  position: relative;
+  min-width: 0;
+  margin: 0;
+}
+html.theme-light body[data-bp] .bp-print { --pp-hole: #c3d8c8; }
+body[data-bp] .bp-print-sheet {
+  position: relative;
+  padding: 0 var(--pp-margin);
+  color: var(--pp-ink);
+  background:
+    radial-gradient(circle at 50% 50%, var(--pp-hole) 0 .3rem, transparent .34rem) 0 .55rem / var(--pp-margin) 1.2rem repeat-y,
+    radial-gradient(circle at 50% 50%, var(--pp-hole) 0 .3rem, transparent .34rem) 100% .55rem / var(--pp-margin) 1.2rem repeat-y,
+    linear-gradient(to right, transparent calc(var(--pp-margin) - 1px), #b9cdbd calc(var(--pp-margin) - 1px) var(--pp-margin), transparent var(--pp-margin) calc(100% - var(--pp-margin)), #b9cdbd calc(100% - var(--pp-margin)) calc(100% - var(--pp-margin) + 1px), transparent calc(100% - var(--pp-margin) + 1px)),
+    var(--pp-paper);
+  box-shadow: 0 2px 0 #c9dbcc, 0 40px 80px -40px var(--sg-shadow);
+  font-family: var(--bp-mono);
+}
+body[data-bp] .bp-print-sheet::before,
+body[data-bp] .bp-print-sheet::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: .5rem;
+  background: conic-gradient(from 135deg at 50% 0, var(--pp-paper) 90deg, transparent 0) 0 0 / .8rem .5rem repeat-x;
+}
+body[data-bp] .bp-print-sheet::before { bottom: 100%; transform: scaleY(-1); }
+body[data-bp] .bp-print-sheet::after { top: 100%; }
+body[data-bp] .bp-print-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: 1.15rem .9rem .85rem;
+  border-bottom: 1px dashed #9db3a2;
+  font-size: .78rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+body[data-bp] .bp-print-head strong { font-weight: 600; }
+body[data-bp] .bp-print-head span { color: var(--pp-muted); }
+/* Zebra şerit satır başına verilir. Ana sayfa sabit yükseklikli bir degrade kullanıyor;
+   burada satırlar dar ekranda iki satıra taştığı için degrade hizasını kaybediyordu. */
+body[data-bp] .bp-print-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+body[data-bp] .bp-print-rows li:nth-child(odd) { background: var(--pp-band); }
+body[data-bp] .bp-print-rows li {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .9rem;
+  min-height: var(--pp-row);
+  padding: .45rem .9rem;
+  font-size: clamp(.8rem, 1.05vw, .92rem);
+  line-height: 1.25;
+}
+body[data-bp] .bp-print-rows time { color: var(--pp-muted); font-variant-numeric: tabular-nums; }
+body[data-bp] .bp-print-op { display: grid; min-width: 0; }
+body[data-bp] .bp-print-op b { font-weight: 600; }
+body[data-bp] .bp-print-op small { color: var(--pp-muted); font-size: .85em; }
+body[data-bp] .bp-print-out {
+  justify-self: end;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Tutar taşımayan satırın çıktısı damga olarak basılır. */
+body[data-bp] .bp-print-rows li:not([data-amount]) .bp-print-out {
+  padding: .12rem .45rem;
+  border: 1.5px solid var(--pp-stamp);
+  border-radius: .25rem;
+  color: var(--pp-stamp);
+  font-size: .78em;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  rotate: -3deg;
+}
+body[data-bp] .bp-print-total {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .95rem .9rem 1.3rem;
+  border-top: 2px solid var(--pp-ink);
+  font-size: .82rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+body[data-bp] .bp-print-total > span { display: grid; gap: .15rem; }
+body[data-bp] .bp-print-total small { color: var(--pp-muted); font-size: .92em; letter-spacing: 0; text-transform: none; }
+body[data-bp] .bp-print-total strong {
+  font: 600 clamp(1.2rem, 2.2vw, 1.7rem)/1 var(--bp-mono);
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  body[data-bp] .bp-print-rows li { grid-template-columns: 2.8rem minmax(0, 1fr); row-gap: .25rem; }
+  body[data-bp] .bp-print-out { grid-column: 2; justify-self: start; }
+}
+
 /* Açılış panosu: ana sayfanın .home-board kardeşi. */
 body[data-bp] .bp-board {
   margin: 0;

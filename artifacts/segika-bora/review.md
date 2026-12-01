@@ -146,6 +146,25 @@ Tüm grafik verileri temsilidir ve her grafiğin başlığında mono `TEMSİLİ 
   yanına düşünce ayırt edilemiyordu. Dördüncü renk derin teal (`#2f6f8f`) yapıldı.
 - Y ekseni sayıları İngilizce biçimdeydi (`60,000`), `tr-TR` biçimine çevrildi.
 
+## 1f. Açılış görseli: döküm kâğıdı
+
+Ürün sayfalarının açılışındaki koyu liste panosu (`.bp-board`), ana sayfanın imza bileşeniyle
+değiştirildi: **döküm kâğıdı** (`.bp-print`). Açık kâğıt yüzey, delikli kenar, kesik çizgili başlık,
+zebra şeritli satırlar, mono yazı, yeşil çerçeveli damgalar ve kalın çizgiyle ayrılmış toplam satırı.
+Ölçüler ve renkler `home.css` içindeki `.home-print` ile birebir aynıdır.
+
+İki bilinçli fark:
+- **Basım animasyonu yok.** Ana sayfada satırlar yazıcıdan çıkar gibi basılır; ürün sayfalarında
+  döküm ilk boyamadan itibaren tamamıyla görünür. Açılış görselinin tek işi bağlamı anlatmak.
+- **Zebra şerit satır başına veriliyor.** Ana sayfa sabit yükseklikli bir degrade kullanıyor;
+  320 pikselde satırlar iki satıra taşınca degrade hizasını kaybediyordu. `li:nth-child(odd)`
+  ile şerit her genişlikte satırla hizalı kalıyor.
+
+Her sayfanın dökümü o sayfanın işini anlatır: kimlik bildiriminde Emniyet/Jandarma bildirimleri,
+tahakkuk sayfasında kanun kodlarına göre tutarlar, maaş sayfasında brütten nete kesinti kalemleri,
+MYK sayfasında belge durumu. Tutar taşıyan satırlar sağda rakam, diğerleri damga gösterir.
+Tüm sayfaların başlığında `TEMSİLİ` yazar.
+
 ## 2. Kabul denetimi
 
 `SEGIKA_QA_OUTPUT=… npm run audit --silent -- --label=bora`, yerel önizleme `127.0.0.1:8765`.

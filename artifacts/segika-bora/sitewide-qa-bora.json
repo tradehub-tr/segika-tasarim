@@ -1,6 +1,6 @@
 {
   "version": "159.0.8154.6",
-  "label": "chart2",
+  "label": "print2",
   "root": "http://127.0.0.1:8765",
   "scope": "Local assets and reduced motion. No outbound link navigation or actual mail is sent.",
   "summary": {
@@ -5774,7 +5774,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -5843,7 +5843,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 44
+          "count": 65
         }
       ]
     },
@@ -5912,7 +5912,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -5981,7 +5981,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 44
+          "count": 65
         }
       ]
     },
@@ -6000,9 +6000,9 @@
           "Kimlik Bildirimi Programı",
           [
             124,
-            220,
+            200,
             741,
-            280
+            260
           ]
         ]
       ],
@@ -6050,7 +6050,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -6069,9 +6069,9 @@
           "Kimlik Bildirimi Programı",
           [
             124,
-            220,
+            200,
             741,
-            280
+            260
           ]
         ]
       ],
@@ -6119,7 +6119,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 44
+          "count": 65
         }
       ]
     },
@@ -6188,7 +6188,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -6257,7 +6257,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 44
+          "count": 65
         }
       ]
     },
@@ -6326,7 +6326,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -6395,7 +6395,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 44
+          "count": 65
         }
       ]
     },
@@ -6414,9 +6414,9 @@
           "İşkur Bildirimi Programı",
           [
             124,
-            235,
+            215,
             741,
-            295
+            275
           ]
         ]
       ],
@@ -6464,7 +6464,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -6483,9 +6483,9 @@
           "İşkur Bildirimi Programı",
           [
             124,
-            235,
+            215,
             741,
-            295
+            275
           ]
         ]
       ],
@@ -6533,7 +6533,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 44
+          "count": 65
         }
       ]
     },
@@ -6602,7 +6602,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -6671,7 +6671,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 44
+          "count": 65
         }
       ]
     },
@@ -6740,7 +6740,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -6809,7 +6809,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 44
+          "count": 65
         }
       ]
     },
@@ -6828,9 +6828,9 @@
           "SGK Araçları ve Raporlar",
           [
             124,
-            271,
+            215,
             741,
-            331
+            275
           ]
         ]
       ],
@@ -6878,7 +6878,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -6897,9 +6897,9 @@
           "SGK Araçları ve Raporlar",
           [
             124,
-            271,
+            215,
             741,
-            331
+            275
           ]
         ]
       ],
@@ -6947,7 +6947,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 44
+          "count": 65
         }
       ]
     },
@@ -7016,7 +7016,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -7085,7 +7085,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -7154,7 +7154,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -7223,7 +7223,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -7242,9 +7242,9 @@
           "Otomatik Kimlik Bildirimi",
           [
             124,
-            235,
+            215,
             741,
-            295
+            275
           ]
         ]
       ],
@@ -7292,7 +7292,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -7311,9 +7311,9 @@
           "Otomatik Kimlik Bildirimi",
           [
             124,
-            235,
+            215,
             741,
-            295
+            275
           ]
         ]
       ],
@@ -7361,7 +7361,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -7430,7 +7430,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 48
+          "count": 69
         }
       ]
     },
@@ -7499,7 +7499,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 47
+          "count": 68
         }
       ]
     },
@@ -7568,7 +7568,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 48
+          "count": 69
         }
       ]
     },
@@ -7609,75 +7609,6 @@
         "header": {
           "backgroundColor": "rgb(245, 250, 246)",
           "color": "rgb(17, 39, 27)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 47
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/iskur-isgucu-cizelgesi/",
-      "width": 1440,
-      "theme": "dark",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/iskur-isgucu-cizelgesi/",
-      "brand": "segika-green",
-      "mode": "dark",
-      "documentWidth": 1440,
-      "bodyWidth": 1440,
-      "viewportWidth": 1440,
-      "h1": [
-        [
-          "İşkur İşgücü Çizelgesi",
-          [
-            124,
-            220,
-            741,
-            280
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(176, 197, 183)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(176, 197, 183)"
-        },
-        "header": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(239, 247, 240)"
         },
         "cta": {
           "backgroundColor": "rgb(30, 215, 96)",
@@ -7713,6 +7644,75 @@
     {
       "route": "/program-ozellikleri/iskur-isgucu-cizelgesi/",
       "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/iskur-isgucu-cizelgesi/",
+      "brand": "segika-green",
+      "mode": "dark",
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "viewportWidth": 1440,
+      "h1": [
+        [
+          "İşkur İşgücü Çizelgesi",
+          [
+            124,
+            200,
+            741,
+            260
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(176, 197, 183)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(176, 197, 183)"
+        },
+        "header": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(239, 247, 240)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 89
+        }
+      ]
+    },
+    {
+      "route": "/program-ozellikleri/iskur-isgucu-cizelgesi/",
+      "width": 1440,
       "theme": "light",
       "url": "http://127.0.0.1:8765/program-ozellikleri/iskur-isgucu-cizelgesi/",
       "brand": "segika-green",
@@ -7725,9 +7725,9 @@
           "İşkur İşgücü Çizelgesi",
           [
             124,
-            220,
+            200,
             741,
-            280
+            260
           ]
         ]
       ],
@@ -7775,7 +7775,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 67
+          "count": 88
         }
       ]
     },
@@ -7844,7 +7844,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -7913,7 +7913,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -7982,7 +7982,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -8051,7 +8051,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -8120,7 +8120,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -8189,7 +8189,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -8258,7 +8258,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 48
+          "count": 69
         }
       ]
     },
@@ -8327,7 +8327,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 47
+          "count": 68
         }
       ]
     },
@@ -8396,7 +8396,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 48
+          "count": 69
         }
       ]
     },
@@ -8437,75 +8437,6 @@
         "header": {
           "backgroundColor": "rgb(245, 250, 246)",
           "color": "rgb(17, 39, 27)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 47
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/sgk-ise-giris-cikis-listesi/",
-      "width": 1440,
-      "theme": "dark",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-ise-giris-cikis-listesi/",
-      "brand": "segika-green",
-      "mode": "dark",
-      "documentWidth": 1440,
-      "bodyWidth": 1440,
-      "viewportWidth": 1440,
-      "h1": [
-        [
-          "SGK İşe Giriş Çıkış Listesi",
-          [
-            124,
-            235,
-            741,
-            295
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(176, 197, 183)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(176, 197, 183)"
-        },
-        "header": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(239, 247, 240)"
         },
         "cta": {
           "backgroundColor": "rgb(30, 215, 96)",
@@ -8541,6 +8472,75 @@
     {
       "route": "/program-ozellikleri/sgk-ise-giris-cikis-listesi/",
       "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-ise-giris-cikis-listesi/",
+      "brand": "segika-green",
+      "mode": "dark",
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "viewportWidth": 1440,
+      "h1": [
+        [
+          "SGK İşe Giriş Çıkış Listesi",
+          [
+            124,
+            215,
+            741,
+            275
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(176, 197, 183)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(176, 197, 183)"
+        },
+        "header": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(239, 247, 240)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 89
+        }
+      ]
+    },
+    {
+      "route": "/program-ozellikleri/sgk-ise-giris-cikis-listesi/",
+      "width": 1440,
       "theme": "light",
       "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-ise-giris-cikis-listesi/",
       "brand": "segika-green",
@@ -8553,9 +8553,9 @@
           "SGK İşe Giriş Çıkış Listesi",
           [
             124,
-            235,
+            215,
             741,
-            295
+            275
           ]
         ]
       ],
@@ -8575,6 +8575,75 @@
         "header": {
           "backgroundColor": "rgb(245, 250, 246)",
           "color": "rgb(17, 39, 27)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 88
+        }
+      ]
+    },
+    {
+      "route": "/program-ozellikleri/sgk-hizmet-listesi/",
+      "width": 320,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-hizmet-listesi/",
+      "brand": "segika-green",
+      "mode": "dark",
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "viewportWidth": 320,
+      "h1": [
+        [
+          "SGK Hizmet Listesi",
+          [
+            16,
+            191,
+            304,
+            226
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(176, 197, 183)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(176, 197, 183)"
+        },
+        "header": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(239, 247, 240)"
         },
         "cta": {
           "backgroundColor": "rgb(30, 215, 96)",
@@ -8610,75 +8679,6 @@
     {
       "route": "/program-ozellikleri/sgk-hizmet-listesi/",
       "width": 320,
-      "theme": "dark",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-hizmet-listesi/",
-      "brand": "segika-green",
-      "mode": "dark",
-      "documentWidth": 320,
-      "bodyWidth": 320,
-      "viewportWidth": 320,
-      "h1": [
-        [
-          "SGK Hizmet Listesi",
-          [
-            16,
-            191,
-            304,
-            226
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(176, 197, 183)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(176, 197, 183)"
-        },
-        "header": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(239, 247, 240)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 46
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/sgk-hizmet-listesi/",
-      "width": 320,
       "theme": "light",
       "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-hizmet-listesi/",
       "brand": "segika-green",
@@ -8741,7 +8741,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -8810,7 +8810,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -8879,7 +8879,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -8898,9 +8898,9 @@
           "SGK Hizmet Listesi",
           [
             124,
-            220,
+            200,
             741,
-            280
+            260
           ]
         ]
       ],
@@ -8948,7 +8948,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -8967,9 +8967,9 @@
           "SGK Hizmet Listesi",
           [
             124,
-            220,
+            200,
             741,
-            280
+            260
           ]
         ]
       ],
@@ -9017,7 +9017,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -9086,7 +9086,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -9155,7 +9155,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -9224,7 +9224,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -9293,7 +9293,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -9312,9 +9312,9 @@
           "SGK Tahakkuk Raporu",
           [
             124,
-            235,
+            215,
             741,
-            295
+            275
           ]
         ]
       ],
@@ -9362,7 +9362,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -9381,9 +9381,9 @@
           "SGK Tahakkuk Raporu",
           [
             124,
-            235,
+            215,
             741,
-            295
+            275
           ]
         ]
       ],
@@ -9431,7 +9431,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -9472,765 +9472,6 @@
         "header": {
           "backgroundColor": "rgb(16, 23, 19)",
           "color": "rgb(239, 247, 240)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 50
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
-      "width": 320,
-      "theme": "light",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
-      "brand": "segika-green",
-      "mode": "light",
-      "documentWidth": 320,
-      "bodyWidth": 320,
-      "viewportWidth": 320,
-      "h1": [
-        [
-          "SGK Yardımcı Araçlar ve Raporlar",
-          [
-            16,
-            191,
-            304,
-            261
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "color": "rgb(61, 87, 73)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(61, 87, 73)"
-        },
-        "header": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "color": "rgb(17, 39, 27)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 49
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
-      "width": 390,
-      "theme": "dark",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
-      "brand": "segika-green",
-      "mode": "dark",
-      "documentWidth": 390,
-      "bodyWidth": 390,
-      "viewportWidth": 390,
-      "h1": [
-        [
-          "SGK Yardımcı Araçlar ve Raporlar",
-          [
-            16,
-            191,
-            374,
-            261
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(176, 197, 183)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(176, 197, 183)"
-        },
-        "header": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(239, 247, 240)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 50
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
-      "width": 390,
-      "theme": "light",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
-      "brand": "segika-green",
-      "mode": "light",
-      "documentWidth": 390,
-      "bodyWidth": 390,
-      "viewportWidth": 390,
-      "h1": [
-        [
-          "SGK Yardımcı Araçlar ve Raporlar",
-          [
-            16,
-            191,
-            374,
-            261
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "color": "rgb(61, 87, 73)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(61, 87, 73)"
-        },
-        "header": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "color": "rgb(17, 39, 27)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 49
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
-      "width": 1440,
-      "theme": "dark",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
-      "brand": "segika-green",
-      "mode": "dark",
-      "documentWidth": 1440,
-      "bodyWidth": 1440,
-      "viewportWidth": 1440,
-      "h1": [
-        [
-          "SGK Yardımcı Araçlar ve Raporlar",
-          [
-            124,
-            277,
-            741,
-            397
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(176, 197, 183)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(176, 197, 183)"
-        },
-        "header": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(239, 247, 240)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 46
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
-      "width": 1440,
-      "theme": "light",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
-      "brand": "segika-green",
-      "mode": "light",
-      "documentWidth": 1440,
-      "bodyWidth": 1440,
-      "viewportWidth": 1440,
-      "h1": [
-        [
-          "SGK Yardımcı Araçlar ve Raporlar",
-          [
-            124,
-            277,
-            741,
-            397
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "color": "rgb(61, 87, 73)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(61, 87, 73)"
-        },
-        "header": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "color": "rgb(17, 39, 27)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 45
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/insan-kaynaklari-raporlari/",
-      "width": 320,
-      "theme": "dark",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/insan-kaynaklari-raporlari/",
-      "brand": "segika-green",
-      "mode": "dark",
-      "documentWidth": 320,
-      "bodyWidth": 320,
-      "viewportWidth": 320,
-      "h1": [
-        [
-          "İnsan Kaynakları Raporları",
-          [
-            16,
-            191,
-            304,
-            261
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(176, 197, 183)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(176, 197, 183)"
-        },
-        "header": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(239, 247, 240)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 48
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/insan-kaynaklari-raporlari/",
-      "width": 320,
-      "theme": "light",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/insan-kaynaklari-raporlari/",
-      "brand": "segika-green",
-      "mode": "light",
-      "documentWidth": 320,
-      "bodyWidth": 320,
-      "viewportWidth": 320,
-      "h1": [
-        [
-          "İnsan Kaynakları Raporları",
-          [
-            16,
-            191,
-            304,
-            261
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "color": "rgb(61, 87, 73)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(61, 87, 73)"
-        },
-        "header": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "color": "rgb(17, 39, 27)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 47
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/insan-kaynaklari-raporlari/",
-      "width": 390,
-      "theme": "dark",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/insan-kaynaklari-raporlari/",
-      "brand": "segika-green",
-      "mode": "dark",
-      "documentWidth": 390,
-      "bodyWidth": 390,
-      "viewportWidth": 390,
-      "h1": [
-        [
-          "İnsan Kaynakları Raporları",
-          [
-            16,
-            191,
-            374,
-            226
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(176, 197, 183)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(176, 197, 183)"
-        },
-        "header": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(239, 247, 240)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 48
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/insan-kaynaklari-raporlari/",
-      "width": 390,
-      "theme": "light",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/insan-kaynaklari-raporlari/",
-      "brand": "segika-green",
-      "mode": "light",
-      "documentWidth": 390,
-      "bodyWidth": 390,
-      "viewportWidth": 390,
-      "h1": [
-        [
-          "İnsan Kaynakları Raporları",
-          [
-            16,
-            191,
-            374,
-            226
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "color": "rgb(61, 87, 73)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(61, 87, 73)"
-        },
-        "header": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "color": "rgb(17, 39, 27)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 47
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/insan-kaynaklari-raporlari/",
-      "width": 1440,
-      "theme": "dark",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/insan-kaynaklari-raporlari/",
-      "brand": "segika-green",
-      "mode": "dark",
-      "documentWidth": 1440,
-      "bodyWidth": 1440,
-      "viewportWidth": 1440,
-      "h1": [
-        [
-          "İnsan Kaynakları Raporları",
-          [
-            124,
-            235,
-            741,
-            295
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(176, 197, 183)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(176, 197, 183)"
-        },
-        "header": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(239, 247, 240)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 72
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/insan-kaynaklari-raporlari/",
-      "width": 1440,
-      "theme": "light",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/insan-kaynaklari-raporlari/",
-      "brand": "segika-green",
-      "mode": "light",
-      "documentWidth": 1440,
-      "bodyWidth": 1440,
-      "viewportWidth": 1440,
-      "h1": [
-        [
-          "İnsan Kaynakları Raporları",
-          [
-            124,
-            235,
-            741,
-            295
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "color": "rgb(61, 87, 73)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(61, 87, 73)"
-        },
-        "header": {
-          "backgroundColor": "rgb(245, 250, 246)",
-          "color": "rgb(17, 39, 27)"
         },
         "cta": {
           "backgroundColor": "rgb(30, 215, 96)",
@@ -10264,6 +9505,765 @@
       ]
     },
     {
+      "route": "/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
+      "width": 320,
+      "theme": "light",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
+      "brand": "segika-green",
+      "mode": "light",
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "viewportWidth": 320,
+      "h1": [
+        [
+          "SGK Yardımcı Araçlar ve Raporlar",
+          [
+            16,
+            191,
+            304,
+            261
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "color": "rgb(61, 87, 73)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(61, 87, 73)"
+        },
+        "header": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "color": "rgb(17, 39, 27)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "route": "/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
+      "brand": "segika-green",
+      "mode": "dark",
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "viewportWidth": 390,
+      "h1": [
+        [
+          "SGK Yardımcı Araçlar ve Raporlar",
+          [
+            16,
+            191,
+            374,
+            261
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(176, 197, 183)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(176, 197, 183)"
+        },
+        "header": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(239, 247, 240)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 71
+        }
+      ]
+    },
+    {
+      "route": "/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
+      "brand": "segika-green",
+      "mode": "light",
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "viewportWidth": 390,
+      "h1": [
+        [
+          "SGK Yardımcı Araçlar ve Raporlar",
+          [
+            16,
+            191,
+            374,
+            261
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "color": "rgb(61, 87, 73)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(61, 87, 73)"
+        },
+        "header": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "color": "rgb(17, 39, 27)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "route": "/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
+      "brand": "segika-green",
+      "mode": "dark",
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "viewportWidth": 1440,
+      "h1": [
+        [
+          "SGK Yardımcı Araçlar ve Raporlar",
+          [
+            124,
+            194,
+            741,
+            313
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(176, 197, 183)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(176, 197, 183)"
+        },
+        "header": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(239, 247, 240)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 67
+        }
+      ]
+    },
+    {
+      "route": "/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
+      "brand": "segika-green",
+      "mode": "light",
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "viewportWidth": 1440,
+      "h1": [
+        [
+          "SGK Yardımcı Araçlar ve Raporlar",
+          [
+            124,
+            194,
+            741,
+            313
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "color": "rgb(61, 87, 73)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(61, 87, 73)"
+        },
+        "header": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "color": "rgb(17, 39, 27)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 66
+        }
+      ]
+    },
+    {
+      "route": "/program-ozellikleri/insan-kaynaklari-raporlari/",
+      "width": 320,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/insan-kaynaklari-raporlari/",
+      "brand": "segika-green",
+      "mode": "dark",
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "viewportWidth": 320,
+      "h1": [
+        [
+          "İnsan Kaynakları Raporları",
+          [
+            16,
+            191,
+            304,
+            261
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(176, 197, 183)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(176, 197, 183)"
+        },
+        "header": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(239, 247, 240)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 69
+        }
+      ]
+    },
+    {
+      "route": "/program-ozellikleri/insan-kaynaklari-raporlari/",
+      "width": 320,
+      "theme": "light",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/insan-kaynaklari-raporlari/",
+      "brand": "segika-green",
+      "mode": "light",
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "viewportWidth": 320,
+      "h1": [
+        [
+          "İnsan Kaynakları Raporları",
+          [
+            16,
+            191,
+            304,
+            261
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "color": "rgb(61, 87, 73)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(61, 87, 73)"
+        },
+        "header": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "color": "rgb(17, 39, 27)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 68
+        }
+      ]
+    },
+    {
+      "route": "/program-ozellikleri/insan-kaynaklari-raporlari/",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/insan-kaynaklari-raporlari/",
+      "brand": "segika-green",
+      "mode": "dark",
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "viewportWidth": 390,
+      "h1": [
+        [
+          "İnsan Kaynakları Raporları",
+          [
+            16,
+            191,
+            374,
+            226
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(176, 197, 183)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(176, 197, 183)"
+        },
+        "header": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(239, 247, 240)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 69
+        }
+      ]
+    },
+    {
+      "route": "/program-ozellikleri/insan-kaynaklari-raporlari/",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/insan-kaynaklari-raporlari/",
+      "brand": "segika-green",
+      "mode": "light",
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "viewportWidth": 390,
+      "h1": [
+        [
+          "İnsan Kaynakları Raporları",
+          [
+            16,
+            191,
+            374,
+            226
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "color": "rgb(61, 87, 73)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(61, 87, 73)"
+        },
+        "header": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "color": "rgb(17, 39, 27)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 68
+        }
+      ]
+    },
+    {
+      "route": "/program-ozellikleri/insan-kaynaklari-raporlari/",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/insan-kaynaklari-raporlari/",
+      "brand": "segika-green",
+      "mode": "dark",
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "viewportWidth": 1440,
+      "h1": [
+        [
+          "İnsan Kaynakları Raporları",
+          [
+            124,
+            215,
+            741,
+            275
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(176, 197, 183)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(176, 197, 183)"
+        },
+        "header": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(239, 247, 240)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 93
+        }
+      ]
+    },
+    {
+      "route": "/program-ozellikleri/insan-kaynaklari-raporlari/",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/insan-kaynaklari-raporlari/",
+      "brand": "segika-green",
+      "mode": "light",
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "viewportWidth": 1440,
+      "h1": [
+        [
+          "İnsan Kaynakları Raporları",
+          [
+            124,
+            215,
+            741,
+            275
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "color": "rgb(61, 87, 73)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(200, 234, 210) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(61, 87, 73)"
+        },
+        "header": {
+          "backgroundColor": "rgb(245, 250, 246)",
+          "color": "rgb(17, 39, 27)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 92
+        }
+      ]
+    },
+    {
       "route": "/program-ozellikleri/deneme-ve-is-guvencesi-takibi/",
       "width": 320,
       "theme": "dark",
@@ -10328,7 +10328,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -10397,7 +10397,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -10466,7 +10466,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -10535,7 +10535,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -10604,7 +10604,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -10673,7 +10673,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -10742,7 +10742,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -10811,7 +10811,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -10880,7 +10880,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -10949,7 +10949,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -10968,9 +10968,9 @@
           "Çalışan Tazminat Hesaplama",
           [
             124,
-            205,
+            194,
             741,
-            325
+            313
           ]
         ]
       ],
@@ -11018,7 +11018,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 61
+          "count": 82
         }
       ]
     },
@@ -11037,9 +11037,9 @@
           "Çalışan Tazminat Hesaplama",
           [
             124,
-            205,
+            194,
             741,
-            325
+            313
           ]
         ]
       ],
@@ -11087,7 +11087,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 60
+          "count": 81
         }
       ]
     },
@@ -11156,7 +11156,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -11225,7 +11225,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -11294,7 +11294,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -11363,7 +11363,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -11382,9 +11382,9 @@
           "Çalışan Maaş Hesaplama",
           [
             124,
-            220,
+            200,
             741,
-            280
+            260
           ]
         ]
       ],
@@ -11432,7 +11432,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 60
+          "count": 81
         }
       ]
     },
@@ -11451,9 +11451,9 @@
           "Çalışan Maaş Hesaplama",
           [
             124,
-            220,
+            200,
             741,
-            280
+            260
           ]
         ]
       ],
@@ -11501,7 +11501,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 59
+          "count": 80
         }
       ]
     },
@@ -11570,7 +11570,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -11639,7 +11639,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -11708,7 +11708,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 67
         }
       ]
     },
@@ -11777,7 +11777,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 66
         }
       ]
     },
@@ -11796,9 +11796,9 @@
           "MYK Analizi ve Takibi",
           [
             124,
-            220,
+            200,
             741,
-            280
+            260
           ]
         ]
       ],
@@ -11846,7 +11846,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 49
+          "count": 70
         }
       ]
     },
@@ -11865,9 +11865,9 @@
           "MYK Analizi ve Takibi",
           [
             124,
-            220,
+            200,
             741,
-            280
+            260
           ]
         ]
       ],
@@ -11915,7 +11915,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 48
+          "count": 69
         }
       ]
     },
@@ -11984,7 +11984,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 63
         },
         {
           "id": "video-caption",
@@ -12057,7 +12057,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 62
         },
         {
           "id": "video-caption",
@@ -12130,7 +12130,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 63
         },
         {
           "id": "video-caption",
@@ -12203,7 +12203,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 62
         },
         {
           "id": "video-caption",
@@ -12226,9 +12226,9 @@
           "Tanıtım Videoları ve Broşür",
           [
             124,
-            235,
+            215,
             741,
-            295
+            275
           ]
         ]
       ],
@@ -12276,7 +12276,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 63
         },
         {
           "id": "video-caption",
@@ -12299,9 +12299,9 @@
           "Tanıtım Videoları ve Broşür",
           [
             124,
-            235,
+            215,
             741,
-            295
+            275
           ]
         ]
       ],
@@ -12349,7 +12349,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 62
         },
         {
           "id": "video-caption",
