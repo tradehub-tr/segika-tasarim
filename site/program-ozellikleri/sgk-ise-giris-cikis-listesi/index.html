@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="../../assets/css/theme.css?v=3">
 <link rel="stylesheet" href="../../assets/css/bora-pages.css?v=2">
 <script src="../../assets/js/layout.js?v=20261201routes1" defer></script>
+<script src="../../assets/js/bora-charts.js?v=1" defer></script>
 </head>
 <body data-page="sgk-ise-giris-cikis-listesi" data-layout="full" data-bp>
 <div id="header-slot"></div>
@@ -83,11 +84,37 @@
     </dl>
   </div>
 
-  <section class="bp-section" aria-labelledby="h-s1">
+  <section class="bp-section alt" aria-labelledby="h-s1">
+    <div class="container">
+      <div class="bp-head">
+        <span class="bp-kick">Rapor</span>
+        <h2 id="h-s1">Personel hareketi ekranda böyle okunur</h2>
+        <p>Sicil bazında aylık giriş ve çıkış sayıları aynı grafikte karşılaştırılır. Veriler temsilidir.</p>
+      </div>
+      <div class="bp-charts">
+        <figure class="bp-chart" data-chart="bar" data-unit="kişi">
+          <figcaption>Aylık işe giriş ve işten çıkış <span>Temsili veri</span></figcaption>
+          <div class="bp-chart-canvas" role="img" aria-label="Aylık işe giriş ve işten çıkış sayılarını yan yana gösteren sütun grafiği."></div>
+          <details open>
+            <summary>Verileri tablo olarak görün</summary>
+            <div class="bp-tblw" role="region" aria-label="Aylık işe giriş ve işten çıkış tablosu" tabindex="0">
+              <table class="bp-tbl">
+                <caption class="sr-only">Aylık işe giriş ve işten çıkış — temsili veri</caption>
+                <thead><tr><th scope="col">Ay</th><th scope="col">İşe giriş</th><th scope="col">İşten çıkış</th></tr></thead>
+                <tbody><tr><th scope="row">Oca</th><td>9</td><td>6</td></tr><tr><th scope="row">Şub</th><td>7</td><td>5</td></tr><tr><th scope="row">Mar</th><td>11</td><td>8</td></tr><tr><th scope="row">Nis</th><td>6</td><td>7</td></tr><tr><th scope="row">May</th><td>12</td><td>6</td></tr><tr><th scope="row">Haz</th><td>8</td><td>9</td></tr><tr><th scope="row">Tem</th><td>5</td><td>4</td></tr><tr><th scope="row">Ağu</th><td>10</td><td>6</td></tr><tr><th scope="row">Eyl</th><td>13</td><td>7</td></tr><tr><th scope="row">Eki</th><td>9</td><td>8</td></tr><tr><th scope="row">Kas</th><td>11</td><td>5</td></tr><tr><th scope="row">Ara</th><td>7</td><td>6</td></tr></tbody>
+              </table>
+            </div>
+          </details>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="bp-section" aria-labelledby="h-s2">
     <div class="container bp-rail">
       <div class="bp-rail-side">
         <span class="bp-rail-n" aria-hidden="true">6</span>
-        <h2 id="h-s1">Altı işi aynı ekrandan yürütün</h2>
+        <h2 id="h-s2">Altı işi aynı ekrandan yürütün</h2>
         <p>Personel hareketlerine dair her sorgu ve çıktı aynı panelde toplanır.</p>
       </div>
       <div>

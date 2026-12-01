@@ -443,6 +443,50 @@ body[data-bp] .bp-tbl tbody th { color: var(--sg-ink); font-weight: 600; }
 body[data-bp] .bp-tbl td { color: var(--sg-muted); }
 body[data-bp] .bp-tbl small { display: block; margin-top: .2rem; color: var(--sg-muted); font-size: .88rem; font-weight: 400; }
 
+/* ===== Grafik =====
+   Tablo HTML'de açık gelir; grafik çizilince JS onu <details> içine katlar.
+   JavaScript ya da ECharts yoksa veri olduğu gibi okunabilir kalır. */
+body[data-bp] .bp-chart {
+  margin: 0;
+  padding: var(--bp-pad);
+  border: 1px solid var(--sg-line);
+  border-radius: var(--bp-radius);
+  background: var(--sg-surface);
+}
+body[data-bp] .bp-chart-canvas { display: none; }
+body[data-bp] .bp-chart.has-chart .bp-chart-canvas { display: block; width: 100%; height: clamp(16rem, 34vw, 21rem); }
+body[data-bp] .bp-chart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  margin-bottom: 1rem;
+  color: var(--sg-ink);
+  font: 600 1.05rem var(--fh);
+}
+body[data-bp] .bp-chart figcaption span {
+  color: var(--sg-muted);
+  font: 500 .74rem/1 var(--bp-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+body[data-bp] .bp-chart details { margin-top: 1rem; }
+body[data-bp] .bp-chart summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sg-accent);
+  font-size: .95rem;
+  cursor: pointer;
+}
+body[data-bp] .bp-chart details[open] summary { margin-bottom: .75rem; }
+body[data-bp] .bp-chart .bp-tblw { background: transparent; }
+body[data-bp] .bp-charts { display: grid; gap: var(--bp-gap); }
+@media (min-width: 1000px) {
+  body[data-bp] .bp-charts--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ===== Sık sorulanlar ===== */
 body[data-bp] .bp-faq { display: grid; gap: .65rem; }
 body[data-bp] .bp-faq > details { padding: 0; }

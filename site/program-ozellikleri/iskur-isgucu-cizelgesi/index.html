@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="../../assets/css/theme.css?v=3">
 <link rel="stylesheet" href="../../assets/css/bora-pages.css?v=2">
 <script src="../../assets/js/layout.js?v=20261201routes1" defer></script>
+<script src="../../assets/js/bora-charts.js?v=1" defer></script>
 </head>
 <body data-page="iskur-isgucu-cizelgesi" data-layout="full" data-bp>
 <div id="header-slot"></div>
@@ -83,11 +84,37 @@
     </dl>
   </div>
 
-  <section class="bp-section" aria-labelledby="h-s1">
+  <section class="bp-section alt" aria-labelledby="h-s1">
+    <div class="container">
+      <div class="bp-head">
+        <span class="bp-kick">Kırılım</span>
+        <h2 id="h-s1">Çizelge hangi kırılımları üretir?</h2>
+        <p>Girişler ve çıkışlar cinsiyet bazında ayrılır, ardından meslek koduna göre gruplanır. Veriler temsilidir.</p>
+      </div>
+      <div class="bp-charts">
+        <figure class="bp-chart" data-chart="stacked" data-unit="kişi">
+          <figcaption>Aylık işe giriş · cinsiyet kırılımı <span>Temsili veri</span></figcaption>
+          <div class="bp-chart-canvas" role="img" aria-label="Aylık işe girişlerin kadın ve erkek olarak ayrıldığı yığılmış sütun grafiği."></div>
+          <details open>
+            <summary>Verileri tablo olarak görün</summary>
+            <div class="bp-tblw" role="region" aria-label="Aylık işe giriş · cinsiyet kırılımı tablosu" tabindex="0">
+              <table class="bp-tbl">
+                <caption class="sr-only">Aylık işe giriş · cinsiyet kırılımı — temsili veri</caption>
+                <thead><tr><th scope="col">Ay</th><th scope="col">Kadın</th><th scope="col">Erkek</th></tr></thead>
+                <tbody><tr><th scope="row">Oca</th><td>4</td><td>5</td></tr><tr><th scope="row">Şub</th><td>3</td><td>4</td></tr><tr><th scope="row">Mar</th><td>6</td><td>5</td></tr><tr><th scope="row">Nis</th><td>2</td><td>4</td></tr><tr><th scope="row">May</th><td>5</td><td>7</td></tr><tr><th scope="row">Haz</th><td>4</td><td>4</td></tr><tr><th scope="row">Tem</th><td>2</td><td>3</td></tr><tr><th scope="row">Ağu</th><td>5</td><td>5</td></tr><tr><th scope="row">Eyl</th><td>7</td><td>6</td></tr><tr><th scope="row">Eki</th><td>4</td><td>5</td></tr><tr><th scope="row">Kas</th><td>6</td><td>5</td></tr><tr><th scope="row">Ara</th><td>3</td><td>4</td></tr></tbody>
+              </table>
+            </div>
+          </details>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="bp-section" aria-labelledby="h-s2">
     <div class="container">
       <div class="bp-head">
         <span class="bp-kick">Mevzuat</span>
-        <h2 id="h-s1">Yasal dayanak ve amaç</h2>
+        <h2 id="h-s2">Yasal dayanak ve amaç</h2>
       </div>
       <ul class="bp-grid bp-grid--wide">
         <li><article class="bp-card bp-card--feat"><div class="bp-card-top"><span class="bp-ic" data-icon="scale" data-size="20" aria-hidden="true"></span></div><h3>4857 sayılı İş Kanunu md. 30 ve 4904 sayılı Türkiye İş Kurumu Kanunu md. 21</h3><p>Fiilen istihdam edilen işçi sayısını, engelli ve eski hükümlü oranlarını izlemenin temeli aylık işgücü çizelgesi bildirimidir. İşverenler bu çizelgeyi her ay İŞKUR’a vermekle yükümlüdür.</p><ul><li>Özel sektörde 50 ve üzeri çalışan</li><li>Kamuda 1 ve üzeri çalışan</li><li>Verilmemesi hâlinde idari para cezası, teşvik kaybı ve denetim riski doğar</li></ul></article></li>
@@ -95,11 +122,11 @@
     </div>
   </section>
 
-  <section class="bp-section alt" aria-labelledby="h-s2">
+  <section class="bp-section alt" aria-labelledby="h-s3">
     <div class="container bp-rail">
       <div class="bp-rail-side">
         <span class="bp-rail-n" aria-hidden="true">4</span>
-        <h2 id="h-s2">Çizelge nasıl hazırlanır?</h2>
+        <h2 id="h-s3">Çizelge nasıl hazırlanır?</h2>
         <p>Personel bilgilerini ayrı ayrı girmenize gerek kalmadan, kayıtlı giriş ve çıkış verileri aylık dönemler hâlinde değerlendirilir.</p>
       </div>
       <div>

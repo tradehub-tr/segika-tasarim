@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="../../assets/css/theme.css?v=3">
 <link rel="stylesheet" href="../../assets/css/bora-pages.css?v=2">
 <script src="../../assets/js/layout.js?v=20261201routes1" defer></script>
+<script src="../../assets/js/bora-charts.js?v=1" defer></script>
 </head>
 <body data-page="myk-analizi-ve-takibi" data-layout="full" data-bp>
 <div id="header-slot"></div>
@@ -86,8 +87,34 @@
   <section class="bp-section" aria-labelledby="h-s1">
     <div class="container">
       <div class="bp-head">
+        <span class="bp-kick">Durum</span>
+        <h2 id="h-s1">Belge durumu tek bakışta</h2>
+        <p>Analiz, işyerindeki çalışanları belge durumuna göre ayırır. Veriler temsilidir.</p>
+      </div>
+      <div class="bp-charts">
+        <figure class="bp-chart" data-chart="donut" data-unit="çalışan">
+          <figcaption>Çalışanların MYK belge durumu <span>Temsili veri</span></figcaption>
+          <div class="bp-chart-canvas" role="img" aria-label="Çalışanların MYK belge durumunu gösteren halka grafiği: çoğunluğun belgesi geçerli."></div>
+          <details open>
+            <summary>Verileri tablo olarak görün</summary>
+            <div class="bp-tblw" role="region" aria-label="Çalışanların MYK belge durumu tablosu" tabindex="0">
+              <table class="bp-tbl">
+                <caption class="sr-only">Çalışanların MYK belge durumu — temsili veri</caption>
+                <thead><tr><th scope="col">Durum</th><th scope="col">Çalışan</th></tr></thead>
+                <tbody><tr><th scope="row">Belgesi geçerli</th><td>96</td></tr><tr><th scope="row">Süresi dolmak üzere</th><td>18</td></tr><tr><th scope="row">Belgesi yok</th><td>12</td></tr></tbody>
+              </table>
+            </div>
+          </details>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="bp-section" aria-labelledby="h-s2">
+    <div class="container">
+      <div class="bp-head">
         <span class="bp-kick">Akış</span>
-        <h2 id="h-s1">Sorgulama nasıl yürür?</h2>
+        <h2 id="h-s2">Sorgulama nasıl yürür?</h2>
       </div>
       <ol class="bp-steps bp-steps--4">
         <li class="bp-step"><h3>İşyerini seçersiniz</h3><p>Analiz yapılacak işyeri panelden seçilir.</p></li>
@@ -98,11 +125,11 @@
     </div>
   </section>
 
-  <section class="bp-section alt" aria-labelledby="h-s2">
+  <section class="bp-section alt" aria-labelledby="h-s3">
     <div class="container bp-rail">
       <div class="bp-rail-side">
         <span class="bp-rail-n" aria-hidden="true">2</span>
-        <h2 id="h-s2">İşyeri mi, personel mi?</h2>
+        <h2 id="h-s3">İşyeri mi, personel mi?</h2>
         <p>Sorgulamayı iki düzeyde yapabilirsiniz; ikisi de aynı veriden beslenir.</p>
       </div>
       <div>
@@ -114,11 +141,11 @@
     </div>
   </section>
 
-  <section class="bp-section" aria-labelledby="h-s3">
+  <section class="bp-section" aria-labelledby="h-s4">
     <div class="container">
       <div class="bp-head">
         <span class="bp-kick">Neden önemli</span>
-        <h2 id="h-s3">Belgesiz çalışmanın riski</h2>
+        <h2 id="h-s4">Belgesiz çalışmanın riski</h2>
       </div>
       <ul class="bp-grid bp-grid--wide">
         <li><article class="bp-card bp-card--feat"><div class="bp-card-top"><span class="bp-ic" data-icon="alert" data-size="20" aria-hidden="true"></span></div><h3>Yaptırım ve operasyonel risk</h3><p>Özellikle üretim, bakım, montaj, teknik servis ve saha operasyonlarında çalışan personeller için mesleki yeterlilik belgeleri önem taşır. Belgesiz veya süresi dolmuş personel ile çalışmak işletmeler için yaptırım ve operasyonel risk doğurur.</p></article></li>

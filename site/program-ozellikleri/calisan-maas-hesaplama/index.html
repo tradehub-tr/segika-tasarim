@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="../../assets/css/theme.css?v=3">
 <link rel="stylesheet" href="../../assets/css/bora-pages.css?v=2">
 <script src="../../assets/js/layout.js?v=20261201routes1" defer></script>
+<script src="../../assets/js/bora-charts.js?v=1" defer></script>
 </head>
 <body data-page="calisan-maas-hesaplama" data-layout="full" data-bp>
 <div id="header-slot"></div>
@@ -84,10 +85,43 @@
   </div>
 
   <section class="bp-section" aria-labelledby="h-s1">
+    <div class="container">
+      <div class="bp-head">
+        <span class="bp-kick">Kalemler</span>
+        <h2 id="h-s1">Brütten nete ne kalıyor?</h2>
+        <p>Örnek bir brüt ücretin kalem kalem dağılımı. Oranlar güncel mevzuata göre değişir, veriler temsilidir.</p>
+      </div>
+      <div class="bp-charts">
+        <figure class="bp-chart" data-chart="stacked" data-unit="TL">
+          <figcaption>Brüt ücretin dağılımı <span>Temsili veri</span></figcaption>
+          <div class="bp-chart-canvas" role="img" aria-label="Brüt ücretin net ücret, SGK işçi payı, gelir vergisi ve damga vergisine dağılımını gösteren yığılmış sütun grafiği."></div>
+          <details open>
+            <summary>Verileri tablo olarak görün</summary>
+            <div class="bp-tblw" role="region" aria-label="Brüt ücretin dağılımı tablosu" tabindex="0">
+              <table class="bp-tbl">
+                <caption class="sr-only">Brüt ücretin dağılımı — temsili veri</caption>
+                <thead><tr><th scope="col">Ücret</th><th scope="col">Net ücret</th><th scope="col">SGK işçi payı</th><th scope="col">Gelir vergisi</th><th scope="col">Damga vergisi</th></tr></thead>
+                <tbody><tr><th scope="row">30.000 TL</th><td>21.360</td><td>4.200</td><td>4.050</td><td>228</td></tr><tr><th scope="row">45.000 TL</th><td>31.290</td><td>6.300</td><td>7.068</td><td>342</td></tr><tr><th scope="row">60.000 TL</th><td>40.740</td><td>8.400</td><td>10.404</td><td>456</td></tr></tbody>
+              </table>
+            </div>
+          </details>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="bp-say">
+    <div class="container">
+      <p>Siz tutarı girin, <em>gerisini sistem hesaplasın</em>.</p>
+      <p class="bp-say-note">Kesinti oranları ve tavan rakamlar değiştiğinde parametreler güncel mevzuata göre yenilenir.</p>
+    </div>
+  </section>
+
+  <section class="bp-section" aria-labelledby="h-s3">
     <div class="container bp-rail">
       <div class="bp-rail-side">
         <span class="bp-rail-n" aria-hidden="true">3</span>
-        <h2 id="h-s1">Hesaplama neyi kapsıyor?</h2>
+        <h2 id="h-s3">Hesaplama neyi kapsıyor?</h2>
         <p>Ücret bileşenlerinden net tutara kadar bütün kalemler aynı tabloda.</p>
       </div>
       <div>
@@ -100,11 +134,11 @@
     </div>
   </section>
 
-  <section class="bp-section alt" aria-labelledby="h-s2">
+  <section class="bp-section alt" aria-labelledby="h-s4">
     <div class="container">
       <div class="bp-head">
         <span class="bp-kick">Tablo</span>
-        <h2 id="h-s2">Maaş tablosunda hangi kalemler var?</h2>
+        <h2 id="h-s4">Maaş tablosunda hangi kalemler var?</h2>
       </div>
       <div class="bp-tblw" role="region" aria-label="Maaş tablosu kalemleri" tabindex="0">
         <table class="bp-tbl">
@@ -121,13 +155,6 @@
           </tbody>
         </table>
       </div>
-    </div>
-  </section>
-
-  <section class="bp-say">
-    <div class="container">
-      <p>Siz tutarı girin, <em>gerisini sistem hesaplasın</em>.</p>
-      <p class="bp-say-note">Kesinti oranları ve tavan rakamlar değiştiğinde parametreler güncel mevzuata göre yenilenir.</p>
     </div>
   </section>
 

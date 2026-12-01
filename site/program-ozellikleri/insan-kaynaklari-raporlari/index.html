@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="../../assets/css/theme.css?v=3">
 <link rel="stylesheet" href="../../assets/css/bora-pages.css?v=2">
 <script src="../../assets/js/layout.js?v=20261201routes1" defer></script>
+<script src="../../assets/js/bora-charts.js?v=1" defer></script>
 </head>
 <body data-page="insan-kaynaklari-raporlari" data-layout="full" data-bp>
 <div id="header-slot"></div>
@@ -84,10 +85,57 @@
   </div>
 
   <section class="bp-section" aria-labelledby="h-s1">
+    <div class="container">
+      <div class="bp-head">
+        <span class="bp-kick">Grafikler</span>
+        <h2 id="h-s1">Raporlar ekranda böyle görünür</h2>
+        <p>Aşağıdaki iki grafik, panelin ürettiği raporların görsel karşılığıdır. Veriler temsilidir.</p>
+      </div>
+      <div class="bp-charts bp-charts--2">
+        <figure class="bp-chart" data-chart="donut" data-unit="çalışan">
+          <figcaption>Çalışan demografisi · yaş dağılımı <span>Temsili veri</span></figcaption>
+          <div class="bp-chart-canvas" role="img" aria-label="Yaş gruplarına göre çalışan dağılımı halka grafiği: 26–35 yaş en kalabalık grup."></div>
+          <details open>
+            <summary>Verileri tablo olarak görün</summary>
+            <div class="bp-tblw" role="region" aria-label="Çalışan demografisi · yaş dağılımı tablosu" tabindex="0">
+              <table class="bp-tbl">
+                <caption class="sr-only">Çalışan demografisi · yaş dağılımı — temsili veri</caption>
+                <thead><tr><th scope="col">Yaş grubu</th><th scope="col">Çalışan</th></tr></thead>
+                <tbody><tr><th scope="row">18–25</th><td>34</td></tr><tr><th scope="row">26–35</th><td>71</td></tr><tr><th scope="row">36–45</th><td>48</td></tr><tr><th scope="row">46 ve üzeri</th><td>21</td></tr></tbody>
+              </table>
+            </div>
+          </details>
+        </figure>
+        <figure class="bp-chart" data-chart="bar" data-unit="kişi">
+          <figcaption>Turnover · aylık işe alım ve ayrılma <span>Temsili veri</span></figcaption>
+          <div class="bp-chart-canvas" role="img" aria-label="Aylık işe alım ve işten ayrılma sayılarını karşılaştıran sütun grafiği."></div>
+          <details open>
+            <summary>Verileri tablo olarak görün</summary>
+            <div class="bp-tblw" role="region" aria-label="Turnover · aylık işe alım ve ayrılma tablosu" tabindex="0">
+              <table class="bp-tbl">
+                <caption class="sr-only">Turnover · aylık işe alım ve ayrılma — temsili veri</caption>
+                <thead><tr><th scope="col">Ay</th><th scope="col">İşe alım</th><th scope="col">Ayrılma</th></tr></thead>
+                <tbody><tr><th scope="row">Oca</th><td>9</td><td>6</td></tr><tr><th scope="row">Şub</th><td>7</td><td>5</td></tr><tr><th scope="row">Mar</th><td>11</td><td>8</td></tr><tr><th scope="row">Nis</th><td>6</td><td>7</td></tr><tr><th scope="row">May</th><td>12</td><td>6</td></tr><tr><th scope="row">Haz</th><td>8</td><td>9</td></tr><tr><th scope="row">Tem</th><td>5</td><td>4</td></tr><tr><th scope="row">Ağu</th><td>10</td><td>6</td></tr><tr><th scope="row">Eyl</th><td>13</td><td>7</td></tr><tr><th scope="row">Eki</th><td>9</td><td>8</td></tr><tr><th scope="row">Kas</th><td>11</td><td>5</td></tr><tr><th scope="row">Ara</th><td>7</td><td>6</td></tr></tbody>
+              </table>
+            </div>
+          </details>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="bp-say">
+    <div class="container">
+      <p>Binlerce satırlık Excel yerine <em>birkaç tıklama</em>.</p>
+      <p class="bp-say-note">İK ekibiniz veriyi derlemek yerine yorumlamaya odaklanır; raporlar görsel destekli ve paylaşıma hazır gelir.</p>
+    </div>
+  </section>
+
+  <section class="bp-section" aria-labelledby="h-s3">
     <div class="container bp-rail">
       <div class="bp-rail-side">
         <span class="bp-rail-n" aria-hidden="true">3</span>
-        <h2 id="h-s1">Üç rapor, üç ayrı soru</h2>
+        <h2 id="h-s3">Üç rapor, üç ayrı soru</h2>
         <p>Kadronuz bugün nasıl görünüyor, kim ayrılıyor, ekip nasıl dağılıyor?</p>
       </div>
       <div>
@@ -100,11 +148,11 @@
     </div>
   </section>
 
-  <section class="bp-section alt" aria-labelledby="h-s2">
+  <section class="bp-section alt" aria-labelledby="h-s4">
     <div class="container">
       <div class="bp-head">
         <span class="bp-kick">Kırılımlar</span>
-        <h2 id="h-s2">Hangi rapor neyi gösterir?</h2>
+        <h2 id="h-s4">Hangi rapor neyi gösterir?</h2>
       </div>
       <div class="bp-tblw" role="region" aria-label="Raporlara göre kapsam ve kırılım" tabindex="0">
         <table class="bp-tbl">
@@ -117,13 +165,6 @@
           </tbody>
         </table>
       </div>
-    </div>
-  </section>
-
-  <section class="bp-say">
-    <div class="container">
-      <p>Binlerce satırlık Excel yerine <em>birkaç tıklama</em>.</p>
-      <p class="bp-say-note">İK ekibiniz veriyi derlemek yerine yorumlamaya odaklanır; raporlar görsel destekli ve paylaşıma hazır gelir.</p>
     </div>
   </section>
 

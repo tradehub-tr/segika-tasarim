@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="../../assets/css/theme.css?v=3">
 <link rel="stylesheet" href="../../assets/css/bora-pages.css?v=2">
 <script src="../../assets/js/layout.js?v=20261201routes1" defer></script>
+<script src="../../assets/js/bora-charts.js?v=1" defer></script>
 </head>
 <body data-page="calisan-tazminat-hesaplama" data-layout="full" data-bp>
 <div id="header-slot"></div>
@@ -86,8 +87,41 @@
   <section class="bp-section" aria-labelledby="h-s1">
     <div class="container">
       <div class="bp-head">
+        <span class="bp-kick">Bileşim</span>
+        <h2 id="h-s1">Tazminat neyden oluşuyor?</h2>
+        <p>Hizmet süresine göre kıdem, ihbar ve kullanılmamış izin tazminatının ağırlığı değişir. Veriler temsilidir.</p>
+      </div>
+      <div class="bp-charts">
+        <figure class="bp-chart" data-chart="stacked" data-unit="TL">
+          <figcaption>Hizmet süresine göre tazminat bileşimi <span>Temsili veri</span></figcaption>
+          <div class="bp-chart-canvas" role="img" aria-label="Hizmet süresi arttıkça kıdem tazminatının payının büyüdüğünü gösteren yığılmış sütun grafiği."></div>
+          <details open>
+            <summary>Verileri tablo olarak görün</summary>
+            <div class="bp-tblw" role="region" aria-label="Hizmet süresine göre tazminat bileşimi tablosu" tabindex="0">
+              <table class="bp-tbl">
+                <caption class="sr-only">Hizmet süresine göre tazminat bileşimi — temsili veri</caption>
+                <thead><tr><th scope="col">Hizmet süresi</th><th scope="col">Kıdem</th><th scope="col">İhbar</th><th scope="col">İzin</th></tr></thead>
+                <tbody><tr><th scope="row">1 yıl</th><td>30.000</td><td>15.000</td><td>6.000</td></tr><tr><th scope="row">3 yıl</th><td>90.000</td><td>22.500</td><td>9.000</td></tr><tr><th scope="row">5 yıl</th><td>150.000</td><td>30.000</td><td>12.000</td></tr><tr><th scope="row">10 yıl</th><td>300.000</td><td>30.000</td><td>18.000</td></tr></tbody>
+              </table>
+            </div>
+          </details>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="bp-say">
+    <div class="container">
+      <p>Ne karmaşık formüller, ne <em>elle veri toplama</em>.</p>
+      <p class="bp-say-note">İşe başlangıç tarihi, ücret bileşenleri, fazla mesai ve izin kullanımı SGK ve bordro verisinden kendiliğinden gelir.</p>
+    </div>
+  </section>
+
+  <section class="bp-section" aria-labelledby="h-s3">
+    <div class="container">
+      <div class="bp-head">
         <span class="bp-kick">Akış</span>
-        <h2 id="h-s1">İşyeri seç, çalışanları ekle, tablo hazır</h2>
+        <h2 id="h-s3">İşyeri seç, çalışanları ekle, tablo hazır</h2>
       </div>
       <ol class="bp-steps bp-steps--3">
         <li class="bp-step"><h3>İşyerini seçin</h3><p>Yönetim paneline girdiğinizde tüm bağlı işyerlerinizin listesini görürsünüz.</p></li>
@@ -97,11 +131,11 @@
     </div>
   </section>
 
-  <section class="bp-section alt" aria-labelledby="h-s2">
+  <section class="bp-section alt" aria-labelledby="h-s4">
     <div class="container">
       <div class="bp-head">
         <span class="bp-kick">Tablo</span>
-        <h2 id="h-s2">Tazminat tablosunda hangi kolonlar var?</h2>
+        <h2 id="h-s4">Tazminat tablosunda hangi kolonlar var?</h2>
         <p>Tablo, çalışan bazında anlaşılır bir biçimde hazırlanır ve Excel olarak dışa aktarılabilir.</p>
       </div>
       <div class="bp-tblw" role="region" aria-label="Tazminat tablosu kolonları" tabindex="0">
@@ -121,18 +155,11 @@
     </div>
   </section>
 
-  <section class="bp-say">
-    <div class="container">
-      <p>Ne karmaşık formüller, ne <em>elle veri toplama</em>.</p>
-      <p class="bp-say-note">İşe başlangıç tarihi, ücret bileşenleri, fazla mesai ve izin kullanımı SGK ve bordro verisinden kendiliğinden gelir.</p>
-    </div>
-  </section>
-
-  <section class="bp-section" aria-labelledby="h-s4">
+  <section class="bp-section" aria-labelledby="h-s5">
     <div class="container">
       <div class="bp-head">
         <span class="bp-kick">Veri kaynağı</span>
-        <h2 id="h-s4">Hesaplama hangi veriyle yapılır?</h2>
+        <h2 id="h-s5">Hesaplama hangi veriyle yapılır?</h2>
       </div>
       <ul class="bp-grid">
         <li><article class="bp-card"><div class="bp-card-top"><span class="bp-ic" data-icon="refresh" data-size="20" aria-hidden="true"></span></div><h3>SGK ve bordro verisinden otomatik</h3><p>İşe başlangıç tarihi, ücret bileşenleri, fazla mesai ve yıllık izin kullanımları SGK ve bordro verilerinden otomatik çekilir; elle veri toplamanıza gerek kalmaz.</p></article></li>

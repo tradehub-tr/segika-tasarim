@@ -114,6 +114,38 @@ Türkçe `.vtt` altyazı dosyası hazırlanıp `<track kind="captions" srclang="
 eklenmelidir. Denetim bu durumu `video-caption` kuralıyla **"inceleme gerektirir"** olarak
 işaretliyor (6 ölçümde) — bu bir ihlal değil, CI'yi düşürmüyor. Ayrıntı `assets/media/video/KAYNAK.txt`.
 
+## 1e. Veri görselleştirme
+
+Sayfalar "çok sade" bulundu. Ana sayfadaki rapor panosunun (`home-tools.js`, ECharts) dili altı
+ürün sayfasına taşındı.
+
+| Sayfa | Grafik |
+| --- | --- |
+| İnsan Kaynakları Raporları | Yaş dağılımı halka grafiği + aylık işe alım/ayrılma sütun grafiği |
+| İşkur İşgücü Çizelgesi | Aylık işe giriş, cinsiyet kırılımlı yığılmış sütun |
+| SGK İşe Giriş Çıkış Listesi | Aylık giriş ve çıkış, gruplanmış sütun |
+| Çalışan Maaş Hesaplama | Brüt ücretin net/SGK/vergi dağılımı, yığılmış sütun |
+| Çalışan Tazminat Hesaplama | Hizmet süresine göre kıdem/ihbar/izin bileşimi, yığılmış sütun |
+| MYK Analizi ve Takibi | Belge durumu halka grafiği |
+
+**Veri JavaScript'te tutulmuyor.** Her grafiğin kaynağı sayfadaki gerçek `<table>`'dır; `bora-charts.js`
+tabloyu okuyup üstüne grafiği çizer. Tablo HTML'de `<details open>` olarak gelir, grafik çizilince
+JS onu katlar. Böylece JavaScript çalışmasa da, ECharts yüklenemese de veri eksiksiz okunabilir
+(DESIGN.md Bölüm 7). Grafik kutusu `role="img"` ve açıklayıcı `aria-label` taşır.
+
+Ana sayfayla aynı sözleşme: yerel ECharts (`assets/vendor/echarts/`), SVG renderer, renkler `--sg-*`
+değişkenlerinden okunur, tema değişince yeniden çizilir, kütüphane yalnız bölüm ekrana yaklaşınca
+yüklenir, `prefers-reduced-motion` açıkken animasyon kapalı.
+
+Tüm grafik verileri temsilidir ve her grafiğin başlığında mono `TEMSİLİ VERİ` etiketi vardır.
+
+Üretim sırasında iki hata bulunup düzeltildi:
+- `echarts.init()` kapsayıcı `display:none` iken çağrıldığı için grafikler 0×0 ölçülüp boş çiziliyordu;
+  `has-chart` sınıfı artık init'ten önce ekleniyor.
+- Kategorik dördüncü renk `--sg-accent` idi; o da yeşil olduğu için halka grafikte birinci dilimin
+  yanına düşünce ayırt edilemiyordu. Dördüncü renk derin teal (`#2f6f8f`) yapıldı.
+- Y ekseni sayıları İngilizce biçimdeydi (`60,000`), `tr-TR` biçimine çevrildi.
+
 ## 2. Kabul denetimi
 
 `SEGIKA_QA_OUTPUT=… npm run audit --silent -- --label=bora`, yerel önizleme `127.0.0.1:8765`.
