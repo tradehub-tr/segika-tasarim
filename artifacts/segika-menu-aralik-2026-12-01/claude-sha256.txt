@@ -1,0 +1,4 @@
+# Claude kaynak manifesti 2026-12-01 16:30 +0300
+baf82377f2a0a0f961660b56ff4a74ff974944c12ee9eff840e105623d09f717  site/assets/css/theme.css (görev öncesi)
+1a9c5ce9cc0d29b4e61a2277829841aa63e88b1a2d6a543e6e577d32234cbb0a  site/assets/css/theme.css
+f72e02cf55a1eb47835a37303e67a98237099209a5cc50b152b66ee4a51551e4  site/assets/js/layout.js

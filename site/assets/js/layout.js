@@ -34,6 +34,8 @@
     chev: '<path d="m6 9 6 6 6-6"/>',
     left: '<path d="m15 18-6-6 6-6"/>',
     right: '<path d="m9 18 6-6-6-6"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    play: '<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     close: '<path d="M18 6 6 18M6 6l12 12"/>',
     phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>',
@@ -67,6 +69,127 @@
   ];
   const consulting = [["İş ve Sosyal Güvenlik Hukuku", "hizmetler.html#hukuk"], ["İnsan Kaynakları Yönetimi", "hizmetler.html#ik-danismanlik"], ["Personel Bulma ve İşe Alım", "hizmetler.html#ise-alim"]];
 
+  // Canlı segika.com menüsü, isim, sıra ve adresleriyle birebir (1 Aralık 2026 taraması). Ek öğe yok.
+  // Öğe: [ad, adres | null, alt öğeler?]. Adresi null olan öğe canlıda "#" bağlantısıdır; burada yalnız alt listeyi açar.
+  const L = (path) => "https://www.segika.com" + path;
+  const PO = (slug) => L("/program-ozellikleri/" + slug + "/");
+  const RH = (slug) => L("/sgk-isveren-rehberi/" + slug + "/");
+  const trialPath = "ucretsiz-deneme.html";
+  const navGroups = [
+    { id: "mm-program", label: "Program Özellikleri", href: L("/kategori/program-ozellikleri/"), page: "services", items: [
+      ["SGK Teşvik Hesaplama", L("/sgk-tesvik-programi/"), [
+        ["SGK Teşvik Programı", L("/sgk-tesvik-programi/")],
+        ["SGK Teşvik Hesaplama", PO("sgk-tesvik-hesaplama")],
+        ["SGK Teşvik Raporları", PO("sgk-tesvik-raporlari")],
+        ["SGK Teşvik Simülasyonu", PO("sgk-tesvik-simulasyonu")],
+        ["SGK Potansiyel Teşvik Sorgulama", PO("sgk-potansiyel-tesvik-sorgulama")],
+        ["SGK Entegrasyonu", PO("sgk-entegrasyonu")],
+        ["Sektörel Faydalar", PO("sektorler")],
+      ]],
+      ["SGK Vizite Sistemi", L("/sgk-vizite-programi/"), [
+        ["SGK Vizite Programı", L("/sgk-vizite-programi/")],
+        ["SGK Sağlık Raporu Takibi", PO("sgk-saglik-raporu-takibi")],
+        ["SGK Sağlık Raporu Otomatik Onaylama", PO("sgk-saglik-raporu-otomatik-onaylama")],
+        ["SGK İş Kazası Takibi", PO("sgk-is-kazasi-takibi")],
+      ]],
+      ["Otomatik Kimlik Bildirimi", L("/kimlik-bildirimi-programi/"), [
+        ["Kimlik Bildirimi Programı", L("/kimlik-bildirimi-programi/")],
+        ["Emniyet ve Jandarma Kimlik Bildirimi", PO("otomatik-kimlik-bildirimi")],
+      ]],
+      ["Otomatik İşkur Bildirimi", L("/iskur-bildirimi-programi/"), [
+        ["İşkur Bildirimi Programı", L("/iskur-bildirimi-programi/")],
+        ["İşkur İşgücü Çizelgesi", PO("iskur-isgucu-cizelgesi")],
+        ["İşkur İşgücü Çizelgesi Otomatik Bildirimi", PO("iskur-isgucu-cizelgesi-otomatik-bildirimi")],
+      ]],
+      ["SGK Araçları ve Raporlar", L("/sgk-araclari-ve-raporlar/"), [
+        ["SGK Araçları ve Raporlar", L("/sgk-araclari-ve-raporlar/")],
+        ["SGK İşe Giriş Çıkış Listesi", PO("sgk-ise-giris-cikis-listesi")],
+        ["SGK Hizmet Listesi", PO("sgk-hizmet-listesi")],
+        ["SGK Tahakkuk Raporu", PO("sgk-tahakkuk-raporu")],
+        ["SGK Teşvik Raporları", PO("sgk-tesvik-raporlari")],
+        ["SGK Yardımcı Araçlar ve Raporlar", PO("sgk-yardimci-araclar-ve-raporlar")],
+        ["İnsan Kaynakları Raporları", PO("insan-kaynaklari-raporlari")],
+      ]],
+      ["İnsan Kaynakları Araçları", null, [
+        ["Deneme ve İş Güvencesi Takibi", PO("deneme-ve-is-guvencesi-takibi")],
+        ["Çalışan Tazminat Hesaplama", PO("calisan-tazminat-hesaplama")],
+        ["Çalışan Maaş Hesaplama", PO("calisan-maas-hesaplama")],
+        ["İnsan Kaynakları Raporları", PO("insan-kaynaklari-raporlari")],
+      ]],
+      ["MYK Analizi ve Takibi", PO("myk-analizi-ve-takibi")],
+      ["Tanıtım Videoları ve Brüşür", PO("tanitim-videolari-ve-brosur")],
+    ] },
+    { id: "mm-danismanlik", label: "Danışmanlık Hizmetleri", href: L("/danismanlik-hizmetleri/"), items: [
+      ["İş ve Sosyal Güvenlik Hukuku Danışmanlığı", L("/danismanlik/is-ve-sosyal-guvenlik-hukuku-danismanligi/")],
+      ["İnsan Kaynakları Yönetimi", L("/danismanlik/insan-kaynaklari-yonetimi/")],
+      ["Personel Bulma ve İşe Alım", L("/danismanlik/personel-bulma-ve-ise-alim/")],
+    ] },
+    { label: "Fiyatlandırma", href: sitePath(pricingPath), page: "pricing" },
+    { id: "mm-rehber", label: "SGK İşveren Rehberi", href: L("/kategori/sgk-isveren-rehberi/"), items: [
+      ["İşveren Yükümlülükleri", null, [
+        ["İş Yerini Bildirme Yükümlülüğü", RH("is-yerini-bildirme-yukumlulugu")],
+        ["Sigortalıyı Bildirme Yükümlülüğü", RH("sigortaliyi-bildirme-yukumlulugu")],
+        ["Sigortalının İşten Ayrılması", RH("sigortalinin-isten-ayrilmasi")],
+        ["Sigorta Primleri Ödeme Yükümlülüğü", RH("sigorta-primleri-odeme-yukumlulugu")],
+        ["Hastalık ve Geçici İş Göremezlik", RH("hastalik-ve-gecici-is-goremezlik")],
+        ["İş Kazası ve Meslek Hastalığı", RH("is-kazasi-ve-meslek-hastaligi")],
+        ["Alt İşverenle Çalışmak", RH("alt-isverenle-calismak")],
+        ["Geçici İş Devri", RH("gecici-is-devri")],
+      ]],
+      ["İş Yeri Denetimi", null, [
+        ["İş Yeri Denetimi", RH("is-yeri-denetimi")],
+        ["İş Yeri Denetim Nedenleri", RH("is-yeri-denetim-nedenleri")],
+        ["İş Yeri Denetim Şekilleri", RH("is-yeri-denetim-sekilleri")],
+        ["İş Yeri Denetim Sonuçlarına İtiraz", RH("is-yeri-denetim-sonuclarina-itiraz")],
+      ]],
+      ["SGK İdari Para Cezaları", RH("sgk-idari-para-cezalari")],
+      ["SGK Kontrol Listesi", RH("sgk-kontrol-listesi")],
+      ["SGK Teşvikleri", L("/kategori/sgk-tesvikleri/")],
+    ] },
+    { label: "İletişim", href: L("/iletisim/") },
+  ];
+
+  // Üst şeritte sırayla dönen duyurular (önizlemeden, ahmeetseker/segika-onizleme assets/layout.js TICKER).
+  const TICKER = [
+    ["Sağlık raporları SMS onayı beklemeden otomatik onaylanır", sitePath("landing.html"), "Ücretsiz kayıt", "heart"],
+    ["Emniyet ve Jandarma bildirimi otomatik", sitePath("hizmetler.html#kimlik"), "Otomasyon", "id"],
+    ["Paketler aylık 1.600 TL'den başlar", sitePath(pricingPath), "Fiyatlar", "zap"],
+  ];
+  // Panel ikonları (yalnız görsel; isim ve adresler canlı menüden).
+  const NAV_ICON = {
+    "SGK Teşvik Programı": "calc", "SGK Teşvik Hesaplama": "zap", "SGK Teşvik Raporları": "file", "SGK Teşvik Simülasyonu": "sim",
+    "SGK Potansiyel Teşvik Sorgulama": "search", "SGK Entegrasyonu": "plug", "Sektörel Faydalar": "award",
+    "SGK Vizite Programı": "heart", "SGK Sağlık Raporu Takibi": "clock", "SGK Sağlık Raporu Otomatik Onaylama": "shield", "SGK İş Kazası Takibi": "alert",
+    "Kimlik Bildirimi Programı": "id", "Emniyet ve Jandarma Kimlik Bildirimi": "lock",
+    "İşkur Bildirimi Programı": "brief", "İşkur İşgücü Çizelgesi": "copy", "İşkur İşgücü Çizelgesi Otomatik Bildirimi": "refresh",
+    "SGK Araçları ve Raporlar": "chart", "SGK İşe Giriş Çıkış Listesi": "flow", "SGK Hizmet Listesi": "file", "SGK Tahakkuk Raporu": "calc",
+    "SGK Yardımcı Araçlar ve Raporlar": "zap", "İnsan Kaynakları Raporları": "users",
+    "Deneme ve İş Güvencesi Takibi": "shield", "Çalışan Tazminat Hesaplama": "scale", "Çalışan Maaş Hesaplama": "calc",
+    "MYK Analizi ve Takibi": "award", "Tanıtım Videoları ve Brüşür": "play",
+    "İş ve Sosyal Güvenlik Hukuku Danışmanlığı": "scale", "İnsan Kaynakları Yönetimi": "users", "Personel Bulma ve İşe Alım": "search",
+    "İş Yerini Bildirme Yükümlülüğü": "brief", "Sigortalıyı Bildirme Yükümlülüğü": "id", "Sigortalının İşten Ayrılması": "refresh",
+    "Sigorta Primleri Ödeme Yükümlülüğü": "calc", "Hastalık ve Geçici İş Göremezlik": "heart", "İş Kazası ve Meslek Hastalığı": "alert",
+    "Alt İşverenle Çalışmak": "users", "Geçici İş Devri": "copy", "İş Yeri Denetimi": "search", "İş Yeri Denetim Nedenleri": "file",
+    "İş Yeri Denetim Şekilleri": "flow", "İş Yeri Denetim Sonuçlarına İtiraz": "scale", "SGK İdari Para Cezaları": "alert",
+    "SGK Kontrol Listesi": "shield", "SGK Teşvikleri": "award",
+  };
+  // Dub "Resources" düzeni: alt öğeli üst öğeler başlıklı sütunlar, alt öğesizler alt şerit.
+  // Sütunlara bölme canlı sırayı korur (cols: her sütundaki grup sayısı).
+  const MM_COLS = { "mm-program": [1, 3, 2], "mm-rehber": [1, 1] };
+  function megaPanel(g) {
+    const row = ([t, h]) => `<li><a class="mm-row" href="${h}"><span class="mm-ic">${icon(NAV_ICON[t] || "file", 16)}</span><span class="mm-name">${t}</span>${icon("arrow", 14, "mm-go")}</a></li>`;
+    const groups = g.items.filter(([, , kids]) => kids), leaves = g.items.filter(([, , kids]) => !kids);
+    const group = ([t, h, kids]) => `<section class="mm-group" data-mm-item>${h ? `<a class="mm-head" href="${h}">${t}</a>` : `<span class="mm-head">${t}</span>`}<ul class="mm-sub" role="list" aria-label="${t}">${kids.map(row).join("")}</ul></section>`;
+    let cols = "";
+    if (groups.length) {
+      let i = 0;
+      cols = `<div class="mm-cols">${(MM_COLS[g.id] || [groups.length]).map((n) => `<div class="mm-col">${groups.slice(i, (i += n)).map(group).join("")}</div>`).join("")}</div>`;
+    }
+    const strip = leaves.length
+      ? `<ul class="${groups.length ? "mm-strip" : "mm-solo"}" role="list">${leaves.map(([t, h]) => `<li data-mm-item>${row([t, h]).slice(4, -5)}</li>`).join("")}</ul>` : "";
+    return `<div class="mm-panel" id="${g.id}" data-mm-panel>${cols}${strip}</div>`;
+  }
+
   function header(page, layout, offer) {
     const cur = (p) => (page === p ? ' aria-current="page"' : "");
     const themeButton = `<button class="tema-btn" type="button" aria-pressed="false" aria-label="Açık moda geç" title="Açık / koyu mod"><svg class="tm-ay" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="tm-gunes" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`;
@@ -83,40 +206,149 @@
     }
     return `<a class="skip" href="#main">İçeriğe geç</a>
     <header class="hdr" id="hdr">
+      <div class="hdr-util"><div class="container">
+        <div class="tk" role="region" aria-label="Duyuru ve kampanyalar"><ul class="tk-list">${TICKER.map(([t, h, tag, ic], i) => `<li class="tk-it${i ? "" : " is-on"}"${i ? ' aria-hidden="true" inert' : ""}><a href="${h}"${i ? ' tabindex="-1"' : ""}><span class="tk-tag">${icon(ic, 13)}${tag}</span><span class="tk-txt">${t}</span><span class="tk-go" aria-hidden="true">${icon("right", 14)}</span></a></li>`).join("")}</ul></div>
+        <nav aria-label="Hesap ve destek"><a href="${APP}/login">${icon("lock", 14)}Üye Girişi</a></nav></div></div>
       <div class="hdr-main"><div class="container">
         ${logo()}
-        <nav aria-label="Ana menü" style="flex:1"><ul class="menu">
-          <li><a href="${sitePath("")}"${cur("home")}>Ana Sayfa</a></li>
-          <li><button type="button" aria-expanded="false" aria-controls="mg1"${page === "services" ? ' style="color:var(--o1)"' : ""}>Hizmetler ${icon("chev", 14, "chev")}</button>
-            <div class="mega" id="mg1"><div><h5>Program modülleri</h5><ul>${products.map(([i, t, d, h]) => `<li><a href="${sitePath(h)}"><span class="mi">${icon(i, 18)}</span><span><strong>${t}</strong><span>${i === "calc" ? "Çalışan bazında teşvik hesaplayın" : d}</span></span></a></li>`).join("")}</ul>
-              <a class="link" href="${sitePath("hizmetler.html")}" style="margin:14px 10px 0">Tüm hizmetleri ve fiyatları inceleyin ${icon("up", 14)}</a></div>
-              <div style="display:grid;gap:18px;align-content:start"><div><h5>Danışmanlık</h5><ul>${consulting.map(([t, h]) => `<li><a href="${sitePath(h)}"><strong>${t}</strong></a></li>`).join("")}</ul></div>
-              <div class="mega-promo"><h4>SGK işlerinizi otomasyona bırakın</h4><p>Sağlık raporu onayı, kimlik bildirimi, İŞKUR çizelgesi ve teşvik hesaplama tek panelde.</p><a class="btn btn-o" href="${offer}" style="align-self:flex-start">Teklif alın</a></div></div></div></li>
-          <li><a href="${sitePath(pricingPath)}"${cur("pricing")}>Fiyatlandırma</a></li>
-          <li><a href="${sitePath("hakkimizda.html")}"${cur("about")}>Hakkımızda</a></li>
-        </ul></nav>
-        <div class="hdr-cta"><a class="btn hdr-login" href="${APP}/login"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Giriş Yap</a><a class="btn btn-o" href="${offer}">Teklif alın</a></div>
+        <nav class="mm-nav" aria-label="Ana menü"><ul class="menu">
+          ${navGroups.map((g) => !g.items
+            ? `<li><a href="${g.href}"${cur(g.page)}>${g.label}</a></li>`
+            : `<li class="mm-has"><span class="mm-top"><a href="${g.href}"${page === g.page ? ' data-current' : ""}>${g.label}</a><button type="button" class="mm-trigger" aria-expanded="false" aria-controls="${g.id}" aria-label="${g.label} alt menüsü">${icon("chev", 14, "chev")}</button></span>${megaPanel(g)}</li>`).join("")}
+        </ul><span class="mm-hl" aria-hidden="true"></span><div class="mm-bg" aria-hidden="true"></div></nav>
+        <div class="hdr-cta"><a class="btn hdr-login" href="${APP}/login">Üye Girişi</a><a class="btn btn-o hdr-trial" href="${sitePath(trialPath)}">Ücretsiz Deneyin ${icon("arrow", 16)}</a></div>
         ${themeButton}
         <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menüyü aç"><span class="bl" aria-hidden="true"></span><span class="bl" aria-hidden="true"></span></button>
       </div></div>
       <div class="mnav" id="mnav"><div class="container">
-        <a href="${sitePath("")}"${cur("home")}>Ana Sayfa</a><details><summary>Hizmetler ${icon("chev", 18)}</summary><a href="${sitePath("hizmetler.html")}">Tüm hizmetler</a>${products.map(([, t, , h]) => `<a href="${sitePath(h)}">${t}</a>`).join("")}${consulting.map(([t, h]) => `<a href="${sitePath(h)}">${t}</a>`).join("")}</details><a href="${sitePath(pricingPath)}"${cur("pricing")}>Fiyatlandırma</a><a href="${sitePath("hakkimizda.html")}"${cur("about")}>Hakkımızda</a>
-        <div class="row"><a class="btn btn-w" href="${APP}/login">Üye Girişi</a><a class="btn btn-o" href="${offer}">Teklif alın</a></div>
+        ${navGroups.map((g) => !g.items
+          ? `<a href="${g.href}"${cur(g.page)}>${g.label}</a>`
+          : `<details><summary>${g.label} ${icon("chev", 18)}</summary><a href="${g.href}">${g.label}</a>${g.items.map(([t, h, kids]) => kids
+            ? `<details class="mnav-sub"><summary>${t} ${icon("chev", 16)}</summary>${kids.map(([kt, kh]) => `<a href="${kh}">${kt}</a>`).join("")}</details>`
+            : `<a href="${h}">${t}</a>`).join("")}</details>`).join("")}
+        <div class="row"><a class="btn btn-w" href="${APP}/login">Üye Girişi</a><a class="btn btn-o" href="${sitePath(trialPath)}">Ücretsiz Deneyin</a></div>
       </div></div>
     </header>`;
   }
 
+  // Footer: canlı segika.com footer'ının başlık, bağlantı ve sırası (1 Aralık 2026). Yerelde karşılığı olan sayfalar
+  // (Hakkımızda, yasal metinler) yerel sayfaya ve ortak yasal pencereye bağlanır. Alt kısım v2 önizlemedeki dev logo.
+  const footerCols = [
+    [["SGK Otomasyon Yazılımı", [
+      ["SGK Teşvik Programı", L("/sgk-tesvik-programi/")],
+      ["SGK Vizite Programı", L("/sgk-vizite-programi/")],
+      ["SGK Araçları ve Raporlar", L("/sgk-araclari-ve-raporlar/")],
+      ["MYK Analizi ve Takibi", PO("myk-analizi-ve-takibi")],
+      ["Kimlik Bildirimi Programı", L("/kimlik-bildirimi-programi/")],
+      ["İşkur Bildirimi Programı", L("/iskur-bildirimi-programi/")],
+      ["İnsan Kaynakları Araçları", L("/konu/insan-kaynaklari-araclari/")],
+      ["SGK Otomasyon", L("/konu/sgk-otomasyon/")],
+      ["Tanıtım Videoları ve Broşür", PO("tanitim-videolari-ve-brosur")],
+    ]]],
+    [["SGK İşveren Rehberi", [
+      ["SGK İşveren Rehberi", L("/kategori/sgk-isveren-rehberi/")],
+      ["SGK Teşvikleri", L("/kategori/sgk-tesvikleri/")],
+    ]], ["Danışmanlık Hizmetleri", [
+      ["İş ve Sosyal Güvenlik Hukuku Danışmanlığı", L("/danismanlik/is-ve-sosyal-guvenlik-hukuku-danismanligi/")],
+      ["İnsan Kaynakları Yönetimi", L("/danismanlik/insan-kaynaklari-yonetimi/")],
+      ["Personel Bulma ve İşe Alım", L("/danismanlik/personel-bulma-ve-ise-alim/")],
+    ]]],
+    [["Segika", [
+      ["Hakkımızda", sitePath("hakkimizda.html")],
+      ["Duyurular", L("/kategori/duyurular/")],
+      ["İletişim", L("/iletisim/")],
+      ["Çerez Politikası (AB)", sitePath("cerez-politikasi.html"), "cerez"],
+    ]]],
+  ];
+
   function footer(offer) {
-    const soc = `<div class="soc"><a href="https://www.linkedin.com/company/sgktesvik/" aria-label="LinkedIn" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.1ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.4H3.5V9h3.6v11.4Z"/></svg></a><a href="https://www.instagram.com/sgktesvikcom/" aria-label="Instagram" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a><a href="https://www.facebook.com/sgktesvikcom" aria-label="Facebook" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V5h-3c-2.8 0-4 1.8-4 4.3V11H7v4h3v7h4v-7h3l1-4h-4V9.6c0-.4.3-.6.6-.6Z"/></svg></a><a href="${WA}" aria-label="WhatsApp" rel="noopener">${icon("phone", 16)}</a></div>`;
-    const bot = `<div class="container ftr-bot">${soc}<nav aria-label="Yasal"><a href="${sitePath("gizlilik.html")}" data-modal="gizlilik">Gizlilik ve KVKK</a><a href="${sitePath("kullanim-kosullari.html")}" data-modal="kosullar">Kullanım Koşulları</a><a href="${sitePath("cerez-politikasi.html")}" data-modal="cerez">Çerez Politikası</a><a href="#cerez-ayarlari" data-cc="show-preferencesModal">Çerez Ayarları</a></nav><span>© 2026 Segika · Bir TÜRKSAB çözümü</span></div>`;
-    const col = (t, items) => `<div><h3>${t}</h3><ul>${items.map(([a, h]) => `<li><a href="${sitePath(h)}">${a}</a></li>`).join("")}</ul></div>`;
-    return `<footer class="ftr"><div class="container">
-      <div class="home-footer-call"><p>İhtiyacınıza uygun Segika paketini görüşelim.</p><a class="btn btn-o" href="${offer}">Teklif alın</a></div>
-      <div class="ftr-cols">
-        ${col("Hizmetler", products.map(([, t, , h]) => [t, h]))}
-        ${col("Segika", [["Ana Sayfa", ""], ["Hakkımızda", "hakkimizda.html"], ["Hizmetler", "hizmetler.html"], ["SGK Teşvik Hesaplama", "tesvik.html"], ["Fiyatlandırma", pricingPath], ["Duyuru", "duyuru.html"], ["Üye Girişi", APP + "/login"]])}
+    const soc = `<div class="soc ftr-soc"><a href="https://www.facebook.com/sgktesvikcom" aria-label="Facebook" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V5h-3c-2.8 0-4 1.8-4 4.3V11H7v4h3v7h4v-7h3l1-4h-4V9.6c0-.4.3-.6.6-.6Z"/></svg></a><a href="https://www.instagram.com/sgktesvikcom/" aria-label="Instagram" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/sgktesvik/" aria-label="LinkedIn" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.1ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.4H3.5V9h3.6v11.4Z"/></svg></a><a href="${WA}" aria-label="WhatsApp" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23s8.23 3.69 8.23 8.23-3.69 8.24-8.23 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.24 3.74 1.48.64 2.06.7 2.8.59.45-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.29Z"/></svg></a></div>`;
+    const link = ([t, h, modal]) => `<li><a href="${h}"${modal ? ` data-modal="${modal}"` : ""}>${t}</a></li>`;
+    // v2 düzeni: her başlık ince dikey çizgili ayrı bir sütun; Segika sütununun altında sosyal bağlantılar.
+    const groups = footerCols.flat();
+    const cols = groups.map(([title, links], i) => `<nav class="ftr-col" aria-label="${title}"><h2>${title}</h2><ul>${links.map(link).join("")}</ul>${i === groups.length - 1 ? soc : ""}</nav>`).join("");
+    return `<footer class="ftr ftr-silk">
+      <div class="ftr-fade" aria-hidden="true"></div>
+      <div class="silk-fallback" aria-hidden="true"></div>
+      <canvas class="ftr-gl" aria-hidden="true"></canvas>
+      <div class="ftr-shade" aria-hidden="true"></div>
+      <div class="ftr-wrap">
+        ${document.querySelector("main .sv-close, main .close-cta") ? "" : `<div class="ftr-close"><h2><span class="ftr-close-a">Şimdi SGK süreçlerinde</span><br>kontrol sizde</h2><p>Bildirim, onay ve raporlama ihtiyaçlarınız için teklif alın.</p><a class="btn btn-o ftr-close-btn" href="${offer}">Teklif alın ${icon("up", 16)}</a></div>`}
+        <div class="ftr-nl nl" id="teklif" tabindex="-1"><h2 class="nl-t" id="ftr-nl-t">Bilgi alın, sizi arayalım</h2><p>E-postanızı bırakın, Segika ekibi sizinle iletişime geçsin.</p>
+          <form class="nl-form" novalidate aria-labelledby="ftr-nl-t"><label class="sr-only" for="nlm">E-posta adresiniz</label><input id="nlm" type="email" required placeholder="E-posta adresiniz" autocomplete="email"><button class="btn btn-o" type="submit">Bilgi al</button></form>
+          <p class="nl-msg" role="status" aria-live="polite"></p>
+          <small>Bilgileriniz yalnızca size dönüş yapmak için kullanılır. Ayrıntılar <a href="${sitePath("gizlilik.html")}" data-modal="gizlilik">Gizlilik Politikası</a>’nda.</small></div>
+        <div class="ftr-cols">${cols}<button type="button" class="top-btn" aria-label="Sayfanın başına dön"><svg viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M4.2 2.3v7.3h1.2V2.3l3.36 3.36.84-.855L4.8 0 0 4.8l.84.855L4.2 2.3Z"/></svg></button></div>
+        <div class="ftr-base">
+          <span class="mono">© 2026 • Segika Tüm Hakları Saklıdır</span>
+          <nav class="ftr-legal" aria-label="Yasal"><a href="${sitePath("kullanim-kosullari.html")}" data-modal="kosullar">Kullanım Koşulları</a><a href="${sitePath("gizlilik.html")}" data-modal="gizlilik">Gizlilik Politikası</a><a href="#cerez-ayarlari" data-cc="show-preferencesModal">Çerez Ayarları</a></nav>
+          <span class="ftr-wordmark" aria-hidden="true">Segika<i></i></span>
+        </div>
       </div>
-      </div>${bot}</footer>`;
+    </footer>`;
+  }
+
+  // v2 önizlemedeki ipek yüzey (WebGL). Ekran dışındayken, sekme gizliyken ve azaltılmış harekette çizim durur;
+  // WebGL yoksa altındaki degrade görünür.
+  function silk(cv) {
+    if (!cv) return;
+    const gl = cv.getContext("webgl", { antialias: false, premultipliedAlpha: false });
+    if (!gl) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    const fs = `precision highp float;
+uniform vec2 R;uniform float T;uniform vec2 M;
+float H(vec2 p){vec2 q=p;
+q+=.28*vec2(sin(q.y*1.7+T*.11+M.y*.6),cos(q.x*1.3-T*.09+M.x*.6));
+q+=.14*vec2(sin(q.y*3.1-T*.07),cos(q.x*2.7+T*.08));
+float h=sin(q.x*1.25+q.y*.65+T*.06)*.6;
+h+=sin(length(q-vec2(.55+M.x*.15,-.25+M.y*.1))*2.6-T*.13)*.45;
+h+=sin(q.y*2.1-q.x*.4+T*.05)*.22;return h;}
+void main(){vec2 uv=gl_FragCoord.xy/R;vec2 p=(gl_FragCoord.xy-.5*R)/R.y*1.6;
+float e=.0025;float h=H(p);vec2 g=vec2(H(p+vec2(e,0.))-h,H(p+vec2(0.,e))-h)/e;
+float k=h*2.35;float band=sin(k);float side=smoothstep(-.18,.18,band);
+vec3 n=normalize(vec3(-g*.22,1.));vec3 L=normalize(vec3(-.45,.55,.75));
+float dif=clamp(dot(n,L),0.,1.);float spec=pow(clamp(dot(reflect(-L,n),vec3(0.,0.,1.)),0.,1.),22.);
+float edge=exp(-abs(band)*26.)*(.55+.45*side);float rim=exp(-abs(cos(k))*9.)*.35;
+vec3 deep=vec3(.020,.090,.045);vec3 forest=vec3(.050,.215,.115);vec3 seg=vec3(.173,.737,.388);
+vec3 sage=vec3(.50,.66,.56);vec3 mist=vec3(.80,.87,.82);vec3 warm=vec3(.42,.33,.22);
+vec3 a=mix(deep,forest,dif);vec3 b=mix(forest,sage,dif*.9);b=mix(b,seg,.22*(1.-dif));
+vec3 c=mix(a,b,side);c=mix(c,warm,rim*(1.-side)*.55);c+=spec*mist*.55+edge*mist*.75;
+float glow=smoothstep(.9,.0,length(p-vec2(.3,-.35)))*.18;c+=glow*vec3(.6,.8,.68)*side;
+c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c,1.);}`;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+    const v = sh(gl.VERTEX_SHADER, vs), fr = sh(gl.FRAGMENT_SHADER, fs);
+    if (!v || !fr) return;
+    const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, fr); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uR = gl.getUniformLocation(pr, "R"), uT = gl.getUniformLocation(pr, "T"), uM = gl.getUniformLocation(pr, "M");
+    let mx = 0, my = 0, tx = 0, ty = 0, visible = false, raf = 0;
+    const t0 = performance.now();
+    const draw = (now) => {
+      mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
+      gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, 40 + (now - t0) / 1000); gl.uniform2f(uM, mx, my);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+    const size = () => {
+      const d = Math.min(devicePixelRatio || 1, 1.5) * 0.75;
+      cv.width = Math.max(1, Math.round(cv.clientWidth * d)); cv.height = Math.max(1, Math.round(cv.clientHeight * d));
+      gl.viewport(0, 0, cv.width, cv.height);
+      if (!raf) draw(performance.now());
+    };
+    const loop = (now) => { raf = 0; draw(now); start(); };
+    const start = () => { if (!still.matches && visible && !document.hidden && !raf) raf = requestAnimationFrame(loop); };
+    const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+    size();
+    cv.classList.add("is-ready");
+    addEventListener("resize", size);
+    cv.parentElement.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - 0.5; ty = 0.5 - (e.clientY - r.top) / r.height; });
+    new IntersectionObserver((en) => { visible = en[en.length - 1].isIntersecting; visible ? start() : stop(); }).observe(cv);
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    still.addEventListener("change", () => (still.matches ? stop() : start()));
   }
 
   function init() {
@@ -126,7 +358,19 @@
     const homeOffer = page === "home" && b.hasAttribute("data-home-offer");
     const offer = homeOffer ? "#teklif" : sitePath("#teklif");
     document.getElementById("header-slot").outerHTML = header(page, layout, offer);
+    // Footer başlıklarındaki mono yazı (v2: Roboto Mono). Sayfalarda yüklü değilse bir kez eklenir.
+    if (!document.querySelector('link[href*="Roboto+Mono"]')) {
+      const mono = document.createElement("link");
+      mono.rel = "stylesheet";
+      mono.href = "https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap";
+      document.head.appendChild(mono);
+    }
     document.getElementById("footer-slot").outerHTML = footer(offer);
+    silk(document.querySelector(".ftr-gl"));
+    document.querySelector(".ftr .top-btn")?.addEventListener("click", () => {
+      scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      document.getElementById("main")?.focus({ preventScroll: true });
+    });
     document.querySelectorAll("[data-badge]").forEach((el) => { const [big, small, band] = el.dataset.badge.split("|"); el.innerHTML = badgeSvg(big, small, band); });
     document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = icon(el.dataset.icon, Number(el.dataset.size) || 22)));
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -157,11 +401,39 @@
       }
     };
     temaYaz();
-    if (temaBtn) temaBtn.addEventListener("click", () => {
+    const temaUygula = () => {
       const acik = document.documentElement.classList.toggle("theme-light");
       try { localStorage.setItem("segika-tema", acik ? "acik" : "koyu"); } catch (e) {}
       temaYaz(); onScroll();
-    });
+    };
+
+    // Mürekkep geçişi: Codemure "Ink Bleed" (MIT) orijinal kodu, assets/vendor/ink-bleed/ink-bleed.js.
+    // İki temanın sayfa görüntüsünü önceden alır (html2canvas), geçişte WebGL shader ile tıklanan noktadan
+    // mürekkep yayar. Paket sayfa açılışını yavaşlatmasın diye tarayıcı boşa çıkınca yüklenir; yüklenmeden önce,
+    // WebGL2 yoksa ya da azaltılmış harekette orijinalin kendi yedeği (kısa renk geçişi ya da anında) çalışır.
+    let ink = null;
+    const inkSaved = (theme) => {
+      try { localStorage.setItem("segika-tema", theme === "light" ? "acik" : "koyu"); } catch (e) {}
+      temaYaz(); onScroll();
+    };
+    const loadInk = () => {
+      if (ink || document.querySelector("script[data-ink-bleed]")) return;
+      const sc = document.createElement("script");
+      sc.src = sitePath("assets/vendor/ink-bleed/ink-bleed.js?v=3");
+      sc.async = true;
+      sc.dataset.inkBleed = "";
+      sc.onload = () => { if (window.SegikaInk) ink = window.SegikaInk.init(temaBtn, inkSaved); };
+      document.head.appendChild(sc);
+    };
+    if (temaBtn) {
+      ("requestIdleCallback" in window ? requestIdleCallback : (f) => setTimeout(f, 1200))(loadInk, { timeout: 2500 });
+      temaBtn.addEventListener("pointerenter", loadInk, { once: true });
+      temaBtn.addEventListener("click", (e) => {
+        if (!ink) { temaUygula(); return; }
+        // detail === 0: klavyeyle basıldı, mürekkep düğmenin ortasından yayılır (orijinaldeki gibi).
+        ink.toggle(e.detail === 0 ? undefined : { x: e.clientX, y: e.clientY });
+      });
+    }
 
 
     // Yasal metin penceresi: Gizlilik/KVKK, Kullanım Koşulları, Çerez Politikası (metinler ilk açılışta yüklenir)
@@ -269,19 +541,128 @@
       const a = e.target.closest && e.target.closest('a[href*="#"]');
       if (a && a.hash && a.hash === location.hash && a.pathname === location.pathname) setTimeout(() => dispatchEvent(new HashChangeEvent("hashchange")), 0);
     });
-    // Mega menü
-    document.querySelectorAll(".menu > li > button").forEach((btn) => {
-      const li = btn.parentElement, mg = li.querySelector(".mega");
-      const set = (o) => { btn.setAttribute("aria-expanded", String(o)); mg.classList.toggle("open", o); };
-      let hideT, byHover = false;
-      // Fareyle açılmış menüde başlığa ilk tıklama menüyü kapatmaz
-      btn.addEventListener("click", () => { if (byHover) { byHover = false; set(true); return; } set(btn.getAttribute("aria-expanded") !== "true"); });
-      li.addEventListener("mouseenter", () => { if (!matchMedia("(hover:hover)").matches) return; clearTimeout(hideT); if (btn.getAttribute("aria-expanded") !== "true") byHover = true; set(true); });
-      li.addEventListener("mouseleave", () => { if (!matchMedia("(hover:hover)").matches) return; clearTimeout(hideT); hideT = setTimeout(() => { byHover = false; set(false); }, 220); });
-      mg.addEventListener("click", (e) => { if (e.target.closest("a[href]")) { byHover = false; set(false); } });
-      addEventListener("keydown", (e) => e.key === "Escape" && set(false));
-      document.addEventListener("click", (e) => !li.contains(e.target) && set(false));
-    });
+    // Mega menü: tek ortak zemin (mm-bg) açık panelin boyutuna ve konumuna kayar; paneller yön duyarlı geçer.
+    (() => {
+      const nav = document.querySelector(".mm-nav");
+      if (!nav) return;
+      const bar = nav.closest(".container");
+      const bg = nav.querySelector(".mm-bg");
+      const triggers = [...nav.querySelectorAll(".mm-trigger")];
+      const hover = matchMedia("(hover: hover) and (pointer: fine)");
+      const hl = nav.querySelector(".mm-hl");
+      const items = [...nav.querySelectorAll(".menu > li > a, .mm-top > a, .mm-top > button")];
+      let current = null, closeT = 0, openT = 0, hoverOpened = false, hlOn = false;
+
+      // Menü öğeleri arasında kayan tek vurgu hapı: ilk görünüşte yerinde belirir, sonra kayar.
+      function highlight(el) {
+        if (!el) { if (!current) { nav.classList.remove("mm-hl-on"); hlOn = false; } else highlight(current); return; }
+        el = el.closest(".mm-top") || el;
+        const barBox = bar.getBoundingClientRect(), box = el.getBoundingClientRect();
+        nav.classList.toggle("mm-hl-jump", !hlOn);
+        nav.style.setProperty("--hl-x", Math.round(box.left - barBox.left) + "px");
+        nav.style.setProperty("--hl-w", Math.round(box.width) + "px");
+        nav.classList.add("mm-hl-on");
+        hlOn = true;
+      }
+      items.forEach((el) => el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") highlight(el); }));
+      nav.querySelector(".menu").addEventListener("pointerleave", () => highlight(null));
+
+      // Klavye: sağ/sol ok üst öğeler arasında gezer, aşağı ok paneli açıp ilk bağlantıya gider.
+      items.forEach((el, i) => el.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const next = items[(i + (e.key === "ArrowRight" ? 1 : -1) + items.length) % items.length];
+          next.focus();
+          if (current && next.classList.contains("mm-trigger")) open(next);
+          else if (current) close();
+        } else if (e.key === "ArrowDown" && el.closest(".mm-top")) {
+          e.preventDefault();
+          const btn = el.closest(".mm-top").querySelector(".mm-trigger");
+          open(btn);
+          setTimeout(() => panelOf(btn).querySelector("a[href]")?.focus(), 30);
+        }
+      }));
+
+      const panelOf = (btn) => document.getElementById(btn.getAttribute("aria-controls"));
+      function place(btn) {
+        const panel = panelOf(btn);
+        const barBox = bar.getBoundingClientRect();
+        const btnBox = btn.getBoundingClientRect();
+        const width = panel.offsetWidth;
+        // Panel önce sayfa içerik hizasında (kapsayıcının iç kenarları) kalır; sığmazsa ekran kenarından 16 px.
+        const cs = getComputedStyle(bar), center = btnBox.left + btnBox.width / 2;
+        let lo = barBox.left + parseFloat(cs.paddingLeft), hi = barBox.right - parseFloat(cs.paddingRight);
+        if (hi - lo < width) { lo = 16; hi = innerWidth - 16; }
+        const x = Math.round(Math.min(Math.max(center - width / 2, lo), hi - width) - barBox.left);
+        panel.style.setProperty("--mm-x", x + "px");
+        bar.style.setProperty("--mm-x", x + "px");
+        bar.style.setProperty("--mm-w", width + "px");
+        bar.style.setProperty("--mm-h", panel.offsetHeight + "px");
+      }
+      function open(btn) {
+        clearTimeout(closeT);
+        if (current === btn) return;
+        const prev = current;
+        if (prev) {
+          const dir = triggers.indexOf(btn) > triggers.indexOf(prev) ? 1 : -1;
+          const old = panelOf(prev);
+          old.dataset.leave = dir > 0 ? "left" : "right";
+          old.classList.remove("is-open");
+          prev.setAttribute("aria-expanded", "false");
+          panelOf(btn).dataset.enter = dir > 0 ? "right" : "left";
+        } else {
+          delete panelOf(btn).dataset.enter;
+        }
+        current = btn;
+        btn.setAttribute("aria-expanded", "true");
+        place(btn);
+        highlight(btn);
+        nav.classList.toggle("mm-morph", !!prev);
+        nav.classList.add("mm-open");
+        requestAnimationFrame(() => panelOf(btn).classList.add("is-open"));
+      }
+      function close(returnFocus) {
+        clearTimeout(openT);
+        if (!current) return;
+        const btn = current, panel = panelOf(btn);
+        current = null;
+        hoverOpened = false;
+        btn.setAttribute("aria-expanded", "false");
+        panel.classList.remove("is-open");
+        delete panel.dataset.enter;
+        nav.classList.remove("mm-open", "mm-morph");
+        if (!nav.querySelector(".menu").matches(":hover")) highlight(null);
+        if (returnFocus) btn.focus();
+      }
+      triggers.forEach((btn) => {
+        const li = btn.closest("li"), panel = panelOf(btn);
+        panel.addEventListener("transitionend", () => { if (!panel.classList.contains("is-open")) delete panel.dataset.leave; });
+        btn.addEventListener("click", () => {
+          // Fareyle açılmış panelde başlığa ilk tıklama paneli kapatmaz.
+          if (current === btn && !hoverOpened) close(); else open(btn);
+          hoverOpened = false;
+        });
+        li.addEventListener("pointerenter", (e) => {
+          if (e.pointerType !== "mouse" || !hover.matches) return;
+          clearTimeout(closeT); clearTimeout(openT);
+          openT = setTimeout(() => { if (current !== btn) { open(btn); hoverOpened = true; } }, current ? 0 : 90);
+        });
+        li.addEventListener("pointerleave", (e) => {
+          if (e.pointerType !== "mouse" || !hover.matches) return;
+          clearTimeout(openT); clearTimeout(closeT);
+          closeT = setTimeout(() => close(), 260);
+        });
+        panel.addEventListener("click", (e) => { if (e.target.closest("a[href]")) close(); });
+      });
+      nav.querySelectorAll(".menu > li > a").forEach((a) => a.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse" && hover.matches && current) { clearTimeout(closeT); closeT = setTimeout(() => close(), 120); }
+      }));
+      addEventListener("keydown", (e) => { if (e.key === "Escape" && current) close(nav.contains(document.activeElement)); });
+      document.addEventListener("click", (e) => { if (current && !nav.contains(e.target)) close(); });
+      nav.addEventListener("focusout", (e) => { if (current && e.relatedTarget && !nav.contains(e.relatedTarget)) close(); });
+      addEventListener("resize", () => { if (current) { place(current); highlight(current); } });
+      matchMedia("(max-width: 1060px)").addEventListener("change", (m) => m.matches && close());
+    })();
     const burger = hdr.querySelector(".burger");
     const setMenu = (open) => {
       burger.setAttribute("aria-expanded", String(open));
@@ -455,6 +836,47 @@
       set(false); b.addEventListener("click", () => { const p = b.getAttribute("aria-pressed") !== "true"; set(p); onToggle(p); });
       host.appendChild(b); return b;
     };
+    document.querySelectorAll(".irows").forEach((el) => { el.classList.add("has-motion"); motionBtn(el, "entegrasyon bandı", (p) => el.classList.toggle("is-paused", p)); });
+    // Footer "Bilgi al" formu (önizlemeden). Sunucu yok: geçerli e-postayla e-posta taslağı açılır, gönderimi kullanıcı yapar.
+    document.querySelectorAll(".nl-form").forEach((f) => f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const em = f.querySelector('input[type="email"]'), msg = f.parentElement.querySelector(".nl-msg");
+      const ok = em.checkValidity() && em.value.trim() !== "";
+      em.setAttribute("aria-invalid", String(!ok));
+      if (!ok) { msg.className = "nl-msg bad"; msg.textContent = "Geçerli bir e-posta adresi girin."; em.focus(); return; }
+      const href = "mailto:sgk@turksab.com?subject=" + encodeURIComponent("Segika bilgi talebi") + "&body=" + encodeURIComponent("Merhaba,\r\n\r\nSegika hakkında bilgi almak istiyorum." + (f.dataset.note ? "\r\n" + f.dataset.note : "") + "\r\n\r\nE-posta: " + em.value.replace(/[\r\n]+/g, " ").trim());
+      msg.className = "nl-msg ok"; msg.textContent = "E-posta taslağınız açılıyor; gönderdiğinizde talebiniz bize ulaşır.";
+      if (f.dispatchEvent(new CustomEvent("segika:maildraft", { detail: href, cancelable: true }))) location.href = href;
+    }));
+
+    // Duyuru şeridi (önizlemeden): 5 sn'de bir döner; fare/odak üstündeyken, duraklatılınca, sekme gizliyken,
+    // sayfa kaydırılınca ve azaltılmış harekette durur. Gizli mesajlar inert + aria-hidden.
+    document.querySelectorAll(".tk").forEach((tk) => {
+      const its = [...tk.querySelectorAll(".tk-it")];
+      if (its.length < 2) return;
+      const rmq = matchMedia("(prefers-reduced-motion: reduce)");
+      let cur = 0, userPaused = false, hover = false, focus = false;
+      const show = (n) => {
+        const prev = cur; cur = n;
+        its.forEach((it, j) => {
+          const on = j === cur;
+          it.classList.toggle("is-on", on);
+          it.classList.toggle("is-out", j === prev && !on);
+          it.inert = !on;
+          if (on) it.removeAttribute("aria-hidden"); else it.setAttribute("aria-hidden", "true");
+          const a = it.querySelector("a"); if (on) a.removeAttribute("tabindex"); else a.tabIndex = -1;
+        });
+      };
+      const btn = motionBtn(tk, "duyuru ve kampanya mesajları", (p) => { userPaused = p; tk.classList.toggle("is-paused", p); });
+      btn.classList.add("tk-btn");
+      const setRm = () => { btn.hidden = rmq.matches; if (rmq.matches && cur !== 0) show(0); };
+      setRm(); rmq.addEventListener("change", setRm);
+      tk.addEventListener("mouseenter", () => (hover = true));
+      tk.addEventListener("mouseleave", () => (hover = false));
+      tk.addEventListener("focusin", () => (focus = true));
+      tk.addEventListener("focusout", (e) => { if (!tk.contains(e.relatedTarget)) focus = false; });
+      setInterval(() => { if (!userPaused && !hover && !focus && !rmq.matches && !document.hidden && !hdr.classList.contains("scrolled")) show((cur + 1) % its.length); }, 5000);
+    });
     document.querySelectorAll(".stepper[data-auto]").forEach((st) => { st.classList.add("has-motion"); motionBtn(st, "otomatik geçiş", (p) => st.classList.toggle("user-paused", p)); });
 
     // Teklif ana sayfası iletişim seçeneklerini formun yanında gösterir.
@@ -587,7 +1009,8 @@
     // Açılır liste: asıl <select> formda gizli kalır (değer, required, doğrulama),
     // üstüne WAI-ARIA "select-only combobox" deseninde düğme + liste kurulur.
     document.querySelectorAll("select").forEach((sel, n) => {
-      if (sel.closest(".dd, #home-offer-form")) return;
+      // Tek açılır liste bileşeni: sitedeki her <select> aynı görünür (DESIGN.md "Açılır listeler").
+      if (sel.closest(".dd") || sel.hasAttribute("data-native")) return;
       const id = "dd" + n, ph = [...sel.options].find((o) => o.value === ""), opts = [...sel.options].filter((o) => o.value !== "");
       const wrap = document.createElement("div"); wrap.className = "dd";
       sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel);
@@ -624,6 +1047,7 @@
       sel.addEventListener("focus", () => btn.focus());
       new MutationObserver(() => { const inv = sel.getAttribute("aria-invalid"); if (inv) btn.setAttribute("aria-invalid", inv); }).observe(sel, { attributes: true, attributeFilter: ["aria-invalid"] });
       if (sel.form) sel.form.addEventListener("reset", () => setTimeout(sync, 0));
+      sel.addEventListener("change", sync); // değer koddan değişince (ör. hesaplayıcı) düğme yazısı da güncellensin
       sync();
     });
 
