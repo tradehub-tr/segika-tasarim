@@ -26,8 +26,10 @@
 <link rel="stylesheet" href="assets/css/palette.css?v=3">
 <link rel="stylesheet" href="assets/css/theme.css?v=18">
 <link rel="stylesheet" href="assets/css/home.css?v=13">
+<link rel="stylesheet" href="assets/css/home-tools.css?v=1">
 <script src="assets/js/layout.js?v=20261201nl3" defer></script>
 <script src="assets/js/home.js?v=3" defer></script>
+<script src="assets/js/home-tools.js?v=1" defer></script>
 </head>
 <body data-page="home" data-layout="full" data-home-offer>
 <div id="header-slot">
@@ -119,6 +121,107 @@
     </ul>
   </section>
 
+  <section class="home-report" id="raporlama" aria-labelledby="home-report-title">
+    <div class="container">
+      <div class="home-report-intro">
+        <div>
+          <h2 id="home-report-title">Rakamların arkasındaki dağılımı görün</h2>
+          <p>Dönemi ve iş yerini seçin. Teşvik eğrisi, iş yeri dağılımı ve sonuç tablosu aynı verilerle birlikte güncellenir.</p>
+        </div>
+        <span class="home-report-badge">Örnek veri seti · 2026</span>
+      </div>
+      <div class="analytics" data-analytics>
+        <div class="analytics-toolbar">
+          <div class="period-switch" role="group" aria-label="Rapor dönemi">
+            <button type="button" aria-pressed="true" data-period="year">Yıllık</button>
+            <button type="button" aria-pressed="false" data-period="half">Son 6 ay</button>
+            <button type="button" aria-pressed="false" data-period="quarter">Son 3 ay</button>
+          </div>
+          <label>İş yeri
+            <select class="workplace-filter">
+              <option value="all">Tüm iş yerleri</option>
+              <option value="Merkez">Merkez işletme</option>
+              <option value="Üretim">Üretim tesisi</option>
+              <option value="Bölge">Bölge ofisi</option>
+            </select>
+          </label>
+        </div>
+        <div class="analytics-summary" aria-live="polite">
+          <div><span>Hesaplanan teşvik</span><strong data-stat="total">—</strong></div>
+          <div><span>Önceki yılın aynı dönemi</span><strong data-stat="previous">—</strong></div>
+          <div><span>Önceki yıla göre değişim</span><strong data-stat="change">—</strong></div>
+        </div>
+        <div class="analytics-charts">
+          <div class="trend-panel">
+            <h3>Aylık teşvik karşılaştırması</h3>
+            <div class="chart-legend" aria-hidden="true"><span>Hesaplanan</span><span>Önceki yıl</span><span>Potansiyel</span></div>
+            <div class="echart trend-chart" role="img" aria-label="Aylık teşvik karşılaştırması; ayrıntılar aşağıdaki veri tablosunda."></div>
+          </div>
+          <div class="share-panel">
+            <h3>İş yerlerine göre dağılım</h3>
+            <div class="echart share-chart" role="img" aria-label="İş yerlerine göre teşvik tutarları"></div>
+            <p>Karşılaştırmak için grafikteki iş yerine dokunun.</p>
+            <button class="reset-workplace" type="button">Tüm iş yerlerini göster</button>
+          </div>
+        </div>
+        <div class="analytics-table-wrap">
+          <table class="analytics-table">
+            <caption>Seçili dönemin iş yeri özeti</caption>
+            <thead><tr><th scope="col">İş yeri</th><th scope="col">Hesaplanan</th><th scope="col">Önceki yıl</th><th scope="col">Değişim</th></tr></thead>
+            <tbody></tbody><tfoot></tfoot>
+          </table>
+        </div>
+        <details class="monthly-data">
+          <summary>Aylık verileri tablo olarak inceleyin</summary>
+          <div class="analytics-table-wrap">
+            <table class="monthly-table analytics-table">
+              <caption>Grafikte gösterilen aylık tutarlar</caption>
+              <thead><tr><th scope="col">Ay</th><th scope="col">Hesaplanan</th><th scope="col">Önceki yıl</th><th scope="col">Potansiyel</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+        <p class="analytics-note">Tüm tutarlar temsilîdir. Potansiyel serisi örnek karşılaştırma senaryosudur; hak kazanımı veya tasarruf taahhüdü içermez.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-calc" id="paket-hesapla" aria-labelledby="home-calc-title">
+    <div class="container home-calc-layout">
+      <div class="home-calc-copy">
+        <h2 id="home-calc-title">Paketinizin aylık tutarını hesaplayın</h2>
+        <p>Çalışan sayınızı ve ilgilendiğiniz paketi seçin. Tutar, fiyatlandırma sayfasındaki güncel paket fiyatlarından gelir.</p>
+        <p class="home-calc-note">Paket fiyatı çalışan aralığına göre belirlenir; iş yeri sayısı fiyatı değiştirmez. 500’den fazla çalışan için özel teklif hazırlanır.</p>
+        <a class="home-calc-link" href="program-ozellikleri/fiyatlandirma/">Tüm paket özelliklerini karşılaştırın</a>
+      </div>
+      <div class="home-calc-box" data-calculator>
+        <div class="home-calc-controls">
+          <label for="calc-employees">Çalışan sayısı <output for="calc-employees" class="employee-output">120</output></label>
+          <input id="calc-employees" type="range" min="1" max="501" step="1" value="120" aria-describedby="calc-tier">
+          <div class="range-labels" aria-hidden="true"><span>1</span><span>500+ çalışan</span></div>
+          <fieldset class="home-calc-packages">
+            <legend>Paket</legend>
+            <label><input type="radio" name="calc-package" value="o"><span>SGK Otomasyon</span></label>
+            <label><input type="radio" name="calc-package" value="t"><span>SGK Teşvik</span></label>
+            <label><input type="radio" name="calc-package" value="to" checked><span>SGK Teşvik ve Otomasyon</span></label>
+          </fieldset>
+        </div>
+        <div class="home-calc-results" aria-live="polite" aria-atomic="true">
+          <span id="calc-tier" data-calc-tier>101–200 çalışan aralığı</span>
+          <strong data-calc-month>—</strong>
+          <p data-calc-formula>aylık</p>
+          <div class="home-calc-row"><span>12 ay</span><b data-calc-year>—</b></div>
+          <div class="home-calc-row"><span>Çalışan başına aylık</span><b data-calc-each>—</b></div>
+          <div class="home-calc-compare">
+            <h3>Aynı aralıkta paketler</h3>
+            <div data-calc-compare></div>
+          </div>
+          <a class="btn btn-o home-calc-cta" href="#teklif">Bu paket için teklif alın</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="h-cases">
     <div class="container">
       <div class="head fu"><h2 id="h-cases">Segika ile neler başarılıyor</h2><p>Mali müşavirlik ofislerinden çok şubeli üreticilere, her ölçekte somut kazanç.</p></div>
@@ -131,17 +234,6 @@
       </div>
     </div>
     <div class="container sec-cta fu"><a class="btn btn-o" href="landing.html">Ücretsiz kayıt olun <span data-icon="up" data-size="14"></span></a><a class="link" href="hizmetler.html#fiyatlandirma">Fiyatları görün <span data-icon="up" data-size="14"></span></a></div>
-  </section>
-
-  <section class="home-use" aria-labelledby="home-use-title">
-    <div class="container home-use-grid">
-      <div class="home-use-image"><img src="assets/media/sectors/mali.webp" alt="Masa üzerinde hesap makinesi ve mali tablolar" loading="lazy" decoding="async" width="720" height="480"></div>
-      <div>
-        <h2 id="home-use-title">İK ekipleri ve mali müşavirler için</h2>
-        <p>İşyerinizin bordrosunu yürütüyor veya birden çok firmaya hizmet veriyorsanız, teklif talebinizde takip ettiğiniz çalışan aralığını ve ilgilendiğiniz paketi belirtebilirsiniz.</p>
-        <a class="btn btn-o" href="#teklif">Teklif alın</a>
-      </div>
-    </div>
   </section>
 
   <section class="home-section home-offer dark" id="teklif" aria-labelledby="home-offer-title" tabindex="-1">
