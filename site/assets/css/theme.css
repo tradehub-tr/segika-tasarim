@@ -727,3 +727,13 @@ html[data-brand="segika-green"][data-green-pages] main .dd-list li[aria-selected
 /* Araç çubuğu gibi dar yerlerde küçük boy */
 html[data-brand="segika-green"] .analytics-toolbar .dd { width: min(220px, 60vw); }
 html[data-brand="segika-green"] .analytics-toolbar .dd-btn { height: 40px; font-size: .92rem; }
+
+/* ===== Header tam genişlik: footer ile aynı kenar boşluğu; logo solda, menü ortada, eylemler sağda ===== */
+@media (min-width: 1061px) {
+  html[data-brand="segika-green"] .hdr:not(.hdr-lp) :is(.hdr-main, .hdr-util) > .container {
+    max-width: none;
+    padding-inline: max(clamp(20px, 3.2vw, 64px), env(safe-area-inset-left, 0px)) max(clamp(20px, 3.2vw, 64px), env(safe-area-inset-right, 0px));
+  }
+  html[data-brand="segika-green"] .hdr:not(.hdr-lp) .hdr-main .container { gap: clamp(16px, 2.4vw, 48px); }
+  html[data-brand="segika-green"] .hdr:not(.hdr-lp) .hdr-main .container > .tema-btn { margin-left: 4px; }
+}
