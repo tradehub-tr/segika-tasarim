@@ -358,13 +358,10 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
     const homeOffer = page === "home" && b.hasAttribute("data-home-offer");
     const offer = homeOffer ? "#teklif" : sitePath("#teklif");
     document.getElementById("header-slot").outerHTML = header(page, layout, offer);
-    // Footer başlıklarındaki mono yazı (v2: Roboto Mono). Sayfalarda yüklü değilse bir kez eklenir.
-    if (!document.querySelector('link[href*="Roboto+Mono"]')) {
-      const mono = document.createElement("link");
-      mono.rel = "stylesheet";
-      mono.href = "https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap";
-      document.head.appendChild(mono);
-    }
+    /* Footer başlıklarının mono yazısı için burada ayrıca Roboto Mono
+       yükleniyordu: her sayfada ikinci bir stylesheet isteği, üstelik kabuk
+       kurulduktan sonra. Footer artık sayfanın zaten yüklediği IBM Plex Mono
+       ile yazılıyor (theme.css --f-mono) — bir aile ve bir gidiş dönüş eksik. */
     document.getElementById("footer-slot").outerHTML = footer(offer);
     silk(document.querySelector(".ftr-gl"));
     document.querySelector(".ftr .top-btn")?.addEventListener("click", () => {
