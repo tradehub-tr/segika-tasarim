@@ -125,6 +125,12 @@ Ahmet’in bu çalışma alanındaki son görevlendirme talimatı doğrultusunda
 - Düzeltme: kopya mekanizması kaldırıldı (`assets/vendor/ink-bleed` silindi). Görüntüleri tarayıcı alıyor (View Transitions); orijinal shader’ın yayılma matematiği her karede SVG maske olarak çiziliyor, pigment kenarı canlı bir SVG katmanında. `data-ink-live` işaretleri gereksiz kaldı, silindi.
 - Doğrulama: aşağı kaydırma ve iki geçiş boyunca 130 ms üstü uzun görev yok (önce 4.177 ms); geçiş ortası karelerde rakamlar, grafikler ve kapalı panel doğru; geçiş sonunda geride sınıf/katman kalmıyor. Tam `npm run audit` geçti.
 
+### GitHub Pages yayını
+
+- 1 Aralık 2026, Ahmet’in açık onayıyla: kaynak depo özel kaldı; yalnız `site/` içeriği (commit 96f21ce) yeni public depoya kopyalandı: tradehub-tr/segika-site, Pages https://tradehub-tr.github.io/segika-site/ (main, kök). Yayın kopyası README’si kaynağa işaret eder.
+- Canlı kontrol: ana sayfa, hizmetler, fiyatlandırma 200; rastgele adres 404 sayfası; konsol hatası ve yatay taşma yok.
+- Bu sürüm bağımsız inceleme (Codex) olmadan yayına alındı.
+
 <!-- CODEX BÖLÜMÜ BAŞLANGIÇ: yalnız Codex düzenler -->
 ### Codex kararı
 

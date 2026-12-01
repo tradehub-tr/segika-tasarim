@@ -576,7 +576,7 @@ html[data-brand="segika-green"] .ftr.ftr-silk {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(72px, 7vw, 120px) 0 0;
+  padding: clamp(56px, 5vw, 88px) 0 0;
   border-top: 0;
   background: var(--ftr-bg);
   color: var(--ftr-fg);

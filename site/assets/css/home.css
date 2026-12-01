@@ -1,4 +1,7 @@
-body[data-home-offer] { --home-section-space: clamp(3rem, 7.8vw, 7rem); }
+/* Bölüm ritmi: her bölüm üstte ve altta bu kadar boşluk bırakır; aynı zeminli iki bölüm arası bunun iki katıdır
+   (1440 px'de ~128 px). Önceki 112 px değer art arda bölümlerde 224 px boşluk bırakıyordu. */
+body[data-home-offer] { --home-section-space: clamp(2.5rem, 4.4vw, 4rem); }
+body[data-home-offer] main > .section { padding-block: var(--home-section-space); }
 
 body[data-home-offer] [hidden] { display: none !important; }
 body[data-home-offer] :is(#main, #moduller, #teklif, input, select, .home-offer-card h3) { scroll-margin-top: 5.75rem; }
