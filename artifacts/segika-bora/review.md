@@ -51,6 +51,40 @@ Mobil CTA çubuğu **bilerek eklenmedi**: `base.css` içindeki mevcut `.sticky` 
 yalnız kampanya formuna bağlı ve ortak kabuk dosyasına dokunmayı gerektiriyor; ayrıca en jenerik SaaS
 kalıbı olduğu için şablon hissini azaltmak yerine artırırdı.
 
+## 1c. Üçüncü tur: ana sayfanın kart sözleşmesine hizalama
+
+`origin/main` birleştirildikten sonra ana sayfa yeni bir modül kartı dili getirdi (`home.css`
+`.home-module`). Ürün sayfalarının kartları eski ölçülerde kalmıştı. Üçüncü turda kart dili ana
+sayfanın sözleşmesine birebir hizalandı:
+
+| Özellik | Ana sayfa (`.home-module`) | Ürün sayfaları (artık aynı) |
+| --- | --- | --- |
+| Köşe yarıçapı | 20 px | 20 px (`--bp-radius`) |
+| Kart iç boşluğu | 24 px (telefonda 20 px) | 24 px / 20 px |
+| Izgara aralığı | 14 px | 14 px |
+| İkon çipi | 46 px, 14 px köşe, kenarlı | aynı |
+| Mono etiket | sağ üstte, IBM Plex Mono .74 rem, büyük harf | aynı (`.bp-tag`) |
+| Başlık | `600 clamp(1.3rem, 1.9vw, 1.6rem)/1.15`, `-.025em` | aynı |
+| Metin | 1 rem/1.5, `max-width: 40ch` | aynı |
+| Döküm şeridi | altta, kesik çizgili kenar, mono | aynı (`.bp-slip`) |
+| Gidiş oku | 36 px yeşil daire, hover'da belirir | aynı (`.bp-go`) |
+| Hover | kart 6 px yükselir, ikon döner ve dolar, şerit renk değiştirir | aynı |
+| Tıklama alanı | başlık bağlantısı kartın tamamını kaplar | aynı |
+| Bölüm ritmi | `clamp(2.5rem, 4.4vw, 4rem)` | aynı |
+| Masaüstü yoğunluğu | satırda 3 kart | satırda 3 kart (≥1000 px) |
+
+`IBM Plex Mono` 22 sayfanın yazı tipi bağlantısına eklendi. Gidiş oku ve kartı kaplayan tıklama
+alanı **yalnız bağlantılı kartlarda** var; bilgi kartlarında (Emniyet/Jandarma zorunluluğu gibi)
+yok — tıklanamayan bir karta ok koymak yanıltıcı olurdu.
+
+**Döküm şeridinde uydurma rakam yok.** Ana sayfa şeritte temsilî tutarlar gösterip altına
+"Kartlardaki çıktılar temsilidir" notu düşüyor. Ürün sayfalarında bunun yerine doğrulanabilir
+değerler kullanıldı: çıktı biçimi (`PDF · Excel`), kapsam (`11 modül`) ya da mevzuat dayanağı
+(`5510 · tüm kodlar`). Böylece aynı görsel imza, not gerektirmeden korunuyor.
+
+Izgara paritesi üç kırılımda da doğrulandı (1440 / 840 / 390 px): son satırda tek kart kalırsa
+satırı kaplar ve metni genişler, iki kartlık ızgara üçüncü kolonu boş bırakmaz.
+
 ## 2. Kabul denetimi
 
 `SEGIKA_QA_OUTPUT=… npm run audit --silent -- --label=bora`, yerel önizleme `127.0.0.1:8765`.

@@ -1,6 +1,6 @@
 {
   "version": "159.0.8154.6",
-  "label": "merge",
+  "label": "son2",
   "root": "http://127.0.0.1:8765",
   "scope": "Local assets and reduced motion. No outbound link navigation or actual mail is sent.",
   "summary": {
@@ -6000,9 +6000,9 @@
           "Kimlik Bildirimi Programı",
           [
             124,
-            226,
+            220,
             741,
-            286
+            280
           ]
         ]
       ],
@@ -6069,9 +6069,9 @@
           "Kimlik Bildirimi Programı",
           [
             124,
-            226,
+            220,
             741,
-            286
+            280
           ]
         ]
       ],
@@ -6414,9 +6414,9 @@
           "İşkur Bildirimi Programı",
           [
             124,
-            240,
+            235,
             741,
-            300
+            295
           ]
         ]
       ],
@@ -6483,9 +6483,9 @@
           "İşkur Bildirimi Programı",
           [
             124,
-            240,
+            235,
             741,
-            300
+            295
           ]
         ]
       ],
@@ -6828,9 +6828,9 @@
           "SGK Araçları ve Raporlar",
           [
             124,
-            277,
+            271,
             741,
-            337
+            331
           ]
         ]
       ],
@@ -6897,9 +6897,9 @@
           "SGK Araçları ve Raporlar",
           [
             124,
-            277,
+            271,
             741,
-            337
+            331
           ]
         ]
       ],
@@ -7242,9 +7242,9 @@
           "Otomatik Kimlik Bildirimi",
           [
             124,
-            240,
+            235,
             741,
-            300
+            295
           ]
         ]
       ],
@@ -7311,9 +7311,9 @@
           "Otomatik Kimlik Bildirimi",
           [
             124,
-            240,
+            235,
             741,
-            300
+            295
           ]
         ]
       ],
@@ -7430,7 +7430,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 48
         }
       ]
     },
@@ -7499,7 +7499,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 47
         }
       ]
     },
@@ -7568,7 +7568,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 48
         }
       ]
     },
@@ -7637,7 +7637,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 47
         }
       ]
     },
@@ -7656,9 +7656,9 @@
           "İşkur İşgücü Çizelgesi",
           [
             124,
-            226,
+            220,
             741,
-            286
+            280
           ]
         ]
       ],
@@ -7706,7 +7706,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 48
         }
       ]
     },
@@ -7725,9 +7725,9 @@
           "İşkur İşgücü Çizelgesi",
           [
             124,
-            226,
+            220,
             741,
-            286
+            280
           ]
         ]
       ],
@@ -7775,7 +7775,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 47
         }
       ]
     },
@@ -8070,9 +8070,9 @@
           "İşkur İşgücü Çizelgesi Otomatik Bildirimi",
           [
             124,
-            196,
+            194,
             741,
-            316
+            313
           ]
         ]
       ],
@@ -8139,9 +8139,9 @@
           "İşkur İşgücü Çizelgesi Otomatik Bildirimi",
           [
             124,
-            196,
+            194,
             741,
-            316
+            313
           ]
         ]
       ],
@@ -8258,7 +8258,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 48
         }
       ]
     },
@@ -8327,7 +8327,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 47
         }
       ]
     },
@@ -8396,7 +8396,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 48
         }
       ]
     },
@@ -8465,7 +8465,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 47
         }
       ]
     },
@@ -8484,9 +8484,9 @@
           "SGK İşe Giriş Çıkış Listesi",
           [
             124,
-            240,
+            235,
             741,
-            300
+            295
           ]
         ]
       ],
@@ -8534,7 +8534,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 48
         }
       ]
     },
@@ -8553,9 +8553,9 @@
           "SGK İşe Giriş Çıkış Listesi",
           [
             124,
-            240,
+            235,
             741,
-            300
+            295
           ]
         ]
       ],
@@ -8603,7 +8603,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 47
         }
       ]
     },
@@ -8898,9 +8898,9 @@
           "SGK Hizmet Listesi",
           [
             124,
-            226,
+            220,
             741,
-            286
+            280
           ]
         ]
       ],
@@ -8967,9 +8967,9 @@
           "SGK Hizmet Listesi",
           [
             124,
-            226,
+            220,
             741,
-            286
+            280
           ]
         ]
       ],
@@ -9028,75 +9028,6 @@
       "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-tahakkuk-raporu/",
       "brand": "segika-green",
       "mode": "dark",
-      "documentWidth": 320,
-      "bodyWidth": 320,
-      "viewportWidth": 320,
-      "h1": [
-        [
-          "SGK Tahakkuk Raporu",
-          [
-            16,
-            191,
-            304,
-            261
-          ]
-        ]
-      ],
-      "main": 1,
-      "brokenAnchors": [],
-      "elementOverflows": [],
-      "palette": {
-        "body": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(176, 197, 183)"
-        },
-        "hero": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
-          "color": "rgb(176, 197, 183)"
-        },
-        "header": {
-          "backgroundColor": "rgb(16, 23, 19)",
-          "color": "rgb(239, 247, 240)"
-        },
-        "cta": {
-          "backgroundColor": "rgb(30, 215, 96)",
-          "backgroundImage": "none",
-          "color": "rgb(7, 21, 12)"
-        },
-        "card": null,
-        "cookie": null
-      },
-      "quoteLinks": [
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "../../#teklif"
-        },
-        {
-          "text": "Teklif alın",
-          "href": "http://127.0.0.1:8765/#teklif"
-        }
-      ],
-      "errors": [],
-      "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "count": 46
-        }
-      ]
-    },
-    {
-      "route": "/program-ozellikleri/sgk-tahakkuk-raporu/",
-      "width": 320,
-      "theme": "light",
-      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-tahakkuk-raporu/",
-      "brand": "segika-green",
-      "mode": "light",
       "documentWidth": 320,
       "bodyWidth": 320,
       "viewportWidth": 320,
@@ -9116,6 +9047,75 @@
       "elementOverflows": [],
       "palette": {
         "body": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(176, 197, 183)"
+        },
+        "hero": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "backgroundImage": "radial-gradient(at 76% 92%, rgb(28, 61, 42) 0%, rgba(0, 0, 0, 0) 66%), none",
+          "color": "rgb(176, 197, 183)"
+        },
+        "header": {
+          "backgroundColor": "rgb(16, 23, 19)",
+          "color": "rgb(239, 247, 240)"
+        },
+        "cta": {
+          "backgroundColor": "rgb(30, 215, 96)",
+          "backgroundImage": "none",
+          "color": "rgb(7, 21, 12)"
+        },
+        "card": null,
+        "cookie": null
+      },
+      "quoteLinks": [
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "../../#teklif"
+        },
+        {
+          "text": "Teklif alın",
+          "href": "http://127.0.0.1:8765/#teklif"
+        }
+      ],
+      "errors": [],
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 46
+        }
+      ]
+    },
+    {
+      "route": "/program-ozellikleri/sgk-tahakkuk-raporu/",
+      "width": 320,
+      "theme": "light",
+      "url": "http://127.0.0.1:8765/program-ozellikleri/sgk-tahakkuk-raporu/",
+      "brand": "segika-green",
+      "mode": "light",
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "viewportWidth": 320,
+      "h1": [
+        [
+          "SGK Tahakkuk Raporu",
+          [
+            16,
+            191,
+            304,
+            261
+          ]
+        ]
+      ],
+      "main": 1,
+      "brokenAnchors": [],
+      "elementOverflows": [],
+      "palette": {
+        "body": {
           "backgroundColor": "rgb(245, 250, 246)",
           "color": "rgb(61, 87, 73)"
         },
@@ -9312,9 +9312,9 @@
           "SGK Tahakkuk Raporu",
           [
             124,
-            240,
+            235,
             741,
-            300
+            295
           ]
         ]
       ],
@@ -9381,9 +9381,9 @@
           "SGK Tahakkuk Raporu",
           [
             124,
-            240,
+            235,
             741,
-            300
+            295
           ]
         ]
       ],
@@ -9726,9 +9726,9 @@
           "SGK Yardımcı Araçlar ve Raporlar",
           [
             124,
-            283,
+            277,
             741,
-            403
+            397
           ]
         ]
       ],
@@ -9795,9 +9795,9 @@
           "SGK Yardımcı Araçlar ve Raporlar",
           [
             124,
-            283,
+            277,
             741,
-            403
+            397
           ]
         ]
       ],
@@ -9914,7 +9914,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 48
         }
       ]
     },
@@ -9983,7 +9983,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 47
         }
       ]
     },
@@ -10052,7 +10052,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 48
         }
       ]
     },
@@ -10121,7 +10121,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 47
         }
       ]
     },
@@ -10140,9 +10140,9 @@
           "İnsan Kaynakları Raporları",
           [
             124,
-            240,
+            235,
             741,
-            300
+            295
           ]
         ]
       ],
@@ -10190,7 +10190,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 46
+          "count": 48
         }
       ]
     },
@@ -10209,9 +10209,9 @@
           "İnsan Kaynakları Raporları",
           [
             124,
-            240,
+            235,
             741,
-            300
+            295
           ]
         ]
       ],
@@ -10259,7 +10259,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "count": 45
+          "count": 47
         }
       ]
     },
@@ -10554,9 +10554,9 @@
           "Deneme ve İş Güvencesi Takibi",
           [
             124,
-            196,
+            194,
             741,
-            316
+            313
           ]
         ]
       ],
@@ -10623,9 +10623,9 @@
           "Deneme ve İş Güvencesi Takibi",
           [
             124,
-            196,
+            194,
             741,
-            316
+            313
           ]
         ]
       ],
@@ -10968,9 +10968,9 @@
           "Çalışan Tazminat Hesaplama",
           [
             124,
-            210,
+            205,
             741,
-            330
+            325
           ]
         ]
       ],
@@ -11037,9 +11037,9 @@
           "Çalışan Tazminat Hesaplama",
           [
             124,
-            210,
+            205,
             741,
-            330
+            325
           ]
         ]
       ],
@@ -11382,9 +11382,9 @@
           "Çalışan Maaş Hesaplama",
           [
             124,
-            226,
+            220,
             741,
-            286
+            280
           ]
         ]
       ],
@@ -11451,9 +11451,9 @@
           "Çalışan Maaş Hesaplama",
           [
             124,
-            226,
+            220,
             741,
-            286
+            280
           ]
         ]
       ],
@@ -11796,9 +11796,9 @@
           "MYK Analizi ve Takibi",
           [
             124,
-            226,
+            220,
             741,
-            286
+            280
           ]
         ]
       ],
@@ -11865,9 +11865,9 @@
           "MYK Analizi ve Takibi",
           [
             124,
-            226,
+            220,
             741,
-            286
+            280
           ]
         ]
       ],
@@ -12210,9 +12210,9 @@
           "Tanıtım Videoları ve Broşür",
           [
             124,
-            240,
+            235,
             741,
-            300
+            295
           ]
         ]
       ],
@@ -12279,9 +12279,9 @@
           "Tanıtım Videoları ve Broşür",
           [
             124,
-            240,
+            235,
             741,
-            300
+            295
           ]
         ]
       ],
