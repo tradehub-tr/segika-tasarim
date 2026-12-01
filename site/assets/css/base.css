@@ -1125,6 +1125,7 @@ section[id] { scroll-margin-top: 70px; }
 /* Yasal metin penceresi çerez bandının üstünde dursun */
 dialog.pmodal { z-index: 2147483647; }
 
+
 /* ===== Modül haritası (entegrasyon şeması) ===== */
 .sv-map-panel.mf { grid-template-columns: minmax(0, 1fr) 220px minmax(0, 1fr); gap: 88px; padding: 48px 44px; }
 .sv-map-panel.mf::before, .sv-map-panel.mf::after { display: none; }
@@ -2335,3 +2336,168 @@ a.link[href="landing.html"], a.link[href="#kayit"] { display: inline-flex; align
 .plasma-ball:has(canvas) { background: none !important; }
 /* Hero bağlantı çizgileri: pembe gökyüzü ve koyu dağ üstünde görünsün (koyu mod) */
 .dia svg.lines path { stroke: rgba(230, 251, 238, .82); stroke-width: 1.7; filter: drop-shadow(0 0 3px rgba(30, 215, 96, .55)); }
+
+/* ===== Çerez izni: alt şerit =====
+   Önce sağ altta 380x340 yüzen bir karttı ve her ekran görüntüsünde içeriği
+   örtüyordu: ana sayfada fiş toplamı kesiliyor, fiyat sayfasında dördüncü kart
+   tamamen gizleniyordu, telefonda görünür alanın %28'i. Ayrıca kütüphane bandı
+   modal sayıp odağı içine hapsediyordu (WCAG 2.1.2; vendor/cookieconsent/
+   KAYNAK.txt'deki yama onu kapatır).
+   Blok dosyanın sonunda, çünkü yukarıdaki #cc-main#cc-main kuralları 380px'lik
+   kutu için ayarlı ve çoğu !important; şerit onları sırayla ve aynı özgüllükle
+   geçmek zorunda. .cm--box hedefli kurallar şerit düzeninde kendiliğinden
+   etkisiz kalır. */
+html.cc-bar-on body { padding-bottom: var(--cc-bar-h, 0px); }
+
+#cc-main#cc-main .cm--bar {
+  border-radius: 0 !important;
+  max-width: none !important;
+  border-top: 1px solid #ece6de;
+  box-shadow: 0 -18px 40px -28px rgba(17, 39, 27, .4);
+}
+/* Metin, düğmeler ve yasal bağlantılar tek satır. cm__body ile cm__footer
+   kardeş olduğu için satırı .cm'in kendisi kurar. flex-direction açıkça row:
+   kütüphanenin .cm'i column ve orada flex-basis dikey eksene gider. */
+#cc-main#cc-main .cm--bar.cm--inline {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px clamp(18px, 2.6vw, 36px);
+  padding: 10px clamp(16px, 3.4vw, 56px) !important;
+}
+#cc-main#cc-main .cm--bar.cm--inline .cm__body {
+  flex: 1 1 26rem;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px clamp(16px, 2.6vw, 36px);
+  min-width: 0;
+  padding: 0 !important;
+}
+/* Başlık ve açıklama yan yana akar; üst üste durduklarında metin bloğu tek
+   başına 116px olup şeridin yüksekliğini belirliyordu. */
+#cc-main#cc-main .cm--bar.cm--inline .cm__texts {
+  flex: 1 1 20rem;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .55rem;
+  min-width: 0;
+  padding: 0 !important;
+}
+#cc-main#cc-main .cm--bar.cm--inline .cm__title {
+  flex: 0 0 auto;
+  display: block;
+  font-size: .88rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+/* 36px'lik ikon hapı şerit için fazla; şeritte yazı hizasında küçük bir işaret */
+#cc-main#cc-main .cm--bar.cm--inline .cm__title .cc-ic {
+  display: inline-grid;
+  width: 1.05em;
+  height: 1.05em;
+  background: none;
+  border-radius: 0;
+  color: #14683a;
+  vertical-align: -.15em;
+  margin-right: .3em;
+}
+#cc-main#cc-main .cm--bar.cm--inline .cm__title .cc-ic svg { width: 100%; height: 100%; }
+#cc-main#cc-main .cm--bar.cm--inline .cm__desc {
+  flex: 1 1 16rem;
+  min-width: 0;
+  font-size: .8rem;
+  line-height: 1.45;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+/* Kütüphane düğmeleri iki .cm__btn-group'a bölüp dikey diziyor ("Kabul et" +
+   "Yalnızca zorunlu" bir grup, "Tercihleri yönet" ayrı); şeritte iki grup yan
+   yana, yoksa tek başına 102px yükseklik ekliyor. */
+#cc-main#cc-main .cm--bar.cm--inline .cm__btns {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  /* Kütüphane 368px max-width veriyor; iki grup 388px olduğu için sarıyordu. */
+  max-width: none;
+  border-top: 0 !important;
+  padding: 0 !important;
+  gap: 8px;
+}
+#cc-main#cc-main .cm--bar.cm--inline .cm__btn-group {
+  display: flex !important;
+  grid-template-columns: none;
+  align-items: center;
+  gap: 8px;
+  padding: 0 !important;
+}
+#cc-main#cc-main .cm--bar.cm--inline .cm__btn { min-height: 44px; padding: 0 16px; font-size: .84rem; white-space: nowrap; }
+/* "Tercihleri yönet" alt çizgili bir bağlantı gibi duruyor; görünümü korunur
+   ama dokunma hedefi 44px'e çıkar (WCAG 2.5.8). */
+#cc-main#cc-main .cm--bar.cm--inline .cm__btn[data-role="show"] { min-height: 44px; padding: 0 8px; }
+#cc-main#cc-main .cm--bar.cm--inline .cm__footer {
+  flex: 0 0 auto;
+  background: none;
+  border: 0;
+  padding: 0 !important;
+  font-size: .76rem;
+}
+#cc-main#cc-main .cm--bar.cm--inline .cm__links,
+#cc-main#cc-main .cm--bar.cm--inline .cm__link-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+  padding: 0 !important;
+}
+#cc-main#cc-main .cm--bar.cm--inline .cm__link-group > a,
+#cc-main#cc-main .cm--bar.cm--inline .cm__link-group > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .76rem;
+  white-space: nowrap;
+}
+/* 1100px altında üç grup tek satıra sığmıyor: metin üstte, düğmeler ve yasal
+   bağlantılar altta. Şerit iki satır olur, yine içeriği örtmez. */
+@media (max-width: 1100px) {
+  #cc-main#cc-main .cm--bar.cm--inline { padding: 8px clamp(16px, 3vw, 32px) !important; }
+  #cc-main#cc-main .cm--bar.cm--inline .cm__body { flex: 1 1 100%; }
+  #cc-main#cc-main .cm--bar.cm--inline .cm__texts { flex: 1 1 100%; }
+}
+@media (max-width: 640px) {
+  #cc-main#cc-main .cm--bar.cm--inline { padding: 8px 14px !important; }
+  #cc-main#cc-main .cm--bar.cm--inline .cm__title { font-size: .84rem; }
+  #cc-main#cc-main .cm--bar.cm--inline .cm__desc { font-size: .76rem; }
+  /* flex-direction'da !important şart: vendor'ın 640px bloğu .cm__btns ve
+     .cm__btn-group için "flex-direction: column !important" yazıyor. */
+  #cc-main#cc-main .cm--bar.cm--inline .cm__btns { flex: 1 1 100%; flex-direction: row !important; gap: 8px; }
+  /* "Kabul et" ve "Yalnızca zorunlu" aynı grupta; satırı paylaşsınlar diye grup
+     tam genişlik ve düğmeler eşit bölüşen esnek öğeler olur. Yoksa her düğme
+     kendi satırına düşüyor ve şerit üç satır uzuyor. */
+  #cc-main#cc-main .cm--bar.cm--inline .cm__btn-group {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    flex: 1 1 100%;
+    gap: 8px;
+  }
+  #cc-main#cc-main .cm--bar.cm--inline .cm__btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 8px; }
+  /* "Tercihleri yönet" tek başına bir grupta; yasal bağlantılarla aynı satıra
+     sığacak kadar dar kalır. */
+  #cc-main#cc-main .cm--bar.cm--inline .cm__btn-group + .cm__btn-group { flex: 0 1 auto; }
+  #cc-main#cc-main .cm--bar.cm--inline .cm__btn[data-role="show"] { flex: 0 1 auto; }
+  #cc-main#cc-main .cm--bar.cm--inline .cm__footer { flex: 1 1 100%; }
+  #cc-main#cc-main .cm--bar.cm--inline .cm__link-group > a,
+  #cc-main#cc-main .cm--bar.cm--inline .cm__link-group > * { min-height: 36px; font-size: .74rem; }
+  /* Şeritte ikon küçük olduğu için 560px'te gizleyen eski kural geçersiz */
+  #cc-main#cc-main .cm--bar.cm--inline .cm__title .cc-ic { display: inline-grid; }
+}

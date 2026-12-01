@@ -1,2 +1,24 @@
 vanilla-cookieconsent 3.1.0 (Orest Bida, MIT) — https://github.com/orestbida/cookieconsent
 npm: https://registry.npmjs.org/vanilla-cookieconsent/-/vanilla-cookieconsent-3.1.0.tgz
+
+YEREL YAMA (1 jeton) — cookieconsent.umd.js
+  n?o.k&&!o.A:o.A   ->   n?!1:o.A
+Koddaki n, BANDI isaret eder (tercih penceresini degil); dallari ters okumak
+kolay, olcerek dogrulandi.
+Kütüphane, izin bandını da bir dialog gibi sayıp odağı bandın içine hapsediyordu:
+Tab 16 kez basıldığında odak 5 denetim arasında dönüyor, sayfaya hiç çıkmıyordu
+(WCAG 2.1.2 Klavye Tuzağı Yok, A seviyesi). Bant modal değil — disablePageInteraction
+kapalı, sayfayı engellemiyor — dolayısıyla odağı hapsetmemeli.
+Yama yalnız BANT dalını kapatır. Tercih penceresi aria-modal taşıyan gerçek bir
+dialog olduğu için onun tuzağı korunur.
+Sürüm yükseltirken yama yeniden uygulanmalı; tests/browser-audit.cjs içindeki
+klavye tuzağı testi geri gelmesi hâlinde başarısız olur.
+
+YEREL YAMA 2 ve 3 — bandin otomatik odaklanmasi
+  setTimeout((()=>{z(m.ne.be)}),100)  ->  0
+  z((e=>1===e?m.ne.be:m.ne.ve)(t))    ->  2===t&&z(m.ne.ve)
+Kutuphane acilista bandi odakliyordu. Odak sonradan geri birakilsa bile
+Chrome'un sirali gezinme baslangic noktasi bandin icinde kaliyor: ilk Tab
+oradan devam ediyor ve "Icerige gec" ilk durak olmuyordu. Bant modal degil,
+odagi hic almamali. Iki yol da vardi: 100 ms'lik setTimeout ve transitionend
+(1 = bant, 2 = tercih penceresi). Tercih penceresinin odaklanmasi korunur.
