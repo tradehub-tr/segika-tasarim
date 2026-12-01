@@ -1,0 +1,117 @@
+name: Segika CI ve main ilerletme
+
+# Yalnızca ahmet dalına yapılan push çalışır. Test, site paketi ve main
+# ilerletmesi aynı koşuda kalır: GITHUB_TOKEN ile yapılan push başka iş akışı
+# tetiklemez. Canlı yayın yapılmaz; çıktı indirilebilir artifact'tır.
+on:
+  push:
+    branches: [ahmet]
+
+permissions: {}
+
+jobs:
+  test:
+    name: Test ve site paketi
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Test edilecek SHA'yı al
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Node kurulumu
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.22.3
+          cache: npm
+
+      - name: Bağımlılıkları kilit dosyasından kur
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Chromium kur
+        run: npx playwright install --with-deps chromium
+
+      - name: Tarayıcı denetimi
+        env:
+          SEGIKA_QA_OUTPUT: ${{ runner.temp }}/segika-qa
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8765/
+          # Çerez penceresi beklemesindeki geçici zaman aşımı için tek yeniden deneme.
+          if ! npm run audit --silent -- --label=ci; then
+            echo "::warning::Tarayıcı denetimi ilk denemede başarısız; bir kez yeniden deneniyor."
+            npm run audit --silent -- --label=ci-yeniden-deneme
+          fi
+
+      - name: Kanıt dosyaları izlenen dosyaları değiştirmemeli
+        run: git diff --exit-code && test -z "$(git status --porcelain)"
+
+      - name: Denetim kanıtını yükle
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: segika-qa-${{ github.sha }}
+          path: ${{ runner.temp }}/segika-qa/
+          retention-days: 30
+          if-no-files-found: warn
+          overwrite: true
+
+      - name: Test edilen site/ klasörünü yükle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: segika-site-${{ github.sha }}
+          path: site/
+          retention-days: 30
+          if-no-files-found: error
+          overwrite: true
+
+  promote:
+    name: Test edilen SHA'yı main'e ilerlet
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # Aynı anda tek ilerletme; devam eden yazma iptal edilmez.
+    concurrency:
+      group: segika-promote-main
+      queue: max
+    permissions:
+      contents: write
+    env:
+      TESTED_SHA: ${{ github.sha }}
+    steps:
+      # Proje betiği yok: yalnızca git. Kimlik bilgisi sonraki git adımları için kalır.
+      - name: Depoyu al
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Korumalı hızlı ileri sarma
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin '+refs/heads/ahmet:refs/remotes/origin/ahmet' '+refs/heads/main:refs/remotes/origin/main'
+          ahmet=$(git rev-parse refs/remotes/origin/ahmet)
+          main=$(git rev-parse refs/remotes/origin/main)
+
+          if [ "$ahmet" != "$TESTED_SHA" ]; then
+            echo "::notice::origin/ahmet artık $ahmet; test edilen $TESTED_SHA eskidi. Daha yeni koşu ilerletecek, main'e dokunulmadı."
+            exit 0
+          fi
+          if [ "$main" = "$TESTED_SHA" ]; then
+            echo "main zaten $TESTED_SHA; yapılacak iş yok."
+            exit 0
+          fi
+          if ! git merge-base --is-ancestor "$main" "$TESTED_SHA"; then
+            echo "::error::main ($main), test edilen $TESTED_SHA'nın atası değil (ayrışma). Zorla push yapılmaz; README'deki ayrışma kurtarma adımlarına bakın."
+            exit 1
+          fi
+          # Normal push: sunucu hızlı ileri olmayan güncellemeyi reddeder.
+          git push origin "$TESTED_SHA:refs/heads/main"
+          echo "main: $main -> $TESTED_SHA" >> "$GITHUB_STEP_SUMMARY"

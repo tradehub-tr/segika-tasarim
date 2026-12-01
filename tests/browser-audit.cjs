@@ -6,7 +6,7 @@ const { chromium } = require(process.env.SEGIKA_PLAYWRIGHT || 'playwright');
 const axe = require(process.env.SEGIKA_AXE_CORE || 'axe-core');
 
 const source = process.env.SEGIKA_SOURCE || path.resolve(__dirname, '..');
-const output = path.join(source, 'artifacts/segika-anasayfa');
+const output = process.env.SEGIKA_QA_OUTPUT || path.join(source, 'artifacts/segika-anasayfa');
 const root = process.env.SEGIKA_QA_URL || 'http://127.0.0.1:8765';
 const params = new Map(process.argv.slice(2).map((argument) => {
   const [key, ...rhs] = argument.split('=');
@@ -380,6 +380,7 @@ async function flows(browser) {
     };
     return fs.writeFile(out, JSON.stringify({ version, label, root, scope: 'Local assets and reduced motion. No outbound link navigation or actual mail is sent.', summary, audit: rows, interactions }, null, 2) + '\n');
   };
+  await fs.mkdir(output, { recursive: true });
   await save([]);
   const interactions = await flows(browser);
   await browser.close();
