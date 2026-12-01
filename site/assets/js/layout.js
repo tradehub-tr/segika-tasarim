@@ -407,33 +407,83 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
       temaYaz(); onScroll();
     };
 
-    // Mürekkep geçişi: Codemure "Ink Bleed" (MIT) orijinal kodu, assets/vendor/ink-bleed/ink-bleed.js.
-    // İki temanın sayfa görüntüsünü önceden alır (html2canvas), geçişte WebGL shader ile tıklanan noktadan
-    // mürekkep yayar. Paket sayfa açılışını yavaşlatmasın diye tarayıcı boşa çıkınca yüklenir; yüklenmeden önce,
-    // WebGL2 yoksa ya da azaltılmış harekette orijinalin kendi yedeği (kısa renk geçişi ya da anında) çalışır.
-    let ink = null;
-    const inkSaved = (theme) => {
-      try { localStorage.setItem("segika-tema", theme === "light" ? "acik" : "koyu"); } catch (e) {}
-      temaYaz(); onScroll();
+    // Mürekkep geçişi. Görünüm Codemure "Ink Bleed" (MIT, github.com/codemure-official/ink-bleed-theme-changer)
+    // shader'ının yayılma matematiğinden: yön gürültüsüyle düzensiz loblar, ilerledikçe uzayan ince dallar, önden
+    // giden damlacıklar, koyu pigment kenarı ve sonda tüm köşelerin kaplanması; 1,4 sn, power3.out.
+    // Sayfa görüntülerini tarayıcı alır (View Transitions): ana iş parçacığı hiç kilitlenmez, grafikler, dönen
+    // rakamlar, kapalı paneller ekrandaki gibi kalır. Orijinal html2canvas ile tüm sayfayı kopyaladığı için sayfa
+    // açılırken saniyelerce donuyordu (1 Aralık 2026 ölçümü: 4,2 + 3,3 sn), bu yüzden kullanılmıyor.
+    // Desteklemeyen tarayıcıda ve azaltılmış harekette tema anında değişir.
+    const INK = { duration: 1400, growth: 0.7, cleanupFrom: 0.45, cleanupReach: 0.4 };
+    let inkRun = null;
+    const hash = (n, seed) => { const x = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453; return x - Math.floor(x); };
+    // Açıya göre periyodik değer gürültüsü (cells hücre), t ile kayar.
+    const angNoise = (th, cells, t, seed) => {
+      const u = ((th / 6.283185) * cells + t) % cells, i = Math.floor(u), f = u - i;
+      const a = hash(((i % cells) + cells) % cells, seed), b2 = hash((((i + 1) % cells) + cells) % cells, seed);
+      const k = (1 - Math.cos(f * Math.PI)) / 2;
+      return (a + (b2 - a) * k) * 2 - 1;
     };
-    const loadInk = () => {
-      if (ink || document.querySelector("script[data-ink-bleed]")) return;
-      const sc = document.createElement("script");
-      sc.src = sitePath("assets/vendor/ink-bleed/ink-bleed.js?v=3");
-      sc.async = true;
-      sc.dataset.inkBleed = "";
-      sc.onload = () => { if (window.SegikaInk) ink = window.SegikaInk.init(temaBtn, inkSaved); };
-      document.head.appendChild(sc);
+    const fbm = (th, base, t, seed) => angNoise(th, base, t, seed) * 0.6 + angNoise(th, base * 2, t * 1.7, seed + 7) * 0.28 + angNoise(th, base * 4, t * 2.3, seed + 13) * 0.12;
+    const inkPath = (cx, cy, R, clean, t, seed) => {
+      let d = "";
+      for (let i = 0; i < 360; i++) {
+        const th = (i / 360) * 6.283185;
+        const lobe = fbm(th, 5, 0, seed) * 0.22;                       // yöne bağlı kalıcı loblar
+        const blob = fbm(th, 9, t * 0.35, seed + 3) * 0.2;             // zamanla kıvrılan gövde
+        const ridge = Math.pow(Math.max(0, 1 - Math.abs(angNoise(th, 46, t * 0.6, seed + 21))), 6); // ince dallar
+        const r = R * (1 + lobe + blob) + ridge * R * 0.24 + clean;
+        d += `${i ? "L" : "M"}${(cx + r * Math.cos(th)).toFixed(1)} ${(cy + r * Math.sin(th)).toFixed(1)}`;
+      }
+      return d + "Z";
     };
-    if (temaBtn) {
-      ("requestIdleCallback" in window ? requestIdleCallback : (f) => setTimeout(f, 1200))(loadInk, { timeout: 2500 });
-      temaBtn.addEventListener("pointerenter", loadInk, { once: true });
-      temaBtn.addEventListener("click", (e) => {
-        if (!ink) { temaUygula(); return; }
-        // detail === 0: klavyeyle basıldı, mürekkep düğmenin ortasından yayılır (orijinaldeki gibi).
-        ink.toggle(e.detail === 0 ? undefined : { x: e.clientX, y: e.clientY });
-      });
-    }
+    const canInk = () => typeof document.startViewTransition === "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const inkToggle = (x, y) => {
+      if (!canInk()) { temaUygula(); return; }
+      inkRun?.skipTransition();
+      const root = document.documentElement, w = innerWidth, h = innerHeight;
+      const far = Math.max(Math.hypot(x, y), Math.hypot(w - x, y), Math.hypot(x, h - y), Math.hypot(w - x, h - y)) + 4;
+      const seed = Math.random() * 100;
+      const drops = Array.from({ length: 26 }, (_, i) => ({ th: hash(i, seed + 40) * 6.283185, d: 1.08 + hash(i, seed + 41) * 0.5, r: 1.2 + hash(i, seed + 42) * 4.5 }));
+      const toLight = !root.classList.contains("theme-light");
+      // Pigment kenarı: yeni temanın üstünde canlı bir SVG katmanı (kendi geçiş adıyla en üstte durur).
+      const rim = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      rim.setAttribute("class", "ink-rim"); rim.setAttribute("aria-hidden", "true");
+      rim.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      rim.innerHTML = `<path fill="none" stroke="${toLight ? "#ffffff" : "#030806"}" stroke-width="5" stroke-linejoin="round"/>`;
+      const rimPath = rim.firstChild;
+      const frame = (p, t) => {
+        const linear = Math.min(1, t / INK.duration);
+        const ramp = Math.max(0, (linear - INK.cleanupFrom) / (1 - INK.cleanupFrom));
+        const clean = ramp * ramp * far * INK.cleanupReach + Math.max(0, (linear - 0.97) / 0.03) * far;
+        const R = Math.max(2, p * far * INK.growth);
+        const d = inkPath(x, y, R, clean, t / 1000, seed);
+        const dots = drops.map((o) => { const dd = (R + clean) * o.d; const show = Math.min(1, Math.max(0, (R * 1.5 - dd) / 40)); return show > 0 ? `<circle cx="${(x + dd * Math.cos(o.th)).toFixed(1)}" cy="${(y + dd * Math.sin(o.th)).toFixed(1)}" r="${(o.r * show).toFixed(1)}"/>` : ""; }).join("");
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><g fill="#fff"><path d="${d}"/>${dots}</g></svg>`;
+        root.style.setProperty("--ink-mask", `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+        rimPath.setAttribute("d", d);
+        rimPath.setAttribute("stroke-opacity", String(0.55 * (1 - linear)));
+      };
+      frame(0, 0);
+      root.classList.add("ink-vt");
+      inkRun = document.startViewTransition(() => { temaUygula(); document.body.appendChild(rim); });
+      inkRun.ready.then(() => {
+        const t0 = performance.now();
+        const tick = (now) => {
+          const t = now - t0, lin = Math.min(1, t / INK.duration);
+          frame(1 - Math.pow(1 - lin, 3), t);
+          if (lin < 1 && inkRun) requestAnimationFrame(tick); else inkRun?.skipTransition();
+        };
+        requestAnimationFrame(tick);
+      }).catch(() => {});
+      inkRun.finished.finally(() => { rim.remove(); root.classList.remove("ink-vt"); root.style.removeProperty("--ink-mask"); inkRun = null; });
+    };
+    if (temaBtn) temaBtn.addEventListener("click", (e) => {
+      const r = temaBtn.getBoundingClientRect();
+      // detail === 0: klavyeyle basıldı, mürekkep düğmenin ortasından yayılır.
+      const fromPointer = e.detail > 0;
+      inkToggle(fromPointer ? e.clientX : r.left + r.width / 2, fromPointer ? e.clientY : r.top + r.height / 2);
+    });
 
 
     // Yasal metin penceresi: Gizlilik/KVKK, Kullanım Koşulları, Çerez Politikası (metinler ilk açılışta yüklenir)

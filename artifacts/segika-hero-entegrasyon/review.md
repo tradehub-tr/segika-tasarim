@@ -118,6 +118,19 @@ Ahmet’in bu çalışma alanındaki son görevlendirme talimatı doğrultusunda
 - Sınır: footer formu yalnız e-posta alır; ad, telefon, paket ve çalışan aralığı alanları artık yok.
 - Tam `npm run audit` geçti.
 
+### Tema geçişi kalıcı düzeltme
+
+- Belirti (Ahmet): koyu/açık geçişte bazı bölümler bozuluyor, öğeler kayboluyor, JS bozuluyor gibi.
+- Kök neden (ölçüldü): Ink Bleed paketi geçiş için html2canvas ile tüm sayfanın (8.457 px) iki tema kopyasını alıyordu; sayfa açılışında ana iş parçacığı 4.177 ve 3.317 ms kilitlendi. Ayrıca html2canvas number-flow gölge DOM’undaki tüm rakam şeritlerini, kapalı `<details>` içeriğini açık çizdi, ECharts SVG grafiklerini çizemedi ve kopyalar içerik değişince yenilenmiyordu. Görünüm kopyası yalnız ekranla sınırlansa bile kopya başına ≥300 ms sürdü.
+- Düzeltme: kopya mekanizması kaldırıldı (`assets/vendor/ink-bleed` silindi). Görüntüleri tarayıcı alıyor (View Transitions); orijinal shader’ın yayılma matematiği her karede SVG maske olarak çiziliyor, pigment kenarı canlı bir SVG katmanında. `data-ink-live` işaretleri gereksiz kaldı, silindi.
+- Doğrulama: aşağı kaydırma ve iki geçiş boyunca 130 ms üstü uzun görev yok (önce 4.177 ms); geçiş ortası karelerde rakamlar, grafikler ve kapalı panel doğru; geçiş sonunda geride sınıf/katman kalmıyor. Tam `npm run audit` geçti.
+
+### GitHub Pages yayını
+
+- 1 Aralık 2026, Ahmet’in açık onayıyla: kaynak depo özel kaldı; yalnız `site/` içeriği (commit 96f21ce) yeni public depoya kopyalandı: tradehub-tr/segika-site, Pages https://tradehub-tr.github.io/segika-site/ (main, kök). Yayın kopyası README’si kaynağa işaret eder.
+- Canlı kontrol: ana sayfa, hizmetler, fiyatlandırma 200; rastgele adres 404 sayfası; konsol hatası ve yatay taşma yok.
+- Bu sürüm bağımsız inceleme (Codex) olmadan yayına alındı.
+
 <!-- CODEX BÖLÜMÜ BAŞLANGIÇ: yalnız Codex düzenler -->
 ### Codex kararı
 
