@@ -601,7 +601,11 @@ body[data-bp] .bp-chart summary {
 }
 body[data-bp] .bp-chart details[open] summary { margin-bottom: .75rem; }
 body[data-bp] .bp-chart .bp-tblw { background: transparent; }
-body[data-bp] .bp-charts { display: grid; gap: var(--bp-gap); }
+/* minmax(0, 1fr) şart: ızgara hücresinin varsayılan min-width değeri auto olduğu için
+   geniş tablo taşıyan grafik kutusu dar ekranda içeriğinin min genişliğine açılıyordu.
+   body{overflow-x:clip} bunu gizlediği için sayfa kaymıyor ama içerik kırpılıyordu. */
+body[data-bp] .bp-charts { display: grid; gap: var(--bp-gap); grid-template-columns: minmax(0, 1fr); }
+body[data-bp] .bp-chart { min-width: 0; }
 @media (min-width: 1000px) {
   body[data-bp] .bp-charts--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
