@@ -11,7 +11,8 @@ site/
     js/            Ortak menü, formlar, modüller ve fiyat seçici
     media/         Segika ikonları, entegrasyon logoları ve görseller
     vendor/        Üçüncü taraf bağımlılıklar ve lisansları
-tests/             Tarayıcı doğrulama betiği
+seo/routes.json    Canlı adresler ve tamamlanan çıktı eşlemeleri
+tests/             Tarayıcı ve SEO rota doğrulaması
 .github/workflows/ CI ve main ilerletme iş akışı
 package.json       Denetim bağımlılıkları (sabit sürüm); package-lock.json kilit dosyası
 artifacts/         Son inceleme ve doğrulama kanıtı
@@ -26,7 +27,13 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory site
 
 [http://127.0.0.1:8765/](http://127.0.0.1:8765/) adresini açın. Yayında sunulacak klasör `site/`, hata sayfası `404.html` dosyasıdır.
 
-Fiyatlandırma `hizmetler.html#fiyatlandirma`, teklif formu `index.html#teklif` altında. Teklif formu ziyaretçinin e-posta uygulamasında açabileceği bir taslak oluşturur.
+Fiyatlandırma `/program-ozellikleri/fiyatlandirma/`, teklif formu `/#teklif` altında. Teklif formu ziyaretçinin e-posta uygulamasında açabileceği bir taslak oluşturur.
+
+## URL geçişi
+
+Canlı URL envanteri `seo/routes.json` dosyasında. `sourceInXml` tarama günündeki XML üyeliğini kaydeder. Bir sayfa yeni tasarıma taşındığında `file` alanına `site/` altındaki çıktı yolu eklenir. Sondaki eğik çizgili adresler kendi dizinindeki `index.html` dosyasına karşılık gelir. Tarayıcı denetimi bu eşlemelerin yönlendirmesiz HTTP 200 döndüğünü, canonical ve Open Graph URL'lerinin eşleştiğini ve indekslemeyi engelleyen meta etiketi bulunmadığını kontrol eder.
+
+İlk aşamada ana sayfa ve fiyatlandırma eşlendi. Dosyada bulunan diğer sayfalar, yönlendirmeler ve medya adresleri sonraki taşıma adımlarını izlemek için kayıtlıdır. Canlı sunucu yapılandırması ve XML haritası tüm içerik hazır olduğunda doğrulanacak.
 
 Tarayıcı denetimi 8765 numaralı yerel önizlemeyi kullanır. Yerelde:
 
@@ -35,7 +42,7 @@ npm ci --ignore-scripts && npx playwright install chromium
 SEGIKA_QA_OUTPUT=/tmp/segika-qa npm run audit --silent -- --label=yerel
 ```
 
-`SEGIKA_QA_OUTPUT` verilmezse kanıt JSON'u izlenen `artifacts/segika-anasayfa/` altına yazılır ve eski kaydı ezer; kendi denemenizde bu değişkeni verin. Denetimi `--parallel=` ile paralel çalıştırmayın: çerez onayı ve geçiş animasyonları zamanlamaya bağlı olduğundan yalancı hata üretir. Denetim yalnızca yerel varlıkları kullanır, dış istekler engellenir. `axe-core` bilerek 4.13.0'a sabitlidir: 4.14.1, `hizmetler.html` fiyat sekmesindeki `button[data-i="2"]` için (görünür metin "Teşvik + Oto.", erişilebilir ad "Teşvik + Otomasyon") `label-content-name-mismatch` bildirir. Bu mevcut site bulgusu ayrı bir düzeltme görevidir; sürüm yükseltilmeden önce çözülmelidir.
+`SEGIKA_QA_OUTPUT` verilmezse kanıt JSON'u izlenen `artifacts/segika-anasayfa/` altına yazılır ve eski kaydı ezer; kendi denemenizde bu değişkeni verin. Denetimi `--parallel=` ile paralel çalıştırmayın: çerez onayı ve geçiş animasyonları zamanlamaya bağlı olduğundan yalancı hata üretir. Denetim yalnızca yerel varlıkları kullanır, dış istekler engellenir. `axe-core` bilerek 4.13.0'a sabitlidir: 4.14.1, fiyatlandırma sayfasındaki `button[data-i="2"]` için (görünür metin "Teşvik + Oto.", erişilebilir ad "Teşvik + Otomasyon") `label-content-name-mismatch` bildirir. Bu mevcut site bulgusu ayrı bir düzeltme görevidir; sürüm yükseltilmeden önce çözülmelidir.
 
 ## CI ve main'e otomatik ilerletme
 

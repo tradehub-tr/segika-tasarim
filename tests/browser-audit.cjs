@@ -4,16 +4,18 @@ const { randomUUID } = require('node:crypto');
 const path = require('node:path');
 const { chromium } = require(process.env.SEGIKA_PLAYWRIGHT || 'playwright');
 const axe = require(process.env.SEGIKA_AXE_CORE || 'axe-core');
+const seo = require('../seo/routes.json');
 
 const source = process.env.SEGIKA_SOURCE || path.resolve(__dirname, '..');
 const output = process.env.SEGIKA_QA_OUTPUT || path.join(source, 'artifacts/segika-anasayfa');
 const root = process.env.SEGIKA_QA_URL || 'http://127.0.0.1:8765';
+const pricing = '/program-ozellikleri/fiyatlandirma/';
 const params = new Map(process.argv.slice(2).map((argument) => {
   const [key, ...rhs] = argument.split('=');
   return [key, rhs.join('=')];
 }));
 const section = '/';
-const routes = (params.get('--routes') || 'index,hizmetler,hakkimizda,landing,tesvik,ucretsiz-deneme,duyuru,tesekkurler,gizlilik,kullanim-kosullari,cerez-politikasi,404').split(',');
+const routes = (params.get('--routes') || 'index,fiyatlandirma,hizmetler,hakkimizda,landing,tesvik,ucretsiz-deneme,duyuru,tesekkurler,gizlilik,kullanim-kosullari,cerez-politikasi,404').split(',');
 const widths = (params.get('--widths') || '320,390,1440').split(',').map(Number);
 const themes = (params.get('--themes') || 'dark,light').split(',');
 const label = params.get('--label') || 'current';
@@ -117,7 +119,7 @@ async function audit(browser, spec) {
     }
   });
   try {
-    const url = root + section + (route === 'index' ? '' : route + '.html');
+    const url = root + (route === 'fiyatlandirma' ? pricing : section + (route === 'index' ? '' : route + '.html'));
     const response = await page.goto(url, { waitUntil: 'load' });
     assert.equal(response.status(), 200);
     await page.waitForSelector('main h1', { timeout: 5000 });
@@ -154,9 +156,19 @@ async function dismiss(page) {
 }
 
 async function prices(browser) {
-  const page = await launchPage(browser, { route: 'hizmetler', width: 390, theme: 'dark' });
+  const page = await launchPage(browser, { route: 'fiyatlandirma', width: 390, theme: 'dark' });
   try {
-    await page.goto(root + '/hizmetler.html#fiyatlandirma', { waitUntil: 'load' });
+    await page.goto(root + '/', { waitUntil: 'load' });
+    await dismiss(page);
+    await page.locator('.burger').click();
+    const priceLink = page.locator('#mnav').getByRole('link', { name: 'Fiyatlandırma', exact: true });
+    assert.equal(await priceLink.getAttribute('href'), root + pricing);
+    const [response] = await Promise.all([
+      page.waitForResponse((result) => result.url() === root + pricing && result.request().isNavigationRequest()),
+      priceLink.click(),
+    ]);
+    assert.equal(response.status(), 200);
+    assert.equal(response.request().redirectedFrom(), null);
     await dismiss(page);
     await page.locator('[data-emp]').waitFor();
     const read = () => page.locator('.sv-price-grid [data-tier]').evaluateAll((elements) => elements.map((el) => Number(el.getAttribute('data-price'))));
@@ -176,7 +188,14 @@ async function prices(browser) {
     await tab.click();
     assert.equal(await tab.getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('.sv-price-grid').getAttribute('data-sel'), '0');
-    return { check: 'prices', values: { initial: [1600, 1850, 2600], step50: [2550, 3000, 4250], last500: [10150, 11850, 16900] }, keyboard: ['End', 'Home'] };
+    const legal = page.locator('.ftr [data-modal="gizlilik"]');
+    await legal.click();
+    await page.locator('dialog.pmodal[open] .pm-body h3').first().waitFor();
+    await page.keyboard.press('Escape');
+    const quote = page.locator('#fiyatlandirma .sv-pc').first().getByRole('link', { name: 'Teklif alın' });
+    await Promise.all([page.waitForURL(root + '/#teklif'), quote.click()]);
+    await page.locator('#home-offer-form').waitFor();
+    return { check: 'prices, nested legal links and quote CTA', route: pricing, values: { initial: [1600, 1850, 2600], step50: [2550, 3000, 4250], last500: [10150, 11850, 16900] }, keyboard: ['End', 'Home'] };
   } finally {
     await page.close();
   }
@@ -252,8 +271,9 @@ async function fallback404(browser) {
       const response = await page.goto(url, { waitUntil: 'load' });
       assert.equal(response.status(), 404);
       const href = await page.getByRole('link', { name: /ana sayfaya dön/i }).getAttribute('href');
-      const expected = (i >= 2 ? '/segika-onizleme/' : '/') + 'index.html';
+      const expected = i >= 2 ? '/segika-onizleme/' : '/';
       assert.equal(href, expected);
+      assert.equal(await page.getByRole('link', { name: 'Fiyatlar' }).getAttribute('href'), (i >= 2 ? '/segika-onizleme' : '') + pricing);
       hrefs.push({ url, href });
     }
     return { check: '404 deep path (simulated HTTP 404)', hrefs };
@@ -275,13 +295,13 @@ async function quoteNavigation(browser) {
     assert.equal(await burger.evaluate((el) => document.activeElement === el), true);
     await burger.click();
     const link = page.locator('#mnav').getByRole('link', { name: 'Teklif alın', exact: true });
-    assert.equal(await link.getAttribute('href'), 'index.html#teklif');
-    await Promise.all([page.waitForURL(root+'/index.html#teklif'), link.click()]);
+    assert.equal(await link.getAttribute('href'), root + '/#teklif');
+    await Promise.all([page.waitForURL(root + '/#teklif'), link.click()]);
     await page.locator('#home-offer-form').waitFor({ state: 'visible' });
     const offer = page.locator('#teklif');
     const visible = await offer.evaluate((el) => ({ top: el.getBoundingClientRect().top, height: document.querySelector('#hdr').offsetHeight }));
     assert(visible.top >= visible.height);
-    return { check: 'cross-page quote CTA and mobile navigation', from: 'hakkimizda', to: 'index.html#teklif', ...visible };
+    return { check: 'cross-page quote CTA and mobile navigation', from: 'hakkimizda', to: '/#teklif', ...visible };
   } finally { await page.close(); }
 }
 
@@ -322,7 +342,7 @@ async function legalPages(browser) {
       const source = await (await page.request.get(root + '/' + file)).text();
       const expected = await page.evaluate(html => new DOMParser().parseFromString(html,'text/html').querySelector('[data-legal-copy]').textContent.trim(), source);
       const link = page.locator(`.ftr [data-modal="${id}"]`);
-      assert.equal(await link.getAttribute('href'), file);
+      assert.equal(await link.getAttribute('href'), root + '/' + file);
       await link.click();
       await page.waitForFunction(text => document.querySelector('dialog.pmodal[open] .pm-body')?.textContent.trim() === text, expected);
       await page.keyboard.press('Escape');
@@ -334,9 +354,44 @@ async function legalPages(browser) {
   }
 }
 
+async function seoRoutes(browser) {
+  const known = new Set(seo.pages.map(({ path }) => path));
+  assert.equal(known.size, seo.pages.length, 'Tekrarlanan canlı sayfa adresi');
+  const sources = new Set(seo.redirects.map(({ from }) => from));
+  assert.equal(sources.size, seo.redirects.length, 'Tekrarlanan yönlendirme kaynağı');
+  for (const { from, to, status } of seo.redirects) {
+    assert(!known.has(from) && known.has(to), `Geçersiz yönlendirme: ${from} → ${to}`);
+    assert([301, 308].includes(status));
+  }
+
+  const implemented = seo.pages.filter(({ file }) => file);
+  assert(implemented.some(({ path }) => path === pricing), 'Fiyatlandırma çıktı eşlemesi eksik');
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.route((url) => url.origin !== new URL(root).origin, (handle) => handle.abort());
+  try {
+    for (const entry of implemented) {
+      const expectedFile = entry.path.slice(1) + (entry.path.endsWith('/') ? 'index.html' : '');
+      assert.equal(entry.file, expectedFile, entry.path);
+      await fs.access(path.join(source, 'site', entry.file));
+      const response = await page.goto(root + entry.path, { waitUntil: 'domcontentloaded' });
+      assert.equal(response.status(), 200, entry.path);
+      assert.equal(response.request().redirectedFrom(), null, entry.path);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), entry.canonical, entry.path);
+      assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), entry.canonical, entry.path);
+      const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.content);
+      assert(!robots?.split(',').some((value) => value.trim().toLowerCase() === 'noindex'), entry.path);
+      assert.equal(await page.locator('main h1').count(), 1, entry.path);
+    }
+  } finally {
+    await page.close();
+  }
+  return { check: 'SEO route inventory and implemented canonicals', pages: known.size, redirects: sources.size, implemented: implemented.map(({ path }) => path) };
+}
+
 async function flows(browser) {
   if (params.has('--skip-flows')) return [];
   const tasks = [
+    ['seo routes', () => seoRoutes(browser)],
     ['prices', () => prices(browser)],
     ['404', () => fallback404(browser)],
     ['quote navigation', () => quoteNavigation(browser)],

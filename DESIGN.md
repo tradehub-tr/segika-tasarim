@@ -1,6 +1,6 @@
 # Segika tasarım ve uygulama rehberi
 
-**Durum** · Tek statik site, 12 sayfa ve ortak yeşil palet. Yayın kökü `site/`. Bölüm 3 ortak tema değerlerini, Bölüm 4–9 yerleşim ve geliştirme sözleşmesini gösterir. Ortak bir karar değişirse bu dosya ile CSS, HTML ve test kanıtı aynı değişiklikte güncellenir.
+**Durum** · Tek statik site, 13 sayfa ve ortak yeşil palet. Yayın kökü `site/`. Bölüm 3 ortak tema değerlerini, Bölüm 4–9 yerleşim ve geliştirme sözleşmesini gösterir. Ortak bir karar değişirse bu dosya ile CSS, HTML ve test kanıtı aynı değişiklikte güncellenir.
 
 ## 1. Amaç ve kapsam
 
