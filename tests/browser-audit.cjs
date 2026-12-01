@@ -203,13 +203,13 @@ async function prices(browser) {
     await tab.click();
     assert.equal(await tab.getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('.sv-price-grid').getAttribute('data-sel'), '0');
-    const legal = page.locator('.ftr [data-modal="gizlilik"]');
+    const legal = page.locator('.ftr .ftr-legal [data-modal="gizlilik"]');
     await legal.click();
     await page.locator('dialog.pmodal[open] .pm-body h3').first().waitFor();
     await page.keyboard.press('Escape');
     const quote = page.locator('#fiyatlandirma .sv-pc').first().getByRole('link', { name: 'Teklif alın' });
     await Promise.all([page.waitForURL(root + '/#teklif'), quote.click()]);
-    await page.locator('#home-offer-form').waitFor();
+    await page.locator('#teklif .nl-form').waitFor();
     return { check: 'prices, nested legal links and quote CTA', route: pricing, values: { initial: [1600, 1850, 2600], step50: [2550, 3000, 4250], last500: [10150, 11850, 16900] }, keyboard: ['End', 'Home'] };
   } finally {
     await page.close();
@@ -308,11 +308,10 @@ async function quoteNavigation(browser) {
     await page.keyboard.press('Escape');
     assert.equal(await burger.getAttribute('aria-expanded'), 'false');
     assert.equal(await burger.evaluate((el) => document.activeElement === el), true);
-    await burger.click();
-    const link = page.locator('#mnav').getByRole('link', { name: 'Teklif alın', exact: true });
-    assert.equal(await link.getAttribute('href'), root + '/#teklif');
+    const link = page.locator('main').getByRole('link', { name: 'Teklif alın', exact: true }).first();
+    assert.equal(await link.evaluate((el) => el.href), root + '/#teklif');
     await Promise.all([page.waitForURL(root + '/#teklif'), link.click()]);
-    await page.locator('#home-offer-form').waitFor({ state: 'visible' });
+    await page.locator('#teklif .nl-form').waitFor({ state: 'visible' });
     const offer = page.locator('#teklif');
     const visible = await offer.evaluate((el) => ({ top: el.getBoundingClientRect().top, height: document.querySelector('#hdr').offsetHeight }));
     assert(visible.top >= visible.height);
@@ -356,7 +355,7 @@ async function legalPages(browser) {
     for (const [id, file] of documents) {
       const source = await (await page.request.get(root + '/' + file)).text();
       const expected = await page.evaluate(html => new DOMParser().parseFromString(html,'text/html').querySelector('[data-legal-copy]').textContent.trim(), source);
-      const link = page.locator(`.ftr [data-modal="${id}"]`);
+      const link = page.locator(`.ftr :is(.ftr-legal, .ftr-cols) [data-modal="${id}"]`);
       assert.equal(await link.getAttribute('href'), root + '/' + file);
       await link.click();
       await page.waitForFunction(text => document.querySelector('dialog.pmodal[open] .pm-body')?.textContent.trim() === text, expected);
@@ -403,10 +402,115 @@ async function seoRoutes(browser) {
   return { check: 'SEO route inventory and implemented canonicals', pages: known.size, redirects: sources.size, implemented: implemented.map(({ path }) => path) };
 }
 
+async function integrationLoop(browser) {
+  const page = await launchPage(browser, { route: 'index', width: 390, theme: 'dark' });
+  try {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(root + '/', { waitUntil: 'load' });
+    await dismiss(page);
+    assert.equal(await page.locator('.home-hero h1').innerText(), 'SGK işleri kendi kendine yürüsün.');
+    const sheet = page.getByRole('figure', { name: /SGK işlem dökümü/ });
+    await sheet.getByText('Temsili').waitFor();
+    assert.equal(await sheet.locator('.home-print-rows > li').count(), 7);
+    const printToggle = sheet.getByRole('button', { name: 'Dökümü duraklat' });
+    await printToggle.press('Enter');
+    await sheet.getByRole('button', { name: 'Dökümü sürdür' }).waitFor();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await printToggle.waitFor({ state: 'hidden' });
+    await page.waitForFunction(() => [...document.querySelectorAll('.home-print-rows > li')].every((li) => li.checkVisibility()));
+    assert.equal(await sheet.locator('[data-print-workers]').innerText(), '191');
+    assert.equal(await sheet.locator('[data-print-total]').innerText(), '605.943,32');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const strip = page.locator('.home-hero .home-integrations');
+    const track = strip.locator('.home-integrations-track');
+    const proof = strip.locator('.home-integrations-proof');
+    assert.match(await proof.innerText(), /1,7 Mn\+ çalışan \/ ay/);
+    assert.match(await proof.innerText(), /20\.000\+ firmanın tercihi/);
+    const pause = strip.getByRole('button', { name: 'Akışı duraklat' });
+    assert.equal(await strip.getByRole('listitem').count(), 9);
+    assert.equal(await page.locator('.home-hero [data-badge]').count(), 0);
+    assert.equal(await track.evaluate((el) => getComputedStyle(el).animationPlayState), 'running');
+    await pause.press('Enter');
+    assert.equal(await track.evaluate((el) => getComputedStyle(el).animationPlayState), 'paused');
+    const widths = [320, 1440, 2560];
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      const seam = await track.evaluate(async (el) => {
+        const [first, copy] = el.children;
+        const [animation] = el.getAnimations();
+        await animation.ready;
+        const proof = el.closest('.home-integrations-content').querySelector('.home-integrations-proof');
+        animation.currentTime = 0;
+        const start = first.getBoundingClientRect();
+        const proofStart = proof.getBoundingClientRect();
+        animation.currentTime = animation.effect.getTiming().duration - 1;
+        const end = copy.getBoundingClientRect();
+        const proofEnd = proof.getBoundingClientRect();
+        const window = el.parentElement.getBoundingClientRect();
+        return {
+          offset: Math.abs(start.left - end.left),
+          matchedWidths: start.width === end.width,
+          fillsWindow: start.width >= el.parentElement.clientWidth,
+          fixedProof: proofStart.left === proofEnd.left && proofStart.top === proofEnd.top,
+          centeredProof: Math.abs(proofEnd.left + proofEnd.width / 2 - window.left - window.width / 2) < 1,
+          sharedRow: Math.abs(proofEnd.top + proofEnd.height / 2 - window.top - window.height / 2) < 1,
+          stacked: proofEnd.bottom <= window.top,
+        };
+      });
+      assert(seam.offset < 1 && seam.matchedWidths && seam.fillsWindow, JSON.stringify({ width, ...seam }));
+      assert(seam.fixedProof && seam.centeredProof && (width >= 1024 ? seam.sharedRow : seam.stacked),
+        JSON.stringify({ width, ...seam }));
+    }
+    await strip.getByRole('button', { name: 'Akışı sürdür' }).press('Space');
+    assert.equal(await track.evaluate((el) => getComputedStyle(el).animationPlayState), 'running');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await pause.waitFor({ state: 'hidden' });
+    assert.equal(await track.evaluate((el) => el.getAnimations().length), 0);
+    assert.equal(await strip.getByRole('listitem').count(), 9);
+    const sectorLink = proof.getByRole('link', { name: 'Segika’yı kullanan sektörleri inceleyin' });
+    await Promise.all([page.waitForURL(root + '/hizmetler.html#sektorler'), sectorLink.click()]);
+    await page.locator('#sektorler').waitFor();
+    return { check: 'hero integration loop, fixed proof and sector link', seamlessWidths: widths };
+  } finally {
+    await page.close();
+  }
+}
+
+async function navParity(browser) {
+  // Masaüstü menü, canlı segika.com menüsünün kaydıyla isim, sıra ve adres olarak birebir aynı olmalı.
+  const live = require('./fixtures/live-nav.json').menu;
+  const page = await launchPage(browser, { route: 'index', width: 1440, theme: 'dark' });
+  try {
+    await page.goto(root + '/', { waitUntil: 'load' });
+    const ours = await page.evaluate(() => {
+      const pathOf = (el) => (el && el.tagName === 'A' ? new URL(el.href).pathname : null);
+      const text = (el) => el.textContent.replace(/\s+/g, ' ').trim();
+      return [...document.querySelectorAll('.mm-nav .menu > li')].map((li) => {
+        const top = li.querySelector(':scope > a, :scope > .mm-top > a');
+        const node = { name: text(top), path: pathOf(top) };
+        const panel = li.querySelector('.mm-panel');
+        if (panel) node.items = [...panel.querySelectorAll('[data-mm-item]')].map((g) => {
+          const head = g.querySelector('.mm-head, a');
+          const item = { name: text(head), path: pathOf(head) };
+          const sub = g.querySelector('.mm-sub');
+          if (sub) item.items = [...sub.querySelectorAll('a')].map((a) => ({ name: text(a.querySelector('.mm-name')), path: pathOf(a) }));
+          else item.name = text(g.querySelector('.mm-name') || head);
+          return item;
+        });
+        return node;
+      });
+    });
+    assert.deepEqual(ours, live);
+    return { check: 'header menu matches live segika.com menu', topItems: ours.length };
+  } finally { await page.close(); }
+}
+
 async function flows(browser) {
   if (params.has('--skip-flows')) return [];
   const tasks = [
     ['seo routes', () => seoRoutes(browser)],
+    ['nav parity', () => navParity(browser)],
+    ['hero integration loop', () => integrationLoop(browser)],
     ['prices', () => prices(browser)],
     ['404', () => fallback404(browser)],
     ['quote navigation', () => quoteNavigation(browser)],
