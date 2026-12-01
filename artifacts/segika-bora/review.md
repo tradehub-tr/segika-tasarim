@@ -1,0 +1,158 @@
+# Bora · 22 rota taşıma kaydı
+
+**Tarih** · 1 Aralık 2026 · **Kaynak** · canlı `segika.com` içeriği (hasat 1 Aralık 2026)
+**Kapsam** · 3 bölüm hub'ı, 13 program özelliği, 6 konu arşivi. Tümü `seo/routes.json` içinde `file` ile eşlendi.
+
+## 1. Üretilen dosyalar
+
+| Dosya | Açıklama |
+| --- | --- |
+| `site/assets/css/bora-pages.css` | 19 bileşenlik kart dili. Tümü `body[data-bp]` altında, renkler yalnız `--sg-*` rollerinden. Yeni JS yok |
+| `site/kimlik-bildirimi-programi/`, `site/iskur-bildirimi-programi/`, `site/sgk-araclari-ve-raporlar/` | Tip A bölüm hub'ları |
+| `site/program-ozellikleri/` altında 12 yeni dizin | Tip B özellik sayfaları ve Tip B′ medya sayfası |
+| `site/konu/` altında 6 dizin | Tip C sade yönlendirme arşivleri |
+
+Değiştirilen ortak dosyalar: `seo/routes.json` (22 `file` eşlemesi), `tests/browser-audit.cjs` (dizin rotası desteği),
+`site/hizmetler.html` (5 bağ eklendi), `site/404.html` (3 bağ eklendi).
+
+## 1b. İkinci tur: şablon hissini kırma, derinlik ve yapışkan öğeler
+
+İlk turda 22 sayfa aynı bölüm sırasını tekrarlıyordu (açılış → üçlü özet → eşit kartlar → aynı metrik
+bandı → aynı kapanış). Sayfaların makine üretimi gibi okunmasının asıl nedeni efekt eksikliği değil bu
+tekrardı. İkinci turda yapılanlar:
+
+| Değişiklik | Gerekçe |
+| --- | --- |
+| **Bölüm sırası sayfaya göre farklılaştı** | 13 özellik sayfasının bölüm imzası artık birbirinden farklı; kimi raylı liste, kimi akış, kimi tabloyla ilerliyor |
+| **Tekrar eden metrik bandı kaldırıldı** | Dört kartlık band yalnız 3 hub'da kaldı. Özellik sayfalarında yerine o sayfaya ait tekil bir rakam var: “10 gün” (uyarı eşiği), “50+” (yasal yükümlülük eşiği), “61 Bin+” (sicil) gibi. 5 sayfada rakam hiç kullanılmadı |
+| **Yapışkan bölüm rayı** (`.bp-rail`) | 9 özellik sayfası ve 3 hub'da sol sütun bölüm boyunca yerinde kalır, kartlar yanından akar. Büyük rakam + başlık + kısa giriş taşır |
+| **Yapışkan bölüm şeridi** (`.bp-jumpbar`) | Altı çapası olan pilot sayfada üst bilginin altına yapışır; mobilde yatay kayar |
+| **Baş kart** (`.bp-card--lead`) | Izgaranın ilk kartı satırı kaplar ve iki kolona açılır; eşit kart tekdüzeliğini kırar |
+| **Editoryal söz bandı** (`.bp-say`) | Kart yüzeyi olmadan tek bir ifade, büyük puntoda. 5 özellik sayfası ve 3 hub'da |
+| **Yoğunluk farkı** | Üçlü ızgara ikiliden daha sıkı, arşiv kartları en sıkı düzende; tek tip kart boyutu kalktı |
+| **Etiket gibi duran başlıklar değişti** | “Panelin sağladıkları” → “Birden çok şube varsa ne değişir?”, “Modülün üç özelliği” → “Hesaplama neyi kapsıyor?” gibi |
+| **Kapanış başlıkları çeşitlendi** | “Sıradaki adım” yerine “Bununla birlikte / Devamı / Nereye bakmalı”; kapanış sorusu sayfaya özel. Buton metni “Teklif alın” olarak sabit kaldı |
+
+**Derinlik (parallax).** Kaydırmaya bağlı CSS animasyonlarıyla kuruldu: açılış panosu metinden yavaş
+akar, kartlar ve büyük rakamlar görüş alanına girerken kısa bir yükselme yapar. JavaScript, kaydırma
+dinleyicisi ve dış kütüphane yok. Üç koruma var: `@supports (animation-timeline: view())`,
+`prefers-reduced-motion: no-preference` ve yalnız `transform` animasyonu — opaklık değişmediği için
+animasyon hiç çalışmasa da metin her an okunur.
+
+Bu, DESIGN.md Bölüm 7'deki “geçiş kullanımı menü ve buton durumuyla sınırlı, 120–200 ms” kuralını
+genişletir. Kaydırmaya bağlı animasyonun ilerlemesi süreye değil kaydırma konumuna bağlı olduğu için
+iki kural çakışmaz; yeni kural aynı değişiklikte DESIGN.md Bölüm 7'ye işlendi.
+
+**Tarayıcıda doğrulandı:** yapışkan şerit 68 px'de sabitleniyor, yapışkan ray 100 px'de sabitlenip
+bölüm bitince bırakıyor, pano `transform` değeri kaydırmayla değişiyor (−7,7 px → −29,0 px) ve
+hareket azaltma açıkken `transform: none` dönüyor.
+
+Mobil CTA çubuğu **bilerek eklenmedi**: `base.css` içindeki mevcut `.sticky` bileşeninin JS kancası
+yalnız kampanya formuna bağlı ve ortak kabuk dosyasına dokunmayı gerektiriyor; ayrıca en jenerik SaaS
+kalıbı olduğu için şablon hissini azaltmak yerine artırırdı.
+
+## 2. Kabul denetimi
+
+`SEGIKA_QA_OUTPUT=… npm run audit --silent -- --label=bora`, yerel önizleme `127.0.0.1:8765`.
+
+```
+browserCases 210 · layoutFailures 0 · unexpectedModes 0 · missingGreenBrand 0
+casesWithPageErrors 0 · casesWithMissingHashTargets 0 · casesWithAxeViolations 0
+interactionsPassed 10 · interactionsFailed 0
+```
+
+Kapsam: 35 rota × {koyu, açık} × {320, 390, 1440} px, `reducedMotion: reduce`, dış istekler engelli.
+SEO rota envanteri kontrolü 24 eşlenmiş rotanın yönlendirmesiz HTTP 200 döndüğünü, `canonical` = `og:url` =
+envanter değeri olduğunu, `noindex` bulunmadığını ve `main h1` sayısının tam 1 olduğunu doğruladı.
+
+Ek olarak iç bağ ağı taranarak Bora'nın 22 rotasının her birinin en az bir gelen bağ aldığı doğrulandı
+(en düşük 1, en yüksek 11). Çıkmaz sokak yok.
+
+## 3. Onaya sunulan ortak dosya değişikliği · `assets/js/layout.js`
+
+`products` dizisi şu an tüm modülleri `hizmetler.html#<çapa>` adresine gönderiyor. Üç bölüm hub'ı yayına
+girdiğine göre menü ve footer bu rotalara yönlenebilir. **Uygulanmadı** — `layout.js` ortak kabuk
+sorumlusunun dosyası (DESIGN.md Bölüm 8). Önerilen varyant:
+
+```js
+const products = [
+  ["calc",  "SGK Teşvik Programı",      "...", "hizmetler.html#tesvik"],            // değişmedi (Ali)
+  ["heart", "SGK Vizite",               "...", "hizmetler.html#vizite"],            // değişmedi (Ali)
+  ["id",    "Kimlik Bildirimi",         "...", "kimlik-bildirimi-programi/"],       // yeni hub
+  ["brief", "İŞKUR Bildirimi",          "...", "iskur-bildirimi-programi/"],        // yeni hub
+  ["chart", "SGK Araçları ve Raporlar", "...", "sgk-araclari-ve-raporlar/"],        // yeni hub
+  ["users", "İK Araçları ve MYK",       "...", "sgk-araclari-ve-raporlar/#ik-araclari"],
+];
+```
+
+`sitePath()` göreli yolu kendi hesapladığı için alt klasör sayfalarında da doğru çözülür. Değişiklik
+işlenirse ana sayfa ve en az bir kök iç sayfayla doğrulanmalıdır.
+
+## 4. Ali'nin rotaları taşındığında göreli yola çevrilecek 4 bağ
+
+Konu arşivleri, henüz taşınmamış sayfalara mutlak canlı adresle bağlanıyor. Bu sayfalar `site/` altına
+geldiğinde `scratchpad/gen-konu.py` içindeki `LIVE` ön eki `PO` ile değiştirilerek yeniden üretilmelidir.
+
+| Hedef | Geçen arşiv |
+| --- | --- |
+| `https://www.segika.com/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/` | `/konu/sgk-otomasyon/` |
+| `https://www.segika.com/program-ozellikleri/sgk-entegrasyonu/` | `/konu/raporlar/`, `/konu/insan-kaynaklari-araclari/` |
+| `https://www.segika.com/program-ozellikleri/sgk-saglik-raporu-takibi/` | `/konu/raporlar/` |
+| `https://www.segika.com/program-ozellikleri/sgk-tesvik-raporlari/` | `/konu/raporlar/` |
+
+## 5. Canlı sitede bulunan ve taşınmayan içerik hataları
+
+| Hata | Canlı konum | Yapılan |
+| --- | --- | --- |
+| Metrik bandı Kimlik metriklerini gösteriyor ("5 Bin Sicil **Kimlik Bildirimi**") | `/iskur-bildirimi-programi/` | Taşınmadı; İŞKUR hub'ında metrik bandı yok |
+| MYK Analizi için Deneme sayfasının açıklaması basılmış | `/konu/myk-belge-sorgulama/`, `/konu/sgk-otomasyon/` | Doğru açıklama kullanıldı |
+| Aynı cümle iki kez tekrarlanmış | `/program-ozellikleri/deneme-ve-is-guvencesi-takibi/` | Tek kez taşındı |
+| "Eminiyet" → Emniyet · "gib." → gibi · "şe başlangıç" → işe başlangıç · "emanette kalıyor.." → tek nokta | muhtelif | Düzeltildi |
+| 7 modül sayfasına hiçbir hub'dan bağ gelmiyor | canlı `/sgk-araclari-ve-raporlar/` | Yeni hub 11 çocuğunun tamamını sahipleniyor |
+
+## 6. DESIGN.md gereği nötrlenen 12 ifade
+
+| Canlı ifade | Yeni karşılık |
+| --- | --- |
+| "hata riskini sıfırlar" | "manuel bildirim süreçlerini ortadan kaldırır" |
+| "hatasız gerçekleşiyor" | "SGK verisinden otomatik oluşur" |
+| "Otomatik ve Hatasız" (başlık) | "Otomatik işgücü raporlaması" |
+| "eksiksiz ve hatasız çizelge dosyaları" | "İŞKUR'un istediği biçimde çizelge dosyaları" |
+| "eksiksiz, hatasız ve kullanıcı müdahalesi olmadan" | "kullanıcı müdahalesi olmadan" |
+| "eksiksiz şekilde raporlayın" | "tek panelden raporlayın" |
+| "Hukuki mevzuatlara %100 uyumlu" | "güncel mevzuat parametreleriyle çalışan" |
+| "uyumluluğu garanti altına alarak" | "yasal takibi kolaylaştırarak" |
+| "yasal uyumu hem de operasyonel hızı garantiler" | "yasal takibi ve operasyonel hızı destekler" |
+| "doğru ve şeffaf ödeme garantisi" | "ayrıntılı ve paylaşılabilir maaş tablosu" |
+| "Hiçbir detay gözden kaçmaz" | "Tüm borçlu siciller tek listede" |
+| "hatasız teşvik hesaplamanızı sağladığı gibi" | "teşvik hesaplamasının yanında" |
+
+## 7. İçerik sorumlusu onayı bekleyen sayısal iddialar
+
+Canlıda yayında oldukları için taşındılar; dipnot birebir korundu. Canlı sayfalardaki "61B+ / 20B+"
+yazımı, B harfinin milyar olarak okunmaması için "61 Bin+ / 20 Bin+" biçimine çevrildi.
+
+| İddia | Geçtiği sayfa |
+| --- | --- |
+| 360 Milyon+ teşvik / ay | 12 özellik sayfası (dipnotlu: yalnız 6111, 3294, 2828 toplamı) |
+| 1,7 Milyon+ çalışan / ay | 12 özellik sayfası + SGK Araçları hub'ı |
+| 61 Bin+ sicil / ay | aynı |
+| 20 Bin+ firma / ay | aynı |
+| 21 Bin+ sicil iş kazası takibi / ay | SGK Araçları hub'ı |
+| 5 Bin+ sicil, 6 Bin+ personel kimlik bildirimi / ay | Kimlik hub'ı |
+
+## 8. Bu işin dışında kalan, önceden var olan iki bulgu
+
+1. **Header logosu 44 px hedef tabanının altında.** `/`, `/program-ozellikleri/fiyatlandirma/` ve
+   `/hizmetler.html` sayfalarında ölçülen değer **95 × 26 px**. Kaynağı `assets/css/base.css:50`
+   (`.logo`, `min-height` yok). Ortak kabuk sorumlusunun dosyası olduğu için dokunulmadı.
+2. **Paylaşılan OG görselinin alt metni "…teşvikleriniz eksiksiz" içeriyor.** Fiyatlandırma sayfasından
+   birebir devralındı; görselin kendi metni olduğu için sapma yaratmamak adına değiştirilmedi. Görselle
+   birlikte ele alınması gereken ayrı bir iş.
+
+## 9. Medya kararı
+
+Tanıtım sayfasındaki 1 PDF broşür ve 7 `.webm` video depoya indirilmedi; kartlarda canlı
+`segika.com/wp-content` adresine bağlanıyor ve "segika.com üzerinde açılır" notu taşıyor. Gömülü
+oynatıcı ve otomatik oynatma yok. Dosyalar depoya alınmak istenirse `site/assets/media/` altına
+indirilip kart `href`'leri göreli yola çevrilir.

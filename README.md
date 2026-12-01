@@ -5,6 +5,9 @@ Segika’nın Türkçe tanıtım sitesi, teklife yönlendiren ana sayfa ve ortak
 ```text
 site/
   *.html           Sayfalar ve 404
+  kimlik-bildirimi-programi/   Bölüm hub'ları (kimlik, İŞKUR, SGK araçları)
+  program-ozellikleri/         Fiyatlandırma ve 13 modül sayfası
+  konu/                        6 konu arşivi (yönlendirme sayfaları)
   site.webmanifest Site kimliği ve ikonlar
   assets/
     css/           Palet, ortak düzen ve sayfa stilleri
@@ -33,7 +36,7 @@ Fiyatlandırma `/program-ozellikleri/fiyatlandirma/`, teklif formu `/#teklif` al
 
 Canlı URL envanteri `seo/routes.json` dosyasında. `sourceInXml` tarama günündeki XML üyeliğini kaydeder. Bir sayfa yeni tasarıma taşındığında `file` alanına `site/` altındaki çıktı yolu eklenir. Sondaki eğik çizgili adresler kendi dizinindeki `index.html` dosyasına karşılık gelir. Tarayıcı denetimi bu eşlemelerin yönlendirmesiz HTTP 200 döndüğünü, canonical ve Open Graph URL'lerinin eşleştiğini ve indekslemeyi engelleyen meta etiketi bulunmadığını kontrol eder.
 
-İlk aşamada ana sayfa ve fiyatlandırma eşlendi. Dosyada bulunan diğer sayfalar, yönlendirmeler ve medya adresleri sonraki taşıma adımlarını izlemek için kayıtlıdır. Canlı sunucu yapılandırması ve XML haritası tüm içerik hazır olduğunda doğrulanacak.
+İlk aşamada ana sayfa ve fiyatlandırma eşlendi. İkinci aşamada kimlik bildirimi, İŞKUR bildirimi ve SGK araçları bölümlerinin 22 rotası taşındı; toplam 24 rota eşlenmiş durumda ([taşıma kaydı](artifacts/segika-bora/review.md)). Dosyada bulunan diğer sayfalar, yönlendirmeler ve medya adresleri sonraki taşıma adımlarını izlemek için kayıtlıdır. Canlı sunucu yapılandırması ve XML haritası tüm içerik hazır olduğunda doğrulanacak.
 
 Tarayıcı denetimi 8765 numaralı yerel önizlemeyi kullanır. Yerelde:
 

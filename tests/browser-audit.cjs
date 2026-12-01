@@ -15,7 +15,22 @@ const params = new Map(process.argv.slice(2).map((argument) => {
   return [key, rhs.join('=')];
 }));
 const section = '/';
-const routes = (params.get('--routes') || 'index,fiyatlandirma,hizmetler,hakkimizda,landing,tesvik,ucretsiz-deneme,duyuru,tesekkurler,gizlilik,kullanim-kosullari,cerez-politikasi,404').split(',');
+// Kök sayfalar adıyla, dizin rotaları "/" ile başlayan tam yolla verilir.
+const boraRoutes = [
+  '/kimlik-bildirimi-programi/', '/iskur-bildirimi-programi/', '/sgk-araclari-ve-raporlar/',
+  '/program-ozellikleri/otomatik-kimlik-bildirimi/', '/program-ozellikleri/iskur-isgucu-cizelgesi/',
+  '/program-ozellikleri/iskur-isgucu-cizelgesi-otomatik-bildirimi/',
+  '/program-ozellikleri/sgk-ise-giris-cikis-listesi/', '/program-ozellikleri/sgk-hizmet-listesi/',
+  '/program-ozellikleri/sgk-tahakkuk-raporu/', '/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/',
+  '/program-ozellikleri/insan-kaynaklari-raporlari/', '/program-ozellikleri/deneme-ve-is-guvencesi-takibi/',
+  '/program-ozellikleri/calisan-tazminat-hesaplama/', '/program-ozellikleri/calisan-maas-hesaplama/',
+  '/program-ozellikleri/myk-analizi-ve-takibi/', '/program-ozellikleri/tanitim-videolari-ve-brosur/',
+  '/konu/insan-kaynaklari-araclari/', '/konu/iskur-araclari/', '/konu/myk-belge-sorgulama/',
+  '/konu/raporlar/', '/konu/sgk-otomasyon/', '/konu/sgk-yardimci-araclar/',
+].join(',');
+const routes = (params.get('--routes') || 'index,fiyatlandirma,hizmetler,hakkimizda,landing,tesvik,ucretsiz-deneme,duyuru,tesekkurler,gizlilik,kullanim-kosullari,cerez-politikasi,404,' + boraRoutes).split(',');
+const routePath = (route) => (route.startsWith('/') ? route : section + (route === 'index' ? '' : route + '.html'));
+const routeSlug = (route) => route.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'index';
 const widths = (params.get('--widths') || '320,390,1440').split(',').map(Number);
 const themes = (params.get('--themes') || 'dark,light').split(',');
 const label = params.get('--label') || 'current';
@@ -119,7 +134,7 @@ async function audit(browser, spec) {
     }
   });
   try {
-    const url = root + (route === 'fiyatlandirma' ? pricing : section + (route === 'index' ? '' : route + '.html'));
+    const url = root + (route === 'fiyatlandirma' ? pricing : routePath(route));
     const response = await page.goto(url, { waitUntil: 'load' });
     assert.equal(response.status(), 200);
     await page.waitForSelector('main h1', { timeout: 5000 });
@@ -138,7 +153,7 @@ async function audit(browser, spec) {
       const dir = path.join(output, 'sitewide-screenshots');
       await fs.mkdir(dir, { recursive: true });
       await page.screenshot({
-        path: path.join(dir, `${route}-${theme}-${width}.jpg`),
+        path: path.join(dir, `${routeSlug(route)}-${theme}-${width}.jpg`),
         type: 'jpeg', quality: 62, fullPage: true, animations: 'disabled', timeout: 10000,
       });
     }
