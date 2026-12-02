@@ -12,12 +12,17 @@
       <div class="sg-device-screen"></div>
     </div>`;
 
+  let opener = null;
   const screen = dialog.querySelector(".sg-device-screen");
   dialog.querySelector("button").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
-  dialog.addEventListener("close", () => screen.replaceChildren());
+  dialog.addEventListener("close", () => {
+    screen.replaceChildren();
+    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    opener = null;
+  });
 
   document.body.append(dialog);
 
@@ -29,6 +34,8 @@
     trigger.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
+      opener = trigger;
+      trigger.focus({ preventScroll: true });
       const preview = image.cloneNode();
       preview.loading = "eager";
       screen.replaceChildren(preview);

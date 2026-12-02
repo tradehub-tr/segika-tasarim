@@ -3,7 +3,7 @@ body[data-ali-page] .ap-hero-text { max-width: 800px; }
 body[data-ali-page] .ap-hero-text .at-lead { max-width: 65ch; }
 body[data-ali-page] .ap-screen-inner { padding: 16px; }
 body[data-ali-page] .ap-screen-content { margin-top: 24px; }
-body[data-ali-page] .ap-screen-content > h2 { margin-top: 20px; }
+body[data-ali-page] .ap-screen-content > h3 { margin-top: 20px; }
 body[data-ali-page] .ap-screen-content p { font-size: max(14px,1rem); }
 body[data-ali-page] .ap-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 20px; }
 body[data-ali-page] .ap-tabs button { min-height: 44px; border: 1px solid var(--sg-control-line); padding: 10px 8px; border-radius: 8px; color: var(--sg-ink); background: var(--sg-field); font: 600 max(14px,.875rem)/1.4 var(--fb); cursor: pointer; overflow-wrap: anywhere; }
@@ -15,12 +15,9 @@ body[data-ali-page] .ap-skeleton-mark { width: 24px; height: 24px; border: 5px s
 body[data-ali-page] .ap-choice-pane { min-height: 310px; }
 body[data-ali-page] .ap-choice-pane > p { max-width: 50ch; }
 body[data-ali-page] .ap-controls { display: grid; gap: 16px; }
+body[data-ali-page] .ap-controls .ap-select { margin-top: 0; }
 body[data-ali-page] .ap-report-summary { display: grid; gap: 8px; font-size: 16px; }
 body[data-ali-page] .ap-report-summary strong { color: var(--sg-accent); font: 600 32px/1.2 var(--fh); }
-body[data-ali-page] .ap-report-bars { display: flex; gap: 16px; height: 96px; align-items: end; border-bottom: 1px solid var(--sg-control-line); padding-inline: 16px; margin-block: 24px; }
-body[data-ali-page] .ap-report-bars i { flex: 1; height: 70%; border-radius: 6px 6px 0 0; background: var(--sg-accent); }
-body[data-ali-page] .ap-report-bars i:nth-child(2) { opacity: .7; }
-body[data-ali-page] .ap-report-bars i:nth-child(3) { opacity: .5; }
 body[data-ali-page] .ap-table-wrap { width: 100%; overflow: auto; overscroll-behavior-x: contain; margin-block: 24px; }
 body[data-ali-page] .ap-table { border-collapse: collapse; width: 100%; font-size: max(14px,.875rem); white-space: nowrap; }
 body[data-ali-page] .ap-table caption { text-align: left; padding-bottom: 12px; color: var(--sg-muted); }
@@ -28,7 +25,7 @@ body[data-ali-page] .ap-table :is(th,td) { text-align: left; border-bottom: 1px 
 body[data-ali-page] .ap-table th { font-weight: 600; color: var(--sg-ink); }
 body[data-ali-page] .ap-table :is(th,td):first-child { padding-left: 0; }
 body[data-ali-page] .ap-simulation-fields { display: grid; gap: 16px; margin-block: 24px; }
-body[data-ali-page] .ap-simulation-fields .at-combo { margin-top: 0; }
+body[data-ali-page] .ap-simulation-fields .ap-select { margin-top: 0; }
 body[data-ali-page] .ap-field { display: grid; gap: 8px; }
 body[data-ali-page] .ap-field label { font-size: max(14px,.875rem); }
 body[data-ali-page] :is(.ap-field input:not([type="range"]),.ap-search input) { appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid var(--sg-control-line); border-radius: 10px; background: var(--sg-field); color: var(--sg-ink); font: 16px/1.5 var(--fb); }
@@ -96,7 +93,7 @@ body[data-ali-page] .ap-empty { border: 1px solid var(--sg-line); padding: 24px;
   body[data-ali-page] .ap-screen-inner { padding: 24px; }
   body[data-ali-page] .ap-controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
   body[data-ali-page] .ap-simulation-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  body[data-ali-page] .ap-simulation-fields .at-combo { grid-column: 1 / -1; }
+  body[data-ali-page] .ap-simulation-fields .ap-select { grid-column: 1 / -1; }
   body[data-ali-page] .ap-card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (min-width:1024px) {
@@ -104,3 +101,50 @@ body[data-ali-page] .ap-empty { border: 1px solid var(--sg-line); padding: 24px;
   body[data-ali-page] .ap-toc { position: sticky; top: 100px; }
   body[data-ali-page] .ap-card-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
+/* Jury review: keep introductions beside the top of tall example screens. */
+body[data-ali-page] .ap-hero .at-hero-grid { align-items: start; }
+body[data-ali-page] .ap-screen-content h2 { margin: 20px 0 12px; font-size: 1.3rem; line-height: 1.25; letter-spacing: -.035em; }
+body[data-ali-page] .ap-simulation-fields { align-items: start; }
+body[data-ali-page] .ap-report-bars { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; height: auto; align-items: end; padding: 0; border: 0; }
+body[data-ali-page] .ap-report-bars > div { display: grid; gap: 8px; min-width: 0; text-align: center; }
+body[data-ali-page] .ap-report-bars span { font-size: 14px; line-height: 1.4; }
+body[data-ali-page] .ap-bar-track { display: flex; align-items: end; height: 96px; border-bottom: 1px solid var(--sg-control-line); }
+body[data-ali-page] .ap-report-bars i { flex: 1; background: var(--sg-accent); }
+body[data-ali-page] .ap-report-bars > div:nth-child(2) i { opacity: .7; }
+body[data-ali-page] .ap-report-bars > div:nth-child(3) i { opacity: .5; }
+body[data-ali-page] .ap-table-hint { margin: 20px 0 0; font-size: 14px; color: var(--sg-muted); }
+body[data-ali-page] .ap-table-wrap { scrollbar-width: auto; }
+body[data-ali-page] .ap-reviewed { margin: -20px 0 32px; font-size: 14px; }
+body[data-ali-page] :is(.ap-source,.ap-reviewed) a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sg-accent); text-decoration: underline; text-underline-offset: .2em; }
+body[data-ali-page] .ap-link-card { transition: border-color .18s ease,background-color .18s ease; }
+body[data-ali-page] .ap-link-card:focus-within { border-color: var(--sg-accent); background: var(--sg-wash); }
+body[data-ali-page] .ap-link-card p { max-width: 65ch; }
+body[data-ali-page] .ap-tabs button:not([aria-selected="true"]):hover,
+body[data-ali-page] .ap-reset:hover { background: var(--sg-wash); border-color: var(--sg-accent); }
+@media (hover:hover) {
+  body[data-ali-page] .ap-link-card:hover { border-color: var(--sg-accent); background: var(--sg-wash); }
+}
+@media (min-width:640px) {
+  body[data-ali-page] .ap-card-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+  body[data-ali-page] .ap-card-grid[data-card-count="4"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  body[data-ali-page] .ap-link-card { transition: none; }
+}
+/* An odd final tab occupies a deliberate full row instead of an empty half-row. */
+body[data-ali-page] .ap-tabs > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+@media (max-width:640px) {
+  body[data-ali-page].ali-reading-visible .waw:not(.is-open):not(:focus-within) { visibility: hidden; }
+}
+/* Main's consent bar, with Ali's approved 14px text / 44px hit areas.
+   All three choices remain on one responsive row; no old floating-card layout. */
+body[data-ali-page] #cc-main#cc-main .cm--bar .cm__btn { min-height:44px; }
+body[data-ali-page] #cc-main#cc-main .cm__desc a { display:inline-flex; min-height:44px; align-items:center; padding-block:0; }
+@media(max-width:640px) {
+  body[data-ali-page] #cc-main#cc-main .cm--bar .cm__btn { min-width:0; padding:6px 4px; white-space:normal; line-height:1.25; }
+  body[data-ali-page] #cc-main#cc-main .cm--bar .cm__btns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; min-width:0; gap:8px; }
+  body[data-ali-page] #cc-main#cc-main .cm--bar .cm__btn-group { display:contents !important; }
+}
+/* Incoming product media keeps the same minimum type size as these pages. */
+body[data-ali-page] :is(.sg-device-zoom,.sg-pm-tag) { font-size:14px; }

@@ -1,0 +1,85 @@
+{
+  "idea": "Segika makes workplace accident records visible to the responsible teams through registry-based tracking and email notification, demonstrated with a sample workspace.",
+  "criteria": {
+    "Design": {
+      "score": 7,
+      "evidence": "s-keyboard-main.png: confident dark green palette, large three-line headline and balanced laptop composition; d-02-scroll.png gives readable editorial hierarchy. The demonstration has a conspicuous orphan third tab and large empty gaps; d-03/d-04 rely on a familiar gradient CTA and oversized wordmark."
+    },
+    "Usability": {
+      "score": 7,
+      "evidence": "s-mobile320-consented.png and s-mobile320-content.png preserve readable copy, full-width CTA and usable sample controls without overflow; supplement.keyboard confirms skip link and main destination. m-01 through m-04 show the consent panel covering a substantial persistent portion of the viewport. report mobile LCP is 2572 ms with 60 fps; actual quote submission, FAQ and sample tab outcomes are untested."
+    },
+    "Creativity": {
+      "score": 6,
+      "evidence": "s-keyboard-main.png communicates the record-tracking idea with a sample workspace and sequence, but its laptop, rounded buttons, gradient and cards are established SaaS patterns; the visible sample contains generic steps rather than a distinctive accident-record scenario."
+    },
+    "Content": {
+      "score": 7,
+      "evidence": "d-01-hero.png specifies registry tracking and email notifications; d-02 and m-02 explain shared responsibility across HR, safety and legal teams and distinguish notification from formal reporting. s-keyboard-main.png honestly labels the sample as nonfunctional. Visible content provides no concrete accident-record example or measured result."
+    }
+  },
+  "developer": {
+    "SemanticsSEO": {
+      "score": 7,
+      "evidence": "report.desktop.h1 contains one meaningful h1 and a specific page title; audit.txt reports zero FAILs, but warns of h1-to-h3 heading skip, absent robots.txt and sitemap. Unique metadata across other pages and real 404 handling are untested."
+    },
+    "Animations": {
+      "score": 6,
+      "evidence": "h-01 pair provides subtle control feedback and h-02 rotates the chevron with a background treatment; report.hover.noHoverChange and colorOnly are empty. Both scroll measurements are 60 fps. d-90-a/b/c already show the destination frame, so a continuous page transition is not demonstrated. Hover coverage includes only two header controls; CTA/sample feedback is untested."
+    },
+    "Accessibility": {
+      "score": 7,
+      "evidence": "k-01 through k-04 show clear focus on consent controls; supplement.keyboard establishes the skip link and main focus path after dismissal. axe reports no violations; reduced.moving is false. report.reduced.hiddenText=52 is not proof of lost main content because supplement.mainHiddenText is empty and r-01/r-02 remain populated. Main target focus sequence beyond the three supplemental stops and 45 contrast review flags remain untested."
+    },
+    "WPO": {
+      "score": 7,
+      "evidence": "report.mobile.vitals: throttled LCP 2572 ms, CLS 0, no loader and 60 fps. audit.txt records approximately 605 KB total and 32 KB gzipped JS, but fonts consume 502 KB with nine TTF warnings; desktop CLS 0.053 slightly misses the rubric threshold."
+    },
+    "Responsive": {
+      "score": 7,
+      "evidence": "m-01 through m-04 retain coherent single-column hierarchy; supplement.mobile320.overflow=false and s-mobile320-content.png show a readable narrow sample. Consent occupies much of m-* screenshots, and report.mobile.smallTargets identifies a 167x17 source link; desktop reports additional 21 px links."
+    },
+    "Metadata": {
+      "score": 6,
+      "evidence": "audit.txt reports zero FAILs, but missing og:image and twitter:card prevent a complete social preview. report.desktop.title is specific. An actual rendered share card is untested."
+    }
+  },
+  "overall": 6.8,
+  "fixes": [
+    {
+      "issue": "Sample composition is sparse and generic relative to the precise feature promise.",
+      "evidence": "s-keyboard-main.png: Kayıt/Bilgilendirme share one row while Takip sits alone; three bare labels occupy a large laptop.",
+      "change": "Use a deliberate three-stage selector arrangement and fill the existing sample with a clearly marked fictional registry, accident-record date and recipient/status example so each stage explains its purpose."
+    },
+    {
+      "issue": "Consent panel obscures substantial content until a choice is made.",
+      "evidence": "m-01 through m-04 cover the lower viewport; d-01 obscures the demonstration and d-02 obscures FAQ text. Supplemental shots show the dismissed state works.",
+      "change": "Reduce the first-layer consent footprint on phones, keeping both choices immediately visible and moving extended explanation into preference details."
+    },
+    {
+      "issue": "Some links fall below the minimum target height.",
+      "evidence": "report.mobile.smallTargets has a 167x17 source link; desktop.smallTargets includes 21 px links.",
+      "change": "Increase clickable vertical padding to at least 24 px while preserving visual text size."
+    },
+    {
+      "issue": "Typography payload delays a nearly lightweight page.",
+      "evidence": "audit.txt: 502 KB fonts with nine TTF warnings; report.mobile LCP 2572 ms and desktop CLS 0.053.",
+      "change": "Subset the required Turkish glyphs, ship WOFF2 and remove unused weights; reserve fallback metrics to reduce font-related shifting."
+    },
+    {
+      "issue": "Heading hierarchy and search discovery files are incomplete.",
+      "evidence": "audit.txt warns h1 -> h3, no robots.txt and no sitemap.",
+      "change": "Correct the heading sequence and add robots.txt plus a canonical URL sitemap."
+    },
+    {
+      "issue": "Social metadata omits its preview image and card type.",
+      "evidence": "audit.txt missing og:image and twitter:card.",
+      "change": "Add a loadable branded feature preview image and appropriate Twitter card metadata."
+    },
+    {
+      "issue": "Interaction coverage is insufficient to establish transition craft or conversion reliability.",
+      "evidence": "Only h-01/h-02 tested; d-90 frames already contain destination; quote form, FAQ, sample controls and mobile menu outcomes are not captured. This is untested, not evidence of broken behavior.",
+      "change": "Capture CTA and sample state changes, FAQ expansion, mobile navigation and form validation/submission feedback; verify reduced motion and keyboard focus for each before claiming complete interaction coverage."
+    }
+  ]
+}

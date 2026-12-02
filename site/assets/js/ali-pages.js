@@ -8,7 +8,7 @@
   const widget = document.querySelector('[data-ap-widget]')?.dataset.apWidget;
   const formatNumber = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
   const money = n => `${formatNumber.format(n)} TL`;
-  const filterValue = key => document.querySelector(`[data-filter="${key}"] [role="combobox"]`)?.dataset.value;
+  const filterValue = key => document.querySelector(`[data-filter="${key}"] select`)?.value;
   const panels = data.panels || [];
   const tabs = [...document.querySelectorAll('[data-ap-tab]')];
   const showPanel = (index, focus = false) => {
@@ -68,7 +68,10 @@
     document.querySelector('[data-report-total]').textContent = money(total);
     const maximum = Math.max(...reportRows.map(row => row[1]));
     document.querySelectorAll('.ap-report-bars i').forEach((bar, i) => { bar.style.height = `${reportRows[i][1] / maximum * 100}%`; });
+    document.querySelectorAll('[data-bar-value]').forEach((e,i) => { e.textContent=money(reportRows[i][1]); });
+    document.querySelectorAll('[data-bar-period]').forEach((e,i) => { e.textContent=reportRows[i][0]; });
     announce(`Örnek rapor güncellendi. Toplam ${money(total)}.`);
+    document.dispatchEvent(new CustomEvent('ali:reportupdate',{detail:{total,declared:reportRows.reduce((sum,row)=>sum+row[2],0),period:document.querySelector('#ap-period').selectedOptions[0].textContent,workplace:document.querySelector('#ap-business').selectedOptions[0].textContent}}));
   };
   if (widget === 'reports') {
     renderReport();
@@ -114,7 +117,8 @@
       document.getElementById('ap-range').value = String(count);
       for (let i = 0; i < sites; i++) {
         const employees = Math.floor(count / sites) + (i < count % sites ? 1 : 0);
-        const li = document.createElement('li'); li.textContent = `İşyeri ${i + 1}: ${employees} çalışan · ${money(employees * unit)}`; list.append(li);
+        const li = document.createElement('li'); li.textContent = `İşyeri ${i + 1}: ${employees} çalışan · ${money(employees * unit)}`;
+        const share = document.createElement('span'); share.className = 'ax-share-bar'; share.setAttribute('aria-hidden','true'); share.style.transform = `scaleX(${count ? employees/count : 0})`; li.append(share); list.append(li);
       }
       announce(`Örnek senaryo güncellendi. Aylık toplam ${money(total)}.`);
     }

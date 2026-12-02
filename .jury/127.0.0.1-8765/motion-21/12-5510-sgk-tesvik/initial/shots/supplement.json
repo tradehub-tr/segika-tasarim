@@ -1,0 +1,20 @@
+{
+  "kind": "dossier",
+  "componentFramesOmitFixedHeader": true,
+  "consentDismissedViaVisibleControl": true,
+  "normal": {
+    "reading": {
+      "progress": "100",
+      "current": "Başvuru ve dönem hazırlığı",
+      "focus": "bolum-4"
+    }
+  },
+  "reduced": {
+    "running": "false",
+    "animations": 0
+  },
+  "mobile320": {
+    "overflow": false,
+    "smallMainText": []
+  }
+}

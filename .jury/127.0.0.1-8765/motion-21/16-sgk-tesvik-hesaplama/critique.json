@@ -1,0 +1,80 @@
+{
+  "idea": "A green topic index helps employers find the calculation, reporting and simulation resources relevant to their SGK incentive work.",
+  "criteria": {
+    "Design": {
+      "score": 7,
+      "evidence": "s-desktop-consented.png gives the large two-line heading and angled topic-index panel a clear hierarchy; d-02-scroll.png maintains a disciplined pale card grid and d-03-scroll.png adds a distinct luminous closing composition. The repeated cards remain conventional; s-mobile320-scene.png breaks Hesaplama across two lines mid-word."
+    },
+    "Usability": {
+      "score": 7,
+      "evidence": "s-directory-filtered.png visibly shows query rapor, two matching cards, result count and clear reset; final-verification.json confirms topic filtering and reset. Mobile has no overflow or small targets, and post-consent skip activation reaches main. The initial consent panel obscures index controls in d-01-hero.png and a substantial lower portion of m-01-hero.png; throttled mobile LCP is 3160 ms."
+    },
+    "Creativity": {
+      "score": 7,
+      "evidence": "s-desktop-consented.png turns the seven-topic directory into a numbered index object, and s-directory-filtered.png plus final-verification.json show that it controls actual content discovery. This is a subject-relevant idea partly carried through, while the card grid and closing CTA in d-02-scroll.png/d-03-scroll.png remain familiar patterns."
+    },
+    "Content": {
+      "score": 7,
+      "evidence": "d-02-scroll.png distinguishes current-month calculation, reference-period simulation, employee/group reports, candidate checks and named integrations. It is useful, specific Turkish copy. audit.txt flags the programme summary repeated twice, also visible between d-02-scroll.png and d-03-scroll.png; the directory offers summaries rather than deeper examples or evidence."
+    }
+  },
+  "developer": {
+    "SemanticsSEO": {
+      "score": 7,
+      "evidence": "audit.txt reports zero FAILs; report.json records one descriptive H1 and a topic-specific title. audit.txt warns that robots.txt and sitemap are absent. A single crawled page cannot establish cross-page uniqueness."
+    },
+    "Animations": {
+      "score": 7,
+      "evidence": "h-01-rest/hover show a filled pause-control response; h-02-rest/hover show a background pill and rotating chevron, with no unchanged or color-only tested primary target. Both measured scroll passes reach 60 fps. Reduced scene is still with zero running animations in final-verification.json. d-90-a/b/c already show the destination, so continuous page-transition choreography is not demonstrated; motion feel cannot be judged from these stills."
+    },
+    "Accessibility": {
+      "score": 7,
+      "evidence": "k-01 through k-04 show visible consent focus. final-verification.json supersedes the original skip-link result: post-consent first stop is İçeriğe geç and activation focuses main; no serious violations remain. report.json reduced.hiddenText=52 is unexplained by later verification; r-01/r-02 and s-reduced-scene.png retain visible principal content, so this count is an unresolved check rather than proof that content is missing."
+    },
+    "WPO": {
+      "score": 7,
+      "evidence": "audit.txt measures approximately 234 KB total and 36 KB gzipped JS; mobile CLS is 0 and scrolling is 60 fps with no loader. Throttled mobile LCP 3160 ms exceeds the 2500 ms rubric threshold despite the small payload; loadMs 3708 is not treated as blank-screen time."
+    },
+    "Responsive": {
+      "score": 7,
+      "evidence": "m-01 through m-04 provide readable single-column layouts and large controls; report.json mobile has no overflow or small targets, and supplement.json confirms no overflow at 320 px. s-mobile320-hero.png and s-mobile320-scene.png show Hesaplama breaking as Hesaplam/a, weakening the compact index control."
+    },
+    "Metadata": {
+      "score": 8,
+      "evidence": "audit.txt reports zero FAILs across the audited page, including metadata checks; report.json records the descriptive SGK Teşvik Hesaplama İçerikleri | Segika title. No metadata defect is evidenced by the supplied audit."
+    }
+  },
+  "overall": 7.0,
+  "fixes": [
+    {
+      "issue": "Consent panel covers the topic-index controls and competes strongly with mobile content.",
+      "evidence": "d-01-hero.png obscures Hesaplama/Raporlar; m-01-hero.png overlays much of the index and m-03-scroll.png overlaps the closing CTA.",
+      "change": "Reduce the consent panel footprint, particularly on phones, while retaining the visible accept, necessary-only and preferences actions."
+    },
+    {
+      "issue": "The topic-index label breaks within a short Turkish word at 320 px.",
+      "evidence": "s-mobile320-scene.png and s-mobile320-hero.png render Hesaplam/a.",
+      "change": "Give this control enough width, reduce its horizontal padding, or stack the three controls so Hesaplama stays intact."
+    },
+    {
+      "issue": "Throttled mobile largest-content paint misses the performance target.",
+      "evidence": "report.json mobile.vitals.lcpMs=3160 with p.at-lead as LCP; audit payload is only approximately 234 KB.",
+      "change": "Inspect the lead text paint and font readiness, remove any initial visibility delay, and retest throttled LCP below 2500 ms."
+    },
+    {
+      "issue": "Reduced-motion text-count discrepancy remains unresolved.",
+      "evidence": "report.json reduced.hiddenText=52, while final-verification.json establishes zero running animations and the screenshots retain principal content.",
+      "change": "Verify those 52 text nodes against the normal state and ensure meaningful text is equally available under reduced motion; save the resulting count."
+    },
+    {
+      "issue": "Programme copy is duplicated across directory and related-product sections.",
+      "evidence": "audit.txt repeated-sentence warning; d-02-scroll.png/d-03-scroll.png programme summaries.",
+      "change": "Use the related-product placement to explain the next step or relationship instead of repeating the same summary."
+    },
+    {
+      "issue": "Crawler discovery files are absent.",
+      "evidence": "audit.txt warns no robots.txt and no sitemap.",
+      "change": "Provide robots.txt and a sitemap listing the public content routes."
+    }
+  ]
+}

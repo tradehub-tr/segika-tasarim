@@ -1,0 +1,80 @@
+{
+  "idea": "Segika helps employers combine SGK and payroll tools around the working patterns of their sector, illustrated through a selectable sample workspace.",
+  "criteria": {
+    "Design": {
+      "score": 7,
+      "evidence": "s-keyboard-main.png: controlled green/near-black palette, clear two-column hero and consistent rounded controls; d-02-scroll.png: readable light editorial section. d-03-scroll.png and r-02-mid.png: a lone last product card leaves a large empty area before an oversized shared CTA, weakening the page rhythm. h-02 pair shows a real rounded fill and arrow change; h-01 response is visually very slight."
+    },
+    "Usability": {
+      "score": 7,
+      "evidence": "s-keyboard-main.png: breadcrumb, plain headline and two clear actions orient quickly. s-mobile320-content.png: selector and text fit a narrow phone; supplement.json confirms no overflow and skip-link-to-main navigation. Initial m-01/m-02 screenshots have a large consent panel covering content, but dismissal works in s-mobile320-consented.png. report.mobile.scrollFps is 56 with a 217ms worst frame; selector changes, form submission and full mobile menu are untested."
+    },
+    "Creativity": {
+      "score": 6,
+      "evidence": "s-keyboard-main.png: the sector selector inside a representative workstation connects the illustration to the subject, but familiar SaaS laptop framing, rounded cards and green glow dominate; d-03-scroll.png repeats a generic conversion composition. No captured alternate selector state demonstrates a distinctive sector interaction."
+    },
+    "Content": {
+      "score": 7,
+      "evidence": "s-keyboard-main.png explicitly distinguishes the representative screen from real transactions and names manufacturing, employee movements, incentive calculations and period reports. d-02-scroll.png and m-03-scroll.png contain relevant payroll/health-report details, but broad module lists provide little sector-specific proof, outcomes or worked examples."
+    }
+  },
+  "developer": {
+    "SemanticsSEO": {
+      "score": 6,
+      "evidence": "report.desktop.h1 contains one descriptive heading and a specific title; supplement.keyboard reaches MAIN. audit.txt reports h1-to-h3 skip and absent robots.txt/sitemap. Audit has zero FAILs, but canonical, unique cross-page descriptions and real 404 behavior are not independently evidenced in supplied output."
+    },
+    "Animations": {
+      "score": 6,
+      "evidence": "h-02-rest/hover shows a rounded background and arrow rotation; h-01 shows only a subtle opacity response. report.hover has no noHoverChange/colorOnly entries, but only two header buttons were sampled: offer CTA, sector selector and product-link hovers remain untested. d-90-a/b/c already show the destination, so continuous page transition craft is unproven. reduced.moving=false; desktop scroll 60fps, throttled mobile 56fps."
+    },
+    "Accessibility": {
+      "score": 7,
+      "evidence": "k-01 through k-04 show visible consent focus; supplement.keyboard confirms first skip link and main destination after dismissal, correcting the consent-open skipLinkFirst=false limitation. supplement.mainHiddenText=[] indicates no hidden main copy despite report.reduced.hiddenText=52; r-01/r-02 show readable content and reduced.moving=false. axe reports zero violations, but 45 contrast checks need review and the 167x17 source link is below 24px target height."
+    },
+    "WPO": {
+      "score": 7,
+      "evidence": "report.mobile.vitals: throttled LCP 2632ms narrowly exceeds 2500ms; CLS 0.001, no loader. audit.txt: page approximately 606KB, JS 32KB gz, but fonts consume 502KB with nine TTF warnings. report.mobile.scrollFps=56 and worstFrameMs=217 indicate a scroll hitch."
+    },
+    "Responsive": {
+      "score": 7,
+      "evidence": "m-01 through m-04 stack content legibly; s-mobile320-consented/content demonstrate a composed narrow layout with a readable selector and full-width CTA. report and supplement show no horizontal overflow. report.mobile.smallTargets includes a 167x17 content-source link; the sample workstation begins below the initial phone hero, delaying the main sector interaction."
+    },
+    "Metadata": {
+      "score": 6,
+      "evidence": "audit.txt explicitly reports missing og:image and twitter:card, so a complete share preview is unavailable. report confirms a page-specific title. Other metadata/accessibility-name checks have no FAILs in the supplied audit, but image loading cannot be verified because no OG image exists."
+    }
+  },
+  "overall": 6.8,
+  "fixes": [
+    {
+      "issue": "Sector-specific promise is stronger than the captured explanatory proof.",
+      "evidence": "s-keyboard-main.png manufacturing example; d-02-scroll.png broad module lists; alternate selector states untested.",
+      "change": "For each existing sector choice, show a concrete working pattern, the matching existing modules and a short representative outcome, while keeping the sample-screen disclosure. Capture changed selector states to verify the interaction."
+    },
+    {
+      "issue": "Product-card ending creates a weak, sparse transition to the conversion section.",
+      "evidence": "r-02-mid.png and d-03-scroll.png show the last card alone on a three-column row and a large gap before the shared CTA.",
+      "change": "Rebalance the existing cards into complete rows or a deliberate two-column grouping and tighten the following section spacing."
+    },
+    {
+      "issue": "Primary interaction coverage is incomplete and the observed motion is restrained.",
+      "evidence": "report.hover samples only the announcement pause and submenu arrow; d-90 frames already display the destination.",
+      "change": "Capture and refine the existing offer CTA, details link, selector and product-card hover/focus states with consistent fill or directional feedback, and verify page transitions. Treat these as untested, not confirmed broken."
+    },
+    {
+      "issue": "Font delivery pushes mobile LCP above the target.",
+      "evidence": "audit.txt fonts 502KB and nine TTF warnings; report.mobile.vitals.lcpMs=2632.",
+      "change": "Use subset WOFF2 fonts with fewer weights, prioritize the hero text font and remeasure throttled LCP and the 217ms scroll hitch."
+    },
+    {
+      "issue": "Search and sharing support has explicit omissions.",
+      "evidence": "audit.txt h1-to-h3 skip, no robots.txt or sitemap, missing og:image and twitter:card.",
+      "change": "Restore sequential heading levels, provide robots.txt and sitemap, and add a working branded OG image and Twitter card metadata."
+    },
+    {
+      "issue": "Small source link target and unresolved contrast checks limit accessibility confidence.",
+      "evidence": "report.mobile.smallTargets 167x17 source link; a11y.contrastNeedsReview=45.",
+      "change": "Give the source link at least 24px target height and manually verify flagged foreground/background combinations, including gradient sections and focus states."
+    }
+  ]
+}

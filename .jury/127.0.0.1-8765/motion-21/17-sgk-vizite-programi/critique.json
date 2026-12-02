@@ -1,0 +1,112 @@
+{
+  "idea": "Segika brings health-report tracking, approval rules and workplace-accident records into one workspace, illustrated by a report moving through list, review and tracking stages.",
+  "criteria": {
+    "Design": {
+      "score": 7,
+      "evidence": [
+        "s-desktop-consented.png: deliberate dark-green palette, strong three-line headline and balanced two-column hero; the illustrative laptop is coherent but visually sparse.",
+        "d-02-scroll.png and d-03-scroll.png: consistent hierarchy and spacing, with conventional columns and rounded related-product cards rather than a fully distinctive visual language.",
+        "h-02-rest.png / h-02-hover.png: menu trigger gains a substantial pill treatment and rotating chevron."
+      ]
+    },
+    "Usability": {
+      "score": 7,
+      "evidence": [
+        "s-mobile320-hero.png: readable headline, full-width offer CTA and clear secondary details link; report.mobile.overflowX=false.",
+        "final-verification.json: post-consent skip link activates main; final accessibility check passes and keyboard scene selection pauses playback.",
+        "m-01-hero.png through m-04-scroll.png: initial consent panel occupies a substantial portion of the phone viewport and obscures content until dismissed.",
+        "report.mobile.vitals.lcpMs=3184 under throttling limits an otherwise clear experience."
+      ]
+    },
+    "Creativity": {
+      "score": 7,
+      "evidence": [
+        "s-scene-stage0.png, s-scene-transition.png and s-scene-stage2.png: the same report card travels between list, review and tracking, making the subject concrete.",
+        "s-reduced-scene.png and s-mobile320-scene.png: this idea survives a static state and a stacked phone layout, but the surrounding hero, FAQ and card grid remain familiar software-marketing patterns."
+      ]
+    },
+    "Content": {
+      "score": 8,
+      "evidence": [
+        "d-02-scroll.png explicitly distinguishes viewing a report from completing institutional notification, and explains multiple workplace registrations.",
+        "s-desktop-consented.png labels the workspace as illustrative and states no real transaction occurs; s-mobile320-scene.png clearly explains the model record.",
+        "d-03-scroll.png supplies specific related products and two relevant FAQ topics instead of placeholder material."
+      ]
+    }
+  },
+  "developer": {
+    "SemanticsSEO": {
+      "score": 8,
+      "evidence": [
+        "audit.txt: 0 FAIL across the crawled page; report.desktop.h1 contains one subject-specific heading and report.desktop.title identifies SGK Vizite Programı.",
+        "audit.txt warns that robots.txt and sitemap are absent; the audit covers one page, so broader uniqueness is untested."
+      ]
+    },
+    "Animations": {
+      "score": 7,
+      "evidence": [
+        "s-scene-transition.png shows the report between columns, while supplement.normal.animationsDuringTransition=11 confirms an active transition.",
+        "report.hover.noHoverChange=[] and colorOnly=[]; h-02 pair shows pill feedback and chevron rotation.",
+        "final-verification.json confirms offscreen stop, manual-selection pause and still reduced motion. d-90-transition-a/b/c.png already show the destination, so continuous page navigation and motion feel are not established by these stills."
+      ]
+    },
+    "Accessibility": {
+      "score": 7,
+      "evidence": [
+        "final-verification.json supersedes the older label mismatch: no serious violations, skip link first after consent, activation focuses main.",
+        "k-01-focus.png through k-04-focus.png show clear outlines; supplement.reduced.animations=0.",
+        "report.reduced.hiddenText=52 remains unexplained by the later verification; screenshots show readable reduced-mode content, so this is an unresolved coverage limit rather than proof of missing content."
+      ]
+    },
+    "WPO": {
+      "score": 7,
+      "evidence": [
+        "audit.txt: approximately 236 KB page, 36 KB gzipped JS; report.mobile.vitals.cls=0 and mobile.scrollFps.fps=60, with no loader.",
+        "report.mobile.vitals.lcpMs=3184 exceeds the 2500 ms target under slow 4G / 4x CPU; mobile.loadMs=3743."
+      ]
+    },
+    "Responsive": {
+      "score": 8,
+      "evidence": [
+        "m-01-hero.png and m-03-scroll.png: legible stacked content, full-width controls and generous card spacing.",
+        "s-mobile320-hero.png and s-mobile320-scene.png: coherent narrow-screen typography and stacked workflow stages.",
+        "report.mobile.overflowX=false, smallTargets=[]; supplement.mobile320.overflow=false and smallMainText=[]."
+      ]
+    },
+    "Metadata": {
+      "score": 8,
+      "evidence": [
+        "audit.txt reports 0 FAIL, supporting the audited metadata and markup checks; report.desktop.title is specific and readable.",
+        "No metadata failure is evidenced; only robots and sitemap warnings appear in audit.txt."
+      ]
+    }
+  },
+  "overall": 7.1,
+  "fixes": [
+    {
+      "issue": "The demonstration spends much of its area on empty scaffolding.",
+      "evidence": "s-desktop-consented.png has a large laptop with three generic labels; s-scene-stage0.png and s-scene-stage2.png leave two panels largely empty.",
+      "change": "Use the existing representative report to show a concrete status, date and workplace identifier at each stage, with a visible result of review; retain the same three-stage concept and synthetic-data disclosure."
+    },
+    {
+      "issue": "Consent obscures a large portion of the phone view.",
+      "evidence": "m-01-hero.png through m-04-scroll.png show a persistent tall bottom panel covering content.",
+      "change": "Compact the initial consent panel with tighter spacing and a shorter first-layer explanation, keeping accept, necessary-only and preferences clearly available."
+    },
+    {
+      "issue": "Throttled mobile LCP misses the performance target.",
+      "evidence": "report.mobile.vitals.lcpMs=3184; LCP element is p.at-lead; audit.txt lists 123 KB fonts.",
+      "change": "Profile the first-render critical path, prioritize the hero text font or render it immediately with a compatible fallback, and retest throttled LCP below 2500 ms."
+    },
+    {
+      "issue": "Reduced-motion text coverage is unresolved.",
+      "evidence": "report.reduced.hiddenText=52; later verification establishes stillness and accessibility names but does not explain that count.",
+      "change": "Verify each reported hidden text node against an equivalent visible state, remove any unintended hiding and record a refreshed reduced-motion text result."
+    },
+    {
+      "issue": "Search discovery files are absent.",
+      "evidence": "audit.txt: no robots.txt and no sitemap.",
+      "change": "Provide production robots.txt and a sitemap containing canonical public URLs."
+    }
+  ]
+}

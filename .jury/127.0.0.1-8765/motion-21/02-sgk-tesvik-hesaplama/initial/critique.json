@@ -1,0 +1,85 @@
+{
+  "idea": "Segika presents SGK incentive calculation as a controlled journey from payroll import through checks to a period ledger, with the employer retaining final approval.",
+  "criteria": {
+    "Design": {
+      "score": 7,
+      "evidence": "s-desktop-consented.png has controlled green/ivory hierarchy, a balanced two-column hero and legible workspace illustration; s-reduced-scene.png adds a memorable perforated period ledger. d-03-scroll.png returns to familiar equal cards, while d-01-hero.png and m-01-hero.png lose illustration space to a large consent panel. h-02-rest/hover show a background pill and rotating chevron; h-01 adds a subtle circular response."
+    },
+    "Usability": {
+      "score": 7,
+      "evidence": "s-desktop-consented.png makes the offer and explanatory route immediately clear; s-scene-stage0/stage2 show explicit stage selection and play control, and supplement.normal.manualSelectionPaused is true. Mobile has no overflow or small targets in report.mobile. s-mobile320-scene.png shows the floating WhatsApp button obscuring part of the Result selector. report.keyboard tests only consent controls; post-consent keyboard operation remains untested."
+    },
+    "Creativity": {
+      "score": 7,
+      "evidence": "s-scene-stage0.png and s-scene-stage2.png connect a perforated payroll ledger and selected checks to the actual SGK workflow, giving the subject one recognizable idea. The hero laptop in s-desktop-consented.png and repeated rounded feature cards in r-02-mid.png use familiar SaaS patterns, so that idea only partially drives the page."
+    },
+    "Content": {
+      "score": 7,
+      "evidence": "s-desktop-consented.png names four import routes, explicitly labels the workspace as representative, and explains missing days/earnings. d-02-scroll.png explains current versus prior periods; d-03-scroll.png names Luca, Logo, Mikro and Eta integrations. The ledger stages in s-scene-stage2.png remain process labels without a worked payroll-to-incentive example or concrete output."
+    }
+  },
+  "developer": {
+    "SemanticsSEO": {
+      "score": 7,
+      "evidence": "audit.txt reports 0 FAIL for the one crawled page; report.desktop.h1 contains one meaningful heading and title is SGK Teşvik Hesaplama | Segika. audit.txt warns that robots.txt and sitemap are absent. Unique metadata across other pages and a real 404 are not demonstrated by the supplied evidence."
+    },
+    "Animations": {
+      "score": 7,
+      "evidence": "h-01-rest/hover show a circular pointer response; h-02-rest/hover show a full background pill and changed chevron, with report.hover.noHoverChange/colorOnly empty. s-scene-stage0/transition/stage2 establish a visible selected-row change; supplement.normal reports six active animations during transition and manual selection pauses playback. report.mobile.scrollFps is 60. The d-90 frames already show the destination, so a continuous between-page transition and its feel are untested; stills cannot establish easing quality."
+    },
+    "Accessibility": {
+      "score": 6,
+      "evidence": "report.a11y has zero violations and k-01 through k-04 show clear outlines on consent controls. report.reduced.moving is false; supplement.reduced has zero animations and s-reduced-scene.png retains the complete ledger with manual stage controls. However report.keyboard.skipLinkFirst is false, report.reduced.hiddenText is 52 and contrastNeedsReview is 65; the hidden text may include inactive panels and needs item-level verification. Keyboard evidence covers only consent, not the main page."
+    },
+    "WPO": {
+      "score": 7,
+      "evidence": "audit.txt records about 235 KB total and 35 KB gzipped JS, comfortably within the size budget. report.mobile.vitals.cls is 0 and mobile.scrollFps is 60; no loader exists. Throttled mobile LCP is 3156 ms, exceeding the rubric target of 2500 ms, with p.at-lead recorded as the largest element."
+    },
+    "Responsive": {
+      "score": 7,
+      "evidence": "m-01 through m-04 and s-mobile320-hero/scene show readable single-column layouts, stacked calls to action and a ledger adapted to narrow width. report.mobile.overflowX is false, smallTargets is empty; supplement.mobile320 also has no overflow or small main text. s-mobile320-scene.png shows the WhatsApp bubble overlapping the Result stage; the consent panel occupies a substantial lower portion of every m-* screenshot. report.desktop.smallTargets lists five 21px-high links."
+    },
+    "Metadata": {
+      "score": 7,
+      "evidence": "audit.txt reports zero FAIL, and report.desktop.title is specific to the SGK incentive calculation page. The supplied audit summary contains no individual OG/Twitter image-load, favicon, viewport or accessible-name findings, so their completeness cannot be independently established from these artifacts."
+    }
+  },
+  "overall": 7.0,
+  "fixes": [
+    {
+      "issue": "Floating contact control covers a stage selector at narrow width.",
+      "evidence": "s-mobile320-scene.png: WhatsApp bubble overlays the right-hand Sonuç control.",
+      "change": "Reserve a lower safe area for the floating control or move it above/below the stage controls so all three selectors remain fully visible and tappable at 320px."
+    },
+    {
+      "issue": "Accessibility evidence does not establish complete main-page keyboard and reduced-motion access.",
+      "evidence": "report.keyboard.skipLinkFirst=false; stops cover consent only; reduced.hiddenText=52 and a11y.contrastNeedsReview=65.",
+      "change": "Expose a first-focus skip link after consent closes, verify visible keyboard focus on import tabs, stage selectors and play/pause, and inspect the 52 hidden-text instances to ensure active content is visible in reduced motion. Resolve any confirmed contrast failures."
+    },
+    {
+      "issue": "Consent panel repeatedly masks the product explanation.",
+      "evidence": "d-01-hero.png masks the workspace lower-right; m-01 through m-04 show a persistent panel taking roughly a quarter of the phone viewport.",
+      "change": "Compact the first-layer consent copy and spacing while retaining equally clear accept and necessary-only controls; allow longer preferences details to open separately."
+    },
+    {
+      "issue": "Throttled mobile text paints later than the performance target.",
+      "evidence": "report.mobile.vitals.lcpMs=3156, lcpElement=p.at-lead; audit.txt fonts=123 KB.",
+      "change": "Prioritize the first-screen text and required font weight, subset or defer noncritical font weights, and confirm throttled LCP below 2500ms without changing the composition."
+    },
+    {
+      "issue": "The ledger explains steps but stops before a specific calculation example.",
+      "evidence": "s-scene-stage2.png labels Result as calculation output evaluation, without example input, discrepancy or output amount.",
+      "change": "Add one concise clearly marked illustrative payroll record and corresponding check/result within the existing ledger, so readers can connect an imported fact to the resulting decision."
+    },
+    {
+      "issue": "Continuous page transition and principal CTA feedback are not demonstrated.",
+      "evidence": "d-90-transition-a/b/c already show the destination; hover pairs cover only the announcement pause and navigation submenu.",
+      "change": "Capture the actual departure and arrival interval and the offer/import/stage hover and focus states. If navigation currently cuts immediately, carry the existing ledger or surface treatment through a short nonblocking transition with a reduced-motion equivalent."
+    },
+    {
+      "issue": "Search discovery and small desktop link targets have remaining gaps.",
+      "evidence": "audit.txt lacks robots.txt and sitemap; report.desktop.smallTargets lists five links at 21px height.",
+      "change": "Add robots.txt and a sitemap for real public routes, and increase vertical hit areas of the listed links to at least 24px without increasing text size."
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "url": "http://127.0.0.1:8765/sgk-tesvik-programi/",
+  "errors": [],
+  "failed": [],
+  "desktop": {
+    "loadMs": 235,
+    "loaderMs": null,
+    "settledMs": 2731,
+    "vitals": {
+      "lcpMs": 800,
+      "lcpElement": "h1#at-title",
+      "cls": 0.08
+    },
+    "height": 6542,
+    "overflowX": false,
+    "offenders": [],
+    "h1": [
+      "Teşviklerinizi hesaplayın.\nSonuçlarını birlikte görün."
+    ],
+    "smallTargets": [
+      "A 173x21",
+      "A 142x21",
+      "A 193x21",
+      "A 189x21",
+      "A 203x21",
+      "Kaynak ve kapsam 114x17",
+      "A 186x22",
+      "A 157x22"
+    ],
+    "glHidden": [],
+    "title": "SGK Teşvik Programı | Hesaplama ve Raporlama | Segika",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 60,
+      "worstFrameMs": 17
+    },
+    "idleMotion": true,
+    "idleAt": "top"
+  },
+  "mobile": {
+    "throttled": true,
+    "loadMs": 3644,
+    "loaderMs": null,
+    "settledMs": 5615,
+    "vitals": {
+      "lcpMs": 2708,
+      "lcpElement": "p.at-lead",
+      "cls": 0
+    },
+    "height": 10355,
+    "overflowX": false,
+    "offenders": [],
+    "h1": [
+      "Teşviklerinizi hesaplayın.\nSonuçlarını birlikte görün."
+    ],
+    "smallTargets": [
+      "A 148x20"
+    ],
+    "glHidden": [],
+    "title": "SGK Teşvik Programı | Hesaplama ve Raporlama | Segika",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 57,
+      "worstFrameMs": 150
+    }
+  },
+  "files": [
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/d-00-firstpaint.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/d-01-hero.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/d-02-scroll.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/d-03-scroll.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/k-01-focus.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/k-02-focus.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/k-03-focus.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/k-04-focus.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/h-01-rest.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/h-01-hover.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/h-02-rest.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/h-02-hover.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/m-01-hero.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/m-02-scroll.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/m-03-scroll.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/r-01-hero.png",
+    "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi/shots/r-02-mid.png"
+  ],
+  "notes": [
+    "desktop FPS runs headless on a software GPU: treat it as a floor, not a measurement of real hardware",
+    "mobile runs at 4x CPU slowdown on slow 4G: mobile.vitals and mobile.scrollFps are the numbers that count",
+    "loadMs: ms from navigation to the load event, null if it had not fired after 30 s (desktop) or 60 s (phone); a heavy page takes long, while visitors see content at vitals.lcpMs. loaderMs: ms until the #loader ended, null when the page has none",
+    "settledMs: ms from navigation by which the first screen stopped changing, never before the fixed wait. null: still changing at the cap, either a long intro or continuous motion (a live shader, video); d-01-hero / m-01-hero tell which. reduced.moving: the screen was still changing 1.5 s after load with reduced motion on"
+  ],
+  "keyboard": {
+    "stops": [
+      "button \"Kabul et\"",
+      "button \"Yalnızca zorunlu\"",
+      "button \"Tercihleri yönet\"",
+      "a \"Çerez Politikası\"",
+      "a \"Gizlilik ve KVKK\"",
+      "button \"Kabul et\""
+    ],
+    "skipLinkFirst": false,
+    "noVisibleFocus": [],
+    "invisibleFocus": [],
+    "stuck": false
+  },
+  "hover": {
+    "targets": [
+      {
+        "shot": "h-01",
+        "label": "button \"Duraklat: duyuru ve kampanya mesajları\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "opacity"
+        ]
+      },
+      {
+        "shot": "h-02",
+        "label": "button \"Program Özellikleri alt menüsü\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "opacity",
+          "rotate"
+        ]
+      }
+    ],
+    "noHoverChange": [],
+    "colorOnly": [],
+    "covered": [],
+    "cursorFollower": false
+  },
+  "reduced": {
+    "hiddenText": 52,
+    "moving": false
+  },
+  "a11y": {
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "count": 3,
+        "nodes": [
+          "button[data-ax-step=\"0\"]",
+          "button[data-ax-step=\"1\"]",
+          "button[data-ax-step=\"2\"]"
+        ]
+      }
+    ],
+    "serious": 1,
+    "contrastNeedsReview": 68
+  }
+}

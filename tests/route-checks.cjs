@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const seo = require('../seo/routes.json');
+const factScopeSource = require('../site/assets/data/ali-live-facts.json').scopeSource;
 
 // Sayfaya özel OG görseli ve Twitter kartı teslim edilen Ahmet rotaları.
 const AHMET_ROUTES = [
@@ -84,7 +85,7 @@ function readHead() {
     h1: document.querySelectorAll('h1').length,
     mainH1: document.querySelectorAll('main h1').length,
     jsonLd: ld,
-    anchors: [...document.querySelectorAll('a[href]')].map((a) => ({ href: a.getAttribute('href'), url: a.href, sourceCitation: Boolean(a.closest('.ap-source')), text: a.textContent.trim().replace(/\s+/g, ' ').slice(0, 60) })),
+    anchors: [...document.querySelectorAll('a[href]')].map((a) => ({ href: a.getAttribute('href'), url: a.href, sourceCitation: Boolean(a.closest('.ap-source,.at-source-note,[data-source-citation]')), text: a.textContent.trim().replace(/\s+/g, ' ').slice(0, 60) })),
     ids: [...document.querySelectorAll('[id]')].map((el) => el.id),
   };
 }
@@ -199,7 +200,7 @@ async function seoInventory({ browser, root, source }) {
 
       // Kaynak atfı canlı sayfayı işaret eder. Gezinme ve içerik bağlantıları yerel hedefe gider.
       const liveToReady = head.anchors.filter(({ url, sourceCitation }) => {
-        if (sourceCitation && url === canonical) return false;
+        if (sourceCitation && (url === canonical || url === factScopeSource)) return false;
         const target = new URL(url);
         return target.origin === seo.origin && (implementedPaths.has(target.pathname) || sources.has(target.pathname));
       });

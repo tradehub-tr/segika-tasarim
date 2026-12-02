@@ -1,0 +1,70 @@
+{
+  "idea": "Segika presents health-report tracking as one filterable list and a selectable record-to-status-to-follow-up workflow.",
+  "criteria": {
+    "Design": {
+      "score": 7,
+      "evidence": "s-desktop-consented.png has disciplined oversized typography, a coherent green palette and a credible framed product list; s-scene-stage0.png and stage2 repeat a fairly standard three-column card composition rather than extending a distinctive visual language."
+    },
+    "Usability": {
+      "score": 7,
+      "evidence": "m-01-hero.png and s-mobile320-hero.png provide clear heading and full-width CTA; final-verification.json confirms post-consent skip-link activation and keyboard stage selection pauses playback. mobile.vitals.lcpMs=3204 limits the speed claim; m-02-scroll.png shows a long stacked workflow."
+    },
+    "Creativity": {
+      "score": 7,
+      "evidence": "s-scene-transition.png visibly carries the same report card between subject-specific Kayıt/Durum/Takip columns, supporting the tracking idea; however stage0 and stage2 retain the identical generic record without a visible change in status or follow-up information."
+    },
+    "Content": {
+      "score": 7,
+      "evidence": "s-desktop-consented.png names registry, report type, dates and pending/approved states; s-reduced-scene.png explicitly identifies the demonstration as representative. r-02-mid.png contains relevant FAQs, but the scene uses Örnek kayıt A rather than a substantive worked tracking example."
+    }
+  },
+  "developer": {
+    "SemanticsSEO": {
+      "score": 7,
+      "evidence": "audit.txt reports 0 FAIL and report.json lists one descriptive h1 and page-specific title; audit warns that robots.txt and sitemap are absent. Only one page was crawled, so uniqueness across the site is unverified."
+    },
+    "Animations": {
+      "score": 7,
+      "evidence": "s-scene-transition.png captures spatial movement between workflow columns; supplement.json records 11 animations during transition and manual selection pausing. h-02 pair includes a background pill and arrow rotation; hover.noHoverChange and colorOnly are empty. d-90 frames already show the destination and do not establish a continuous page transition. Mobile scrollFps=56."
+    },
+    "Accessibility": {
+      "score": 7,
+      "evidence": "final-verification.json supersedes earlier serious name-mismatch findings with no serious violations, confirms skip link first after consent and focus moving to main, and reports zero reduced-motion animations. k-01 through k-04 show visible focus. report.reduced.hiddenText=52 remains unexplained; stills do not establish those strings are required visible content."
+    },
+    "WPO": {
+      "score": 7,
+      "evidence": "audit.txt reports a compact ~235 KB page and 36 KB gzipped JS; mobile.vitals.cls=0 and no loader. Throttled mobile LCP=3204 ms misses the 2500 ms bar; mobile scrollFps=56 with a 183 ms worst frame."
+    },
+    "Responsive": {
+      "score": 8,
+      "evidence": "m-01 through m-04 show readable stacked content and comfortably sized controls; report.mobile has no overflow or small targets. supplement.mobile320 reports no overflow or small main text, corroborated by s-mobile320-hero.png and s-mobile320-scene.png."
+    },
+    "Metadata": {
+      "score": 8,
+      "evidence": "audit.txt reports 0 FAIL, including no reported metadata failure; report.json supplies a descriptive title. The audit summary provides no detailed tag values, so this score rests on the supplied automated audit rather than independent tag inspection."
+    }
+  },
+  "overall": 7.0,
+  "fixes": [
+    {
+      "issue": "Workflow moves a card without explaining the report-status change.",
+      "evidence": "s-scene-stage0.png, s-scene-stage2.png and s-scene-transition.png retain the same Örnek kayıt A / Merkez sicil · Temsili payload.",
+      "change": "Keep the moving card but expose a concrete pending/approved status in Durum and an explicit review action or owner in Takip, so each selected stage adds useful tracking information."
+    },
+    {
+      "issue": "Throttled mobile first meaningful headline arrives above the performance bar.",
+      "evidence": "report.json mobile.vitals.lcpMs=3204; audit.txt allocates 123 KB to fonts.",
+      "change": "Prioritize the headline font, subset the Turkish glyph set and defer noncritical font weights and below-fold styling; remeasure slow-4G LCP below 2500 ms."
+    },
+    {
+      "issue": "The phone workflow requires substantial vertical travel to reach its stage selectors.",
+      "evidence": "s-mobile320-scene.png stacks three tall panels before the 01/02/03 controls.",
+      "change": "Place stage selection above the phone scene and display a compact current-stage panel with neighboring stage labels retained for orientation."
+    },
+    {
+      "issue": "Search discovery files are missing.",
+      "evidence": "audit.txt warns no robots.txt and no sitemap.",
+      "change": "Add a crawlable sitemap of canonical pages and reference it from robots.txt."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "idea": "Segika turns payroll incentives and health-report administration into a shared, traceable workspace, explained through ledgers, dossiers, calendars and approval flows.",
+  "criteria": {
+    "Design": {
+      "score": 7.6,
+      "evidence": [
+        "overview/01-1440.png: perforated ledger, tilted paper and stamped caption form a memorable composition; restrained mono labels and forest/mint palette connect it to the broader typography system.",
+        "Final after/03-dark-1440.jpg, 18-dark-1440.jpg, 19-dark-1440.jpg and 20-dark-1440.jpg: wide dashboard, phone, rule sheet and browser provide distinct hero silhouettes. overview/02,03,06,18,20 components also communicate different work rather than merely changing card text.",
+        "Final after/08,16,21 desktop views: editorial rows, featured/grid directory and connected trail create meaningful listing variety. overview/09..15 dossiers maintain legible shared anchors with differing internal diagrams.",
+        "Final after/02,04..07 and 17..20: repeated reading columns, FAQ, related links and the same expansive gradient ending still make the long-page rhythm predictable. The elaborate ledger is more distinctive than 07's arch and generic glyph cards."
+      ]
+    },
+    "Usability": {
+      "score": 7.5,
+      "evidence": [
+        "Final after/01..21: clear page propositions, breadcrumbs and consistent lime offer CTA establish purpose quickly. Final phone views preserve readable content and deliberate stacking.",
+        "test-results.json: all three engines pass 714 responsive cases, 118 experience checks and 39 interaction checks each; report filters recalculate totals and CSV, simulation validates input, directories filter actual content, chapter jumps move focus.",
+        "measurements.json finalVerification for all21: after consent, skip link is first and activates main; reducedMainHiddenText is empty. accessibility.json: all42 theme scans have no violations.",
+        "measurements.json mobile.vitals.lcpMs: 2948–3500ms on throttled phone, all above 2500ms. Mobile scroll is 60fps except03 at59fps with an83ms worst frame. Final after/01-dark-320.jpg and17-dark-320.jpg have particularly long repeated related/contact/footer tails."
+      ]
+    },
+    "Creativity": {
+      "score": 7.4,
+      "evidence": [
+        "overview/01 ledger,02 mapping,03 reconciliation,06 integration nodes,18 calendar and20 incident trail translate the administrative subject into recognizable visual structures.",
+        "overview/09..15: law dossiers vary referral arrows, eligibility rows, employment steps, research compartments and investment cascade;08/16/21 listings respond to different browsing purposes.",
+        "review-states/01 and17..20 s-scene-stage0/stage2 pairs: stage selection moves emphasis through the depicted work;18 also changes highlighted calendar dates. Reports confirm filters and reading progress affect real page content.",
+        "The subject idea is carried through, but much of the hero interface remains conventional tabbed software demonstration; repeated stage controls often restate the same three facts already inside the illustration. No singular interaction invention is demonstrated by this evidence."
+      ]
+    },
+    "Content": {
+      "score": 7.2,
+      "evidence": [
+        "after/09..15 and overview/09-light-reading-1..3.png: named laws, notification codes, dated checks, official source links and scope/conditions/period/application structure give the guides substance.",
+        "after/03 and19..20: sample data is explicitly identified; text distinguishes simulation from real operations, manual approval from automatic processing and software tracking from official reporting.",
+        "after/09..15: application preparation repeatedly ends with the same broad record/law/report checklist; it does not consistently give a law-specific practical sequence.",
+        "after/01,17..20: generic sample records A/B/C and schematic interface bars explain concepts but provide limited evidence of actual product outcomes. No detailed customer problem-to-result case study is visible in this reviewed set."
+      ]
+    }
+  },
+  "developer": {
+    "SemanticsSEO": {
+      "score": 7,
+      "evidence": [
+        "measurements.json audits:0 FAIL across21 individual crawls; reports contain one page h1 and21 unique desktop titles. Dossier chapter navigation updates reading focus and progress.",
+        "All21 audits warn that robots.txt and sitemap are absent on this local host. The supplied audit summaries do not expose an explicit404-status result or description-uniqueness matrix; those8-level requirements cannot be independently established here."
+      ]
+    },
+    "Animations": {
+      "score": 7,
+      "evidence": [
+        "review-states/01,17,18,20 s-scene-stage0/stage2 and transition frames show purposeful shifts in emphasis; supplements report6,10,58 and2 active transition animations respectively.19's supplement reports0 at the sampled instant, so no interpolation quality is inferred there.",
+        "All21 report.hover.noHoverChange and colorOnly arrays are empty for the two sampled header controls. All five opened h-02 pairs show the submenu pill/arrow treatment; h-01 pause-control response is subtle.",
+        "Page-transition frame samples show modest settling/fading on destination pages rather than a demonstrated continuous visual bridge. The same two shell hover targets are measured per page; these reports do not establish every primary content CTA's motion. Mobile scrolling is59–60fps; subjective timing quality cannot be established from stills."
+      ]
+    },
+    "Accessibility": {
+      "score": 8,
+      "evidence": [
+        "accessibility.json:42 final dark/light scans across21 routes contain no violations. All21 raw shoot reports also contain zero serious axe violations and empty noVisibleFocus/invisibleFocus lists.",
+        "Raw report.keyboard.skipLinkFirst=false occurs while the active consent dialog owns the focus sequence. finalVerification.postConsentKeyboard passes on all21: first stop is İçeriğe geç and activation focuses main. This is not treated as a missing skip link.",
+        "Raw reduced.hiddenText=52 is a shell/closed-content signal; all21 final reducedMainHiddenText arrays are empty, reduced.moving=false and supplement animations=0. Reduced scene images remain complete, and three-engine checks confirm still scenes and removal of playback controls."
+      ]
+    },
+    "WPO": {
+      "score": 6,
+      "evidence": [
+        "measurements.json mobile.vitals.lcpMs:2948–3500ms under slow4G/4xCPU, missing the2500ms gate on every page.01 desktop.vitals.cls=.08 misses the.05 gate; remaining desktop CLS is.001–.04 and all phone CLS is0.",
+        "Audits report pages approximately238–240KB and JavaScript33–36KB gzipped, comfortably within weight budgets. There is no loader. Desktop settledMs for the sampled five is2304–2370ms; phone settledMs includes the capture's fixed wait and is not interpreted as a forced intro.",
+        "Mobile scrollFps is60 on20 pages and59 on03;03 worstFrameMs=83. Measurements come from local headless runs with two concurrent captures, so they are evidence of this run rather than physical-device production benchmarks."
+      ]
+    },
+    "Responsive": {
+      "score": 7,
+      "evidence": [
+        "Final full-page views at1440,320 and390 and component crops at1440/320 cover all21. review.json reports no overflow in84 views; three engines pass2142 combined responsive cases.",
+        "overview/06-320.png switches node connections vertically;17-320.png turns the sidebar into a top strip;18-320.png retains a readable seven-column calendar;19-320.png now clearly depicts sibling branches. Final01/14 labels are clean and narrow-final.json verifies intact words in all three engines.",
+        "01 report.mobile.smallTargets includes a148x20 anchor, but target-verification.json identifies it as 'teklif isteyebilirsiniz' inside a closed FAQ details element (visible=false, closedDetails=true). It is not an exposed undersized target in the reviewed collapsed state; its expanded-state hit area remains unverified. Long repeated footer/contact stacks remain cumbersome on320px despite technically fitting."
+      ]
+    },
+    "Metadata": {
+      "score": 7,
+      "evidence": [
+        "All21 audit outputs have0 FAIL; rendered titles are page-specific and the42 theme scans find no accessible-name violations.",
+        "The supplied audit text is a failure/warning summary rather than a positive metadata manifest: an explicit successfully loaded og:image result is not visible. The complete8-level metadata row cannot be certified from absence of FAIL alone."
+      ]
+    }
+  },
+  "overall": 7.49,
+  "fixes": [
+    {
+      "area": "WPO / Usability",
+      "evidence": "measurements.json all21 mobile.vitals.lcpMs=2948–3500;01 desktop.vitals.cls=.08",
+      "problem": "Throttled first meaningful text arrives after the2.5s target, and the primary incentive page shifts more than the.05 budget on desktop.",
+      "change": "Profile the critical text/font/style path, reduce work that delays the heading/lead, and reserve initial layout dimensions on01. Recheck slow4G LCP below2.5s and CLS below.05."
+    },
+    {
+      "area": "Design / Responsive",
+      "evidence": "Final after/01-dark-320.jpg,17-dark-320.jpg and02/04..07 full-page views",
+      "problem": "Distinct diagrams converge into the same long reading/FAQ/related/contact/footer cadence; phone endings consume many screens.",
+      "change": "Reduce redundant explanatory blocks and related-card descriptions; condense mobile footer groups and contact spacing. Let the amount of subject content determine section length rather than repeating the same ending proportions."
+    },
+    {
+      "area": "Content / Creativity",
+      "evidence": "Final after/09..15 application sections;01/17..20 schematic sample interfaces",
+      "problem": "Specific legal names lead into generic preparation checklists, while examples demonstrate structure more than actual product value.",
+      "change": "Add a concrete law-specific worked workflow where appropriate and one documented product example showing the starting problem, action and resulting report or operational outcome. Keep sample scope clear."
+    },
+    {
+      "area": "Animations / Usability",
+      "evidence": "All21 report.hover.targets sample the same two header controls;review-states d-90 pairs",
+      "problem": "The evidence shows restrained state emphasis and modest page settling, but does not demonstrate a consistent response for every primary content CTA or a continuous page transition.",
+      "change": "Audit and capture offer buttons, content tabs, downloads and directory controls at rest/hover/focus; give any uncovered primary target the same purposeful feedback language, and use a brief spatially continuous navigation transition if it benefits orientation."
+    },
+    {
+      "area": "Responsive",
+      "evidence": "01 report.mobile.smallTargets=['A148x20']; target-verification.json: 'teklif isteyebilirsiniz', visible=false, closedDetails=true",
+      "problem": "The raw20px measurement belongs to a hidden anchor in a collapsed FAQ, so it does not establish an exposed target failure in the reviewed screenshots. Expanded-state target size has not been verified.",
+      "change": "Open the relevant FAQ and measure the visible anchor's actual hit area; increase it to at least24px only if that exposed-state check confirms it is undersized."
+    },
+    {
+      "area": "SemanticsSEO / Metadata",
+      "evidence": "All21 audit summaries: no robots.txt/no sitemap; no explicit404, unique-description or loaded-OG-image evidence",
+      "problem": "Local crawl discovery files are missing and several8-level requirements remain unverified in the packet.",
+      "change": "Provide the intended production robots/sitemap configuration and positive checks for real404 status, unique descriptions and successful OG-image loading. Treat this as verification work until a concrete failure is established."
+    }
+  ],
+  "scope": {
+    "visual": "Opened all42 individual overview component images, three comparison sheets, all84 full-page images and12 contact sheets for21 routes; reopened refreshed01/14 components and03/18/19/20 affected component/full-page views. Opened12 native reading strips. The earlier apparent missing light-theme sections were a tall-preview artifact and are not a finding.",
+    "interaction": "Opened all63 selected interaction PNGs, including all hover pairs, from01 and17..20 only. Read their15 report/supplement/final-verification JSONs. Detailed interaction imagery samples five pages; full-page/component imagery and browser measurement reports cover all21.",
+    "measurement": "Read measurements.json, audit text contained for all21 pages, test-results.json, narrow-final.json, review.json, final42-theme accessibility.json and target-verification.json. Raw consent-dialog keyboard and hidden-shell counts were distinguished from post-consent main verification. The raw148x20 anchor is inside a closed FAQ and is not treated as an exposed target failure. No source code, design notes, prior scores, live site or web was accessed.",
+    "calculation": "0.4*7.6 +0.3*7.5 +0.2*7.4 +0.1*7.2 =7.49. Developer scores are separate and do not enter this weighted overall.",
+    "limits": "Local headless measurements with concurrent captures; no physical-device production benchmark. Motion feel, every CTA hover, metadata positive manifests, legal accuracy and real404 were not independently established by this evidence. No external jury outcome is predicted."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "idea": "A navigable SGK incentive dossier helps employers understand 5746 R&D and design premium support through four reading chapters.",
+  "criteria": {
+    "Design": {
+      "score": 7,
+      "evidence": "s-desktop-consented.png pairs a strong two-line heading with a restrained numbered dossier; s-guide-reading.png carries the green rules and hierarchy into reading. d-03-scroll.png adds memorable oversized brand typography, while the related-card grid in r-02-mid.png remains conventional."
+    },
+    "Usability": {
+      "score": 7,
+      "evidence": "s-guide-reading.png clearly identifies the current chapter; final-verification.json verifies chapter focus and reading progress, post-consent skip activation and no serious accessibility violations. Mobile layouts remain readable, but report.json mobile.vitals.lcpMs is 3272 and m-01-hero.png shows consent obscuring the guide."
+    },
+    "Creativity": {
+      "score": 7,
+      "evidence": "s-desktop-consented.png turns legal codes 05746/15746 into a chapter-linked dossier, a subject-specific idea carried into the reading tracker in s-guide-reading.png. Conventional FAQ and related-card layouts in d-02-scroll.png and r-02-mid.png limit its reach."
+    },
+    "Content": {
+      "score": 7,
+      "evidence": "The hero identifies R&D/design support, specific law codes and article; s-guide-reading.png provides a dated source line and practical preparation checklist. Its advice remains broad: verify records, law number and reporting period, without a worked example or concrete documentary detail."
+    }
+  },
+  "developer": {
+    "SemanticsSEO": {
+      "score": 8,
+      "evidence": "audit.txt records zero FAILs for the crawled page; report.json desktop.h1 contains one descriptive heading and a page-specific title. Missing robots.txt and sitemap are explicit warnings. Evidence covers one page only."
+    },
+    "Animations": {
+      "score": 7,
+      "evidence": "h-01 pair visibly changes the pause-control treatment; h-02 pair adds background treatment and rotates the chevron. report.json hover.noHoverChange and colorOnly are empty; scrollFps is 59 desktop and 60 throttled mobile. final-verification.json verifies chapter/progress updates and a still reduced-motion scene. Page transition choreography is untested."
+    },
+    "Accessibility": {
+      "score": 8,
+      "evidence": "k-01 through k-04 show visible focus rings. final-verification.json supersedes earlier checks: post-consent skip is first and activates main, reducedMainHiddenText is empty and finalAccessibility passes with no serious violations. supplement.json records zero reduced-motion animations. report.json contrastNeedsReview is 44, an unresolved review count rather than confirmed failures."
+    },
+    "WPO": {
+      "score": 7,
+      "evidence": "audit.txt heaviest-page estimate is approximately 235 KB with 36 KB gzipped JS. report.json mobile CLS is 0 and scroll is 60 fps, with no loader; throttled mobile LCP 3272 ms exceeds the 2500 ms target despite the small transfer budget."
+    },
+    "Responsive": {
+      "score": 8,
+      "evidence": "m-01 through m-03 show deliberate single-column hierarchy and generous controls. s-mobile320-hero.png and s-mobile320-scene.png retain readable text and usable two-column chapter buttons at 320 px. report.json mobile has no overflow or small targets; supplement.json mobile320 has no overflow or small main text."
+    },
+    "Metadata": {
+      "score": 8,
+      "evidence": "audit.txt reports zero FAILs, including the metadata audit area, and report.json confirms the descriptive title 5746 SGK Teşvik | Segika. No metadata failure is evidenced."
+    }
+  },
+  "overall": 7.0,
+  "fixes": [
+    {
+      "issue": "The dossier stops short of concrete instructional substance.",
+      "evidence": "s-guide-reading.png offers general verification bullets; s-desktop-consented.png names the law and chapters but does not preview a practical outcome.",
+      "change": "Add a compact worked period example within the existing chapters, with specific records to gather, the checks performed and a documented outcome; cite the relevant source alongside it."
+    },
+    {
+      "issue": "First-visit consent hides much of the signature guide on phones.",
+      "evidence": "m-01-hero.png consent covers the chapter controls; m-02-scroll.png covers the related-content card. The consented 320 px frame confirms the underlying layout works.",
+      "change": "Reduce the initial consent panel height by putting policy links and detailed explanatory text inside preference management while preserving equally clear accept and required-only controls."
+    },
+    {
+      "issue": "Throttled mobile reading starts beyond the performance target.",
+      "evidence": "report.json mobile.vitals.lcpMs=3272 with h1#ap-title as the LCP element, despite an approximately 235 KB page in audit.txt.",
+      "change": "Profile the heading paint dependency and prioritize its critical styles/font; remove any render delay on the heading and verify throttled LCP falls below 2500 ms."
+    },
+    {
+      "issue": "Discovery files are absent.",
+      "evidence": "audit.txt warns no robots.txt and no sitemap.",
+      "change": "Provide robots.txt and a sitemap listing canonical public pages."
+    }
+  ]
+}

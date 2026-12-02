@@ -1,0 +1,18 @@
+WARN  /kategori/sgk-tesvikleri/     missing og:image
+WARN  /kategori/sgk-tesvikleri/     missing twitter:card
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+WARN  /kategori/sgk-tesvikleri/     ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_d_QF5e.ttf (use woff2)
+WARN  /kategori/sgk-tesvikleri/     ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_dNQF5e.ttf (use woff2)
+WARN  /kategori/sgk-tesvikleri/     ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_ehR15e.ttf (use woff2)
+WARN  /kategori/sgk-tesvikleri/     ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_eYR15e.ttf (use woff2)
+WARN  /kategori/sgk-tesvikleri/     ttf/otf font shipped: pxiByp8kv8JHgFVrLCz7V1s.ttf (use woff2)
+WARN  /kategori/sgk-tesvikleri/     ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbmyWckg.ttf (use woff2)
+WARN  /kategori/sgk-tesvikleri/     ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbl6Wckg.ttf (use woff2)
+WARN  /kategori/sgk-tesvikleri/     ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbrKRckg.ttf (use woff2)
+WARN  /kategori/sgk-tesvikleri/     ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbouRckg.ttf (use woff2)
+WARN  /kategori/sgk-tesvikleri/     fonts 502 KB (fewer weights, variable font, subset)
+
+1 pages crawled from http://127.0.0.1:8765/kategori/sgk-tesvikleri/
+heaviest page /kategori/sgk-tesvikleri/: ~604 KB | html 2 | JS 32 (gz) | CSS 68 (gz) | fonts 502 | images 0
+0 FAIL, 14 WARN

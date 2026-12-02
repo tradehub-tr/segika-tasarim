@@ -1,0 +1,7 @@
+WARN  /konu/sgk-vizite-sistemi/     sentence repeated 2x: "Siciller arasında tek tek geçiş yapmak yerine sağlık raporu takibi, ku"
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/konu/sgk-vizite-sistemi/
+heaviest page /konu/sgk-vizite-sistemi/: ~234 KB | html 3 | JS 36 (gz) | CSS 72 (gz) | fonts 123 | images 0
+0 FAIL, 3 WARN

@@ -1,0 +1,27 @@
+{
+  "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+  "consentDismissed": true,
+  "keyboard": [
+    {
+      "tag": "A",
+      "id": "",
+      "text": "İçeriğe geç"
+    },
+    {
+      "tag": "MAIN",
+      "id": "main",
+      "text": "Ana sayfa\n\nSGK İş Kazası Takibi\n\n\n\n\nSGK İş Kazası "
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "text": "Ana sayfa"
+    }
+  ],
+  "mainHiddenText": [],
+  "mobile320": {
+    "overflow": false,
+    "scrollY": 358,
+    "tableScroll": []
+  }
+}

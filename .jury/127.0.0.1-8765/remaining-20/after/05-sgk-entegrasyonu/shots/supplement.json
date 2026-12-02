@@ -1,0 +1,27 @@
+{
+  "path": "/program-ozellikleri/sgk-entegrasyonu/",
+  "consentDismissed": true,
+  "keyboard": [
+    {
+      "tag": "A",
+      "id": "",
+      "text": "İçeriğe geç"
+    },
+    {
+      "tag": "MAIN",
+      "id": "main",
+      "text": "Ana sayfa\n\nSGK Entegrasyonu\n\n\n\n\nSGK Entegrasyonu\nB"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "text": "Ana sayfa"
+    }
+  ],
+  "mainHiddenText": [],
+  "mobile320": {
+    "overflow": false,
+    "scrollY": 427,
+    "tableScroll": []
+  }
+}

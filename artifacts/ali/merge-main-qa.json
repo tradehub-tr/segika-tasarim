@@ -1,0 +1,5047 @@
+{
+  "date": "2026-12-02",
+  "ours": "merge-resolution-files.json",
+  "passed": true,
+  "responsiveCases": 2142,
+  "interactionChecks": 117,
+  "motionChecks": 414,
+  "sharedCases": {
+    "browserCases": 30,
+    "layoutFailures": 0,
+    "unexpectedModes": 0,
+    "missingGreenBrand": 0,
+    "casesWithPageErrors": 0,
+    "casesWithMissingHashTargets": 0,
+    "casesWithAxeViolations": 0,
+    "interactionsPassed": 13,
+    "interactionsFailed": 0
+  },
+  "sharedFlows": [
+    {
+      "check": "SEO inventory, metadata, OG files, robots, pagination and static link health",
+      "pages": 85,
+      "redirects": 6,
+      "implemented": 85,
+      "ahmetRoutes": 20,
+      "localLinkTargets": 124,
+      "rows": [
+        {
+          "path": "/",
+          "title": "SGK Teşvik ve Otomasyon Yazılımı | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/anasayfa.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 27
+        },
+        {
+          "path": "/blog/",
+          "title": "Blog | Segika SGK Otomasyon Yazılımı",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/blog.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 60
+        },
+        {
+          "path": "/duyurular/",
+          "title": "Duyurular | Segika SGK Otomasyon Yazılımı",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/duyurular.jpg",
+          "prev": null,
+          "next": "https://www.segika.com/duyurular/page/2/",
+          "anchors": 35
+        },
+        {
+          "path": "/hakkimizda/",
+          "title": "Hakkımızda | Segika SGK Otomasyon ve Teşvik Yazılımı",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/hakkimizda.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 10
+        },
+        {
+          "path": "/iletisim/",
+          "title": "İletişim | Segika SGK Otomasyon ve Teşvik Yazılımı",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/iletisim.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 17
+        },
+        {
+          "path": "/danismanlik-hizmetleri/",
+          "title": "Danışmanlık Hizmetleri: Hukuk, İK ve İşe Alım | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/danismanlik-hizmetleri.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 15
+        },
+        {
+          "path": "/danismanlik/insan-kaynaklari-yonetimi/",
+          "title": "İnsan Kaynakları Yönetimi Danışmanlığı | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/danismanlik-insan-kaynaklari-yonetimi.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 16
+        },
+        {
+          "path": "/danismanlik/is-ve-sosyal-guvenlik-hukuku-danismanligi/",
+          "title": "İş ve Sosyal Güvenlik Hukuku Danışmanlığı | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/danismanlik-is-ve-sosyal-guvenlik-hukuku-danismanligi.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 21
+        },
+        {
+          "path": "/danismanlik/personel-bulma-ve-ise-alim/",
+          "title": "Personel Bulma ve İşe Alım Danışmanlığı | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/danismanlik-personel-bulma-ve-ise-alim.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 20
+        },
+        {
+          "path": "/iskur-bildirimi-programi/",
+          "title": "İşkur Bildirimi Programı | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 15
+        },
+        {
+          "path": "/kimlik-bildirimi-programi/",
+          "title": "Kimlik Bildirimi Programı | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/program-ozellikleri/calisan-maas-hesaplama/",
+          "title": "Çalışan Maaş Hesaplama | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 11
+        },
+        {
+          "path": "/program-ozellikleri/calisan-tazminat-hesaplama/",
+          "title": "Çalışan Tazminat Hesaplama | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 11
+        },
+        {
+          "path": "/program-ozellikleri/deneme-ve-is-guvencesi-takibi/",
+          "title": "Deneme ve İş Güvencesi Takibi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 14
+        },
+        {
+          "path": "/program-ozellikleri/fiyatlandirma/",
+          "title": "Segika Fiyatlandırma | SGK Otomasyon ve Teşvik Paketleri",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/program-ozellikleri-fiyatlandirma.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 14
+        },
+        {
+          "path": "/program-ozellikleri/insan-kaynaklari-raporlari/",
+          "title": "İnsan Kaynakları Raporları | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 11
+        },
+        {
+          "path": "/program-ozellikleri/iskur-isgucu-cizelgesi-otomatik-bildirimi/",
+          "title": "İşkur İşgücü Çizelgesi Otomatik Bildirimi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 14
+        },
+        {
+          "path": "/program-ozellikleri/iskur-isgucu-cizelgesi/",
+          "title": "İşkur İşgücü Çizelgesi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/program-ozellikleri/myk-analizi-ve-takibi/",
+          "title": "MYK Analizi ve Takibi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 14
+        },
+        {
+          "path": "/program-ozellikleri/otomatik-kimlik-bildirimi/",
+          "title": "Otomatik Kimlik Bildirimi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 14
+        },
+        {
+          "path": "/program-ozellikleri/sektorler/",
+          "title": "Sektörel Faydalar | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/program-ozellikleri-sektorler.png",
+          "prev": null,
+          "next": null,
+          "anchors": 18
+        },
+        {
+          "path": "/program-ozellikleri/sgk-entegrasyonu/",
+          "title": "SGK Entegrasyonu | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/program-ozellikleri-sgk-entegrasyonu.png",
+          "prev": null,
+          "next": null,
+          "anchors": 19
+        },
+        {
+          "path": "/program-ozellikleri/sgk-hizmet-listesi/",
+          "title": "SGK Hizmet Listesi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 12
+        },
+        {
+          "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+          "title": "SGK İş Kazası Takibi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/program-ozellikleri-sgk-is-kazasi-takibi.png",
+          "prev": null,
+          "next": null,
+          "anchors": 21
+        },
+        {
+          "path": "/program-ozellikleri/sgk-ise-giris-cikis-listesi/",
+          "title": "SGK İşe Giriş Çıkış Listesi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+          "title": "SGK Potansiyel Teşvik Sorgulama | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/program-ozellikleri-sgk-potansiyel-tesvik-sorgulama.png",
+          "prev": null,
+          "next": null,
+          "anchors": 18
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+          "title": "SGK Sağlık Raporu Otomatik Onaylama | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/program-ozellikleri-sgk-saglik-raporu-otomatik-onaylama.png",
+          "prev": null,
+          "next": null,
+          "anchors": 21
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+          "title": "SGK Sağlık Raporu Takibi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/program-ozellikleri-sgk-saglik-raporu-takibi.png",
+          "prev": null,
+          "next": null,
+          "anchors": 20
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tahakkuk-raporu/",
+          "title": "SGK Tahakkuk Raporu | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+          "title": "SGK Teşvik Hesaplama | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/program-ozellikleri-sgk-tesvik-hesaplama.png",
+          "prev": null,
+          "next": null,
+          "anchors": 22
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+          "title": "SGK Teşvik Raporları | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/program-ozellikleri-sgk-tesvik-raporlari.png",
+          "prev": null,
+          "next": null,
+          "anchors": 23
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+          "title": "SGK Teşvik Simülasyonu | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/program-ozellikleri-sgk-tesvik-simulasyonu.png",
+          "prev": null,
+          "next": null,
+          "anchors": 20
+        },
+        {
+          "path": "/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
+          "title": "SGK Yardımcı Araçlar ve Raporlar | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 22
+        },
+        {
+          "path": "/program-ozellikleri/tanitim-videolari-ve-brosur/",
+          "title": "Tanıtım Videoları ve Broşür | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 30
+        },
+        {
+          "path": "/sgk-araclari-ve-raporlar/",
+          "title": "SGK Araçları ve Raporlar | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 27
+        },
+        {
+          "path": "/sgk-tesvik-programi/",
+          "title": "SGK Teşvik Programı | Hesaplama ve Raporlama | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/sgk-tesvik-programi.png",
+          "prev": null,
+          "next": null,
+          "anchors": 28
+        },
+        {
+          "path": "/sgk-vizite-programi/",
+          "title": "SGK Vizite Programı | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/sgk-vizite-programi.png",
+          "prev": null,
+          "next": null,
+          "anchors": 26
+        },
+        {
+          "path": "/sgk-isveren-rehberi/alt-isverenle-calismak/",
+          "title": "Alt İşverenle Çalışmak | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 12
+        },
+        {
+          "path": "/sgk-isveren-rehberi/gecici-is-devri/",
+          "title": "Geçici İş Devri | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 12
+        },
+        {
+          "path": "/sgk-isveren-rehberi/hastalik-ve-gecici-is-goremezlik/",
+          "title": "Hastalık ve Geçici İş Göremezlik | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/sgk-isveren-rehberi/is-kazasi-ve-meslek-hastaligi/",
+          "title": "İş Kazası ve Meslek Hastalığı | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 14
+        },
+        {
+          "path": "/sgk-isveren-rehberi/is-yeri-denetim-nedenleri/",
+          "title": "İş Yeri Denetim Nedenleri | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/sgk-isveren-rehberi/is-yeri-denetim-sekilleri/",
+          "title": "İş Yeri Denetim Şekilleri | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/sgk-isveren-rehberi/is-yeri-denetim-sonuclarina-itiraz/",
+          "title": "İş Yeri Denetim Sonuçlarına İtiraz | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/sgk-isveren-rehberi/is-yeri-denetimi/",
+          "title": "İş Yeri Denetimi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/sgk-isveren-rehberi/is-yerini-bildirme-yukumlulugu/",
+          "title": "İş Yerini Bildirme Yükümlülüğü | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/sgk-isveren-rehberi/sgk-idari-para-cezalari/",
+          "title": "SGK İdari Para Cezaları | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/sgk-isveren-rehberi/sgk-kontrol-listesi/",
+          "title": "SGK Kontrol Listesi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 10
+        },
+        {
+          "path": "/sgk-isveren-rehberi/sgk-rehberi/",
+          "title": "SGK Rehberi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 16
+        },
+        {
+          "path": "/sgk-isveren-rehberi/sigorta-primleri-odeme-yukumlulugu/",
+          "title": "Sigorta Primleri Ödeme Yükümlülüğü | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/sgk-isveren-rehberi/sigortalinin-isten-ayrilmasi/",
+          "title": "Sigortalının İşten Ayrılması | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/sgk-isveren-rehberi/sigortaliyi-bildirme-yukumlulugu/",
+          "title": "Sigortalıyı Bildirme Yükümlülüğü | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+          "title": "14857 SGK Teşvik | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/sgk-tesvikleri-14857-sgk-tesvik.png",
+          "prev": null,
+          "next": null,
+          "anchors": 22
+        },
+        {
+          "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+          "title": "2828 SGK Teşvik | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/sgk-tesvikleri-2828-sgk-tesvik.png",
+          "prev": null,
+          "next": null,
+          "anchors": 22
+        },
+        {
+          "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+          "title": "3294 SGK Teşvik | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/sgk-tesvikleri-3294-sgk-tesvik.png",
+          "prev": null,
+          "next": null,
+          "anchors": 22
+        },
+        {
+          "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+          "title": "5510 SGK Teşvik | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/sgk-tesvikleri-5510-sgk-tesvik.png",
+          "prev": null,
+          "next": null,
+          "anchors": 22
+        },
+        {
+          "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+          "title": "5746 SGK Teşvik | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/sgk-tesvikleri-5746-sgk-tesvik.png",
+          "prev": null,
+          "next": null,
+          "anchors": 22
+        },
+        {
+          "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+          "title": "6111 SGK Teşvik | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/sgk-tesvikleri-6111-sgk-tesvik.png",
+          "prev": null,
+          "next": null,
+          "anchors": 22
+        },
+        {
+          "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+          "title": "6322 SGK Teşvik | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/sgk-tesvikleri-6322-sgk-tesvik.png",
+          "prev": null,
+          "next": null,
+          "anchors": 22
+        },
+        {
+          "path": "/cerez-politikasi-ab/",
+          "title": "Çerez Politikası (AB) | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 63
+        },
+        {
+          "path": "/gizlilik/",
+          "title": "Gizlilik | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 16
+        },
+        {
+          "path": "/kurallar/cerez-ayarlari/",
+          "title": "Çerez Ayarları | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 18
+        },
+        {
+          "path": "/kurallar/gizlilik-politikasi/",
+          "title": "Gizlilik Politikası | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 18
+        },
+        {
+          "path": "/kurallar/kullanim-kosullari/",
+          "title": "Kullanım Koşulları | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 16
+        },
+        {
+          "path": "/author/admin/",
+          "title": "Yazar: admin, 51 yazılık Segika arşivi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/author-admin.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 145
+        },
+        {
+          "path": "/duyurular/page/2/",
+          "title": "Duyurular, Sayfa 2: SGK Teşvikleri ve İşveren Rehberi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/duyurular-page-2.jpg",
+          "prev": "https://www.segika.com/duyurular/",
+          "next": "https://www.segika.com/duyurular/page/3/",
+          "anchors": 38
+        },
+        {
+          "path": "/duyurular/page/3/",
+          "title": "Duyurular, Sayfa 3: İşveren Yükümlülükleri ve Danışmanlık | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/duyurular-page-3.jpg",
+          "prev": "https://www.segika.com/duyurular/page/2/",
+          "next": "https://www.segika.com/duyurular/page/4/",
+          "anchors": 46
+        },
+        {
+          "path": "/duyurular/page/4/",
+          "title": "Duyurular, Sayfa 4: Program Özellikleri Yazıları | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/duyurular-page-4.jpg",
+          "prev": "https://www.segika.com/duyurular/page/3/",
+          "next": "https://www.segika.com/duyurular/page/5/",
+          "anchors": 38
+        },
+        {
+          "path": "/duyurular/page/5/",
+          "title": "Duyurular, Sayfa 5: Arşivin İlk Üç Yazısı | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/duyurular-page-5.jpg",
+          "prev": "https://www.segika.com/duyurular/page/4/",
+          "next": null,
+          "anchors": 19
+        },
+        {
+          "path": "/kategori/danismanlik/",
+          "title": "Danışmanlık Kategorisi: İş Hukuku, İK ve İşe Alım | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/kategori-danismanlik.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 16
+        },
+        {
+          "path": "/kategori/duyurular/",
+          "title": "Duyurular Kategorisi | Segika SGK Otomasyon Yazılımı",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/kategori-duyurular.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/kategori/kurallar/",
+          "title": "Kurallar | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 12
+        },
+        {
+          "path": "/kategori/program-ozellikleri/",
+          "title": "Program Özellikleri | Segika SGK Otomasyon Modülleri",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/kategori-program-ozellikleri.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 56
+        },
+        {
+          "path": "/kategori/sgk-isveren-rehberi/",
+          "title": "SGK İşveren Rehberi | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 19
+        },
+        {
+          "path": "/kategori/sgk-tesvikleri/",
+          "title": "SGK Teşvikleri | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/kategori-sgk-tesvikleri.png",
+          "prev": null,
+          "next": null,
+          "anchors": 22
+        },
+        {
+          "path": "/kategori/uncategorized/",
+          "title": "Kategorisiz (Uncategorized) Arşivi | Segika SGK Otomasyon Yazılımı",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "/assets/media/og/kategori-uncategorized.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 13
+        },
+        {
+          "path": "/konu/insan-kaynaklari-araclari/",
+          "title": "İnsan Kaynakları Araçları | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 8
+        },
+        {
+          "path": "/konu/iskur-araclari/",
+          "title": "İşkur Araçları | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 5
+        },
+        {
+          "path": "/konu/myk-belge-sorgulama/",
+          "title": "MYK Belge Sorgulama | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 4
+        },
+        {
+          "path": "/konu/raporlar/",
+          "title": "Raporlar | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 12
+        },
+        {
+          "path": "/konu/sgk-otomasyon/",
+          "title": "SGK Otomasyon | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 8
+        },
+        {
+          "path": "/konu/sgk-tesvik-hesaplama/",
+          "title": "SGK Teşvik Hesaplama İçerikleri | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/konu-sgk-tesvik-hesaplama.png",
+          "prev": null,
+          "next": null,
+          "anchors": 21
+        },
+        {
+          "path": "/konu/sgk-vizite-sistemi/",
+          "title": "SGK Vizite Sistemi İçerikleri | Segika",
+          "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+          "og": "https://www.segika.com/assets/media/ali-social/konu-sgk-vizite-sistemi.png",
+          "prev": null,
+          "next": null,
+          "anchors": 18
+        },
+        {
+          "path": "/konu/sgk-yardimci-araclar/",
+          "title": "SGK Yardımcı Araçlar | Segika",
+          "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "og": "https://www.segika.com/assets/media/og-image.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 7
+        },
+        {
+          "path": "/sitemap.html",
+          "title": "Site Haritası | Segika SGK Otomasyon Yazılımı",
+          "robots": "index, follow",
+          "og": "/assets/media/og/sitemap.jpg",
+          "prev": null,
+          "next": null,
+          "anchors": 97
+        }
+      ]
+    },
+    {
+      "check": "shared header, mobile menu, footer and quote links on Ahmet routes",
+      "routes": 20,
+      "localSharedTargets": 64,
+      "results": [
+        {
+          "route": "/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 29,
+          "offer": 3,
+          "current": []
+        },
+        {
+          "route": "/blog/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 29,
+          "offer": 1,
+          "current": []
+        },
+        {
+          "route": "/duyurular/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 29,
+          "offer": 1,
+          "current": []
+        },
+        {
+          "route": "/hakkimizda/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 29,
+          "offer": 3,
+          "current": []
+        },
+        {
+          "route": "/iletisim/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 29,
+          "offer": 1,
+          "current": [
+            "İletişim"
+          ]
+        },
+        {
+          "route": "/danismanlik-hizmetleri/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 28,
+          "offer": 0,
+          "current": [
+            "Danışmanlık Hizmetleri"
+          ]
+        },
+        {
+          "route": "/danismanlik/insan-kaynaklari-yonetimi/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 28,
+          "offer": 0,
+          "current": [
+            "Danışmanlık Hizmetleri"
+          ]
+        },
+        {
+          "route": "/danismanlik/is-ve-sosyal-guvenlik-hukuku-danismanligi/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 28,
+          "offer": 0,
+          "current": [
+            "Danışmanlık Hizmetleri"
+          ]
+        },
+        {
+          "route": "/danismanlik/personel-bulma-ve-ise-alim/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 28,
+          "offer": 0,
+          "current": [
+            "Danışmanlık Hizmetleri"
+          ]
+        },
+        {
+          "route": "/program-ozellikleri/fiyatlandirma/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 29,
+          "offer": 7,
+          "current": [
+            "Fiyatlandırma"
+          ]
+        },
+        {
+          "route": "/author/admin/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 29,
+          "offer": 1,
+          "current": []
+        },
+        {
+          "route": "/duyurular/page/2/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 29,
+          "offer": 1,
+          "current": []
+        },
+        {
+          "route": "/duyurular/page/3/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 29,
+          "offer": 1,
+          "current": []
+        },
+        {
+          "route": "/duyurular/page/4/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 29,
+          "offer": 1,
+          "current": []
+        },
+        {
+          "route": "/duyurular/page/5/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 29,
+          "offer": 1,
+          "current": []
+        },
+        {
+          "route": "/kategori/danismanlik/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 28,
+          "offer": 0,
+          "current": []
+        },
+        {
+          "route": "/kategori/duyurular/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 28,
+          "offer": 0,
+          "current": []
+        },
+        {
+          "route": "/kategori/program-ozellikleri/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 29,
+          "offer": 1,
+          "current": [
+            "Program Özellikleri"
+          ]
+        },
+        {
+          "route": "/kategori/uncategorized/",
+          "header": 57,
+          "mobile": 54,
+          "footer": 29,
+          "offer": 1,
+          "current": []
+        },
+        {
+          "route": "/sitemap.html",
+          "header": 57,
+          "mobile": 54,
+          "footer": 29,
+          "offer": 1,
+          "current": []
+        }
+      ]
+    },
+    {
+      "check": "GitHub Pages subpath for mapped routes",
+      "base": "/segika-tasarim/",
+      "routes": 85
+    },
+    {
+      "check": "mobile cookie panel, skip link, menu focus/scroll and CTA",
+      "cases": 8,
+      "results": [
+        {
+          "route": "/",
+          "viewport": "320×568",
+          "cookie": [
+            320,
+            123
+          ],
+          "cta": 54,
+          "offer": 44
+        },
+        {
+          "route": "/hakkimizda/",
+          "viewport": "320×568",
+          "cookie": [
+            320,
+            123
+          ],
+          "cta": 52,
+          "offer": 52
+        },
+        {
+          "route": "/duyurular/page/3/",
+          "viewport": "320×568",
+          "cookie": [
+            320,
+            123
+          ],
+          "cta": null,
+          "offer": 52
+        },
+        {
+          "route": "/sitemap.html",
+          "viewport": "320×568",
+          "cookie": [
+            320,
+            123
+          ],
+          "cta": null,
+          "offer": 52
+        },
+        {
+          "route": "/",
+          "viewport": "568×320",
+          "cookie": [
+            568,
+            105
+          ],
+          "cta": 54,
+          "offer": 44
+        },
+        {
+          "route": "/hakkimizda/",
+          "viewport": "568×320",
+          "cookie": [
+            568,
+            105
+          ],
+          "cta": 52,
+          "offer": 52
+        },
+        {
+          "route": "/duyurular/page/3/",
+          "viewport": "568×320",
+          "cookie": [
+            568,
+            105
+          ],
+          "cta": null,
+          "offer": 52
+        },
+        {
+          "route": "/sitemap.html",
+          "viewport": "568×320",
+          "cookie": [
+            568,
+            105
+          ],
+          "cta": null,
+          "offer": 52
+        }
+      ]
+    },
+    {
+      "check": "header menu matches live segika.com menu",
+      "topItems": 5
+    },
+    {
+      "check": "hero integration loop, fixed proof and sector link",
+      "seamlessWidths": [
+        320,
+        1440,
+        2560
+      ]
+    },
+    {
+      "check": "prices, nested legal links and quote CTA",
+      "route": "/program-ozellikleri/fiyatlandirma/",
+      "values": {
+        "initial": [
+          1600,
+          1850,
+          2600
+        ],
+        "step50": [
+          2550,
+          3000,
+          4250
+        ],
+        "last500": [
+          10150,
+          11850,
+          16900
+        ]
+      },
+      "keyboard": [
+        "End",
+        "Home"
+      ]
+    },
+    {
+      "check": "404 deep path (simulated HTTP 404)",
+      "hrefs": [
+        {
+          "url": "http://127.0.0.1:8765/qa-olmayan/bir/alt/sayfa.html",
+          "href": "/"
+        },
+        {
+          "url": "http://127.0.0.1:8765/v2/qa-olmayan/bir/alt/sayfa.html",
+          "href": "/"
+        },
+        {
+          "url": "https://qa-segika.github.io/segika-onizleme/olmayan/bir/sayfa.html",
+          "href": "/segika-onizleme/"
+        },
+        {
+          "url": "https://qa-segika.github.io/segika-onizleme/eski/olmayan/bir/sayfa.html",
+          "href": "/segika-onizleme/"
+        }
+      ]
+    },
+    {
+      "check": "cross-page quote CTA and mobile navigation",
+      "from": "hakkimizda",
+      "to": "/#teklif",
+      "top": 91.59375,
+      "height": 69
+    },
+    {
+      "check": "legal pages and shared modal content",
+      "documents": 3
+    },
+    {
+      "check": "lead",
+      "route": "hizmetler",
+      "selected": "SGK Teşvik",
+      "draftEventIntercepted": true,
+      "target": "mailto:sgk@turksab.com"
+    },
+    {
+      "check": "lead",
+      "route": "hakkimizda",
+      "selected": "SGK Teşvik",
+      "draftEventIntercepted": true,
+      "target": "mailto:sgk@turksab.com"
+    },
+    {
+      "check": "lead",
+      "route": "ucretsiz-deneme",
+      "selected": "SGK Otomasyon",
+      "draftEventIntercepted": true,
+      "target": "mailto:sgk@turksab.com"
+    }
+  ],
+  "mediaChecks": {
+    "passed": true,
+    "records": [
+      {
+        "browser": "chromium",
+        "route": "/sgk-tesvik-programi/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "chromium",
+        "route": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "chromium",
+        "route": "/program-ozellikleri/sgk-tesvik-raporlari/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "chromium",
+        "route": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "chromium",
+        "route": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "chromium",
+        "route": "/program-ozellikleri/sgk-entegrasyonu/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "chromium",
+        "route": "/sgk-vizite-programi/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 1,
+        "video": {
+          "preload": "none",
+          "sources": [
+            {
+              "src": "../assets/media/product/saglik-raporu-tanitim.mp4",
+              "type": "video/mp4",
+              "canPlay": "maybe"
+            }
+          ]
+        },
+        "playback": true,
+        "passed": true
+      },
+      {
+        "browser": "chromium",
+        "route": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "chromium",
+        "route": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 1,
+        "video": {
+          "preload": "none",
+          "sources": [
+            {
+              "src": "../../assets/media/product/saglik-raporu-tanitim.mp4",
+              "type": "video/mp4",
+              "canPlay": "maybe"
+            }
+          ]
+        },
+        "passed": true
+      },
+      {
+        "browser": "chromium",
+        "route": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 1,
+        "video": {
+          "preload": "none",
+          "sources": [
+            {
+              "src": "../../assets/media/product/is-kazasi-tanitim.mp4",
+              "type": "video/mp4",
+              "canPlay": "maybe"
+            }
+          ]
+        },
+        "passed": true
+      },
+      {
+        "browser": "firefox",
+        "route": "/sgk-tesvik-programi/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "firefox",
+        "route": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "firefox",
+        "route": "/program-ozellikleri/sgk-tesvik-raporlari/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "firefox",
+        "route": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "firefox",
+        "route": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "firefox",
+        "route": "/program-ozellikleri/sgk-entegrasyonu/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "firefox",
+        "route": "/sgk-vizite-programi/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 1,
+        "video": {
+          "preload": "none",
+          "sources": [
+            {
+              "src": "../assets/media/product/saglik-raporu-tanitim.mp4",
+              "type": "video/mp4",
+              "canPlay": "maybe"
+            }
+          ]
+        },
+        "playback": true,
+        "passed": true
+      },
+      {
+        "browser": "firefox",
+        "route": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "firefox",
+        "route": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 1,
+        "video": {
+          "preload": "none",
+          "sources": [
+            {
+              "src": "../../assets/media/product/saglik-raporu-tanitim.mp4",
+              "type": "video/mp4",
+              "canPlay": "maybe"
+            }
+          ]
+        },
+        "passed": true
+      },
+      {
+        "browser": "firefox",
+        "route": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 1,
+        "video": {
+          "preload": "none",
+          "sources": [
+            {
+              "src": "../../assets/media/product/is-kazasi-tanitim.mp4",
+              "type": "video/mp4",
+              "canPlay": "maybe"
+            }
+          ]
+        },
+        "passed": true
+      },
+      {
+        "browser": "webkit",
+        "route": "/sgk-tesvik-programi/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "webkit",
+        "route": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "webkit",
+        "route": "/program-ozellikleri/sgk-tesvik-raporlari/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "webkit",
+        "route": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "webkit",
+        "route": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "webkit",
+        "route": "/program-ozellikleri/sgk-entegrasyonu/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "webkit",
+        "route": "/sgk-vizite-programi/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 1,
+        "video": {
+          "preload": "none",
+          "sources": [
+            {
+              "src": "../assets/media/product/saglik-raporu-tanitim.mp4",
+              "type": "video/mp4",
+              "canPlay": "maybe"
+            }
+          ]
+        },
+        "playback": true,
+        "passed": true
+      },
+      {
+        "browser": "webkit",
+        "route": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 0,
+        "passed": true
+      },
+      {
+        "browser": "webkit",
+        "route": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 1,
+        "video": {
+          "preload": "none",
+          "sources": [
+            {
+              "src": "../../assets/media/product/saglik-raporu-tanitim.mp4",
+              "type": "video/mp4",
+              "canPlay": "maybe"
+            }
+          ]
+        },
+        "passed": true
+      },
+      {
+        "browser": "webkit",
+        "route": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+        "zoomLoaded": true,
+        "focusRestored": true,
+        "videos": 1,
+        "video": {
+          "preload": "none",
+          "sources": [
+            {
+              "src": "../../assets/media/product/is-kazasi-tanitim.mp4",
+              "type": "video/mp4",
+              "canPlay": "maybe"
+            }
+          ]
+        },
+        "passed": true
+      }
+    ]
+  },
+  "engines": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "routeCount": 21,
+      "responsiveCases": 714,
+      "routes": [
+        {
+          "path": "/sgk-tesvik-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-entegrasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sektorler/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/kategori/sgk-tesvikleri/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-vizite-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-vizite-sistemi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        }
+      ],
+      "exceptions": [],
+      "passed": true,
+      "experience": {
+        "browser": "chromium",
+        "checks": [
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Visible playback advances automatically",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Tab visibility signal suspends playback",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "Directory topic drives the actual content filter",
+            "passed": true
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "Reset restores the topic index",
+            "passed": true
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "Directory topic drives the actual content filter",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "Reset restores the topic index",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "Directory topic drives the actual content filter",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "Reset restores the topic index",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          }
+        ],
+        "passed": true
+      },
+      "interactions": {
+        "browser": "chromium",
+        "checks": [
+          {
+            "name": "Report workplace filter recalculates total",
+            "passed": true
+          },
+          {
+            "name": "Report period filter recalculates rows",
+            "passed": true
+          },
+          {
+            "name": "Chart labels follow report period and business filters",
+            "passed": true
+          },
+          {
+            "name": "Floating contact does not cover the mobile example",
+            "passed": true
+          },
+          {
+            "name": "Floating contact returns after the reading area",
+            "passed": true
+          },
+          {
+            "name": "Comparison scene uses the actual selected report totals",
+            "passed": true
+          },
+          {
+            "name": "CSV reflects selected period and workplace",
+            "passed": true
+          },
+          {
+            "name": "Simulation multiplies user assumptions",
+            "passed": true
+          },
+          {
+            "name": "Distribution preserves remainder",
+            "passed": true
+          },
+          {
+            "name": "Unit and site controls update output",
+            "passed": true
+          },
+          {
+            "name": "Empty simulation input produces accessible error",
+            "passed": true
+          },
+          {
+            "name": "Negative simulation input rejected",
+            "passed": true
+          },
+          {
+            "name": "Zero is a valid simulation value",
+            "passed": true
+          },
+          {
+            "name": "Range keyboard and number field synchronize",
+            "passed": true
+          },
+          {
+            "name": "Out-of-range unit rejected",
+            "passed": true
+          },
+          {
+            "name": "Calculation methods support tab keyboard navigation",
+            "passed": true
+          },
+          {
+            "name": "Bulk candidate example changes content",
+            "passed": true
+          },
+          {
+            "name": "Integration choice updates device content",
+            "passed": true
+          },
+          {
+            "name": "Sector selector updates relevant narrative",
+            "passed": true
+          },
+          {
+            "name": "Escape cancels selection",
+            "passed": true
+          },
+          {
+            "name": "Home/Enter commits first sector",
+            "passed": true
+          },
+          {
+            "name": "Sector keyboard selection is stable under a stationary pointer",
+            "passed": true
+          },
+          {
+            "name": "Vizite switches to accident workflow",
+            "passed": true
+          },
+          {
+            "name": "Health report filter shows one matching record",
+            "passed": true
+          },
+          {
+            "name": "Manual approval preserves SMS distinction",
+            "passed": true
+          },
+          {
+            "name": "Accident workflow distinguishes official reporting",
+            "passed": true
+          },
+          {
+            "name": "/kategori/sgk-tesvikleri/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/kategori/sgk-tesvikleri/ reset search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-tesvik-hesaplama/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-tesvik-hesaplama/ reset search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-vizite-sistemi/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-vizite-sistemi/ reset search",
+            "passed": true
+          },
+          {
+            "name": "Search normalizes Turkish characters",
+            "passed": true
+          },
+          {
+            "name": "Original incentive demo still synchronizes devices",
+            "passed": true
+          },
+          {
+            "name": "FAQ remains keyboard operable",
+            "passed": true
+          },
+          {
+            "name": "Full keyboard navigation starts at the skip link after consent",
+            "passed": true
+          },
+          {
+            "name": "Skip link moves focus into main",
+            "passed": true
+          },
+          {
+            "name": "Reduced motion leaves main text available",
+            "passed": true
+          },
+          {
+            "name": "No JavaScript exceptions",
+            "passed": true,
+            "detail": []
+          }
+        ],
+        "passed": true,
+        "exceptions": []
+      },
+      "coldLoad": {
+        "scrollY": 0,
+        "headerBottom": 101,
+        "breadcrumbTop": 120,
+        "throttled": true,
+        "passed": true
+      },
+      "consentControls": {
+        "boxes": [
+          {
+            "text": "Çerez Politikası",
+            "x": 16,
+            "y": 789,
+            "width": 97.203125,
+            "height": 44
+          },
+          {
+            "text": "Kabul et",
+            "x": 16,
+            "y": 843.5,
+            "width": 90.65625,
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "x": 114.65625,
+            "y": 841,
+            "width": 90.671875,
+            "height": 49
+          },
+          {
+            "text": "Tercihleri yönet",
+            "x": 213.328125,
+            "y": 842,
+            "width": 90.65625,
+            "height": 47
+          }
+        ],
+        "overlap": false,
+        "region": "region",
+        "modal": null,
+        "height": 161.1875,
+        "preferencesOpened": true,
+        "passed": true
+      }
+    },
+    "firefox": {
+      "browser": "firefox",
+      "version": "159.0",
+      "routeCount": 21,
+      "responsiveCases": 714,
+      "routes": [
+        {
+          "path": "/sgk-tesvik-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-entegrasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sektorler/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/kategori/sgk-tesvikleri/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-vizite-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-vizite-sistemi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        }
+      ],
+      "exceptions": [],
+      "passed": true,
+      "experience": {
+        "browser": "firefox",
+        "checks": [
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Visible playback advances automatically",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Tab visibility signal suspends playback",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "Directory topic drives the actual content filter",
+            "passed": true
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "Reset restores the topic index",
+            "passed": true
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "Directory topic drives the actual content filter",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "Reset restores the topic index",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "Directory topic drives the actual content filter",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "Reset restores the topic index",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          }
+        ],
+        "passed": true
+      },
+      "interactions": {
+        "browser": "firefox",
+        "checks": [
+          {
+            "name": "Report workplace filter recalculates total",
+            "passed": true
+          },
+          {
+            "name": "Report period filter recalculates rows",
+            "passed": true
+          },
+          {
+            "name": "Chart labels follow report period and business filters",
+            "passed": true
+          },
+          {
+            "name": "Floating contact does not cover the mobile example",
+            "passed": true
+          },
+          {
+            "name": "Floating contact returns after the reading area",
+            "passed": true
+          },
+          {
+            "name": "Comparison scene uses the actual selected report totals",
+            "passed": true
+          },
+          {
+            "name": "CSV reflects selected period and workplace",
+            "passed": true
+          },
+          {
+            "name": "Simulation multiplies user assumptions",
+            "passed": true
+          },
+          {
+            "name": "Distribution preserves remainder",
+            "passed": true
+          },
+          {
+            "name": "Unit and site controls update output",
+            "passed": true
+          },
+          {
+            "name": "Empty simulation input produces accessible error",
+            "passed": true
+          },
+          {
+            "name": "Negative simulation input rejected",
+            "passed": true
+          },
+          {
+            "name": "Zero is a valid simulation value",
+            "passed": true
+          },
+          {
+            "name": "Range keyboard and number field synchronize",
+            "passed": true
+          },
+          {
+            "name": "Out-of-range unit rejected",
+            "passed": true
+          },
+          {
+            "name": "Calculation methods support tab keyboard navigation",
+            "passed": true
+          },
+          {
+            "name": "Bulk candidate example changes content",
+            "passed": true
+          },
+          {
+            "name": "Integration choice updates device content",
+            "passed": true
+          },
+          {
+            "name": "Sector selector updates relevant narrative",
+            "passed": true
+          },
+          {
+            "name": "Escape cancels selection",
+            "passed": true
+          },
+          {
+            "name": "Home/Enter commits first sector",
+            "passed": true
+          },
+          {
+            "name": "Sector keyboard selection is stable under a stationary pointer",
+            "passed": true
+          },
+          {
+            "name": "Vizite switches to accident workflow",
+            "passed": true
+          },
+          {
+            "name": "Health report filter shows one matching record",
+            "passed": true
+          },
+          {
+            "name": "Manual approval preserves SMS distinction",
+            "passed": true
+          },
+          {
+            "name": "Accident workflow distinguishes official reporting",
+            "passed": true
+          },
+          {
+            "name": "/kategori/sgk-tesvikleri/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/kategori/sgk-tesvikleri/ reset search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-tesvik-hesaplama/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-tesvik-hesaplama/ reset search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-vizite-sistemi/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-vizite-sistemi/ reset search",
+            "passed": true
+          },
+          {
+            "name": "Search normalizes Turkish characters",
+            "passed": true
+          },
+          {
+            "name": "Original incentive demo still synchronizes devices",
+            "passed": true
+          },
+          {
+            "name": "FAQ remains keyboard operable",
+            "passed": true
+          },
+          {
+            "name": "Full keyboard navigation starts at the skip link after consent",
+            "passed": true
+          },
+          {
+            "name": "Skip link moves focus into main",
+            "passed": true
+          },
+          {
+            "name": "Reduced motion leaves main text available",
+            "passed": true
+          },
+          {
+            "name": "No JavaScript exceptions",
+            "passed": true,
+            "detail": []
+          }
+        ],
+        "passed": true,
+        "exceptions": []
+      },
+      "coldLoad": {
+        "scrollY": 0,
+        "headerBottom": 101,
+        "breadcrumbTop": 120,
+        "throttled": false,
+        "passed": true
+      },
+      "consentControls": {
+        "boxes": [
+          {
+            "text": "Çerez Politikası",
+            "x": 16,
+            "y": 789,
+            "width": 97.18333435058594,
+            "height": 44
+          },
+          {
+            "text": "Kabul et",
+            "x": 16,
+            "y": 843.5,
+            "width": 90.66667175292969,
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "x": 114.66667175292969,
+            "y": 841,
+            "width": 90.66665649414062,
+            "height": 49
+          },
+          {
+            "text": "Tercihleri yönet",
+            "x": 213.3333282470703,
+            "y": 842,
+            "width": 90.66667175292969,
+            "height": 47
+          }
+        ],
+        "overlap": false,
+        "region": "region",
+        "modal": null,
+        "height": 161.1999969482422,
+        "preferencesOpened": true,
+        "passed": true
+      }
+    },
+    "webkit": {
+      "browser": "webkit",
+      "version": "27.2",
+      "routeCount": 21,
+      "responsiveCases": 714,
+      "routes": [
+        {
+          "path": "/sgk-tesvik-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-entegrasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sektorler/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/kategori/sgk-tesvikleri/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-vizite-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-vizite-sistemi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        }
+      ],
+      "exceptions": [],
+      "passed": true,
+      "experience": {
+        "browser": "webkit",
+        "checks": [
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Visible playback advances automatically",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Tab visibility signal suspends playback",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvik-programi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-entegrasyonu/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sektorler/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "Directory topic drives the actual content filter",
+            "passed": true
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "Reset restores the topic index",
+            "passed": true
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/kategori/sgk-tesvikleri/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "Guide chapter jump moves focus to reading content",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "Reading progress and current chapter update",
+            "passed": true
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "Directory topic drives the actual content filter",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "Reset restores the topic index",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/konu/sgk-tesvik-hesaplama/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/sgk-vizite-programi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Keyboard stage selection pauses playback",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Offscreen playback stops",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Reduced motion removes the play control",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Product image Escape restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "Product image close button restores trigger focus",
+            "passed": true
+          },
+          {
+            "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "Exactly one subject-specific scene",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "Directory topic drives the actual content filter",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "Reset restores the topic index",
+            "passed": true
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "Reduced motion leaves the scene still",
+            "passed": true,
+            "detail": {
+              "runningAnimations": 0
+            }
+          },
+          {
+            "path": "/konu/sgk-vizite-sistemi/",
+            "name": "No serious accessibility violations",
+            "passed": true,
+            "detail": []
+          }
+        ],
+        "passed": true
+      },
+      "interactions": {
+        "browser": "webkit",
+        "checks": [
+          {
+            "name": "Report workplace filter recalculates total",
+            "passed": true
+          },
+          {
+            "name": "Report period filter recalculates rows",
+            "passed": true
+          },
+          {
+            "name": "Chart labels follow report period and business filters",
+            "passed": true
+          },
+          {
+            "name": "Floating contact does not cover the mobile example",
+            "passed": true
+          },
+          {
+            "name": "Floating contact returns after the reading area",
+            "passed": true
+          },
+          {
+            "name": "Comparison scene uses the actual selected report totals",
+            "passed": true
+          },
+          {
+            "name": "CSV reflects selected period and workplace",
+            "passed": true
+          },
+          {
+            "name": "Simulation multiplies user assumptions",
+            "passed": true
+          },
+          {
+            "name": "Distribution preserves remainder",
+            "passed": true
+          },
+          {
+            "name": "Unit and site controls update output",
+            "passed": true
+          },
+          {
+            "name": "Empty simulation input produces accessible error",
+            "passed": true
+          },
+          {
+            "name": "Negative simulation input rejected",
+            "passed": true
+          },
+          {
+            "name": "Zero is a valid simulation value",
+            "passed": true
+          },
+          {
+            "name": "Range keyboard and number field synchronize",
+            "passed": true
+          },
+          {
+            "name": "Out-of-range unit rejected",
+            "passed": true
+          },
+          {
+            "name": "Calculation methods support tab keyboard navigation",
+            "passed": true
+          },
+          {
+            "name": "Bulk candidate example changes content",
+            "passed": true
+          },
+          {
+            "name": "Integration choice updates device content",
+            "passed": true
+          },
+          {
+            "name": "Sector selector updates relevant narrative",
+            "passed": true
+          },
+          {
+            "name": "Escape cancels selection",
+            "passed": true
+          },
+          {
+            "name": "Home/Enter commits first sector",
+            "passed": true
+          },
+          {
+            "name": "Sector keyboard selection is stable under a stationary pointer",
+            "passed": true
+          },
+          {
+            "name": "Vizite switches to accident workflow",
+            "passed": true
+          },
+          {
+            "name": "Health report filter shows one matching record",
+            "passed": true
+          },
+          {
+            "name": "Manual approval preserves SMS distinction",
+            "passed": true
+          },
+          {
+            "name": "Accident workflow distinguishes official reporting",
+            "passed": true
+          },
+          {
+            "name": "/kategori/sgk-tesvikleri/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/kategori/sgk-tesvikleri/ reset search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-tesvik-hesaplama/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-tesvik-hesaplama/ reset search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-vizite-sistemi/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-vizite-sistemi/ reset search",
+            "passed": true
+          },
+          {
+            "name": "Search normalizes Turkish characters",
+            "passed": true
+          },
+          {
+            "name": "Original incentive demo still synchronizes devices",
+            "passed": true
+          },
+          {
+            "name": "FAQ remains keyboard operable",
+            "passed": true
+          },
+          {
+            "name": "Full keyboard navigation starts at the skip link after consent",
+            "passed": true
+          },
+          {
+            "name": "Skip link moves focus into main",
+            "passed": true
+          },
+          {
+            "name": "Reduced motion leaves main text available",
+            "passed": true
+          },
+          {
+            "name": "No JavaScript exceptions",
+            "passed": true,
+            "detail": []
+          }
+        ],
+        "passed": true,
+        "exceptions": []
+      },
+      "coldLoad": {
+        "scrollY": 0,
+        "headerBottom": 101,
+        "breadcrumbTop": 120,
+        "throttled": false,
+        "passed": true
+      },
+      "consentControls": {
+        "boxes": [
+          {
+            "text": "Çerez Politikası",
+            "x": 16,
+            "y": 789,
+            "width": 97.203125,
+            "height": 44
+          },
+          {
+            "text": "Kabul et",
+            "x": 16,
+            "y": 843.5,
+            "width": 90.65625,
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "x": 114.65625,
+            "y": 841,
+            "width": 90.671875,
+            "height": 49
+          },
+          {
+            "text": "Tercihleri yönet",
+            "x": 213.328125,
+            "y": 842,
+            "width": 90.671875,
+            "height": 47
+          }
+        ],
+        "overlap": false,
+        "region": "region",
+        "modal": null,
+        "height": 161.1875,
+        "preferencesOpened": true,
+        "passed": true
+      }
+    }
+  },
+  "markerFiles": [],
+  "sourceSha256": {
+    "site/index.html": "0e6efb7d4e4e9de8f4ec289adfac98b93d75c60eace2fa96a004c0ee85911c73",
+    "site/ucretsiz-deneme.html": "68921e9cc1770c7f71234c0bdf5eee879284f8fa8c7eea966671f122bc537851",
+    "site/sitemap.html": "39c686c80e8952f46330ff4aecf76684a1969b0f1a526f0011bdfecba1069d21",
+    "site/404.html": "2bdb38587b7c26a0f587cbe699b65a5a7b7943711c2ffd2297711a0d5eca8355",
+    "site/tesvik.html": "53b23db17f0645ed7ce9b15b5e87b97b10379a4c9bf39ec9b5baf2475af5613f",
+    "site/hakkimizda.html": "a36935723a251bb267bb42e4463015d2a89d4974e5d54042f22ce1ee1d108566",
+    "site/tesekkurler.html": "b36c315f92753355082d9654ce88d97146340dc0549fa455edcb8843cbcd3da0",
+    "site/cerez-politikasi.html": "6c47c46a5f4f320758c2fc20873d0bff54bd73603496b173bdb851ffacffbe68",
+    "site/hizmetler.html": "d45174df68e104799974051df167cedf5b943f17c00f87e09dd9b64ae9d5647a",
+    "site/kullanim-kosullari.html": "b0aa02993f15d27c1d0c7cfab876313082b30f941bbc8820165449e696197133",
+    "site/gizlilik.html": "39be98a4af215ace4817e5d42a20e675623ed2cb863e72f32dd16e97c7581be5",
+    "site/duyuru.html": "dd2135aa6ef0bc8cf6f918591e6f09da6ff7402ee0fb55849f731b790a9341bb",
+    "site/kimlik-bildirimi-programi/index.html": "2cf8ec4f6b8845202fe156618cb00be54d2dbc05efb932419f0624289cd5bf8d",
+    "site/sgk-isveren-rehberi/sgk-idari-para-cezalari/index.html": "14d48e5832ef8eb355aaf8b534b558f3c948654af775c5c689a2f3fa2170247d",
+    "site/sgk-isveren-rehberi/is-yeri-denetim-nedenleri/index.html": "ccf5265ff6df4ee094c25946e0a33ea6f59d358ada0a5a5293fd05b4497eb7cb",
+    "site/sgk-isveren-rehberi/sigorta-primleri-odeme-yukumlulugu/index.html": "1e095ed1a64343f07bd05c99aa004a10bcda96b9eb268697389af17be44a99c0",
+    "site/sgk-isveren-rehberi/is-yeri-denetimi/index.html": "83e50f6599974308ac34f4eed725ec5bc97f44e1df3825f30456ca40c3b00a91",
+    "site/sgk-isveren-rehberi/is-kazasi-ve-meslek-hastaligi/index.html": "21f2def02929852d974b86c792bafa9108df758e51e05f68717279cb034a015a",
+    "site/sgk-isveren-rehberi/sigortaliyi-bildirme-yukumlulugu/index.html": "9441883372b39ecc1d10eb0d41306467f7b48f2c2a903078bb2f6d140e0e3015",
+    "site/sgk-isveren-rehberi/gecici-is-devri/index.html": "de09cb4ac071ae2282527d2b5813ca6d6d66de002a8024cc9633cf7a5585b4af",
+    "site/sgk-isveren-rehberi/sgk-rehberi/index.html": "f41f03233b8c7f5e51b9cd3c70126eb3c3ed024f30401450ac6deb407e2dafc8",
+    "site/sgk-isveren-rehberi/hastalik-ve-gecici-is-goremezlik/index.html": "bf5e35e96de7702e4cf15b3f239a2cbe5804ab084d19549e129502d16f7f2984",
+    "site/sgk-isveren-rehberi/is-yeri-denetim-sekilleri/index.html": "555eda1a25fea19b3fd50c4307f51272f68c56002c17c0ab5f272ecc22ada9e0",
+    "site/sgk-isveren-rehberi/alt-isverenle-calismak/index.html": "748dbddae2143a922fa5c2b4067370936afbc1a766f372e02ed9600297c2a7ef",
+    "site/sgk-isveren-rehberi/is-yerini-bildirme-yukumlulugu/index.html": "6197a0dbb5dbd806d4711c6cab03e974aa4aff49fe5b011f655dc8ede86c29da",
+    "site/sgk-isveren-rehberi/sigortalinin-isten-ayrilmasi/index.html": "166a6c1252e2da404cb647011fe567d0fd583e17f51d63a74a9c1bf43b8da8e9",
+    "site/sgk-isveren-rehberi/sgk-kontrol-listesi/index.html": "91eb3d77f0eb933a51b580f878fee613808bd2983e68011bdd455f71ef2aaf72",
+    "site/sgk-isveren-rehberi/is-yeri-denetim-sonuclarina-itiraz/index.html": "9849ba33f7b5f0ff9b20083b4f76a0ed8f551b9e04b6fa1175dff62ae4ea02a5",
+    "site/cerez-politikasi-ab/index.html": "2af33bf3fd661fa0bc9f15831a77e3bcd09a0043cd0f4fd9cdea34692bf6e675",
+    "site/sgk-tesvikleri/5746-sgk-tesvik/index.html": "12466824353620b1026292246b77da83c14a04811b3880941daf281b3c531e86",
+    "site/sgk-tesvikleri/5510-sgk-tesvik/index.html": "545a4515b1196d04fcb64851a2d4084a1075496ec38bee0323bcfccc7a1dd612",
+    "site/sgk-tesvikleri/2828-sgk-tesvik/index.html": "b4346d5317c55249b309dfe57bb8d17de27bb9f79c70a45f17e416ce906accdc",
+    "site/sgk-tesvikleri/6322-sgk-tesvik/index.html": "539bbe264059534033420cdb02f9a29fed30ee4cc5ec745cdb701ad6c692b5a4",
+    "site/sgk-tesvikleri/6111-sgk-tesvik/index.html": "2d413ae4515a8a0fe0da74d0314d4d136eeeda4ec5f9fdec5eb04e142fad2be9",
+    "site/sgk-tesvikleri/14857-sgk-tesvik/index.html": "b7541477134a6ff15afd9906d3822169d1faf5e2ce8f027819b1cdc998477bcf",
+    "site/sgk-tesvikleri/3294-sgk-tesvik/index.html": "618a134d1acabff2659b32cf5de036c7d45d4500f1d58dd820bf043c2f407a2c",
+    "site/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/index.html": "a0d8fd78d889006f1ca408dc8074d42663c31c31e9ac46f2aceca2acc888afc1",
+    "site/program-ozellikleri/sgk-saglik-raporu-takibi/index.html": "aab39c841868e99de53493d11c9d5dd656de9c8a4c3e829daaf0bfe024bbc7f7",
+    "site/program-ozellikleri/myk-analizi-ve-takibi/index.html": "7fe66d02caec4b943785bfca76db6bce609003f4f430a5e2665c0a19b1f1abd1",
+    "site/program-ozellikleri/sgk-tesvik-simulasyonu/index.html": "a6e306aaf63bd3b661f13fe4988832d86a9dffd50fac9dfe4fb207594f66d7cc",
+    "site/program-ozellikleri/iskur-isgucu-cizelgesi-otomatik-bildirimi/index.html": "5587827a647fdec961bea768feb5e63eb136ae867f775501c601a2030a6fbce1",
+    "site/program-ozellikleri/sgk-hizmet-listesi/index.html": "364a9d5f34d2283102b388613c989f5813104dcbafa579a62afd2342c049a53a",
+    "site/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/index.html": "5fbc3347b1059eb55f0ee32e20f0fae4e805162f6ffca163b12459308ad6e982",
+    "site/program-ozellikleri/fiyatlandirma/index.html": "d7399ce2ca861106f927b5ac15ed2f28c99cd9738fe8f198fae1e39976691b2f",
+    "site/program-ozellikleri/sgk-entegrasyonu/index.html": "6737b6b29934fcf7e43dffd3e94e7dab8f59be7fb976ce4a486b2a83db117868",
+    "site/program-ozellikleri/insan-kaynaklari-raporlari/index.html": "e5770c28acdcb1283d1e778135b92977704699e49db177ed2f81f22edad2936c",
+    "site/program-ozellikleri/deneme-ve-is-guvencesi-takibi/index.html": "158cba5d99e6916b29e09be02393c13e234dcede38ce1bb3df9989168be086ae",
+    "site/program-ozellikleri/sgk-tahakkuk-raporu/index.html": "846b17239dbeb7b7ae01b6168ed301d91330e2fd23b4adb60b7208bcd17aa27f",
+    "site/program-ozellikleri/calisan-maas-hesaplama/index.html": "a1434ae32896affe3dd8022cd8d1656d6089b2abcee2247ca5e1122d09a34055",
+    "site/program-ozellikleri/sgk-tesvik-hesaplama/index.html": "4a7e6cdb7a052da954462d72245dfde50972a3ad280971a49e2ac81d1d95558a",
+    "site/program-ozellikleri/sektorler/index.html": "b486b9225b09a012cdf788644547c23f439b5515c899ccd2cdb9ffdf6b085734",
+    "site/program-ozellikleri/iskur-isgucu-cizelgesi/index.html": "3450ce1c4c2f76b872d32432930ea02bc108c54a6d6410aac82a0951ea6bb796",
+    "site/program-ozellikleri/sgk-tesvik-raporlari/index.html": "1dcf043353630cc77106155f1cc19f0af28db0356e3471a0f3901579930925d7",
+    "site/program-ozellikleri/sgk-ise-giris-cikis-listesi/index.html": "821f75ff77b06f56dccaf53b706a860f742a1fb24458fda40d5b141ed641bcd5",
+    "site/program-ozellikleri/tanitim-videolari-ve-brosur/index.html": "3ff2a22af169c85702e432827f384db9cce80fd827341cb70bfcdbb1ed9eb1af",
+    "site/program-ozellikleri/sgk-is-kazasi-takibi/index.html": "894ea1d485a3913d78da5ef35157c3f16b1d878ec698f6e150a5572614158b6c",
+    "site/program-ozellikleri/calisan-tazminat-hesaplama/index.html": "50edf9d26ac957d8d4573cd9b5830790979854d1c34976763e55bbd6cc14f348",
+    "site/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/index.html": "f776998c369532d0345dbd43c536d0ed7213699c07ca64a7b5fe6c4e909d77a7",
+    "site/program-ozellikleri/otomatik-kimlik-bildirimi/index.html": "b08bba4173f7d94fc3dc94b80f277f918da528d7bb4e4ec48a58baa89193eee8",
+    "site/iletisim/index.html": "20aa5b5abf2bfdd2a3554c1c4c6698ec2650b7e09291e3e1eeddf4220ed118b1",
+    "site/duyurular/index.html": "6fd5da0b9d70d1d54df51ae347483d4b5d45b55a3e28b84514f3908ea9cd31e9",
+    "site/duyurular/page/4/index.html": "cd49b4ce816553e09306d1e0dfd6e0a25360c5b45d8f6dd53a0f72cfdfc41d8a",
+    "site/duyurular/page/3/index.html": "05773bc1a2285653bb7def2c5c8fbfc7cf83255d25eb20739c7592d38ea70d3f",
+    "site/duyurular/page/2/index.html": "20919c44d222e48942160c42456e30d47958618ca720dbadd441076890432880",
+    "site/duyurular/page/5/index.html": "d92fc7b7d74a8f0fcd0d2bdd4ad605e0d4c71ffad6e00793e7d9f2b6a44ed8ca",
+    "site/author/admin/index.html": "0512c058ada68f1ee15816c6a03ce3e65ada04d4f9619181279cb4c89d1e8e70",
+    "site/author/ahmet-seker/index.html": "5972f0c18359ed75b5dc0c43f3b0cb6c86e9b0a5111afc4fd3bbb01d440e905c",
+    "site/sgk-tesvik-programi/index.html": "83b77afa85cf1a7eb3a4e41ac21142eeb96b77cd829c88539c44f03bf8e4b787",
+    "site/sgk-vizite-programi/index.html": "cdf6cbe16d9c5df4e958960321e2cee310e3d026c15f2df8b72c504cda1d0f82",
+    "site/konu/raporlar/index.html": "1468016c6a4cdfa8b3ccf9f9bf0da8b3abb9fdd8e6a6a6d59fa0744551b8f8a0",
+    "site/konu/iskur-araclari/index.html": "c9d19f74c127decd5c5a31d3556c38fda48faa316124cf30813db74ffc2f6e92",
+    "site/konu/myk-belge-sorgulama/index.html": "a169d72ba5a275fc9dd294e036ec290e2841adec337270562b467d7dc1d452ba",
+    "site/konu/sgk-vizite-sistemi/index.html": "e23a5cefa35f20baaa90e1461f15e4d422860760852f7ab5558f2f4a88a49821",
+    "site/konu/sgk-otomasyon/index.html": "c4cf79bb4fa2c99ea44082771ad5e6aab67c07197f589c9a1b458db20d46fc5f",
+    "site/konu/sgk-yardimci-araclar/index.html": "a242d23cb9046cb4efad5944608e20a7c16f0743c893a221e4aaa922b08ee380",
+    "site/konu/sgk-tesvik-hesaplama/index.html": "8a2221ab55929d4f069df6b1037dff711bdaa653f6ea451a3bcfabf5d70ce39e",
+    "site/konu/insan-kaynaklari-araclari/index.html": "9ed77c9a436c6fcd7ac2d9d9c1639acfb1056340beabe0259b09e239edce8964",
+    "site/blog/index.html": "937d50057671a48ffd0113646cce6e75748d3a4ed509c6da93dec1ad86eaa207",
+    "site/gizlilik/index.html": "e0be147733c67ead735cc38043b66b67a2a006b857aa2010cf07c68e6ea8c758",
+    "site/kategori/sgk-isveren-rehberi/index.html": "7ac925444fc667723db1c31cdf4fd8455a895d83304d6e308ac56087d7b999b9",
+    "site/kategori/sgk-tesvikleri/index.html": "c6a6595b21e29ac5c9d3d9f5371f4ddf4c892e04d3be58145083ddc10f1b2b52",
+    "site/kategori/program-ozellikleri/index.html": "d3b8dd6fb51c9e9c920497e3afe3b8b4c9d8e70e5c5b5df6b9a75b557ae27277",
+    "site/kategori/duyurular/index.html": "8991786b666da0a6a9e8cb3a6f8e2092dd760af5d6dd19e0466130c470ebbf72",
+    "site/kategori/uncategorized/index.html": "815ba95148a6e163d2ac9d99ceafce2d7a95f692430b30c57ce54c88911cdc90",
+    "site/kategori/danismanlik/index.html": "a1965c6c36cf2ac7ac8bd35681b93c5b39ce6cd775481cf2e492e88bf170c32f",
+    "site/kategori/kurallar/index.html": "efac087c1ebb4d64dd12fadb1aea4a616017660c8de21e819f984c496174755b",
+    "site/danismanlik/is-ve-sosyal-guvenlik-hukuku-danismanligi/index.html": "68e995b8fba6e869f473f0f886107726da4466fccd0055dbd5d65dfd7bbe41c6",
+    "site/danismanlik/personel-bulma-ve-ise-alim/index.html": "e065c360da3a1f3776cd68a04833ac7b690dcd9d7f852651c368761b0c1a9a1c",
+    "site/danismanlik/insan-kaynaklari-yonetimi/index.html": "b09a98dfa870ae840418d80910cf3ce2013b0f65b2c99300c4596366c2484d9e",
+    "site/sgk-araclari-ve-raporlar/index.html": "01480a1efda5e1dadd901b4f4b21654561006cdaa512655c1dc984a54ffe1fdf",
+    "site/assets/css/danismanlik-insan-kaynaklari-yonetimi.css": "13103a4bc0112e64e745f81a5efa6abd711288425a5cc8c70ba83574cd0d8f5f",
+    "site/assets/css/product-media.css": "dc59e3520e6058855e38e44cbdb9594be61d05a7947426f95b9644364f8a8840",
+    "site/assets/css/theme.css": "56a84c8e6d6db2b12593e8d11cd0d2735493894f8308b965cc76f0681221f0cd",
+    "site/assets/css/kategori-duyurular.css": "d1bbcdfad10374fa9fddd0d8e7e563811e0e2a42d0a1b8b389007868f00816f9",
+    "site/assets/css/home.css": "732431e489b620041fcb6e34f8ec403a391cea673d70325c6fcf87bbfbf96aef",
+    "site/assets/css/ali-fonts.css": "da2952565d49c2e281b18897abcc5a3aeea17dc032a59948fc17939448943dec",
+    "site/assets/css/author-admin.css": "093a5886d13224345f2fcc4478ecf3aeeef0d78afbd58024e467b917a4a067f1",
+    "site/assets/css/mobile-layout.css": "e6f0e6e387c63db8e829c8b860190cb600e2783c9dbc60418d35f48b4d78fa72",
+    "site/assets/css/palette.css": "32f2ffbaca23f31ac001cae8abbe019b63c9fb0cbf7fbb6cdf9ddee9a1d976a1",
+    "site/assets/css/product-media-modules.css": "467881b363891054308e910e0a76fa369671adf49aa614fe41bd4353ae9ccb26",
+    "site/assets/css/program-ozellikleri-fiyatlandirma.css": "514dea751fda6de2dee5b79fd8b0a6cba9c9bfa7f82e06cc21dd467dfbece041",
+    "site/assets/css/kategori-danismanlik.css": "4ee0df778d881b7a0e9395e944f3152b127963a76906b6884179fd244a552b0f",
+    "site/assets/css/ali-pages.css": "140ad21d481c124581883fcc2e68d1d4899e61eb32cf57c60b45953e0af4f7f9",
+    "site/assets/css/kategori-uncategorized.css": "24ce164abc87a0416433d26b0cbc1eb5b97c32967b8ca9011fadfa0696b1f01b",
+    "site/assets/css/kategori-program-ozellikleri.css": "1947653e53830659981bcaa53cfdf9054e9cbd4f5aec369372082a5e81d454b4",
+    "site/assets/css/bora-pages.css": "b71f275ff532c164dbf52db700e67d636f3a4f4cb6c10bd7e7e335454adc1f5d",
+    "site/assets/css/hakkimizda.css": "cf9a7e4f4ee273e8303397d754b9db667448696130e9a2da60ea3199acf85a26",
+    "site/assets/css/iletisim.css": "4427c38fbf81569ce7fabc81d053b34b740a5b4ec918fd3510f7e8f526775faf",
+    "site/assets/css/home-tools.css": "b8c3142f4abc01582909204383764a0ae47a9fce1100dacd4ab3b095e8dc8f1d",
+    "site/assets/css/legal.css": "828f6c124ce338456aaf5d4cb9a78a41cbce743439b251c8f46d3c3c9d9a7a46",
+    "site/assets/css/danismanlik-is-ve-sosyal-guvenlik-hukuku-danismanligi.css": "32dca773330ed78256ff76caa60b629028fea273e1ed65e7ce0a5995c7519820",
+    "site/assets/css/light-mode.css": "723dc8f51284061839210ae4514a53ea3dd36599dbf41869bf0b092d333f940f",
+    "site/assets/css/danismanlik-personel-bulma-ve-ise-alim.css": "6d5a357e8740bb421f44e1911a3969d03d0ee2638c5895f740dfd733c4b23e36",
+    "site/assets/css/ali-pages-base.css": "53f7b06e6e9a19fc14d1a817424eb99cfcef706d0c8f194b0099e6d55453063e",
+    "site/assets/css/pages.css": "642bfe4d42617034e3c3aeb3997134f3e3db3934a67ed3a6b4585232a06f579c",
+    "site/assets/css/mobile-modules.css": "3172a8f02a6175f313dd37942b989b4c97658a8cff3eabacd3fb942bdf871484",
+    "site/assets/css/duyurular-page-2.css": "a603f917c04197cacf25bb6a4e60caba541a2b4b12cdaced04eac51e7263254a",
+    "site/assets/css/duyurular-page-3.css": "aa0c1bc5fd9045ff80678a273684224453c6deb4455fb148854e3f8624a75a92",
+    "site/assets/css/blog.css": "893c60b9ff7c8991fcacd6c9e33c890e8bb315a5534940e1c69b9da7ad9fcf59",
+    "site/assets/css/mobile-overlays.css": "f94aa0bb06448cbdd58e506fb8b44a7fa6e54e77c754bb789ea3a268657ce83a",
+    "site/assets/css/duyurular-page-4.css": "03c70e02b5b6d82a1a30532c92306045c7f9fc6bb430391e32e12d1e44c01411",
+    "site/assets/css/rehber.css": "d54496608202dba089c3fa55ced3531d2e63c47c3cad9c7893470afa2c0f5d28",
+    "site/assets/css/duyurular-page-5.css": "146c3e53f67ff87ab0a5778d410362fdff1395768dadae14ebb4e6ebc2b35831",
+    "site/assets/css/base.css": "bd920e6d85dcb05cf66c6eabdc90ca2545a08ced1cc3f88835d388407c138d4c",
+    "site/assets/css/ali-experience.css": "980c44a47ac79404a3aefc715e40dde2b7561c11da5a44a0261654ebe8292f0d",
+    "site/assets/css/duyurular.css": "55f36cf4aa02ded8a472f0375d97eb0d36e3da0eef5a5a6566db03740926aab0",
+    "site/assets/css/sitemap.css": "cebae8f5b26ef7215f54d9b77745ffb9276606efc9702e6ae2fefc0eebf654eb",
+    "site/assets/css/danismanlik-hizmetleri.css": "503d93fcde1edca08c15465a3a435f79969c3e0eafcfcf591e87a2034a48a16e",
+    "site/assets/js/ali-tesvik-programi.js": "ddec980cb0796a48df9c2be9d6bdcc843190caa3d12692b4631003edd7e475c7",
+    "site/assets/js/layout.js": "16ef1fabcccd41e73d9aa9d1059bfbf5ef87bec8946de1b2408e2e1e4f88d009",
+    "site/assets/js/rehber.js": "63b625bd2c6e9c8e06e26039e5151ea05a8618af356f2b899a00fc90dd87094f",
+    "site/assets/js/product-media-zoom.js": "204b91ef91eced92334bc8cc41d3c6b0a78e0205cfa79c1da79dfad80a9faec2",
+    "site/assets/js/home.js": "133fcac2fbcf2be630a14d28bff92f15d045a1d6bfc4e491796192b485ed9b3a",
+    "site/assets/js/support.js": "6a4a3b5e8abdd43bc6056e1e16b0b51c8da1246c84f4d7263ce8c34888fc2cf2",
+    "site/assets/js/product-media-modules.js": "d85d56765d4365ca5fa05e826177270b98f22a4a71cdbadb59184dc3e9307d81",
+    "site/assets/js/ali-pages.js": "4d2c2f93200c5f0370e09ca97d6f6a6d4d914cc970fc23afce9ee94ea4c8dc28",
+    "site/assets/js/modules.js": "3a7109624a422d2ff80673cc8a2dbcb58895921a395e375b992ccadef965687b",
+    "site/assets/js/bora-charts.js": "7bfac9cf8da09d5db1a45e1b4477a74c80f83fa2f22c4b9c1d1bc2c37ad5999a",
+    "site/assets/js/ali-experience.js": "ee48fa76036b72204687184c0b96fde7727647c6f8bd4b70635196f8fd2278df",
+    "site/assets/js/home-tools.js": "9c5dd00602ff0a83fc68b09ed77498ca59d947c0a70846ee22183236eb2883cf",
+    "site/assets/js/ali-ui.js": "fd3d3ffedb00aad6c80be441b55eea06719b1b8f07f5455f9c2954e1f2ed2e09",
+    "site/assets/js/pricing.js": "24ed8b3f61b7335973d4d63e4aeed4de923e8689ea8c449d96a28ed511a03523",
+    "site/assets/fonts/fonts.css": "54556846c7c478ee25b923b7ad23643d1c63ebce2acb35d42c264cd9c3061596",
+    "site/assets/data/ali-pages-content.json": "b50c7dbb0ea183942c2fa4b0b9f3f228fe1c3c0f86629e161f872e0304a550a7",
+    "site/assets/data/ali-live-facts.json": "31b44e843a4cb13c8c6749806266d9fe55b5359c7da8b11f7f7d9623642deafc",
+    "site/assets/data/ali-product-media.json": "017cd0e34ba6876cd923f054f6a285b466bf0e188de3f2a179cc5f58042aeb19",
+    "site/assets/vendor/number-flow/number-flow.min.js": "3e3abdb74f2f778ab68f8e47fc53edd06b4cc5f9082a9b3eaecb4c8a7f353dfe",
+    "site/assets/vendor/cookieconsent/cookieconsent.umd.js": "f7838fbac16696eb2cac809501fc67211b8fe73e554a990157e5402ad29ab6d2",
+    "site/assets/vendor/cookieconsent/cookieconsent.css": "ca046b8b1b1094107205988e7096a687b241c8ef5f3fefe5e543ed28d26646c1",
+    "site/assets/vendor/echarts/echarts-5.5.1.min.js": "e84270bd0cd5bdf60fefc26d00c2a391cb2e81f4d26a7a9ee16185a54773a3cf",
+    "site/hakkimizda/index.html": "f3088e870cddb159c8635e8895d678859fedd8f6954920aea6ad398ee2e74116",
+    "site/iskur-bildirimi-programi/index.html": "09d18560047537df8b23e859497e8e044744d251fde0c7de146e2591741f03c5",
+    "site/kurallar/kullanim-kosullari/index.html": "d7ee938bfdae1ca7038743c006634ab0d8ceaf6ff4a1b9405ae2c0ed6cc5f55c",
+    "site/kurallar/gizlilik-politikasi/index.html": "e85dee35df201e42a28ebcc149257129cce11db1b64277650b1565ac1f0c21ca",
+    "site/kurallar/cerez-ayarlari/index.html": "8c8235d70a86dde964136b35c3d7e2d72db7b9ede4bbc48095f6df7a0678febe",
+    "site/danismanlik-hizmetleri/index.html": "cc137a8317ef2d668db863b31d56fc41ac098756d3b75547431f5712f3b88cf8",
+    "scripts/ali_signatures.py": "5064bb90b9e8e89ecf8d22b4b99993c4c6225769dbf26a13679d641107e1a409",
+    "scripts/build-ali-social.cjs": "b9c970317b4dfc05c1d292a0ffaac8e47200e6b2798555306e5bf8c51aaca96b",
+    "scripts/build-ali-pages.py": "7d30274492b68a708d8ba4d2fdcf8b697a512933b8d8bc34ad5315a92e2a07c4",
+    "scripts/ali_experience.py": "f8e48692ee15fdab026c808b57ea0ba4b0922ebe01b563d6ff59301e8c91ac03",
+    "tests/ali-experience-audit.cjs": "23851c3d08f9688e7111a642801a313bc36546d414895d1f375e72fb0b070f77",
+    "tests/ali-pages-audit.cjs": "da1a8762a984cf07918119cbeac46b9360d40df901bde94a16c2d9544e631936",
+    "tests/responsive-matrix.cjs": "78294bd22e5f633db801b8ef6329f81a59cf0a33187769fbdb5468d4ef42325e",
+    "tests/ali-interactions-audit.cjs": "14e8deddd9441246be3d6fccb2a366881d449be7158d67021db79a27352145e9",
+    "tests/browser-audit.cjs": "fd4ce9022efbd0958539f2ca7e8edb1a9f60038ea10b936bba0ddea179117e5f",
+    "tests/route-checks.cjs": "37401ebdbf00502dc7368617e9b5465691494f17e64725639ed98498cffbf974",
+    "tests/fixtures/live-nav.json": "255ab8af4f7336f798d74b0d9d44243f81007b8f7856f92d455fe40d6d9033a1",
+    "seo/ali-pages.json": "99e385e2c02bdd76c129fc0b32809863c931c4f6399ed0d755fe28d258d96b1e",
+    "seo/yerel-xml.cjs": "a621777080b6e99f66ed2fab8bb6aaff0992c580635c0d137d816956ea128f37",
+    "seo/routes.json": "0611feff8d16ab50a5f5a16058d60bcf20f51a5330a2c20da0b6623f11146603"
+  },
+  "note": "Working files are resolved; real Git index intentionally remains unmerged until the user stages the resolution. No commit, push or main-branch write performed by assistant."
+}

@@ -640,7 +640,7 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
     (() => {
       const V = sitePath("assets/vendor/cookieconsent/");
       const css = document.createElement("link"); css.rel = "stylesheet"; css.href = V + "cookieconsent.css?v=3.1.0"; document.head.appendChild(css);
-      const js = document.createElement("script"); js.src = V + "cookieconsent.umd.js?v=3.1.0"; js.defer = true;
+      const js = document.createElement("script"); js.src = V + "cookieconsent.umd.js?v=3.1.0-p3-focus1"; js.defer = true;
       const resetFocusStart = () => {
         const root = document.documentElement, active = document.activeElement;
         if (root.classList.contains("show--preferences") || (active && active !== document.body && !active.closest("#cc-main"))) return;
@@ -1223,14 +1223,15 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
       opts.forEach((o, i) => { const li = document.createElement("li"); li.id = id + "o" + i; li.setAttribute("role", "option"); li.textContent = o.text; li.dataset.v = o.value; list.appendChild(li); });
       wrap.append(btn, list);
       const lis = [...list.children], v = btn.querySelector(".dd-v");
-      let act = -1, typed = "", typedT;
+      let act = -1, typed = "", typedT, keyboardMode = false;
       const sync = () => { const i = opts.findIndex((o) => o.value === sel.value && sel.value !== ""); v.textContent = i > -1 ? opts[i].text : (ph ? ph.text : ""); btn.classList.toggle("ph", i < 0); lis.forEach((li, j) => li.setAttribute("aria-selected", String(j === i))); return i; };
       const mark = (i) => { act = Math.max(0, Math.min(lis.length - 1, i)); lis.forEach((li, j) => li.classList.toggle("on", j === act)); btn.setAttribute("aria-activedescendant", lis[act].id); lis[act].scrollIntoView({ block: "nearest" }); };
       const open = () => { if (!list.hidden) return; list.hidden = false; wrap.classList.add("open"); btn.setAttribute("aria-expanded", "true"); const i = sync(); mark(i > -1 ? i : 0); };
       const close = () => { if (list.hidden) return; list.hidden = true; wrap.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.removeAttribute("aria-activedescendant"); };
       const pick = (i) => { sel.value = opts[i].value; sync(); sel.dispatchEvent(new Event("input", { bubbles: true })); sel.dispatchEvent(new Event("change", { bubbles: true })); const fl = sel.closest(".fld"); if (fl) fl.classList.remove("bad"); sel.setAttribute("aria-invalid", "false"); close(); btn.focus(); };
-      btn.addEventListener("click", () => (list.hidden ? open() : close()));
+      btn.addEventListener("click", () => { keyboardMode = false; list.hidden ? open() : close(); });
       btn.addEventListener("keydown", (e) => {
+        keyboardMode = true;
         const k = e.key, isOpen = !list.hidden;
         if (["ArrowDown", "ArrowUp", "Home", "End", "Enter", " "].includes(k)) e.preventDefault();
         if (!isOpen) { if (["ArrowDown", "ArrowUp", "Enter", " ", "Home", "End"].includes(k)) { open(); if (k === "ArrowUp" || k === "End") mark(lis.length - 1); if (k === "Home") mark(0); } return; }
@@ -1238,7 +1239,7 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
         else if (k === "Enter" || k === " ") pick(act); else if (k === "Escape") { e.preventDefault(); close(); } else if (k === "Tab") { pick(act); }
         else if (k.length === 1) { clearTimeout(typedT); typed += k.toLocaleLowerCase("tr"); typedT = setTimeout(() => (typed = ""), 600); const j = opts.findIndex((o) => o.text.toLocaleLowerCase("tr").startsWith(typed)); if (j > -1) mark(j); }
       });
-      lis.forEach((li, i) => { li.addEventListener("mouseenter", () => mark(i)); li.addEventListener("mousedown", (e) => e.preventDefault()); li.addEventListener("click", () => pick(i)); });
+      lis.forEach((li, i) => { li.addEventListener("mouseenter", () => { if (!keyboardMode) mark(i); }); li.addEventListener("mousemove", (e) => { if (e.movementX || e.movementY) { keyboardMode = false; mark(i); } }); li.addEventListener("mousedown", (e) => e.preventDefault()); li.addEventListener("click", () => pick(i)); });
       document.addEventListener("pointerdown", (e) => { if (!wrap.contains(e.target)) close(); });
       btn.addEventListener("blur", () => setTimeout(() => { if (!wrap.contains(document.activeElement)) close(); }, 0));
       sel.addEventListener("focus", () => btn.focus());

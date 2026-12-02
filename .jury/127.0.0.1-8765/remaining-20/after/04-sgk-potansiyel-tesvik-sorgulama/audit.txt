@@ -1,0 +1,6 @@
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/
+heaviest page /program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/: ~226 KB | html 3 | JS 32 (gz) | CSS 68 (gz) | fonts 123 | images 0
+0 FAIL, 2 WARN

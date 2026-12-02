@@ -1,0 +1,282 @@
+[
+  {
+    "id": "01-sgk-tesvik-hesaplama",
+    "title": "SGK Teşvik Hesaplama",
+    "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+    "overallBefore": 6.95,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6.5,
+      "Content": 7.5
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/01-sgk-tesvik-hesaplama/scorecard.md"
+  },
+  {
+    "id": "02-sgk-tesvik-raporlari",
+    "title": "SGK Teşvik Raporları",
+    "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/02-sgk-tesvik-raporlari/scorecard.md"
+  },
+  {
+    "id": "03-sgk-tesvik-simulasyonu",
+    "title": "SGK Teşvik Simülasyonu",
+    "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+    "overallBefore": 6.6,
+    "criteriaBefore": {
+      "Design": 6,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/03-sgk-tesvik-simulasyonu/scorecard.md"
+  },
+  {
+    "id": "04-sgk-potansiyel-tesvik-sorgulama",
+    "title": "SGK Potansiyel Teşvik Sorgulama",
+    "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/04-sgk-potansiyel-tesvik-sorgulama/scorecard.md"
+  },
+  {
+    "id": "05-sgk-entegrasyonu",
+    "title": "SGK Entegrasyonu",
+    "path": "/program-ozellikleri/sgk-entegrasyonu/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/05-sgk-entegrasyonu/scorecard.md"
+  },
+  {
+    "id": "06-sektorler",
+    "title": "Sektörel Faydalar",
+    "path": "/program-ozellikleri/sektorler/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/06-sektorler/scorecard.md"
+  },
+  {
+    "id": "07-sgk-tesvikleri",
+    "title": "SGK Teşvikleri",
+    "path": "/kategori/sgk-tesvikleri/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/07-sgk-tesvikleri/scorecard.md"
+  },
+  {
+    "id": "08-14857-sgk-tesvik",
+    "title": "14857 SGK Teşvik",
+    "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/08-14857-sgk-tesvik/scorecard.md"
+  },
+  {
+    "id": "09-2828-sgk-tesvik",
+    "title": "2828 SGK Teşvik",
+    "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/09-2828-sgk-tesvik/scorecard.md"
+  },
+  {
+    "id": "10-3294-sgk-tesvik",
+    "title": "3294 SGK Teşvik",
+    "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/10-3294-sgk-tesvik/scorecard.md"
+  },
+  {
+    "id": "11-5510-sgk-tesvik",
+    "title": "5510 SGK Teşvik",
+    "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+    "overallBefore": 6.5,
+    "criteriaBefore": {
+      "Design": 6.5,
+      "Usability": 7,
+      "Creativity": 5.5,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/11-5510-sgk-tesvik/scorecard.md"
+  },
+  {
+    "id": "12-5746-sgk-tesvik",
+    "title": "5746 SGK Teşvik",
+    "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/12-5746-sgk-tesvik/scorecard.md"
+  },
+  {
+    "id": "13-6111-sgk-tesvik",
+    "title": "6111 SGK Teşvik",
+    "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/13-6111-sgk-tesvik/scorecard.md"
+  },
+  {
+    "id": "14-6322-sgk-tesvik",
+    "title": "6322 SGK Teşvik",
+    "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/14-6322-sgk-tesvik/scorecard.md"
+  },
+  {
+    "id": "15-sgk-tesvik-hesaplama",
+    "title": "SGK Teşvik Hesaplama",
+    "path": "/konu/sgk-tesvik-hesaplama/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/15-sgk-tesvik-hesaplama/scorecard.md"
+  },
+  {
+    "id": "16-sgk-vizite-programi",
+    "title": "SGK Vizite Programı",
+    "path": "/sgk-vizite-programi/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/16-sgk-vizite-programi/scorecard.md"
+  },
+  {
+    "id": "17-sgk-saglik-raporu-takibi",
+    "title": "SGK Sağlık Raporu Takibi",
+    "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/17-sgk-saglik-raporu-takibi/scorecard.md"
+  },
+  {
+    "id": "18-sgk-saglik-raporu-otomatik-onaylama",
+    "title": "SGK Sağlık Raporu Otomatik Onaylama",
+    "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/18-sgk-saglik-raporu-otomatik-onaylama/scorecard.md"
+  },
+  {
+    "id": "19-sgk-is-kazasi-takibi",
+    "title": "SGK İş Kazası Takibi",
+    "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/19-sgk-is-kazasi-takibi/scorecard.md"
+  },
+  {
+    "id": "20-sgk-vizite-sistemi",
+    "title": "SGK Vizite Sistemi",
+    "path": "/konu/sgk-vizite-sistemi/",
+    "overallBefore": 6.8,
+    "criteriaBefore": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 6,
+      "Content": 7
+    },
+    "screenshotsBefore": 28,
+    "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/20-sgk-vizite-sistemi/scorecard.md"
+  }
+]

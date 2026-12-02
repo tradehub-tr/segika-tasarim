@@ -1,0 +1,51 @@
+{
+  "path": "/program-ozellikleri/sgk-entegrasyonu/",
+  "postConsentKeyboard": {
+    "first": {
+      "tag": "A",
+      "class": "skip",
+      "label": "İçeriğe geç",
+      "href": "#main"
+    },
+    "focusAfterActivation": "main",
+    "passed": true
+  },
+  "reducedMainHiddenText": [],
+  "finalAccessibility": {
+    "path": "/program-ozellikleri/sgk-entegrasyonu/",
+    "name": "No serious accessibility violations",
+    "passed": true,
+    "detail": []
+  },
+  "motionBehavior": [
+    {
+      "path": "/program-ozellikleri/sgk-entegrasyonu/",
+      "name": "Exactly one subject-specific scene",
+      "passed": true
+    },
+    {
+      "path": "/program-ozellikleri/sgk-entegrasyonu/",
+      "name": "Keyboard stage selection pauses playback",
+      "passed": true
+    },
+    {
+      "path": "/program-ozellikleri/sgk-entegrasyonu/",
+      "name": "Offscreen playback stops",
+      "passed": true
+    },
+    {
+      "path": "/program-ozellikleri/sgk-entegrasyonu/",
+      "name": "Reduced motion leaves the scene still",
+      "passed": true,
+      "detail": {
+        "runningAnimations": 0
+      }
+    },
+    {
+      "path": "/program-ozellikleri/sgk-entegrasyonu/",
+      "name": "Reduced motion removes the play control",
+      "passed": true
+    }
+  ],
+  "note": "Later verification after the stage accessible-name correction; earlier report.json a11y counts may predate this fix."
+}

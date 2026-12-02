@@ -1,0 +1,39 @@
+# 2828 SGK Teşvik — jury
+
+1 Aralık 2026. Tek sayfalık bağımsız kör inceleme; Awwwards ile bağlantısı olmayan tahmindir. Düzeltme öncesi puan; sonrasında yeniden puanlama yapılmadı.
+
+Algılanan fikir: Segika presents a readable guide to the 2828 employment incentive, then connects that guidance to its SGK automation products and a quote request.
+
+Eleştirmen: **6.80/10** (.4 Design + .3 Usability + .2 Creativity + .1 Content). Jüri tahmini: yaklaşık **7.9**; iki ödüllü örneğe dayalı +1.1 kalibrasyonu. Site of the Day aralığında tahmin; resmî sonuç değildir. Developer puanlarına kalibrasyon uygulanmaz.
+
+| Ölçüt | Puan | Kanıt |
+|---|---:|---|
+| Design | 7 | d-01-hero and s-keyboard-main: restrained dark-green palette, generous title hierarchy and clear light article panel; d-02-scroll uses a useful sidebar and readable measure. r-02-mid has a lone fourth related card beneath a three-column row, leaving a conspicuous empty area. d-03-scroll/d-04-scroll add a crafted gradient CTA and oversized wordmark, but the article itself remains a familiar template. |
+| Usability | 7 | d-01-hero communicates subject and actions immediately; d-02-scroll supplies in-page navigation. s-mobile320-consented/content remain readable with no horizontal overflow (supplement.mobile320.overflow=false). Consent occupies roughly the bottom third of m-01 through m-04 and masks content until dismissed. supplement.keyboard confirms skip link then MAIN after dismissal; report mobile LCP is 2628ms and scroll is 60fps. |
+| Creativity | 6 | d-01-hero, d-02-scroll and r-02-mid use conventional guide, sidebar and related-card patterns. The consistent green brand treatment is polished, but no 2828-specific visual or interaction idea is established on this page. The receipt in d-90/d-91 belongs to the navigated homepage and does not establish originality for the reviewed guide. |
+| Content | 7 | d-01-hero identifies the audience and benefit; s-mobile320-content gives legal basis and notification code 02828. d-02-scroll contains application preparation, source links and a dated review statement. These are concrete rather than placeholders, though the visible preparation bullets are broad. Accuracy of the legal guidance and linked sources was not independently tested. |
+| SemanticsSEO | 7 | audit.txt has 0 FAIL; report.desktop.h1 contains one descriptive heading and the page has a specific title. supplement.keyboard reaches MAIN and s-keyboard-main shows breadcrumb and article hierarchy. audit warns that robots.txt and sitemap are absent. Unique metadata across pages and real 404 behavior are not established by this one-page evidence. |
+| Animations | 6 | h-02-rest/hover shows a rounded background and rotated submenu indicator, while h-01-rest/hover provides only a small pause-control response; report.hover.noHoverChange and colorOnly are empty for the two sampled controls. Both desktop/mobile scrollFps are 60. d-90-a/b/c already show the destination with changing consent opacity, so they do not establish a continuous page transition. Primary quote CTA hover and the feel of motion are untested. |
+| Accessibility | 7 | report.a11y has 0 violations and 0 serious issues; k-01 through k-04 show visible focus on consent controls. supplement.keyboard confirms first post-consent stop is İçeriğe geç and next MAIN; s-mobile320-consented shows strong breadcrumb focus. reduced.moving=false; reduced.hiddenText=52 is not proof of lost article content because supplement.mainHiddenText=[] and r-01/r-02 retain visible content. 44 contrast items still require review, not confirmed failures. |
+| WPO | 7 | report.mobile.vitals: throttled LCP 2628ms slightly exceeds the 2500ms bar, CLS=0, no loader and 60fps scroll. desktop LCP=244ms and CLS=.001. audit estimates a compact 605KB page and JS 32KB gzipped, but fonts account for 502KB with nine TTF/OTF warnings. |
+| Responsive | 7 | m-01 through m-04 use stacked, legible content and large controls; s-mobile320-consented/content show a composed 320px layout with no overflow, matching report.mobile.overflowX=false and supplement.mobile320.overflow=false. report.mobile.smallTargets identifies a 167x17 source link; desktop also lists several 17–21px links. The consent panel covers substantial mobile content until dismissed. |
+| Metadata | 6 | audit.txt reports missing og:image and twitter:card, preventing a complete share preview. No FAILs were reported for the other audited markup checks. The supplied evidence does not show a functioning social image or share rendering. |
+
+## Öncelikli öneriler
+
+1. {"issue": "Consent panel consumes too much phone reading space.", "evidence": "m-01 through m-04 show a persistent panel covering roughly the lower third of the viewport; s-keyboard-main and s-mobile320-content confirm that the underlying layout works after dismissal.", "change": "Reduce initial consent copy and vertical spacing, retaining equally clear accept/necessary controls and moving full explanations into preferences. Verify dismissal and keyboard return at 320px."}
+2. {"issue": "Article and related-content layout lack a distinctive, resolved composition.", "evidence": "d-01 is a conventional title-plus-actions hero; r-02-mid leaves a fourth related card isolated under a three-column row.", "change": "Resolve the four related links as a balanced two-by-two arrangement and give the existing legal basis/code summary stronger editorial emphasis within the current visual language."}
+3. {"issue": "Visible preparation guidance is broad for a specific incentive guide.", "evidence": "d-02-scroll asks users to verify records, law number and period without a visible worked sequence.", "change": "Expand the existing preparation section with a concise 2828-specific document checklist and a clearly labelled example workflow, supported by the cited source and review date."}
+4. {"issue": "Small inline links miss the stated touch-target bar.", "evidence": "report.mobile.smallTargets includes a 167x17 source link; desktop.smallTargets lists 17–21px-high links.", "change": "Increase source/navigation link line boxes or padding to at least 24px and retain adequate separation."}
+5. {"issue": "Font delivery pushes mobile LCP just beyond the performance bar.", "evidence": "report.mobile.vitals.lcpMs=2628; audit fonts=502KB and nine TTF/OTF warnings.", "change": "Deliver subsetted WOFF2 fonts, remove unused weights and prioritize the heading face; remeasure throttled LCP."}
+6. {"issue": "Share metadata is incomplete.", "evidence": "audit.txt warns missing og:image and twitter:card.", "change": "Add a loadable branded OG image and suitable Twitter card metadata for the guide."}
+7. {"issue": "Crawler discovery files are missing.", "evidence": "audit.txt warns no robots.txt and no sitemap.", "change": "Publish robots.txt and a sitemap containing the canonical guide URL."}
+8. {"issue": "Interaction coverage remains incomplete rather than proven broken.", "evidence": "Only two hover pairs are supplied, neither the quote CTA; d-90 frames already show the destination. report.a11y.contrastNeedsReview=44.", "change": "Capture quote/link hover pairs and an actual navigation boundary, and manually resolve flagged contrast samples before claiming complete interaction or accessibility coverage."}
+
+## Ölçümler ve sınırlar
+
+Mobil LCP 2628 ms, CLS 0, FPS 60; masaüstü CLS 0.001. Ciddi axe: 0; taşma: False. Hover değişimsiz: 0. Azaltılmış harekette hareket: False. Loader: None; hiddenText: 52 (kapalı menüler dahil; supplement main'i ayrıca denetler).
+
+Kanıtlar shots/ ve audit.txt. Headless ölçümdür; ilk çekimler ikişer paralel süreçte yürütüldü. WPO gerçek cihaz benchmark'ı değildir. Hareketin hissi ve ses puanlanmadı. Son doğrulama ../../after/09-2828-sgk-tesvik/postcheck.json; yeni puan verilmedi. Uygulanan değişiklikler ../../../../../artifacts/ali/jury-20-review.md içinde.
+
+Audit: 0 FAIL, 14 WARN

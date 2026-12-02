@@ -1,0 +1,7 @@
+WARN  /program-ozellikleri/sgk-tesvik-raporlari/  4 em/en dash(es) in visible text (read as AI tell; rewrite)
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/program-ozellikleri/sgk-tesvik-raporlari/
+heaviest page /program-ozellikleri/sgk-tesvik-raporlari/: ~240 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 3 WARN

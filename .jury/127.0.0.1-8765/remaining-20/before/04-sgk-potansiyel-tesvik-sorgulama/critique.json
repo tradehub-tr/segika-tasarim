@@ -1,0 +1,123 @@
+{
+  "idea": "Segika presents pre-hire SGK incentive screening across workplaces through a representative single-candidate or bulk-query workspace.",
+  "criteria": {
+    "Design": {
+      "score": 7,
+      "evidence": [
+        "d-01-hero.png and s-keyboard-main.png: controlled dark green palette, large three-line headline, clear CTA hierarchy and a consistent framed product illustration.",
+        "d-02-scroll.png: readable light editorial section with anchored contents; d-03-scroll.png and d-04-scroll.png introduce a broad illuminated CTA and oversized wordmark. These are composed, but familiar software-marketing devices.",
+        "m-01-hero.png through m-04-scroll.png: large persistent consent panel competes with every composition. h-01 and h-02 pairs show a small opacity treatment and a rotating disclosure/background response respectively; only two targets were sampled."
+      ]
+    },
+    "Usability": {
+      "score": 7,
+      "evidence": [
+        "d-01-hero.png: breadcrumb, descriptive feature label, quote CTA and details link provide immediate orientation.",
+        "s-mobile320-consented.png and s-mobile320-content.png: legible single-column layout and broad CTA without horizontal overflow; supplement.mobile320.overflow=false.",
+        "m-01-hero.png through m-04-scroll.png: consent panel consumes roughly the bottom third of the phone viewport until dismissed; s-keyboard-main.png demonstrates the clear post-dismissal view.",
+        "report.mobile.scrollFps.fps=60; mobile LCP=2656 ms. Quote submission, FAQ expansion, mobile menu and representative query tab behavior are untested, not proven defects."
+      ]
+    },
+    "Creativity": {
+      "score": 6,
+      "evidence": [
+        "s-keyboard-main.png: representative workplace query display ties the hero to the specific subject, but the framed laptop and three-step list remain conventional.",
+        "d-02-scroll.png, d-03-scroll.png and d-04-scroll.png: contents rail, FAQ, glowing CTA and oversized footer wordmark do not establish a distinctive interaction idea for this feature. The receipt illustration belongs to the destination homepage in d-91-after-nav.png and is not credited as this page's concept."
+      ]
+    },
+    "Content": {
+      "score": 7,
+      "evidence": [
+        "d-01-hero.png and s-keyboard-main.png: Turkish copy specifies single versus bulk candidate screening, multiple workplaces, and explicitly labels the screen as representative with no real transaction.",
+        "d-02-scroll.png: lists incentive duration, employee averages, bulk comparison and a shareable report, plus source link and targeted FAQ questions.",
+        "No worked candidate result, concrete output specimen or demonstrated outcome is visible; the illustration primarily repeats process labels."
+      ]
+    }
+  },
+  "developer": {
+    "SemanticsSEO": {
+      "score": 6,
+      "evidence": [
+        "report.desktop.h1 contains one descriptive headline and desktop.title identifies this feature. audit.txt reports zero FAILs.",
+        "audit.txt warns of h1-to-h3 heading skip, missing robots.txt and missing sitemap. The single-page audit does not establish cross-page title uniqueness or real 404 handling."
+      ]
+    },
+    "Animations": {
+      "score": 6,
+      "evidence": [
+        "report desktop and mobile scrollFps=60; reduced.moving=false.",
+        "h-01-rest/hover.png shows subtle opacity response; h-02-rest/hover.png shows background and disclosure rotation. hover.noHoverChange and colorOnly are empty for these two sampled targets.",
+        "d-90-transition-a/b/c.png already show the destination homepage; these frames do not demonstrate a continuous transition from the source. Remaining primary CTA hover treatments and transition feel are untested."
+      ]
+    },
+    "Accessibility": {
+      "score": 7,
+      "evidence": [
+        "report.a11y.serious=0 and violations=[]; k-01-focus.png through k-04-focus.png show visible consent-control focus.",
+        "Initial keyboard.skipLinkFirst=false was recorded while consent held focus; supplement.keyboard begins with İçeriğe geç and reaches MAIN#main after dismissal, so a missing skip link is not a proven defect.",
+        "report.reduced.hiddenText=52 needs reconciliation: r-01 and r-02 retain visible content and supplement.mainHiddenText=[]; this is not proof that 52 main-content items disappear. reduced.moving=false.",
+        "report.desktop.smallTargets includes five links with height 21px and a source link at 17px; mobile.smallTargets includes the 17px source link. ContrastNeedsReview=45 requires manual review and is not 45 confirmed contrast failures."
+      ]
+    },
+    "WPO": {
+      "score": 7,
+      "evidence": [
+        "report.mobile.vitals: throttled LCP=2656ms slightly misses 2500ms; CLS=.001, no loader and 60fps scrolling. Desktop LCP=308ms and CLS=.022.",
+        "audit.txt: approximately 605KB page, 32KB gzipped JS and 68KB gzipped CSS are light; 502KB fonts and nine TTF warnings dominate transfer. mobile.loadMs=3621 is asset completion, not a 3.6-second blank screen."
+      ]
+    },
+    "Responsive": {
+      "score": 7,
+      "evidence": [
+        "m-01 through m-04: intentional stacking, readable typography and generous principal controls. report mobile.overflowX=false.",
+        "s-mobile320-consented.png and s-mobile320-content.png: at 320px the feature text and illustration fit; supplement.mobile320.overflow=false.",
+        "m-01 through m-04: persistent consent panel obscures a substantial region; s-mobile320-consented.png shows floating WhatsApp overlapping the illustrative bulk tab. report.mobile.smallTargets flags the 17px source link."
+      ]
+    },
+    "Metadata": {
+      "score": 6,
+      "evidence": [
+        "audit.txt: missing og:image and twitter:card; no preview image can be validated.",
+        "audit.txt reports zero FAILs, but supplied evidence does not enumerate all favicon, viewport, alternative-text or accessible-name checks. report.desktop.title is specific and correctly names the feature."
+      ]
+    }
+  },
+  "overall": 6.8,
+  "fixes": [
+    {
+      "issue": "Consent presentation dominates initial phone use and obscures product content.",
+      "evidence": "m-01-hero.png through m-04-scroll.png show a persistent bottom-third panel; d-02-scroll.png shows it covering FAQ content. s-keyboard-main.png proves dismissal clears it.",
+      "change": "Reduce consent copy and vertical padding, keep accept/reject equally accessible, and use a compact initial panel with details under preferences. Preserve its visible focus and working dismissal."
+    },
+    {
+      "issue": "The subject-specific illustration communicates steps but not a useful result.",
+      "evidence": "s-keyboard-main.png and s-mobile320-content.png show three process labels with no example eligibility or comparison output.",
+      "change": "Within the existing representative workspace, add a clearly fictitious candidate result showing workplace comparison, incentive period and employee average. Keep the no-real-data/no-real-transaction label."
+    },
+    {
+      "issue": "Small links and a floating contact control weaken narrow-screen interaction.",
+      "evidence": "report.desktop.smallTargets lists 21px links; mobile.smallTargets flags the 17px source link. s-mobile320-consented.png shows WhatsApp over the representative bulk-query tab.",
+      "change": "Give source and text links at least 24px target height, and reposition or reserve space for the floating contact button so it clears the illustration and actual controls at 320px."
+    },
+    {
+      "issue": "Heading structure and discovery files are incomplete.",
+      "evidence": "audit.txt warns h1 -> h3, no robots.txt and no sitemap.",
+      "change": "Use sequential section heading levels and provide robots.txt plus a sitemap containing the canonical feature URL; verify the resulting page hierarchy."
+    },
+    {
+      "issue": "Social preview metadata is missing.",
+      "evidence": "audit.txt warns missing og:image and twitter:card.",
+      "change": "Add feature-specific OG imagery and Twitter card metadata, then verify the preview image responds successfully."
+    },
+    {
+      "issue": "Font transfer pushes throttled mobile LCP just past the target.",
+      "evidence": "report.mobile.vitals.lcpMs=2656; audit.txt fonts=502KB with nine TTF warnings.",
+      "change": "Serve subsetted WOFF2 with only required weights and prioritize the font used by initial readable text; remeasure throttled LCP against 2500ms."
+    },
+    {
+      "issue": "Interaction polish and reduced-motion completeness lack sufficient verification.",
+      "evidence": "Only h-01/h-02 are sampled; transition frames begin on the destination; report.reduced.hiddenText=52 conflicts with supplement.mainHiddenText=[].",
+      "change": "Capture quote/detail CTA hover and focus states, source-to-destination transition frames, FAQ/menu/tab behavior and a matched reduced-motion content inventory. Resolve any confirmed hidden content; do not treat the current broad hiddenText count as a proven main-content failure."
+    }
+  ]
+}

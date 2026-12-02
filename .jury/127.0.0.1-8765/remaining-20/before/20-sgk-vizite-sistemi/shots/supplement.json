@@ -1,0 +1,27 @@
+{
+  "path": "/konu/sgk-vizite-sistemi/",
+  "consentDismissed": true,
+  "keyboard": [
+    {
+      "tag": "A",
+      "id": "",
+      "text": "İçeriğe geç"
+    },
+    {
+      "tag": "MAIN",
+      "id": "main",
+      "text": "Ana sayfa\n\nSGK Vizite Sistemi İçerikleri\n\n\n\n\nSGK V"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "text": "Ana sayfa"
+    }
+  ],
+  "mainHiddenText": [],
+  "mobile320": {
+    "overflow": false,
+    "scrollY": 424,
+    "tableScroll": []
+  }
+}

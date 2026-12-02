@@ -1,0 +1,85 @@
+{
+  "idea": "Segika presents investment-linked SGK premium support as a navigable dossier, pairing a numbered incentive guide with a readable checklist and application preparation steps.",
+  "criteria": {
+    "Design": {
+      "score": 7,
+      "evidence": "s-desktop-consented.png: controlled dark green palette, strong two-line heading and asymmetric dossier card create a clear composition; s-guide-reading.png provides a restrained light reading surface. d-03-scroll.png and m-03-scroll.png fall back to repetitive rounded product cards, limiting distinction across the full page. h-02 pair shows a pill background and rotated chevron, while h-01 is a subtle button treatment."
+    },
+    "Usability": {
+      "score": 7,
+      "evidence": "s-guide-reading.png and supplement.normal.reading show working section orientation, an active final section and 100% reading progress; s-desktop-consented.png gives clear offer and detail actions. report.mobile.overflowX=false and mobile.smallTargets=[] support usable phone adaptation. mobile LCP is 3152 ms; m-01 through m-04 show the initial consent panel occupying a substantial portion of the viewport, though supplement confirms it is dismissible. Keyboard evidence covers consent controls, not the full consent-dismissed page."
+    },
+    "Creativity": {
+      "score": 7,
+      "evidence": "s-desktop-consented.png and s-reduced-scene.png turn the particular 16322/26322 incentive into a numbered dossier with scope, conditions, period and application shortcuts. This is subject-specific but only partly carried into the conventional article, FAQ and related-card layouts visible in s-guide-reading.png and r-02-mid.png."
+    },
+    "Content": {
+      "score": 7,
+      "evidence": "d-02-scroll.png and s-guide-reading.png contain concrete document requirements, debt and reporting checks, a caution about reusing historic regional tables, linked source attribution and a checked date. The copy is useful but largely summary-level; d-00-firstpaint.png repeats the legal basis in the guide, and audit.txt flags that sentence twice. No worked example or outcome is visible."
+    }
+  },
+  "developer": {
+    "SemanticsSEO": {
+      "score": 7,
+      "evidence": "audit.txt records 0 FAIL and one crawled page; report.desktop.h1 contains one descriptive heading and a relevant title. audit.txt warns that robots.txt and sitemap are absent. Unique metadata across multiple pages and full heading/404 details are not independently exposed in this evidence."
+    },
+    "Animations": {
+      "score": 6,
+      "evidence": "h-02-rest/hover show a visible pill and chevron rotation; h-01-rest/hover show only a subtle pause-control treatment, and report.hover.noHoverChange/colorOnly are empty for the two sampled controls. report scroll FPS is 59 desktop and 60 throttled phone. d-90-a/b/c show destination states and layout changes rather than establishing a continuous page transition; timing feel and the main offer/dossier/related-link hovers are untested. supplement.reduced reports running=false and animations=0."
+    },
+    "Accessibility": {
+      "score": 7,
+      "evidence": "report.a11y lists no violations or serious issues; k-01 through k-04 show conspicuous focus rings on consent controls and no invisible stops are reported. keyboard.skipLinkFirst=false limits bypass navigation. report.reduced.hiddenText=52 needs investigation, not an assumption of 52 missing reading elements: r-01/r-02 and s-reduced-scene.png retain visible content, while reduced.moving=false and supplement.reduced.animations=0 establish calm reduced-motion states. Full-page focus after dismissal and 44 contrast-review items remain unverified."
+    },
+    "WPO": {
+      "score": 7,
+      "evidence": "audit.txt estimates only 235 KB total and 36 KB gzipped JS; report mobile CLS=0, no loader, and throttled scroll FPS=60. Throttled mobile LCP=3152 ms misses the 2.5 s rubric target despite fast desktop LCP=68 ms. mobile.settledMs=5639 includes a fixed wait and does not independently prove blocked reading."
+    },
+    "Responsive": {
+      "score": 8,
+      "evidence": "m-01 through m-04 show stacked, readable content, large phone actions and adapted navigation; s-mobile320-hero.png and s-mobile320-scene.png retain the full legal heading, wrapped basis text and a two-column shortcut grid. report mobile overflowX=false, smallTargets=[], and supplement.mobile320 overflow=false/smallMainText=[] support the 320 px layout. The omitted numbered scene list at 320 px preserves the same four section shortcuts."
+    },
+    "Metadata": {
+      "score": 8,
+      "evidence": "audit.txt reports 0 FAIL, including no metadata failures, and report.desktop/mobile.title agree on the page-specific '6322 SGK Teşvik | Segika' title. No additional metadata fault is established by the supplied evidence; cross-page uniqueness is untested."
+    }
+  },
+  "overall": 7,
+  "fixes": [
+    {
+      "issue": "Reduced-motion hidden-text and bypass navigation need resolution.",
+      "evidence": "report.reduced.hiddenText=52; keyboard.skipLinkFirst=false; screenshots show the principal reduced-motion guide remains present.",
+      "change": "Identify the 52 flagged nodes, make substantive text visible without reveal dependencies, and add a first-focus skip-to-main link. Verify focus through the guide, FAQ and footer after dismissing consent."
+    },
+    {
+      "issue": "Throttled mobile first content misses the performance target.",
+      "evidence": "report.mobile.vitals.lcpMs=3152 for h1#ap-title; audit.txt reports 123 KB fonts.",
+      "change": "Prioritize above-fold heading rendering and inspect font delivery or render-blocking CSS; retain the existing compact asset budget and remeasure under the same throttle until LCP is below 2.5 s."
+    },
+    {
+      "issue": "The initial consent panel heavily competes with the guide on phones.",
+      "evidence": "m-01 through m-04 show the fixed panel taking roughly the bottom quarter of each captured phone viewport; s-mobile320-hero.png establishes the clean reading layout after dismissal.",
+      "change": "Reduce initial panel padding and secondary-control space while retaining equally reachable acceptance and necessary-only controls, then verify the guide shortcuts remain easy to discover before dismissal."
+    },
+    {
+      "issue": "The subject-specific dossier language fades into repetitive related cards.",
+      "evidence": "s-desktop-consented.png has a distinctive numbered guide; r-02-mid.png and m-03-scroll.png use four visually uniform product cards.",
+      "change": "Carry the existing dossier's numbered labels and compact rule hierarchy into related content, and vary card emphasis according to the next task rather than giving every destination identical visual weight."
+    },
+    {
+      "issue": "The guide offers preparation advice without a concrete demonstration.",
+      "evidence": "d-02-scroll.png and s-guide-reading.png list requirements and checks, but no worked document/period example is shown.",
+      "change": "Add one clearly illustrative investment-document and reporting-period example inside the existing sections, with the relevant source and outcome limits, to show how the listed checks connect."
+    },
+    {
+      "issue": "Primary interaction and transition craft are insufficiently evidenced.",
+      "evidence": "report.hover samples only announcement pause and a submenu; d-90-a/b/c do not establish a continuous inter-page transition.",
+      "change": "Capture rest/hover/focus states for offer, detail, dossier shortcuts and related links; use the existing pill, rule and arrow language consistently, and document the complete navigation transition before awarding additional motion points."
+    },
+    {
+      "issue": "Crawl discovery assets are absent.",
+      "evidence": "audit.txt warns no robots.txt and no sitemap.",
+      "change": "Provide robots.txt and a sitemap containing the canonical public guide URL, then repeat the audit."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+  "consentDismissed": true,
+  "keyboard": [
+    {
+      "tag": "A",
+      "id": "",
+      "text": "İçeriğe geç"
+    },
+    {
+      "tag": "MAIN",
+      "id": "main",
+      "text": "Ana sayfa\n\nSGK Teşvik Hesaplama\n\n\n\n\nSGK Teşvik Hes"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "text": "Ana sayfa"
+    }
+  ],
+  "mainHiddenText": [],
+  "mobile320": {
+    "overflow": false,
+    "scrollY": 349,
+    "tableScroll": []
+  }
+}

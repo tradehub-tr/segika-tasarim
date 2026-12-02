@@ -1,0 +1,27 @@
+{
+  "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+  "consentDismissed": true,
+  "keyboard": [
+    {
+      "tag": "A",
+      "id": "",
+      "text": "İçeriğe geç"
+    },
+    {
+      "tag": "MAIN",
+      "id": "main",
+      "text": "Ana sayfa\n\n14857 SGK Teşvik\n\n\n\n\n14857 SGK Teşvik\nE"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "text": "Ana sayfa"
+    }
+  ],
+  "mainHiddenText": [],
+  "mobile320": {
+    "overflow": false,
+    "scrollY": 424,
+    "tableScroll": []
+  }
+}

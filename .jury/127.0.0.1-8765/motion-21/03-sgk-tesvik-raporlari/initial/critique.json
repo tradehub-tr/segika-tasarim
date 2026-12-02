@@ -1,0 +1,122 @@
+{
+  "idea": "Segika makes SGK incentive reporting understandable by comparing calculated and reported amounts for the same workplace and period in a representative workspace.",
+  "criteria": {
+    "Design": {
+      "score": 7,
+      "evidence": [
+        "s-desktop-consented.png: controlled forest-green palette, strong three-line title and aligned workspace create a clear hierarchy.",
+        "s-reduced-scene.png: the paired reporting panels and numbered stages consistently carry the comparison idea.",
+        "s-scene-stage0.png and s-scene-stage2.png: the panels retain almost identical abstract content; selection chiefly changes emphasis, limiting the signature composition."
+      ]
+    },
+    "Usability": {
+      "score": 7,
+      "evidence": [
+        "s-desktop-consented.png and s-mobile320-hero.png: descriptive headline, explicit representative-workspace label and clear offer/details actions establish orientation.",
+        "supplement.json: manual selection pauses playback; reduced mode has zero animations; mobile320 overflow is false.",
+        "report.json: mobile LCP 3092 ms, keyboard.skipLinkFirst false; m-01-hero.png shows consent covering the workspace until dismissed.",
+        "s-mobile320-scene.png: Hesaplanan and Karşılaştırma split within words in the stage controls. Untested: main CTA destinations, filters, FAQ interaction and keyboard access after consent dismissal."
+      ]
+    },
+    "Creativity": {
+      "score": 6,
+      "evidence": [
+        "s-desktop-consented.png: a sample incentive report is relevant to this product, but the dashboard, pill CTAs and split hero follow familiar software marketing patterns.",
+        "s-scene-stage0.png, s-scene-transition.png and s-scene-stage2.png: calculated-versus-reported comparison is appropriate, but abstract bars/lines and emphasis changes do not yet produce a distinctive explanatory moment."
+      ]
+    },
+    "Content": {
+      "score": 7,
+      "evidence": [
+        "s-desktop-consented.png: workplace/period filters, monthly TL figures and calculated/reported/difference table provide concrete subject matter.",
+        "d-02-scroll.png: employee, business group and period details explain actual reporting use cases.",
+        "s-reduced-scene.png: representative-use disclaimer is honest, but the reported panel substitutes three anonymous lines for information that could explain the difference."
+      ]
+    }
+  },
+  "developer": {
+    "SemanticsSEO": {
+      "score": 7,
+      "evidence": [
+        "audit.txt: zero FAILs in the one-page crawl; report.json desktop.h1 contains one descriptive H1 and desktop.title is SGK Teşvik Raporları | Segika.",
+        "audit.txt: robots.txt and sitemap are absent. Per-page uniqueness beyond this single page is untested."
+      ]
+    },
+    "Animations": {
+      "score": 6,
+      "evidence": [
+        "s-scene-stage0.png to s-scene-stage2.png: panel emphasis gives way to comparison-callout emphasis; supplement.json records six transition animations and manualSelectionPaused true.",
+        "h-02 pair: submenu chevron rotates and gains a rounded background; h-01 pair shows only subtle pause-control feedback. report.json hover.noHoverChange and colorOnly are empty, but only two header targets were sampled.",
+        "d-90-transition-a/b/c.png already show the destination, so continuous page-to-page choreography is unproven. report.json mobile.scrollFps is 57 with a 150 ms worst frame. Motion feel and unseen CTA feedback are untested."
+      ]
+    },
+    "Accessibility": {
+      "score": 6,
+      "evidence": [
+        "report.json: zero serious axe violations and reduced.moving false; supplement.json reduced.animations 0. k-01 through k-04 show clearly visible consent-control focus.",
+        "report.json: keyboard.skipLinkFirst false and reduced.hiddenText 52; 53 contrast items need review. s-reduced-scene.png confirms the comparison section remains visible but does not resolve every hidden-text finding.",
+        "Keyboard samples remain inside consent controls; focus behavior throughout the dismissed-consent page is untested."
+      ]
+    },
+    "WPO": {
+      "score": 7,
+      "evidence": [
+        "audit.txt: approximately 235 KB page and 35 KB gzipped JS are comfortably light. report.json mobile.vitals.cls is 0 and no loader is present.",
+        "report.json mobile.vitals.lcpMs is 3092 under throttling, exceeding the 2500 ms target; mobile.scrollFps is 57 with 150 ms worst frame."
+      ]
+    },
+    "Responsive": {
+      "score": 7,
+      "evidence": [
+        "m-01-hero.png and m-03-scroll.png: hero and related cards stack legibly with large actions; report.json mobile.overflowX false and smallTargets empty.",
+        "s-mobile320-hero.png and supplement.json: narrow-width composition remains contained, overflow false and no small main text.",
+        "s-mobile320-scene.png: three equal stage buttons force Hesaplanan and Karşılaştırma into broken words; floating WhatsApp action overlaps comparison-callout space. report.json desktop.smallTargets lists five 21 px-high anchors."
+      ]
+    },
+    "Metadata": {
+      "score": 8,
+      "evidence": [
+        "audit.txt: zero FAILs in the supplied audit, including no reported metadata failure; report.json provides a specific page title and no failed resources.",
+        "This rating relies on the supplied audit summary; raw social preview and image rendering were not independently shown."
+      ]
+    }
+  },
+  "overall": 6.8,
+  "fixes": [
+    {
+      "issue": "Comparison stages emphasize containers more than they explain a reporting difference.",
+      "evidence": "s-scene-stage0.png, s-scene-transition.png, s-scene-stage2.png retain the same anonymous reported lines and essentially identical charts.",
+      "change": "Use the existing panels to show matching period labels and calculated/reported TL figures, then visibly identify the difference in stage 03. Keep the current comparison concept and pause/manual controls."
+    },
+    {
+      "issue": "Narrow-screen stage labels break inside words.",
+      "evidence": "s-mobile320-scene.png: Hesaplanan ends with a lone n and Karşılaştırma splits before ma.",
+      "change": "At 320 px, stack the three stage controls or give each a full-width row; keep labels intact and retain selected-state styling."
+    },
+    {
+      "issue": "Accessible entry and reduced-motion completeness remain unresolved.",
+      "evidence": "report.json keyboard.skipLinkFirst false and reduced.hiddenText 52; k-01 to k-04 only cover consent.",
+      "change": "Provide a first-focus skip link after the consent decision; inspect all 52 hidden-text results under reduced motion and expose any essential content. Verify focus across main navigation, filters, stages and FAQ after dismissal."
+    },
+    {
+      "issue": "Throttled mobile first paint of the main heading misses the target.",
+      "evidence": "report.json mobile.vitals.lcpMs 3092; audit.txt fonts total 123 KB despite a 235 KB overall page.",
+      "change": "Reduce or prioritize above-the-fold font delivery and remove unnecessary render-blocking work; remeasure throttled LCP below 2500 ms without adding a loader."
+    },
+    {
+      "issue": "Interaction coverage does not establish crafted feedback for the main journey.",
+      "evidence": "report.json hover targets contain only announcement pause and submenu chevron; d-90 frames already show the destination.",
+      "change": "Verify and capture offer/details CTA, stage, filter and card feedback plus a genuine navigation transition. Refine any static or text-color-only response using the existing green fill, border and emphasis language."
+    },
+    {
+      "issue": "Floating contact control occupies narrow explanatory content.",
+      "evidence": "s-mobile320-scene.png: WhatsApp button sits on the comparison callout.",
+      "change": "Reserve clearance for the floating control or position it outside the callout at narrow widths."
+    },
+    {
+      "issue": "Crawl discovery and small desktop links are incomplete.",
+      "evidence": "audit.txt lacks robots.txt and sitemap; report.json desktop.smallTargets lists five 21 px-high anchors.",
+      "change": "Add robots.txt and a sitemap for the actual public routes, and increase the affected anchors to at least 24 px-high hit areas."
+    }
+  ]
+}

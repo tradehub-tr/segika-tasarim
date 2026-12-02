@@ -1,0 +1,20 @@
+{
+  "kind": "directory",
+  "componentFramesOmitFixedHeader": true,
+  "consentDismissedViaVisibleControl": true,
+  "normal": {
+    "filter": {
+      "query": "rapor",
+      "results": "2 içerik listeleniyor.",
+      "index": "02"
+    }
+  },
+  "reduced": {
+    "running": "false",
+    "animations": 0
+  },
+  "mobile320": {
+    "overflow": false,
+    "smallMainText": []
+  }
+}

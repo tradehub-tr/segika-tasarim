@@ -1,0 +1,36 @@
+{
+  "vitals": {
+    "lcp": 2992,
+    "cls": 0
+  },
+  "scrollY": 0,
+  "overflow": false,
+  "cookieHeight": 191.65625,
+  "cookieButtons": [
+    {
+      "text": "Kabul et",
+      "height": 44
+    },
+    {
+      "text": "Yalnızca zorunlu",
+      "height": 44
+    },
+    {
+      "text": "Tercihleri yönet",
+      "height": 44
+    }
+  ],
+  "externalFontSheets": [],
+  "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+  "ctaHover": {
+    "rest": {
+      "background": "rgb(30, 215, 96)",
+      "transform": "none"
+    },
+    "hover": {
+      "background": "rgb(64, 232, 122)",
+      "transform": "none"
+    }
+  },
+  "passed": true
+}
