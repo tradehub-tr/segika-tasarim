@@ -17,30 +17,32 @@
 <link rel="apple-touch-icon" href="../assets/media/brand/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script>try { if (localStorage.getItem("segika-tema") === "acik") document.documentElement.classList.add("theme-light"); } catch {}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Red+Hat+Display:wght@400;500;600;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/ali-fonts.css?v=1" data-segika-local-fonts>
 <link rel="stylesheet" href="../assets/css/base.css?v=green1">
 <link rel="stylesheet" href="../assets/css/mobile-overlays.css?v=green1">
 <link rel="stylesheet" href="../assets/css/light-mode.css?v=green1">
-<link rel="stylesheet" href="../assets/css/palette.css?v=1">
-<link rel="stylesheet" href="../assets/css/theme.css?v=3">
-<link rel="stylesheet" href="../assets/css/ali-pages-base.css?v=3">
-<link rel="stylesheet" href="../assets/css/ali-pages.css?v=1">
-<script src="../assets/js/layout.js?v=20261201routes1" defer></script>
+<link rel="stylesheet" href="../assets/css/palette.css?v=3">
+<link rel="stylesheet" href="../assets/css/theme.css?v=25">
+<link rel="stylesheet" href="../assets/css/ali-pages-base.css?v=5">
+<link rel="stylesheet" href="../assets/css/ali-pages.css?v=3">
+<script src="../assets/js/layout.js?v=20261201ink5" defer></script>
 
 <meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://www.segika.com/"},{"@type":"ListItem","position":2,"name":"SGK Teşvik Programı","item":"https://www.segika.com/sgk-tesvik-programi/"}]}</script>
-<script src="../assets/js/ali-ui.js?v=2" defer></script>
+<script src="../assets/js/ali-ui.js?v=4" defer></script>
 <script src="../assets/js/ali-tesvik-programi.js?v=1" defer></script>
+<link rel="stylesheet" href="../assets/vendor/cookieconsent/cookieconsent.css?v=3.1.0">
+<link rel="stylesheet" href="../assets/css/ali-experience.css?v=3">
+<script src="../assets/js/ali-experience.js?v=2" defer></script>
+<meta property="og:image" content="https://www.segika.com/assets/media/ali-social/sgk-tesvik-programi.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SGK Teşvik Programı — Segika"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.segika.com/assets/media/ali-social/sgk-tesvik-programi.png">
 </head>
-<body data-page="ali-tesvik-programi" data-layout="full" data-ali-page>
+<body data-page="ali-tesvik-programi" data-layout="full" data-ali-page data-ali-layout="product">
 <div id="header-slot">
   <a class="skip" href="#main">İçeriğe geç</a>
   <div class="container at-fallback"><a class="logo" href="../" aria-label="Segika ana sayfa">Segika<i></i></a><a class="btn btn-o" href="../#teklif">Teklif alın</a></div>
 </div>
 <main id="main" tabindex="-1">
-  <section class="at-hero" aria-labelledby="at-title">
+  <section class="at-hero" data-ap-surface="hero" aria-labelledby="at-title">
     <div class="container">
       <nav class="at-breadcrumb" aria-label="İçerik yolu"><ol><li><a href="../">Ana sayfa</a></li><li aria-current="page">SGK Teşvik Programı</li></ol></nav>
       <div class="at-hero-grid">
@@ -78,11 +80,7 @@
                 <div class="at-report-sheet"><span>İşyeri özeti</span><strong data-demo-business>Merkez işletme</strong><div><span>Çalışan listesi</span><b data-demo-count>24</b></div><div><span>Gruplar</span><b>3</b></div><div><span>Görünüm</span><b>Örnek rapor</b></div></div>
                 <button class="at-demo-next" type="button" data-demo-next="data">Akışın başına dönün</button>
               </div>
-              <div class="at-combo" data-ali-combobox data-ali-enhanced hidden>
-                <span id="at-workplace-label">Örnek işyeri</span>
-                <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="at-workplace-list" aria-labelledby="at-workplace-label at-workplace-value" data-value="central"><span id="at-workplace-value" data-combo-value>Merkez işletme</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-                <ul id="at-workplace-list" role="listbox" aria-labelledby="at-workplace-label" hidden><li id="at-workplace-central" role="option" aria-selected="true" data-value="central">Merkez işletme</li><li id="at-workplace-production" role="option" aria-selected="false" data-value="production">Üretim işletmesi</li><li id="at-workplace-office" role="option" aria-selected="false" data-value="office">Bölge ofisi</li></ul>
-              </div>
+              <div class="ap-select" data-filter="at-workplace" data-ali-enhanced hidden><label for="at-workplace">Örnek işyeri</label><select id="at-workplace" data-ali-select><option value="central">Merkez işletme</option><option value="production">Üretim işletmesi</option><option value="office">Bölge ofisi</option></select></div>
             </div>
           </div>
           <div class="at-laptop-base" aria-hidden="true"></div>
@@ -94,7 +92,8 @@
   </section>
   <nav class="at-section-nav" aria-label="Bu sayfada"><div class="container"><a href="#ozellikler">Özellikler</a><a href="#entegrasyonlar">Entegrasyonlar</a><a href="#kullanim">Kullanım alanları</a><a href="#sorular">Sık sorulan sorular</a></div></nav>
 
-  <section class="at-section at-paper" id="ozellikler" aria-labelledby="at-features-title" tabindex="-1">
+<section class="at-section ax-story ax-story--ledger" data-ap-surface="workflow" aria-labelledby="ax-title" data-ax-root data-ax-kind="ledger" data-ax-signature="ledger" data-ax-auto="true" data-ax-stage="0"><div class="container ax-story-grid"><div class="ax-story-copy"><p class="at-eyebrow">Bordrodan rapora</p><h2 id="ax-title">Döneminizi tek bir dökümde izleyin.</h2><p>Veri aktarımı, dönem kontrolü ve rapor görünümünü aynı akışta inceleyin.</p><p class="ax-disclaimer">İşleyişi anlatan temsili görünüm. Gerçek işlem yapılmaz.</p></div><div class="ax-visual"><figure class="ax-scene"><div class="ax-receipt"><div class="ax-receipt-head"><strong>Segika.</strong><span>Temsili dönem dökümü</span></div><div class="ax-ledger-row" data-ax-item="0"><span class="ax-row-number">01</span><div><strong>Bordro verisi</strong><p>Çalışan, gün ve kazanç bilgileri</p></div><span class="ax-check" aria-hidden="true">✓</span></div><div class="ax-ledger-row" data-ax-item="1"><span class="ax-row-number">02</span><div><strong>Dönem kontrolü</strong><p>Cari dönem ve değişiklikler</p></div><span class="ax-check" aria-hidden="true">✓</span></div><div class="ax-ledger-row" data-ax-item="2"><span class="ax-row-number">03</span><div><strong>Rapor görünümü</strong><p>İşyeri ve dönem birlikte</p></div><span class="ax-check" aria-hidden="true">✓</span></div><div class="ax-stamp">ORTAK ÇALIŞMA ALANI</div></div><figcaption>Aşamaları seçerek akışı inceleyin.</figcaption></figure><div class="ax-controls" data-ax-controls hidden><div class="ax-step-buttons" role="group" aria-label="Akış aşamasını seçin"><button type="button" data-ax-step="0" aria-pressed="true"><span>01</span> Bordro verisi</button><button type="button" data-ax-step="1" aria-pressed="false"><span>02</span> Dönem</button><button type="button" data-ax-step="2" aria-pressed="false"><span>03</span> Rapor</button></div><button type="button" class="ax-play" data-ax-play aria-pressed="false">Akışı oynat</button><span class="sr-only" data-ax-status role="status" aria-live="polite"></span></div></div></div></section>
+  <section class="at-section at-paper" data-ap-surface="reading" id="ozellikler" aria-labelledby="at-features-title" tabindex="-1">
     <div class="container">
       <div class="at-heading"><p class="at-eyebrow">Hesaptan rapora</p><h2 id="at-features-title">Her aşamada<br>neye baktığınızı bilin.</h2><p>Veriyi aktarın, çalışan bazında değerlendirin ve sonuçları dönem içinde takip edin.</p></div>
       <div class="at-features">
@@ -105,27 +104,27 @@
     </div>
   </section>
 
-  <section class="at-section at-volume" aria-labelledby="at-volume-title"><div class="container">
+  <section class="at-section at-volume" data-ap-surface="facts" aria-labelledby="at-volume-title"><div class="container">
     <div class="at-volume-heading"><div><p class="at-eyebrow">Segika’nın aylık işlem hacmi</p><h2 id="at-volume-title">Birlikte yürütülen işlerin ölçeği.</h2></div><a class="at-text-link" href="https://www.segika.com/sgk-tesvik-programi/" target="_blank" rel="noopener">Canlı sitedeki veriler</a></div>
     <dl class="at-stats"><div><dt>Aylık teşvik tutarı</dt><dd data-live-fact="incentives">360 milyon+ TL</dd></div><div><dt>Aylık işlem yapılan çalışan</dt><dd data-live-fact="employees">1,7 milyon+</dd></div><div><dt>Aylık işlem yapılan sicil</dt><dd data-live-fact="registrations">61 bin+</dd></div><div><dt>Aylık işlem yapılan işletme</dt><dd data-live-fact="businesses">20 bin+</dd></div></dl>
     <p class="at-source-note">Teşvik tutarı 6111, 3294 ve 2828 teşviklerinin toplamıdır; 05510, 14857, 05746 ve x6322 kapsam dışıdır. <a href="https://www.segika.com/program-ozellikleri/sgk-entegrasyonu/" target="_blank" rel="noopener">Kaynak ve kapsam</a></p>
   </div></section>
 
-  <section class="at-integrations at-paper" id="entegrasyonlar" aria-labelledby="at-integrations-title" tabindex="-1"><div class="container at-integration-grid"><div><h2 id="at-integrations-title">Mevcut bordro düzeninizle birlikte.</h2><p>Kullandığınız yazılımı teklif talebinizde belirtin.</p></div><ul aria-label="Bordro entegrasyonları"><li><img src="../assets/media/integrations/luca.png" alt="Luca" width="84" height="32" loading="lazy"></li><li><img src="../assets/media/integrations/logo.svg" alt="Logo" width="84" height="32" loading="lazy"></li><li><img src="../assets/media/integrations/mikro.svg" alt="Mikro" width="84" height="32" loading="lazy"></li><li><img src="../assets/media/integrations/eta.png" alt="Eta" width="84" height="32" loading="lazy"></li><li>Web API</li></ul></div></section>
+  <section class="at-integrations at-paper" data-ap-surface="integrations" id="entegrasyonlar" aria-labelledby="at-integrations-title" tabindex="-1"><div class="container at-integration-grid"><div><h2 id="at-integrations-title">Mevcut bordro düzeninizle birlikte.</h2><p>Kullandığınız yazılımı teklif talebinizde belirtin.</p></div><ul aria-label="Bordro entegrasyonları"><li><img src="../assets/media/integrations/luca.png" alt="Luca" width="84" height="32" loading="lazy"></li><li><img src="../assets/media/integrations/logo.svg" alt="Logo" width="84" height="32" loading="lazy"></li><li><img src="../assets/media/integrations/mikro.svg" alt="Mikro" width="84" height="32" loading="lazy"></li><li><img src="../assets/media/integrations/eta.png" alt="Eta" width="84" height="32" loading="lazy"></li><li>Web API</li></ul></div></section>
 
-  <section class="at-section at-use" id="kullanim" aria-labelledby="at-use-title" tabindex="-1"><div class="container at-use-grid">
+  <section class="at-section at-use" data-ap-surface="use" id="kullanim" aria-labelledby="at-use-title" tabindex="-1"><div class="container at-use-grid">
     <div class="at-heading"><p class="at-eyebrow">Ekibinizin çalışma şekline göre</p><h2 id="at-use-title">Tek bir işyeri ya da<br>birden fazla işletme.</h2><p>Takip ettiğiniz çalışanları, işletmeleri ve kullandığınız bordro yazılımını birlikte değerlendirelim.</p><div class="at-audiences"><article><h3>İK ve bordro ekipleri</h3><p>Çalışanların teşvik hesaplarını dönemsel bordro sürecinizle birlikte takip edin.</p></article><article><h3>Mali müşavirlik ofisleri</h3><p>Hizmet verdiğiniz işletmelerin sonuçlarını işletme ve dönem bazında inceleyin.</p></article></div><a class="at-text-link" href="../program-ozellikleri/fiyatlandirma/">Paketleri karşılaştırın</a></div>
     <figure class="at-phone-scene"><div class="at-phone"><div class="at-phone-speaker" aria-hidden="true"></div><div class="at-phone-content"><span class="at-eyebrow">Örnek rapor özeti</span><h3>İşyeri görünümü</h3><p data-demo-business>Merkez işletme</p><div class="at-phone-metric"><span>Örnek çalışan</span><strong data-demo-count>24</strong></div><div class="at-phone-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><dl><div><dt>Veri aktarımı</dt><dd>Örnek</dd></div><div><dt>Hesaplama</dt><dd>Temsili</dd></div><div><dt>Rapor</dt><dd>Özet</dd></div></dl><span class="at-phone-home" aria-hidden="true"></span></div></div><figcaption>Seçtiğiniz örnek işyeri için temsili mobil rapor görünümü.</figcaption></figure>
   </div></section>
 
-<section class="at-section" aria-labelledby="at-tools-title"><div class="container"><h2 id="at-tools-title">Teşvik araçlarını yakından inceleyin.</h2><div class="ap-card-grid"><article class="ap-link-card"><h3><a href="../program-ozellikleri/sgk-tesvik-hesaplama/">Teşvik hesaplama</a></h3><p>Cari ay verilerinize uygun aktarım yöntemini inceleyin.</p></article><article class="ap-link-card"><h3><a href="../program-ozellikleri/sgk-tesvik-raporlari/">Teşvik raporları</a></h3><p>İşyeri ve dönem bazında örnek raporları karşılaştırın.</p></article><article class="ap-link-card"><h3><a href="../program-ozellikleri/sgk-tesvik-simulasyonu/">Teşvik simülasyonu</a></h3><p>Örnek senaryonuzun toplam ve dağılımını değiştirin.</p></article><article class="ap-link-card"><h3><a href="../program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/">Potansiyel teşvik sorgulama</a></h3><p>Tek veya toplu aday sorgulama akışını inceleyin.</p></article><article class="ap-link-card"><h3><a href="../program-ozellikleri/sgk-entegrasyonu/">SGK entegrasyonu</a></h3><p>Bordro yazılımlarıyla bağlantı kapsamını değerlendirin.</p></article><article class="ap-link-card"><h3><a href="../program-ozellikleri/sektorler/">Sektörel faydalar</a></h3><p>İşletmenizin çalışma şekline uygun araçları bulun.</p></article></div><p><a class="at-text-link" href="../kategori/sgk-tesvikleri/">Teşvik rehberini inceleyin</a></p></div></section>
-  <section class="at-paper at-section" id="sorular" aria-labelledby="at-faq-title" tabindex="-1"><div class="container at-faq-grid"><div class="at-heading"><p class="at-eyebrow">Merak ettikleriniz</p><h2 id="at-faq-title">Başlamadan önce.</h2><p>İhtiyacınıza uygun kapsamı birlikte netleştirebiliriz.</p></div><div class="at-faq">
+<section class="at-section" data-ap-surface="related" aria-labelledby="at-tools-title"><div class="container"><h2 id="at-tools-title">Teşvik araçlarını yakından inceleyin.</h2><div class="ap-card-grid"><article class="ap-link-card"><h3><a href="../program-ozellikleri/sgk-tesvik-hesaplama/">Teşvik hesaplama</a></h3><p>Cari ay verilerinize uygun aktarım yöntemini inceleyin.</p></article><article class="ap-link-card"><h3><a href="../program-ozellikleri/sgk-tesvik-raporlari/">Teşvik raporları</a></h3><p>İşyeri ve dönem bazında örnek raporları karşılaştırın.</p></article><article class="ap-link-card"><h3><a href="../program-ozellikleri/sgk-tesvik-simulasyonu/">Teşvik simülasyonu</a></h3><p>Örnek senaryonuzun toplam ve dağılımını değiştirin.</p></article><article class="ap-link-card"><h3><a href="../program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/">Potansiyel teşvik sorgulama</a></h3><p>Tek veya toplu aday sorgulama akışını inceleyin.</p></article><article class="ap-link-card"><h3><a href="../program-ozellikleri/sgk-entegrasyonu/">SGK entegrasyonu</a></h3><p>Bordro yazılımlarıyla bağlantı kapsamını değerlendirin.</p></article><article class="ap-link-card"><h3><a href="../program-ozellikleri/sektorler/">Sektörel faydalar</a></h3><p>İşletmenizin çalışma şekline uygun araçları bulun.</p></article></div><p><a class="at-text-link" href="../kategori/sgk-tesvikleri/">Teşvik rehberini inceleyin</a></p></div></section>
+  <section class="at-paper at-section" data-ap-surface="faq" id="sorular" aria-labelledby="at-faq-title" tabindex="-1"><div class="container at-faq-grid"><div class="at-heading"><p class="at-eyebrow">Merak ettikleriniz</p><h2 id="at-faq-title">Başlamadan önce.</h2><p>İhtiyacınıza uygun kapsamı birlikte netleştirebiliriz.</p></div><div class="at-faq">
     <details><summary>SGK Teşvik Programı ile hangi işleri yapabilirim?</summary><div><p>Çalışan bazında teşvik hesaplama, potansiyel teşvik sorgulama, simülasyon ve dönemsel raporlama özelliklerini değerlendirebilirsiniz.</p></div></details>
     <details><summary>Kullandığım bordro programıyla çalışır mı?</summary><div><p>Luca, Logo, Mikro ve Eta entegrasyonları ile diğer yazılımlar için Web API seçenekleri bulunur. Kullandığınız yazılımı teklif talebinizde belirtin.</p></div></details>
     <details><summary>Bu sayfadaki örnek gerçek bir hesaplama mı?</summary><div><p>Hayır. Cihaz içindeki ekranlar işleyişi anlatan temsili gösterimlerdir. Seçimleriniz yalnızca örnek işyeri ve çalışan dağılımını değiştirir; dosya yüklenmez veya SGK hesabına bağlanılmaz.</p></div></details>
     <details><summary>Hangi paketi seçmeliyim?</summary><div><p>Çalışan sayınız ve ihtiyaç duyduğunuz modüller seçiminizi belirler. <a href="../program-ozellikleri/fiyatlandirma/">Paketleri karşılaştırabilir</a> veya <a href="../#teklif">teklif isteyebilirsiniz</a>.</p></div></details>
   </div></div></section>
-  <section class="at-section at-contact" aria-labelledby="at-contact-title"><div class="container"><div class="at-contact-box"><div><p class="at-eyebrow">Bir sonraki adım</p><h2 id="at-contact-title">Teşvik sürecinizi birlikte değerlendirelim.</h2><p>Çalışan aralığınızı ve kullandığınız bordro yazılımını paylaşın; ihtiyacınıza uygun paketi görüşelim.</p></div><a class="btn btn-o btn-lg" href="../#teklif">Teklif alın</a></div></div></section>
+
 </main>
 <div id="footer-slot"><footer class="container at-fallback"><a href="../">Segika ana sayfa</a><a href="../#teklif">Teklif alın</a></footer></div>
 </body>

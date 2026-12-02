@@ -1,8 +1,10 @@
 /* Ali's product page. Mobile first: 320/480/640/768/1024/1280/1536/1920.
    At 1536 and 1920, the shared 1240px content limit remains in effect. */
-body[data-ali-page] { --at-space: 48px; color: var(--sg-muted); font-size: 17px; }
+body[data-ali-page] { --at-space: clamp(40px,4.4vw,64px); color: var(--sg-muted); font-size: 17px; }
 body[data-ali-page] [hidden] { display: none !important; }
-body[data-ali-page] main { padding-top: 80px; overflow-wrap: anywhere; }
+/* Reserve the same content position before the fixed shared header initializes. */
+body[data-ali-page] #header-slot { height: 0; }
+body[data-ali-page] main { padding-top: 112px; overflow-wrap: anywhere; }
 body[data-ali-page] .container { padding-inline: 16px; }
 body[data-ali-page] main :is(h1,h2,h3) { color: var(--sg-ink); font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
 body[data-ali-page] main h1 { font-size: clamp(2.1rem,4.4vw,3.6rem); line-height: 1.08; }
@@ -70,16 +72,9 @@ body[data-ali-page] .at-report-sheet b { color: var(--sg-ink); font-weight: 600;
 body[data-ali-page] .at-laptop-base { height: 12px; border-radius: 0 0 50% 50%; background: var(--sg-control-line); margin-inline: -4px; position: relative; }
 body[data-ali-page] .at-laptop-base::before { content: ""; display: block; margin: auto; width: 24%; height: 4px; border-radius: 0 0 8px 8px; background: var(--sg-line); }
 body[data-ali-page] :is(.at-laptop,.at-phone-scene) figcaption { margin: 16px auto 0; max-width: 52ch; font-size: max(14px,.875rem); text-align: center; }
-/* Reusable select-only combobox. No native select participates in the UI. */
-body[data-ali-page] .at-combo { margin-top: 24px; position: relative; font-size: max(14px,.875rem); }
-body[data-ali-page] .at-combo > span { display: block; margin-bottom: 8px; }
-body[data-ali-page] .at-combo > button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--sg-control-line); border-radius: 10px; color: var(--sg-ink); background: var(--sg-field); font: inherit; cursor: pointer; text-align: left; }
-body[data-ali-page] .at-combo svg { flex-shrink: 0; }
-body[data-ali-page] .at-combo [role="listbox"] { list-style: none; position: absolute; z-index: 20; top: 100%; inset-inline: 0; max-height: 220px; overflow-y: auto; overscroll-behavior: contain; margin: 8px 0 0; padding: 6px; border: 1px solid var(--sg-control-line); border-radius: 12px; background: var(--sg-surface); box-shadow: 0 16px 32px -16px var(--sg-shadow); }
-body[data-ali-page] .at-combo.is-above [role="listbox"] { top: auto; bottom: calc(100% - 24px); }
-body[data-ali-page] .at-combo [role="option"] { display: flex; align-items: center; min-height: 44px; padding: 10px; border-radius: 6px; color: var(--sg-ink); cursor: pointer; }
-body[data-ali-page] .at-combo [role="option"][aria-selected="true"] { font-weight: 700; }
-body[data-ali-page] .at-combo [role="option"].is-active { background: var(--sg-wash); outline: 1px solid var(--sg-control-line); outline-offset: -1px; }
+/* Layout.js owns dropdown presentation and keyboard behavior. */
+body[data-ali-page] .ap-select { margin-top: 24px; min-width: 0; }
+body[data-ali-page] .ap-select > label { display: block; margin-bottom: 8px; font-size: max(14px,.875rem); }
 body[data-ali-page] .at-section-nav { border-block: 1px solid var(--sg-line); background: var(--sg-subtle); }
 body[data-ali-page] .at-section-nav .container { display: flex; flex-wrap: wrap; column-gap: 24px; padding-block: 8px; }
 body[data-ali-page] .at-section-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: max(14px,.9375rem); color: var(--sg-ink); text-decoration: underline; text-underline-offset: .25em; }
@@ -139,8 +134,8 @@ body[data-ali-page] .at-contact-box { display: grid; gap: 24px; padding: 24px 20
 body[data-ali-page] .at-contact-box h2 { max-width: 25ch; }
 body[data-ali-page] .at-contact-box p:last-child { max-width: 55ch; margin-bottom: 0; }
 /* Keep the existing shared shell; enforce the approved text minimum on this page. */
-body[data-ali-page] :is(.ftr-bot,.ftr-bot a,.ftr small,.mega h5,.mega ul span span,.mega ul a > span,.waw-label,.waw-note,.waw-time),
-body[data-ali-page] .ftr :is(a:not(.logo):not(.btn),span,small) { font-size: max(14px,.875rem); }
+html[data-brand="segika-green"] body[data-ali-page] .ftr-silk :is(.ftr-col h2,.ftr-nl small,.ftr-base .mono,.ftr-legal),
+html[data-brand="segika-green"] body[data-ali-page] .hdr :is(.tk-tag,.tk-txt,.hdr-util nav a,.mm-nav .menu > li > a,.mm-nav .mm-top > a) { font-size: max(14px,.875rem); }
 body[data-ali-page] #cc-main#cc-main :is(p,a,button,span,.cm__desc,.pm__section-desc) { font-size: max(14px,.875rem); }
 @media (min-width:480px) {
   body[data-ali-page] .at-actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 20px; }
@@ -150,7 +145,7 @@ body[data-ali-page] #cc-main#cc-main :is(p,a,button,span,.cm__desc,.pm__section-
   body[data-ali-page] .at-contact-box > .btn { justify-self: start; }
 }
 @media (min-width:640px) {
-  body[data-ali-page] { --at-space:64px; font-size:18px; }
+  body[data-ali-page] { font-size:18px; }
   body[data-ali-page] .container { padding-inline:24px; }
   body[data-ali-page] .at-demo-tabs button { flex-direction:row; align-items:center; }
   body[data-ali-page] .at-demo-body { padding:24px; }
@@ -164,7 +159,6 @@ body[data-ali-page] #cc-main#cc-main :is(p,a,button,span,.cm__desc,.pm__section-
   body[data-ali-page] .at-stats { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
 @media (min-width:1024px) {
-  body[data-ali-page] { --at-space:80px; }
   body[data-ali-page] .at-hero-grid { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:40px; }
   body[data-ali-page] .at-demo-tabs button { flex-direction:column; align-items:start; }
   body[data-ali-page] .at-integration-grid { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:32px; }
@@ -172,7 +166,6 @@ body[data-ali-page] #cc-main#cc-main :is(p,a,button,span,.cm__desc,.pm__section-
   body[data-ali-page] .at-contact-box { grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:48px; }
 }
 @media (min-width:1280px) {
-  body[data-ali-page] { --at-space:112px; }
   body[data-ali-page] .at-hero-grid { gap:64px; }
   body[data-ali-page] .at-demo-tabs button { flex-direction:row; align-items:center; }
 }
