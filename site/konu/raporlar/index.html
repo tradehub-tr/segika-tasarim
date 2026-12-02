@@ -44,16 +44,33 @@
 <div id="header-slot"></div>
 <main id="main" tabindex="-1">
 
-  <section class="bp-hero bp-hero--plain" aria-labelledby="h-main">
-    <div class="container">
-      <nav class="bp-crumb sg-crumb" aria-label="Konum">
-        <ol>
-          <li><a href="../../">Ana Sayfa</a></li>
-          <li aria-current="page">Raporlar</li>
-        </ol>
-      </nav>
-      <h1 id="h-main">Raporlar</h1>
-      <p class="bp-lead">Panelden alabileceğiniz tüm SGK ve insan kaynakları raporları bu konu altında toplanır.</p>
+  <section class="bp-hero" aria-labelledby="h-main">
+    <div class="container bp-hero-grid">
+      <div>
+        <nav class="bp-crumb sg-crumb" aria-label="Konum">
+          <ol>
+            <li><a href="../../">Ana Sayfa</a></li>
+            <li aria-current="page">Raporlar</li>
+          </ol>
+        </nav>
+        <h1 id="h-main">Raporlar</h1>
+        <p class="bp-lead">Panelden alabileceğiniz tüm SGK ve insan kaynakları raporları bu konu altında toplanır.</p>
+      </div>
+      <!-- Hero'nun sağ yarısı boştu; kardeş sayfalardaki döküm kâğıdı bu
+           sayfada yoktu. Satırlar aşağıdaki kart listesinin kendisidir. -->
+      <figure class="bp-print" aria-labelledby="bp-print-title">
+        <div class="bp-print-sheet">
+          <div class="bp-print-head"><strong id="bp-print-title">Rapor dökümü · Kasım 2026</strong><span>Temsili</span></div>
+          <ol class="bp-print-rows" role="list">
+            <li><time datetime="08:40">08:40</time><span class="bp-print-op"><b>SGK hizmet listesi</b><small>3 işyeri, 412 çalışan</small></span><span class="bp-print-out">Excel</span></li>
+            <li><time datetime="09:15">09:15</time><span class="bp-print-op"><b>Tahakkuk raporu</b><small>Ekim dönemi</small></span><span class="bp-print-out">PDF</span></li>
+            <li><time datetime="10:02">10:02</time><span class="bp-print-op"><b>İşe giriş çıkış listesi</b><small>18 hareket</small></span><span class="bp-print-out">Excel</span></li>
+            <li><time datetime="11:48">11:48</time><span class="bp-print-op"><b>İnsan kaynakları raporu</b><small>Deneme süresi ve kıdem</small></span><span class="bp-print-out">PDF</span></li>
+            <li><time datetime="14:20">14:20</time><span class="bp-print-op"><b>Sağlık raporu takibi</b><small>7 rapor</small></span><span class="bp-print-out">Hazırlandı</span></li>
+          </ol>
+          <div class="bp-print-total"><span><small>Kasım 2026</small>Üretilen rapor</span><strong>9 başlık</strong></div>
+        </div>
+      </figure>
     </div>
   </section>
 
