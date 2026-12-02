@@ -313,6 +313,74 @@ async function quoteNavigation(browser) {
   } finally { await page.close(); }
 }
 
+/* Çerez şeridi: klavye tuzağı olmamalı, şerit içeriği örtmemeli.
+   vanilla-cookieconsent bandı bir dialog gibi sayıp odağı içine hapsediyordu:
+   Tab'a kaç basılırsa basılsın odak beş denetim arasında dönüyor, sayfaya
+   çıkamıyordu (WCAG 2.1.2, A seviyesi; axe bunu yakalamaz). Yama
+   vendor/cookieconsent/KAYNAK.txt'de; sürüm yükseltmede kaybolursa bu test
+   başarısız olur. Tercih penceresi gerçek bir dialog, onun tuzağı korunmalı. */
+async function cookieBar(browser) {
+  const page = await launchPage(browser, { route: 'home', width: 1440, theme: 'dark', consent: false });
+  try {
+    await page.goto(root + '/', { waitUntil: 'load' });
+    await page.locator('#cc-main .cm__btn').first().waitFor({ state: 'visible' });
+    /* Test davranışa bakar, uygulamaya değil: şeridin nasıl yerleştirildiği
+       (gövde boşluğu, DOM sırası, sınıf adı) değişebilir; değişmemesi gereken
+       şey odağın çalınmaması, tuzak olmaması ve içeriğin örtülmemesidir. */
+    await page.waitForFunction(
+      () => !document.activeElement.closest('#cc-main'),
+      null, { timeout: 8000, polling: 100 },
+    );
+
+    /* Şerit odağı çalmamalı: ilk Tab durağı atlama bağlantısı olmalı.
+       Odak bir kez banda düşerse Chrome'un sıralı gezinme başlangıcı orada
+       kalır ve odak geri bırakılsa bile ilk Tab atlama bağlantısını atlar. */
+    assert(
+      await page.evaluate(() => !document.activeElement.closest('#cc-main')),
+      'şerit açılışta odağı çalıyor',
+    );
+    await page.keyboard.press('Tab');
+    const first = await page.evaluate(() => (document.activeElement.textContent || '').trim());
+    assert.equal(first, 'İçeriğe geç', 'ilk Tab durağı atlama bağlantısı olmalı');
+
+    // Şeridi geçip sayfaya çıkabilmeli — tuzak olmamalı
+    const stops = [];
+    for (let i = 0; i < 10; i += 1) {
+      await page.keyboard.press('Tab');
+      stops.push(await page.evaluate(() => !!document.activeElement.closest('#cc-main')));
+    }
+    assert(stops.includes(false), 'Tab şeridin dışına çıkamıyor: klavye tuzağı geri gelmiş');
+
+    /* Şerit ince kalmalı ve sayfanın sonuna kaydırıldığında son içeriği
+       örtmemeli (önce 380x340 yüzen kart içeriğin üstünde duruyordu). */
+    const fit = await page.evaluate(() => {
+      const bar = document.querySelector('#cc-main .cm').getBoundingClientRect();
+      window.scrollTo(0, document.body.scrollHeight);
+      const last = [...document.querySelectorAll('footer a[href], main a[href]')].pop();
+      const lr = last ? last.getBoundingClientRect() : null;
+      return {
+        bar: Math.round(bar.height),
+        share: Math.round((bar.height / innerHeight) * 100),
+        covers: lr ? lr.bottom > bar.top && lr.top < bar.bottom : false,
+      };
+    });
+    assert(fit.share <= 25, `şerit görünür alanın %${fit.share}'ini kaplıyor (en çok %25)`);
+    assert(!fit.covers, 'şerit sayfanın son içeriğini örtüyor');
+
+    // Tercih penceresinin tuzağı korunmalı (o gerçek bir dialog)
+    await page.locator('#cc-main .cm__btn[data-role="show"]').click();
+    await page.locator('#cc-main .pm').waitFor({ state: 'visible' });
+    const inModal = [];
+    for (let i = 0; i < 12; i += 1) {
+      await page.keyboard.press('Tab');
+      inModal.push(await page.evaluate(() => !!document.activeElement.closest('.pm')));
+    }
+    assert(inModal.every(Boolean), 'tercih penceresinin odak tuzağı kaybolmuş');
+
+    return { check: 'cookie bar keyboard and coverage', firstStop: first, barHeight: fit.bar, viewportShare: fit.share + '%', escapesBar: true, modalTrapKept: true };
+  } finally { await page.close(); }
+}
+
 async function legalPages(browser) {
   const page = await launchPage(browser, { route: 'index', width: 390, theme: 'dark' });
   try {
@@ -459,6 +527,7 @@ async function flows(browser) {
     ['prices', () => prices(browser)],
     ['404', () => fallback404(browser)],
     ['quote navigation', () => quoteNavigation(browser)],
+    ['cookie bar', () => cookieBar(browser)],
     ['legal pages', () => legalPages(browser)],
     ...['hizmetler','hakkimizda','ucretsiz-deneme'].map((route) => ['lead-' + route, () => legacyLead(browser, route)]),
   ];

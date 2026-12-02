@@ -2349,4 +2349,14 @@ a.link[href="#kayit"] { display: inline-flex; align-items: center; }
   ::view-transition-old(site-header), ::view-transition-new(site-header) { animation: none; }
   ::view-transition-old(site-header) { display: none; }
 }
+
+/* Modül maddelerinde iki bağlantı ("Teklif alın" ve modül sayfası) yan yana
+   duruyor ama aralarında hiç boşluk yoktu: 390px'de biri 107px'te bitip
+   diğeri tam 107px'te başlıyordu. Ekranda tek parça görünüyor, metin
+   ağacında da "Teklif alınMYK Analizi ve Takibi" diye okunuyordu.
+   Dar ekranda alt alta düşerlerse satır aralığı da gerekiyor. */
+/* İkinci seçici, yukarıdaki .stepper[data-auto] ... { margin: 0 } kuralını
+   geçmek için (özgüllük 0-4-0). */
+.st-item > .link + .link,
+.stepper[data-auto] .st-item > .link + .link { margin-left: clamp(.9rem, 3vw, 1.5rem); }
 html.ink-vt .hdr { view-transition-name: none; }
