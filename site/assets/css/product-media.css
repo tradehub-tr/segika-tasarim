@@ -1,0 +1,139 @@
+/* Ürün ekranı ve tanıtım videosu: tekrar kullanılabilir cihaz çerçevesi.
+   .sg-product-media  bölüm ızgarası
+   .sg-device         fotogerçekçi dizüstü veya video çerçevesi
+   .sg-device-screen  ekran alanı (görsel veya video, en/boy korunur)
+   .sg-product-figure figure + figcaption */
+
+.sg-product-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.sg-product-figure { margin: 0; min-width: 0; }
+
+.sg-product-figure figcaption {
+  margin-top: 14px;
+  color: var(--sg-muted);
+  font-size: .92rem;
+  line-height: 1.5;
+  max-width: 60ch;
+}
+.sg-product-figure figcaption b { color: var(--sg-ink); font-weight: 600; }
+.sg-product-figure figcaption a { color: var(--sg-accent); text-underline-offset: 3px; }
+
+/* Ürün çekimi: ekran, cihazın şeffaf açıklığına tam oturur. */
+.sg-device { position: relative; }
+.sg-device--laptop, .sg-device-dialog { --sg-laptop-ratio: calc(1518 / 977); }
+.sg-device--laptop {
+  aspect-ratio: var(--sg-laptop-ratio);
+  background: url("../media/product/laptop-frame.webp") center / 100% 100% no-repeat;
+}
+.sg-device--laptop .sg-device-screen {
+  position: absolute;
+  inset: 4.0942% 5.863% 9.2119%;
+  aspect-ratio: auto;
+}
+
+/* Ekran */
+.sg-device-screen {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #0a0c0b;
+  aspect-ratio: var(--sg-screen-ratio, 16 / 10);
+}
+.sg-device-screen > img,
+.sg-device-screen > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0a0c0b;
+}
+
+/* Tam boy açma bağlantısı */
+a.sg-device-screen { color: inherit; }
+a.sg-device-screen:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 3px; }
+.sg-device-zoom {
+  position: absolute;
+  right: 12px; bottom: 12px;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(7, 21, 12, .82);
+  color: #eff7f0;
+  font-size: .8rem; font-weight: 600;
+  pointer-events: none;
+  transition: background-color .16s ease-out;
+}
+@media (hover: hover) {
+  a.sg-device-screen:hover .sg-device-zoom { background: var(--sg-action); color: var(--sg-action-ink); }
+}
+
+/* Video: metal çerçeve, yerleşik tarayıcı kontrolleri. */
+.sg-device--video {
+  padding: clamp(6px, 1.4%, 14px);
+  border-radius: clamp(10px, 1.4vw, 18px);
+  background: linear-gradient(180deg, #2b302d, #141715);
+  box-shadow: inset 0 0 0 1px #3c433f, 0 30px 60px -30px var(--sg-shadow);
+}
+.sg-device--video .sg-device-screen { --sg-screen-ratio: 16 / 9; }
+
+.sg-product-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 10px; }
+
+/* Masaüstü: ekran görüntüsü büyük kolon */
+@media (min-width: 960px) {
+  .sg-product-media { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .sg-product-media .sg-product-figure--video { padding-top: clamp(1rem, 3vw, 2.5rem); }
+}
+
+/* Telefon: tam genişlik, ince çerçeve */
+@media (max-width: 640px) {
+  .sg-device-zoom { right: 8px; bottom: 8px; font-size: .74rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-device-zoom { transition: none; }
+}
+
+/* Aynı dizüstü kasası sayfanın önünde büyür. */
+html:has(.sg-device-dialog[open]) { overflow: hidden; }
+
+.sg-device-dialog {
+  /* 24px kenar alanı, 48px kapatma satırı ve 8px iç boşluk. */
+  width: min(calc(100% - 24px), calc((100dvh - 80px) * var(--sg-laptop-ratio) + 8px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 4px;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+}
+.sg-device-dialog::backdrop { background: rgb(5 12 8 / 82%); }
+.sg-device-dialog-close {
+  margin: 0 0 4px auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 32%);
+  border-radius: 50%;
+  background: #18241e;
+  color: #fff;
+  font: 1.65rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.sg-device-dialog-close:focus-visible { outline: 2px solid #79f3a6; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sg-device-dialog[open] .sg-device { animation: sg-device-enter 180ms ease-out; }
+}
+@keyframes sg-device-enter {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
+}

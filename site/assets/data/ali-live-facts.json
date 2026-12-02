@@ -1,0 +1,39 @@
+{
+  "checkedOn": "2026-12-01",
+  "source": "https://www.segika.com/sgk-tesvik-programi/",
+  "scopeSource": "https://www.segika.com/program-ozellikleri/sgk-entegrasyonu/",
+  "scopeNote": "Teşvik tutarı 6111, 3294 ve 2828 teşviklerinin toplamıdır; 05510, 14857, 05746 ve x6322 kapsam dışıdır.",
+  "facts": [
+    {
+      "id": "incentives",
+      "value": 360000000,
+      "display": "360 milyon+ TL",
+      "label": "Aylık teşvik tutarı"
+    },
+    {
+      "id": "employees",
+      "value": 1700000,
+      "display": "1,7 milyon+",
+      "label": "Aylık işlem yapılan çalışan"
+    },
+    {
+      "id": "registrations",
+      "value": 61000,
+      "display": "61 bin+",
+      "label": "Aylık işlem yapılan sicil"
+    },
+    {
+      "id": "businesses",
+      "value": 20000,
+      "display": "20 bin+",
+      "label": "Aylık işlem yapılan işletme"
+    }
+  ],
+  "integrations": [
+    "Luca",
+    "Logo",
+    "Mikro",
+    "Eta",
+    "Web API"
+  ]
+}

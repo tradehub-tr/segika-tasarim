@@ -1,111 +1,79 @@
 <!doctype html>
-<html lang="tr" data-brand="segika-green">
+<html lang="tr" data-brand="segika-green" data-green-pages>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sayfa bulunamadı | Segika</title>
-<meta name="description" content="Aradığınız sayfa bulunamadı. Segika ana sayfasına, hizmetlere veya teklif formuna buradan ulaşın.">
+<meta name="description" content="Aradığınız sayfa bulunamadı. Segika ana sayfasına, program özelliklerine veya iletişim sayfasına buradan ulaşın.">
+<meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#101713">
+<!-- 404 sayfası her derinlikteki adreste (/a/b/c) sunulur; göreli yollar çalışmaz. Site kökü burada hesaplanır:
+     segika.com'da "/", GitHub Pages proje sitesinde "/<proje>/". Stil, simge ve betikler bu kökten yüklenir. -->
 <script>
   (() => {
     const root = document.documentElement;
     const project = location.hostname.endsWith(".github.io") ? location.pathname.split("/").filter(Boolean)[0] : "";
     const base = project ? "/" + project + "/" : "/";
-    function loadLink(rel, path, type) {
-      const link = document.createElement("link");
-      link.rel = rel;
-      link.href = base + path;
-      if (type) link.type = type;
-      document.head.appendChild(link);
-      return link;
-    }
-
+    window.segika404Base = base;
     try {
       if (localStorage.getItem("segika-tema") === "acik") {
         root.classList.add("theme-light");
         document.querySelector('meta[name="theme-color"]').content = "#f5faf6";
       }
-    } catch {}
-    loadLink("stylesheet", "assets/css/palette.css?v=3");
-    loadLink("stylesheet", "assets/css/theme.css?v=25");
-    loadLink("icon", "assets/media/brand/favicon.svg", "image/svg+xml");
-
+    } catch (e) {}
+    const links = [
+      ["icon", "assets/media/brand/favicon.svg", ' type="image/svg+xml"'],
+      ["apple-touch-icon", "assets/media/brand/apple-touch-icon.png", ""],
+      ["stylesheet", "assets/fonts/fonts.css?v=1", ""],
+      ["stylesheet", "assets/css/base.css?v=green1", ""],
+      ["stylesheet", "assets/css/mobile-layout.css?v=3", ""],
+      ["stylesheet", "assets/css/mobile-modules.css?v=green1", ""],
+      ["stylesheet", "assets/css/mobile-overlays.css?v=green1", ""],
+      ["stylesheet", "assets/css/light-mode.css?v=green1", ""],
+      ["stylesheet", "assets/css/palette.css?v=3", ""],
+      ["stylesheet", "assets/css/theme.css?v=25", ""],
+      ["stylesheet", "assets/css/pages.css?v=2", ""],
+    ];
+    // Ayrıştırıcıya yazılan stil dosyaları diğer sayfalardaki gibi ilk boyamayı bekletir (stilsiz içerik görünmez).
+    document.write(links.map(([rel, path, extra]) => '<link rel="' + rel + '" href="' + base + path + '"' + extra + ">").join(""));
     document.addEventListener("DOMContentLoaded", () => {
-      document.querySelectorAll("[data-route]").forEach(link => {
+      document.querySelectorAll("[data-route]").forEach((link) => {
         link.href = base + link.dataset.route;
       });
     });
   })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Poppins:wght@700&family=Red+Hat+Display:wght@300..700&display=swap">
-<style>
-  :root {
-    --nf-heading: "Red Hat Display", system-ui, sans-serif;
-    --nf-body: "Figtree", system-ui, sans-serif;
-    --nf-page: var(--sg-page, #101713);
-    --nf-panel: var(--sg-surface, #192820);
-    --nf-ink: var(--sg-ink, #eff7f0);
-    --nf-muted: var(--sg-muted, #b0c5b7);
-    --nf-accent: var(--sg-accent, #65e991);
-    --nf-action: var(--sg-action, #1ed760);
-    --nf-action-ink: var(--sg-action-ink, #07150c);
-    --nf-hover: var(--sg-action-hover, #40e87a);
-    --nf-focus: var(--sg-focus, #65e991);
-    --nf-line: var(--sg-line, #344b3d);
-    --nf-control-line: var(--sg-control-line, #6b8876);
-    --nf-glow: var(--sg-hero-glow, #1c3d2a);
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: var(--nf-page); color: var(--nf-ink); font: 400 1rem/1.55 var(--nf-body); }
-  .card { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: clamp(28px, 6vw, 68px); margin: 12px; border: 1px solid var(--nf-line); border-radius: 24px; padding: clamp(20px, 6vw, 72px); background: radial-gradient(85% 100% at 100% 0%, var(--nf-glow), transparent 75%), var(--nf-panel); }
-  .logo { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: 700 clamp(28px, 3vw, 34px)/1 Poppins, system-ui, sans-serif; letter-spacing: -.01em; text-decoration: none; }
-  .logo i { width: .26em; height: .26em; margin: .42em 0 0 .06em; border-radius: 50%; background: var(--nf-action); }
-  .code { margin: 0; color: var(--nf-accent); font: 400 .8125rem/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .08em; }
-  h1 { max-width: 14em; margin: 14px 0 0; font: 600 clamp(2.125rem, 6vw, 5rem)/1.04 var(--nf-heading); letter-spacing: -.04em; text-wrap: balance; }
-  .lead { max-width: 52ch; margin: 18px 0 0; color: var(--nf-muted); font-size: clamp(1rem, 1.5vw, 1.25rem); }
-  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid transparent; border-radius: 99px; font-weight: 600; text-decoration: none; }
-  .btn-p { background: var(--nf-action); color: var(--nf-action-ink); }
-  .btn-p:hover { background: var(--nf-hover); }
-  .btn-s { border-color: var(--nf-control-line); color: var(--nf-ink); }
-  .btn-s:hover, nav a:hover { color: var(--nf-accent); }
-  a:focus-visible { outline: 2px solid var(--nf-focus); outline-offset: 3px; }
-  nav { border-top: 1px solid var(--nf-line); padding-top: 20px; }
-  nav h2 { margin: 0 0 4px; color: var(--nf-muted); font: 600 1rem/1.35 var(--nf-heading); }
-  nav ul { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 0; padding: 0; list-style: none; }
-  nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--nf-ink); text-underline-offset: .22em; }
-  footer { padding: 4px 24px 16px; color: var(--nf-muted); font-size: .875rem; }
-  footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--nf-ink); text-underline-offset: .22em; }
-</style>
 </head>
-<body>
-<main class="card" id="icerik">
-  <a class="logo" data-route="" href="/" aria-label="Segika ana sayfa">Segika<i aria-hidden="true"></i></a>
-  <div>
-    <p class="code">Hata 404</p>
-    <h1>Aradığınız sayfa burada değil</h1>
-    <p class="lead">Adres yanlış yazılmış veya sayfa taşınmış olabilir. Ana sayfadan devam edebilir ya da Segika ekibinden teklif alabilirsiniz.</p>
-    <div class="acts">
-      <a class="btn btn-p" data-route="" href="/">Ana sayfaya dönün</a>
-      <a class="btn btn-s" data-route="#teklif" href="/#teklif">Teklif alın</a>
+<body data-page="notfound" data-layout="full">
+<div id="header-slot"></div>
+
+<!-- 404 (Bulunamadı) sayfası: ortak header/footer layout.js ile eklenir; noindex. Ziyaretçiyi ana yollara yönlendirir. -->
+<main id="main">
+  <section class="phero lp-hero ty" aria-labelledby="h1">
+    <div class="container lp-solo">
+      <span class="kick fu">Hata 404</span>
+      <h1 id="h1" class="fu" style="margin-top:14px">Sayfa <span class="grad">bulunamadı</span></h1>
+      <p class="sub fu d1">Aradığınız sayfa taşınmış, kaldırılmış ya da adres yanlış yazılmış olabilir. Ana sayfadan devam edebilir veya aşağıdaki bağlantılarla aradığınıza ulaşabilirsiniz.</p>
+      <div class="btns stk fu d2" data-nf-actions><a class="btn btn-o btn-lg" data-route="" href="/">Ana sayfaya dönün</a><a class="btn btn-w btn-lg" data-route="iletisim/" href="/iletisim/">İletişime geçin</a></div>
     </div>
-  </div>
-  <nav aria-labelledby="nf-nav">
-    <h2 id="nf-nav">Sık ziyaret edilenler</h2>
-    <ul>
-      <li><a data-route="hizmetler.html" href="/hizmetler.html">Hizmetler</a></li>
-      <li><a data-route="program-ozellikleri/fiyatlandirma/" href="/program-ozellikleri/fiyatlandirma/">Fiyatlar</a></li>
-      <li><a data-route="hakkimizda.html" href="/hakkimizda.html">Hakkımızda</a></li>
-      <li><a data-route="kimlik-bildirimi-programi/" href="/kimlik-bildirimi-programi/">Kimlik Bildirimi</a></li>
-      <li><a data-route="iskur-bildirimi-programi/" href="/iskur-bildirimi-programi/">İŞKUR Bildirimi</a></li>
-      <li><a data-route="sgk-araclari-ve-raporlar/" href="/sgk-araclari-ve-raporlar/">SGK Araçları ve Raporlar</a></li>
-      <li><a href="https://app.segika.com/login">Giriş yap</a></li>
-      <li><a href="https://wa.me/905551427171">WhatsApp: (0555) 142 71 71</a></li>
-    </ul>
-  </nav>
+  </section>
+
+  <section class="section" aria-labelledby="h-nf-next">
+    <div class="container">
+      <div class="head fu"><h2 id="h-nf-next">Buradan <span class="grad">devam edin</span></h2><p>En çok ziyaret edilen sayfalarımız.</p></div>
+      <div class="nx" data-nf-links>
+        <a class="mc fu" data-route="" href="/"><span class="mi" data-icon="file" data-size="18"></span><h3>Ana Sayfa</h3><p>Segika ile SGK işlemlerinizi nasıl otomatiğe alacağınızı görün.</p><span class="link">Ana sayfaya gidin <span data-icon="up" data-size="14"></span></span></a>
+        <a class="mc fu d1" data-route="kategori/program-ozellikleri/" href="/kategori/program-ozellikleri/"><span class="mi" data-icon="zap" data-size="18"></span><h3>Program Özellikleri</h3><p>Teşvik hesaplama, vizite, kimlik ve İŞKUR bildirimi ile tüm modüller.</p><span class="link">Özellikleri inceleyin <span data-icon="up" data-size="14"></span></span></a>
+        <a class="mc fu d2" data-route="iletisim/" href="/iletisim/"><span class="mi" data-icon="phone" data-size="18"></span><h3>İletişim</h3><p>Sorularınız, demo ve teklif talepleriniz için ekibimize ulaşın.</p><span class="link">İletişim sayfasına gidin <span data-icon="up" data-size="14"></span></span></a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer>© 2026 Segika · Bir TÜRKSAB çözümü · <a href="mailto:sgk@turksab.com">sgk@turksab.com</a></footer>
+
+<div id="footer-slot"></div>
+<!-- Ortak header/footer betiği site kökünden yüklenir; layout.js kökü kendi adresinden çıkarır. -->
+<script>
+  document.write('<script src="' + window.segika404Base + 'assets/js/layout.js?v=20261201duyuru1"><\/script><script src="' + window.segika404Base + 'assets/js/support.js?v=20261112b" defer><\/script>');
+</script>
 </body>
 </html>

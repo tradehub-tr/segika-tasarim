@@ -101,13 +101,6 @@ body[data-bp] .bp-back:hover { color: var(--sg-accent); }
 body[data-bp] .bp-back [data-icon] { display: inline-block; flex: none; width: 18px; height: 18px; }
 
 /* Breadcrumb: base.css .crumb rengi koyu temaya sabit, bu yüzden kendi rolümüzü kullanıyoruz. */
-body[data-bp] .bp-crumb { margin-bottom: 1.25rem; font-size: .85rem; }
-body[data-bp] .bp-crumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .4rem; margin: 0; padding: 0; list-style: none; }
-body[data-bp] .bp-crumb li { display: inline-flex; align-items: center; gap: .4rem; color: var(--sg-muted); }
-body[data-bp] .bp-crumb li + li::before { content: "›"; color: var(--sg-control-line); }
-body[data-bp] .bp-crumb a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sg-muted); text-decoration: underline; text-underline-offset: .2em; }
-body[data-bp] .bp-crumb a:hover { color: var(--sg-ink); }
-body[data-bp] .bp-crumb [aria-current="page"] { color: var(--sg-ink); font-weight: 500; }
 
 /* ===== Döküm kâğıdı =====
    Ana sayfanın imza bileşeni (.home-print) ürün sayfalarında da açılış görseli olarak kullanılır.
@@ -815,3 +808,16 @@ body[data-bp] .bp-cta-tel {
 
 /* Hareket azaltma: theme.css zaten html[data-brand] altında tüm geçiş ve
    animasyonları .001ms'e indiriyor; yukarıdaki blok ayrıca kendi içinde kapanıyor. */
+
+/* Konum izi (breadcrumb): sitenin tek biçimi. Küçük sans, "›" ayraç, soluk bağlantı, mevcut sayfa net.
+   Aynı blok birden çok sayfa CSS dosyasında tekrarlanır; değiştirirken "sg-crumb" araması ile hepsini birlikte güncelleyin. */
+nav.sg-crumb[aria-label] { margin: 0 0 1.25rem; font-family: inherit; font-size: .85rem; line-height: 1.4; letter-spacing: normal; text-transform: none; }
+nav.sg-crumb[aria-label] ol { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .4rem; margin: 0; padding: 0; list-style: none; font: inherit; letter-spacing: inherit; text-transform: none; }
+nav.sg-crumb[aria-label] li { display: inline-flex; align-items: center; gap: .4rem; color: var(--sg-muted); }
+nav.sg-crumb[aria-label] li + li::before { content: "›"; width: auto; height: auto; margin: 0; background: none; opacity: 1; -webkit-mask: none; mask: none; color: var(--sg-control-line); }
+nav.sg-crumb[aria-label] a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0; color: var(--sg-muted); text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: .2em; border-radius: 2px; }
+nav.sg-crumb[aria-label] a { transition: color .15s ease, text-decoration-color .15s ease; }
+/* Üzerine gelince: renk koyulaşır, alt çizgi kalınlaşıp yeşile döner ve biraz aşağı iner (yalnız renk değişimi değil). */
+nav.sg-crumb[aria-label] a:is(:hover, :focus-visible) { color: var(--sg-ink); text-decoration-thickness: 2px; text-decoration-color: var(--sg-accent); text-underline-offset: .3em; }
+nav.sg-crumb[aria-label] a:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 2px; }
+nav.sg-crumb[aria-label] [aria-current="page"] { color: var(--sg-ink); font-weight: 500; }
