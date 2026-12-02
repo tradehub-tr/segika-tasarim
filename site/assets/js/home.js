@@ -91,8 +91,10 @@
   copy.inert = true;
   track.append(copy);
 
+  /* is-looping artık HTML'de duruyor (düzen kaymasını önlemek için) ve hareket
+     koşulunu CSS'teki media query yönetiyor; burada yalnız duraklat düğmesinin
+     görünürlüğü ayarlanır. */
   function syncMotion() {
-    strip.classList.toggle("is-looping", !motion.matches);
     toggle.hidden = motion.matches;
   }
 
