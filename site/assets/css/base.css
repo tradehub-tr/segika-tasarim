@@ -2501,3 +2501,13 @@ html.cc-bar-on body { padding-bottom: var(--cc-bar-h, 0px); }
   /* Şeritte ikon küçük olduğu için 560px'te gizleyen eski kural geçersiz */
   #cc-main#cc-main .cm--bar.cm--inline .cm__title .cc-ic { display: inline-grid; }
 }
+
+/* Modül maddelerinde iki bağlantı ("Teklif alın" ve modül sayfası) yan yana
+   duruyor ama aralarında hiç boşluk yoktu: 390px'de biri 107px'te bitip
+   diğeri tam 107px'te başlıyordu. Ekranda tek parça görünüyor, metin
+   ağacında da "Teklif alınMYK Analizi ve Takibi" diye okunuyordu.
+   Dar ekranda alt alta düşerlerse satır aralığı da gerekiyor. */
+/* İkinci seçici, yukarıdaki .stepper[data-auto] ... { margin: 0 } kuralını
+   geçmek için (özgüllük 0-4-0). */
+.st-item > .link + .link,
+.stepper[data-auto] .st-item > .link + .link { margin-left: clamp(.9rem, 3vw, 1.5rem); }
