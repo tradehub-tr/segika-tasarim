@@ -5,6 +5,9 @@ Segika’nın Türkçe tanıtım sitesi, teklife yönlendiren ana sayfa ve ortak
 ```text
 site/
   *.html           Sayfalar ve 404
+  kimlik-bildirimi-programi/   Bölüm hub'ları (kimlik, İŞKUR, SGK araçları)
+  program-ozellikleri/         Fiyatlandırma ve 13 modül sayfası
+  konu/                        6 konu arşivi (yönlendirme sayfaları)
   site.webmanifest Site kimliği ve ikonlar
   assets/
     css/           Palet, ortak düzen ve sayfa stilleri
@@ -33,7 +36,9 @@ Fiyatlandırma `/program-ozellikleri/fiyatlandirma/`, teklif formu `/#teklif` al
 
 Canlı URL envanteri `seo/routes.json` dosyasında. `sourceInXml` tarama günündeki XML üyeliğini kaydeder. Bir sayfa yeni tasarıma taşındığında `file` alanına `site/` altındaki çıktı yolu eklenir. Sondaki eğik çizgili adresler kendi dizinindeki `index.html` dosyasına karşılık gelir. Tarayıcı denetimi bu eşlemelerin yönlendirmesiz HTTP 200 döndüğünü, canonical ve Open Graph URL'lerinin eşleştiğini ve indekslemeyi engelleyen meta etiketi bulunmadığını kontrol eder.
 
-İlk aşamada ana sayfa ve fiyatlandırma eşlendi. Dosyada bulunan diğer sayfalar, yönlendirmeler ve medya adresleri sonraki taşıma adımlarını izlemek için kayıtlıdır. Canlı sunucu yapılandırması ve XML haritası tüm içerik hazır olduğunda doğrulanacak.
+1 Aralık 2026 itibarıyla 85 kanonik adres eşlendi. Altı yönlendirme ve medya adresleri de envanterde kayıtlıdır. Teknik `/sitemap.html` için yeni politika `newCanonical` ve `newRobots` alanlarındadır. Ortak menü ve alt bilgi yalnız eşlenmiş rotaları yerel yola çevirir (`layout.js` `READY`). Gerçek 301 için gereken sunucu, `robots.txt` ve XML kararı `seo/uretim-gecisi.md` dosyasında. Yerel XML/robots taslağı `node seo/yerel-xml.cjs` ile üretilir ve `site/` altına yazılmaz.
+
+29 görünüm × 2 tema yerleşim matrisi (DESIGN.md) ayrı çalışır: `SEGIKA_QA_OUTPUT=/tmp/segika-qa npm run audit:responsive`.
 
 Tarayıcı denetimi 8765 numaralı yerel önizlemeyi kullanır. Yerelde:
 

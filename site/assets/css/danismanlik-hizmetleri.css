@@ -1,0 +1,419 @@
+/* Danışmanlık Hizmetleri (site/danismanlik-hizmetleri/index.html).
+   Tüm kurallar body[data-page="danismanlik-hizmetleri"] altında, sınıf öneki dnh-.
+   İmza: açılışta üç dosya ayracı (Hukuk, İK, İşe alım) üst üste durur; fare ya da odakla
+   ilgili dosya çekmeceden dışarı kayar ve sekmesi yeşile döner. Dosyalar iki temada da
+   açık kâğıt yüzeyidir; renkler --sg-* değişkenlerinden gelir. */
+
+body[data-page="danismanlik-hizmetleri"] {
+  --dnh-ease: cubic-bezier(.2, .8, .2, 1);
+  --dnh-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+body[data-page="danismanlik-hizmetleri"] .dnh-kick {
+  margin: 0 0 14px;
+  font: 600 .78rem/1.3 var(--dnh-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sg-paper-accent);
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-no {
+  font: 600 .78em var(--dnh-mono);
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Açılış ---------- */
+body[data-page="danismanlik-hizmetleri"] .dnh-hero { padding-bottom: clamp(64px, 8vw, 112px); }
+body[data-page="danismanlik-hizmetleri"] .dnh-hero .dnh-kick { color: var(--sg-accent); }
+body[data-page="danismanlik-hizmetleri"] .dnh-hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+}
+
+body[data-page="danismanlik-hizmetleri"] .dnh-hero h1 {
+  max-width: 11ch;
+  margin: 0;
+  font-size: clamp(2.7rem, 6.6vw, 6rem);
+  line-height: .94;
+  letter-spacing: -.05em;
+  font-weight: 600;
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-dot { color: var(--sg-action); }
+body[data-page="danismanlik-hizmetleri"] .dnh-lead {
+  max-width: 54ch;
+  margin: clamp(20px, 2.4vw, 28px) 0 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--sg-muted);
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(28px, 3.4vw, 40px);
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-acts .btn-o,
+body[data-page="danismanlik-hizmetleri"] .dnh-close-acts .btn-o {
+  background: var(--sg-action);
+  color: var(--sg-action-ink);
+  box-shadow: none;
+}
+body[data-page="danismanlik-hizmetleri"] :is(.dnh-acts, .dnh-close-acts) .btn-o:hover { background: var(--sg-action-hover); }
+body[data-page="danismanlik-hizmetleri"] :is(.dnh-acts, .dnh-close-acts) .btn-o:active { background: var(--sg-action-pressed); }
+
+/* ---------- Dosya ayraçları (imza) ---------- */
+body[data-page="danismanlik-hizmetleri"] .dnh-files {
+  --f-paper: var(--sg-paper-surface);
+  --f-tab: var(--sg-paper-subtle);
+  --f-ink: var(--sg-paper-ink);
+  --f-muted: var(--sg-paper-muted);
+  --f-line: var(--sg-paper-line);
+  min-width: 0;
+  scroll-margin-top: 96px;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-files:focus { outline: none; }
+body[data-page="danismanlik-hizmetleri"] .dnh-files ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-files li {
+  position: relative;
+  min-width: 0;
+  /* Dosyalar üst üste binmez: her sekme kendi 30px'lik bandında durur, kartlar arasında net boşluk kalır.
+     Sekmeler yatayda kademeli dizilerek dosya ayracı görünümünü korur. */
+  margin-top: 0;
+  z-index: calc(1 + var(--i));
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-files li + li { margin-top: 12px; }
+body[data-page="danismanlik-hizmetleri"] .dnh-file {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  margin-top: 30px;
+  padding: 22px 22px 26px;
+  border: 1px solid var(--f-line);
+  border-radius: 4px 14px 14px 14px;
+  background: var(--f-paper);
+  color: var(--f-ink);
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, .5) inset, 0 24px 48px -32px var(--sg-shadow);
+  transition: transform .2s var(--dnh-ease), box-shadow .2s var(--dnh-ease), border-color .2s var(--dnh-ease), background-color .2s var(--dnh-ease);
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-tab {
+  position: absolute;
+  bottom: 100%;
+  left: calc(16px + var(--i) * 30%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--f-line);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: var(--f-tab);
+  color: var(--f-ink);
+  font: 600 .78rem/1 var(--dnh-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color .2s var(--dnh-ease), color .2s var(--dnh-ease);
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-tab .dnh-no { opacity: .7; }
+body[data-page="danismanlik-hizmetleri"] .dnh-file-t {
+  grid-column: 1;
+  font: 600 clamp(1.15rem, 1.7vw, 1.4rem)/1.2 var(--fh);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-file-k {
+  grid-column: 1;
+  color: var(--f-muted);
+  font-size: .92rem;
+  line-height: 1.45;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-file-go {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--f-line);
+  border-radius: 50%;
+  font-size: 1.05rem;
+  transition: background-color .2s var(--dnh-ease), border-color .2s var(--dnh-ease), color .2s var(--dnh-ease);
+}
+/* Üzerine gelince: belirgin ama ölçülü tepki; kenar rengi, hafif zemin tonu ve en fazla 2px kalkış. */
+body[data-page="danismanlik-hizmetleri"] .dnh-file:hover,
+body[data-page="danismanlik-hizmetleri"] .dnh-file:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--sg-paper-accent);
+  background: var(--sg-paper-subtle);
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, .5) inset, 0 28px 52px -28px var(--sg-shadow);
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-file:hover .dnh-tab,
+body[data-page="danismanlik-hizmetleri"] .dnh-file:focus-visible .dnh-tab {
+  background: var(--sg-action);
+  color: var(--sg-action-ink);
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-file:hover .dnh-file-go,
+body[data-page="danismanlik-hizmetleri"] .dnh-file:focus-visible .dnh-file-go {
+  background: var(--f-ink);
+  border-color: var(--f-ink);
+  color: var(--f-paper);
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-file:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-page="danismanlik-hizmetleri"] .dnh-files li {
+    animation: dnh-file-in .6s var(--dnh-ease) both;
+    animation-delay: calc(.15s + var(--i) * .12s);
+  }
+}
+@keyframes dnh-file-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Neden birlikte ---------- */
+body[data-page="danismanlik-hizmetleri"] .dnh-why { padding-block: clamp(64px, 8vw, 112px); }
+body[data-page="danismanlik-hizmetleri"] .dnh-why-in {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 4vw, 40px) clamp(32px, 6vw, 88px);
+  align-items: start;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-why-head h2 {
+  max-width: 16ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-why-head > p:last-child { max-width: 44ch; margin: 18px 0 0; color: var(--muted); }
+body[data-page="danismanlik-hizmetleri"] .dnh-why-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-why-list li {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 13rem) minmax(0, 1fr);
+  gap: 8px 16px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-why-list .dnh-no { color: var(--sg-paper-accent); }
+body[data-page="danismanlik-hizmetleri"] .dnh-why-list b {
+  color: var(--ink);
+  font: 600 1.15rem/1.3 var(--fh);
+  letter-spacing: -.01em;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-why-list li > span:last-child { color: var(--muted); }
+body[data-page="danismanlik-hizmetleri"] .dnh-why-quote {
+  grid-column: 2;
+  max-width: 40ch;
+  margin: 0;
+  padding-left: 20px;
+  border-left: 3px solid var(--sg-action);
+  color: var(--ink);
+  font: 500 clamp(1.15rem, 1.6vw, 1.35rem)/1.45 var(--fh);
+  letter-spacing: -.01em;
+}
+
+/* ---------- Hizmet dosyaları ---------- */
+body[data-page="danismanlik-hizmetleri"] .dnh-svc {
+  padding-block: clamp(64px, 8vw, 112px);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 72px;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-svc:focus { outline: none; }
+body[data-page="danismanlik-hizmetleri"] .dnh-svc--alt { background: var(--bg-2); }
+body[data-page="danismanlik-hizmetleri"] .dnh-svc-in {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-svc--alt .dnh-svc-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+body[data-page="danismanlik-hizmetleri"] .dnh-svc--alt .dnh-svc-meta { order: 2; }
+body[data-page="danismanlik-hizmetleri"] .dnh-svc-meta { position: sticky; top: 96px; min-width: 0; }
+/* Bölüm numarası: sitenin tek biçimi; küçük, ince, soluk eş aralıklı etiket (dev dış çizgili rakam yok). */
+body[data-page="danismanlik-hizmetleri"] .dnh-svc-no {
+  margin: 0 0 14px;
+  color: var(--sg-paper-muted);
+  font: 600 .78rem/1 var(--dnh-mono);
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-svc-meta h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-svc-img {
+  margin: clamp(20px, 3vw, 32px) 0 0;
+  max-width: 420px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--r, 24px);
+  background: var(--bg-2);
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-svc-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-svc-body { min-width: 0; max-width: 64ch; }
+body[data-page="danismanlik-hizmetleri"] .dnh-svc-body > p { margin: 0 0 16px; color: var(--muted); }
+body[data-page="danismanlik-hizmetleri"] .dnh-svc-body > .dnh-svc-lead {
+  margin-bottom: 24px;
+  color: var(--ink);
+  font: 500 clamp(1.3rem, 2vw, 1.65rem)/1.35 var(--fh);
+  letter-spacing: -.02em;
+  text-wrap: pretty;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-scope-h {
+  margin: 32px 0 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink);
+  font: 600 .78rem/1.2 var(--dnh-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-scope {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: dnh;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-scope li {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: .98rem;
+  line-height: 1.4;
+  counter-increment: dnh;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-scope li::before {
+  content: counter(dnh, decimal-leading-zero);
+  flex: none;
+  color: var(--sg-paper-accent);
+  font: 600 .78rem/1.8 var(--dnh-mono);
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-svc-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 28px;
+}
+body[data-page="danismanlik-hizmetleri"] :is(.dnh-more, .dnh-talk) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--sg-paper-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .25em;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-more::after { content: "→"; text-decoration: none; transition: transform .2s var(--dnh-ease); }
+body[data-page="danismanlik-hizmetleri"] .dnh-more:hover::after { transform: translateX(4px); }
+body[data-page="danismanlik-hizmetleri"] .dnh-talk { color: var(--ink); }
+body[data-page="danismanlik-hizmetleri"] :is(.dnh-more, .dnh-talk):hover { text-decoration-thickness: 2.5px; }
+
+/* ---------- Kapanış ---------- */
+body[data-page="danismanlik-hizmetleri"] .dnh-close { padding: clamp(72px, 9vw, 120px) 0; text-align: left; }
+body[data-page="danismanlik-hizmetleri"] .dnh-close-in { display: grid; gap: 18px; }
+body[data-page="danismanlik-hizmetleri"] .dnh-close h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-close p { max-width: 52ch; margin: 0; font-size: 1.1rem; }
+body[data-page="danismanlik-hizmetleri"] .dnh-close-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 14px;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-close-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sg-ink);
+  font: 600 1rem var(--dnh-mono);
+  letter-spacing: -.01em;
+  text-decoration: underline;
+  text-decoration-color: var(--sg-line);
+  text-underline-offset: .3em;
+}
+body[data-page="danismanlik-hizmetleri"] .dnh-close-link:hover { text-decoration-color: var(--sg-accent); color: var(--sg-accent); }
+
+/* ---------- Duyarlı yerleşim ---------- */
+@media (max-width: 959px) {
+  body[data-page="danismanlik-hizmetleri"] .dnh-hero-in,
+  body[data-page="danismanlik-hizmetleri"] .dnh-why-in,
+  body[data-page="danismanlik-hizmetleri"] .dnh-svc-in,
+  body[data-page="danismanlik-hizmetleri"] .dnh-svc--alt .dnh-svc-in { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="danismanlik-hizmetleri"] .dnh-files { max-width: 620px; }
+  body[data-page="danismanlik-hizmetleri"] .dnh-why-quote { grid-column: 1; }
+  body[data-page="danismanlik-hizmetleri"] .dnh-svc-meta { position: static; }
+  body[data-page="danismanlik-hizmetleri"] .dnh-svc--alt .dnh-svc-meta { order: 0; }
+  body[data-page="danismanlik-hizmetleri"] .dnh-svc-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 200px);
+    column-gap: 24px;
+    align-items: end;
+  }
+  body[data-page="danismanlik-hizmetleri"] .dnh-svc-meta > :not(.dnh-svc-img) { grid-column: 1; }
+  body[data-page="danismanlik-hizmetleri"] .dnh-svc-img { grid-column: 2; grid-row: 1 / span 3; margin: 0; aspect-ratio: 1; }
+}
+@media (max-width: 640px) {
+  body[data-page="danismanlik-hizmetleri"] .dnh-hero h1 { font-size: clamp(2.35rem, 11.5vw, 3.2rem); }
+  body[data-page="danismanlik-hizmetleri"] .dnh-acts .btn { flex: 1 1 100%; }
+  body[data-page="danismanlik-hizmetleri"] .dnh-files li + li { margin-top: 10px; }
+  body[data-page="danismanlik-hizmetleri"] .dnh-tab { left: 14px; }
+  body[data-page="danismanlik-hizmetleri"] .dnh-file { padding: 18px 16px 20px; }
+  body[data-page="danismanlik-hizmetleri"] .dnh-why-list li { grid-template-columns: 2.6rem minmax(0, 1fr); }
+  body[data-page="danismanlik-hizmetleri"] .dnh-why-list li > span:last-child { grid-column: 2; }
+  body[data-page="danismanlik-hizmetleri"] .dnh-svc-meta { grid-template-columns: minmax(0, 1fr) 96px; column-gap: 16px; }
+  body[data-page="danismanlik-hizmetleri"] .dnh-svc-img { border-radius: 16px; }
+  body[data-page="danismanlik-hizmetleri"] .dnh-scope { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="danismanlik-hizmetleri"] .dnh-close-acts .btn { flex: 1 1 100%; }
+}
+@media (hover: none) {
+  body[data-page="danismanlik-hizmetleri"] .dnh-file:hover { transform: none; }
+}
+
+/* Hizmet bölümlerinde hazır (stok) portre kullanılmaz; görsel yokken başlık sütunu tek sütundur. */
+body[data-page="danismanlik-hizmetleri"] .dnh-svc-meta:not(:has(.dnh-svc-img)) { grid-template-columns: minmax(0, 1fr); }
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="danismanlik-hizmetleri"] .dnh-file { transition: none; }
+  body[data-page="danismanlik-hizmetleri"] .dnh-file:is(:hover, :focus-visible) { transform: none; }
+}

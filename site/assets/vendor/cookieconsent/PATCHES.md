@@ -1,7 +1,9 @@
-# CookieConsent 3.1.0 local patch
+# CookieConsent 3.1.0 combined local patches
 
 The upstream MIT license and version header remain unchanged.
 
-`cookieconsent.umd.js`: the internal focus helper calls `focus({preventScroll:true})` instead of `focus()`. A first visit could scroll the document to the consent dialog's original document position in WebKit, despite the dialog being fixed to the viewport. Focus trapping, keyboard interaction and consent choices are preserved. `layout.js` uses cache key `3.1.0-focus1` for the patched script.
+Main's consent-bar patches remain: no focus trap or automatic focus for the bar; the preferences dialog keeps its focus management. Details and upstream source: [KAYNAK.txt](KAYNAK.txt). Main's current layout callbacks expose the bar as a nonmodal region and reset the sequential focus start when consent closes.
 
-When upgrading the library, verify first-visit scroll position and preference-dialog focus in Chromium, Firefox and WebKit. The regression is covered by the `coldLoad` check in `tests/ali-pages-audit.cjs`; Chromium also uses slow 4G and 4x CPU slowdown.
+Ali's focus helper patch remains: `focus({preventScroll:true})` avoids document scroll jumps when focus moves to or returns from the preferences dialog. The combined cache key is `3.1.0-p3-focus1`.
+
+Verify first-visit scroll position, skip-link order, reaching page content past the bar, preference-dialog focus trapping, close/Escape and restored focus in Chromium, Firefox and WebKit.

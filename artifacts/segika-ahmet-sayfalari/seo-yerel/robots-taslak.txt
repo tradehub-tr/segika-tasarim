@@ -1,0 +1,7 @@
+# TASLAK, canlıda değil. Canlı robots.txt (1 Aralık 2026) WordPress tarafından üretiliyor: /wp-admin/ engeli,
+# Sitemap: /sitemap_index.xml, /sitemap.xml ve /sitemap.html. Statik sitede /wp-admin/ kalmayacağı için engel taşınmaz.
+# Üretim geçişinde Sitemap satırı yeni XML haritasının gerçek adresine göre doğrulanmalı; sitemap_index.xml için 301 gerekir.
+User-agent: *
+Disallow:
+
+Sitemap: https://www.segika.com/sitemap.xml

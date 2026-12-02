@@ -88,23 +88,23 @@ if (require.main === module) {
       coldLoad.throttled = Boolean(cdp);
       coldLoad.passed = coldLoad.scrollY < 2 && coldLoad.breadcrumbTop >= coldLoad.headerBottom;
       if (cdp) { await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }); await cdp.detach(); }
-      // Compact consent controls must remain distinct, reachable and usable at 320px.
+      // The incoming nonmodal consent bar must retain distinct, reachable 44px choices at 320px.
       const fresh = await browser.newContext({ viewport: { width: 320, height: 900 }, reducedMotion: 'reduce' });
       const consentPage = await fresh.newPage();
       await consentPage.goto((process.env.SEGIKA_QA_URL || 'http://127.0.0.1:8765') + '/program-ozellikleri/sgk-tesvik-raporlari/');
       await consentPage.getByRole('button', { name: 'Yalnızca zorunlu', exact: true }).waitFor();
       await consentPage.evaluate(() => document.fonts.ready);
       const consentControls = await consentPage.evaluate(() => {
-        const boxes = [...document.querySelectorAll('#cc-main .cm :is(button,a)')].map(e => { const r=e.getBoundingClientRect(); return { text:e.textContent.trim(), x:r.x, y:r.y, width:r.width, height:r.height }; });
+        const boxes = [...document.querySelectorAll('#cc-main .cm :is(button,a)')].filter(e=>e.getBoundingClientRect().width>0 && getComputedStyle(e).visibility!=='hidden').map(e => { const r=e.getBoundingClientRect(); return { text:e.textContent.trim(), x:r.x, y:r.y, width:r.width, height:r.height }; });
         const overlap = boxes.some((a,i) => boxes.slice(i+1).some(b => Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x)>1 && Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y)>1));
-        return { boxes, overlap, height:document.querySelector('#cc-main .cm').getBoundingClientRect().height };
+        return { boxes, overlap, region:document.querySelector('#cc-main .cm').getAttribute('role'), modal:document.querySelector('#cc-main .cm').getAttribute('aria-modal'), height:document.querySelector('#cc-main .cm').getBoundingClientRect().height };
       });
       await consentPage.getByRole('button', { name: 'Tercihleri yönet', exact: true }).press('Enter');
       await consentPage.getByRole('dialog', { name: 'Çerez tercihleri', exact: true }).waitFor();
       consentControls.preferencesOpened = true;
       await consentPage.getByRole('button', { name: 'Kapat', exact: true }).click();
       await consentPage.getByRole('button', { name: 'Yalnızca zorunlu', exact: true }).click();
-      consentControls.passed = !consentControls.overlap && consentControls.boxes.length === 5 && consentControls.boxes.every(b => b.height >= 44 && b.width >= 44 && b.x >= 0 && b.x+b.width <= 320);
+      consentControls.passed = !consentControls.overlap && consentControls.boxes.length === 4 && consentControls.region === 'region' && consentControls.modal !== 'true' && consentControls.boxes.every(b => b.height >= 44 && b.width >= 44 && b.x >= 0 && b.x+b.width <= 320);
       await fresh.close();
       const plan = require('../seo/ali-pages.json');
       const result = await module.exports(page, plan.pages.map(p => p.path), process.env.SEGIKA_QA_URL || 'http://127.0.0.1:8765');

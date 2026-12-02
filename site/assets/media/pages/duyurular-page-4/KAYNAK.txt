@@ -1,0 +1,20 @@
+Duyurular sayfa 4 görselleri — kaynak kaydı (1 Aralık 2026)
+Kaynak sayfa: https://www.segika.com/duyurular/page/4/ (HTTP 200)
+Her dosya, ilgili yazının www.segika.com üzerindeki resmi öne çıkan görselinden (800x800 JPEG) türetildi:
+https://www.segika.com/wp-content/uploads/2025/08/sgk-calisan-tazminat-hesaplama-800.jpg
+https://www.segika.com/wp-content/uploads/2025/07/sgk-otomatik-kimlik-bildirimi-800.jpg
+https://www.segika.com/wp-content/uploads/2025/07/sgk-iskur-isgucu-cizelgesi-raporu-otomatik-bildirimi-800.jpg
+https://www.segika.com/wp-content/uploads/2025/07/sgk-iskur-isgucu-cizelgesi-raporu-800.jpg
+https://www.segika.com/wp-content/uploads/2025/07/sgk-yardimci-araclar-ve-raporlar-800.jpg
+https://www.segika.com/wp-content/uploads/2025/07/sgk-ise-giris-cikis-listesi-800.jpg
+https://www.segika.com/wp-content/uploads/2025/07/sgk-hizmet-listesi-800.jpg
+https://www.segika.com/wp-content/uploads/2025/07/sgk-tahakkuk-raporu-800.jpg
+https://www.segika.com/wp-content/uploads/2025/07/sgk-saglik-raporu-otomatik-onaylama-800.jpg
+https://www.segika.com/wp-content/uploads/2025/07/sgk-is-kazasi-takibi-800.jpg
+https://www.segika.com/wp-content/uploads/2025/07/sgk-saglik-raporu-takibi-800.jpg
+https://www.segika.com/wp-content/uploads/2025/07/sgk-tesvik-simulasyonu-i01-800.jpg
+İşlem: üstten 800x448 kırpıldı, 480 ve 800 px WebP olarak kaydedildi.
+Neden kırpıldı: Özgün görsellerin alt kısmındaki ürün penceresi ekran görüntülerinde gerçek görünen
+iş yeri sicil no, firma adı ve e-posta adresi bulunuyor (ör. Otomatik Kimlik Bildirimi, Yardımcı Araçlar).
+Özel veri taşımamak için yalnız fotoğraf bölümü alındı; ürün penceresi görünmez. Sayfada alt="" (süs görseli).
+OG görseli (assets/media/og/duyurular-page-4.jpg) sayfa tipografisi ve gerçek yayın takviminden üretildi.

@@ -128,29 +128,23 @@ body[data-ali-page] .ap-reset:hover { background: var(--sg-wash); border-color: 
   body[data-ali-page] .ap-card-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); }
   body[data-ali-page] .ap-card-grid[data-card-count="4"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
-/* Compact first-layer consent on Ali's pages; retain every choice and 44px controls. */
-body[data-ali-page] #cc-main#cc-main .cm__texts { padding: 16px; }
-body[data-ali-page] #cc-main#cc-main .cm__desc { margin-top: 8px; line-height: 1.4; }
-body[data-ali-page] #cc-main#cc-main .cm__btns { padding: 0 16px 12px; }
-body[data-ali-page] #cc-main#cc-main .cm__btn { min-height: 44px; }
-body[data-ali-page] #cc-main#cc-main .cm__footer { padding: 8px 16px; }
 @media (prefers-reduced-motion:reduce) {
   body[data-ali-page] .ap-link-card { transition: none; }
 }
 /* An odd final tab occupies a deliberate full row instead of an empty half-row. */
 body[data-ali-page] .ap-tabs > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
-@media (max-width:640px) {
-  /* Preferences and policies share one row; their DOM/focus order is preserved. */
-  body[data-ali-page] #cc-main#cc-main .cm__body { position: static; }
-  body[data-ali-page] #cc-main#cc-main .cm__texts { padding: 12px 14px 0 !important; }
-  body[data-ali-page] #cc-main#cc-main .cm__btns { padding: 8px 14px !important; }
-  body[data-ali-page] #cc-main#cc-main .cm__btn-group + .cm__btn-group { margin: 0 !important; }
-  body[data-ali-page] #cc-main#cc-main .cm__btn[data-role="show"] { position: absolute; bottom: 4px; left: 14px; width: calc(33.333% - 14px); padding: 4px; }
-  body[data-ali-page] #cc-main#cc-main .cm__footer { padding: 4px 14px 4px calc(33.333% + 8px) !important; }
-  body[data-ali-page] #cc-main#cc-main .cm__links { display: flex; gap: 8px; }
-  body[data-ali-page] #cc-main#cc-main .cm__links a { display: inline-flex; align-items: center; justify-content: center; flex: 1; min-height: 44px; margin: 0; line-height: 1.25; text-align: center; }
-}
 
 @media (max-width:640px) {
   body[data-ali-page].ali-reading-visible .waw:not(.is-open):not(:focus-within) { visibility: hidden; }
 }
+/* Main's consent bar, with Ali's approved 14px text / 44px hit areas.
+   All three choices remain on one responsive row; no old floating-card layout. */
+body[data-ali-page] #cc-main#cc-main .cm--bar .cm__btn { min-height:44px; }
+body[data-ali-page] #cc-main#cc-main .cm__desc a { display:inline-flex; min-height:44px; align-items:center; padding-block:0; }
+@media(max-width:640px) {
+  body[data-ali-page] #cc-main#cc-main .cm--bar .cm__btn { min-width:0; padding:6px 4px; white-space:normal; line-height:1.25; }
+  body[data-ali-page] #cc-main#cc-main .cm--bar .cm__btns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; min-width:0; gap:8px; }
+  body[data-ali-page] #cc-main#cc-main .cm--bar .cm__btn-group { display:contents !important; }
+}
+/* Incoming product media keeps the same minimum type size as these pages. */
+body[data-ali-page] :is(.sg-device-zoom,.sg-pm-tag) { font-size:14px; }

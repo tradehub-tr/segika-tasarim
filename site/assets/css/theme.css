@@ -31,7 +31,15 @@ html[data-brand="segika-green"] :is(.btn-o, .skip) {
   box-shadow: none;
 }
 
-html[data-brand="segika-green"] .btn-o:hover { background: var(--sg-action-hover); }
+/* Sitenin tek düğme üzerine gelme dili: dolgu tonu değişir, ince yeşil halka belirir, en fazla 2px kalkar.
+   Klavye odağı aynı halkayı alır (odak çizgisi ayrıca kalır). Azaltılmış harekette kalkış yoktur. */
+html[data-brand="segika-green"] .btn-o:hover { background: var(--sg-action-hover); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sg-action) 32%, transparent); transform: translateY(-2px); }
+html[data-brand="segika-green"] :is(.btn-w, .btn-ghost) { transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+html[data-brand="segika-green"] :is(.btn-w, .btn-ghost):is(:hover, :focus-visible) { border-color: var(--sg-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sg-ink) 10%, transparent); }
+html[data-brand="segika-green"] :is(.btn-w, .btn-ghost):hover { background: var(--sg-wash); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-brand="segika-green"] :is(.btn-o, .btn-w, .btn-ghost):hover { transform: none; }
+}
 html[data-brand="segika-green"] .btn-o:active { background: var(--sg-action-pressed); transform: none; }
 html[data-brand="segika-green"] .btn-o:focus-visible,
 html[data-brand="segika-green"] .skip:focus-visible {
@@ -69,6 +77,12 @@ html[data-brand="segika-green"] :is(.mega, .mega-promo, .pmodal) { background: v
 html[data-brand="segika-green"] .mega ul a:hover { background: var(--sg-wash); }
 html[data-brand="segika-green"] .ftr { background: var(--sg-page); color: var(--sg-muted); }
 html[data-brand="segika-green"] .ftr-bot { border-color: var(--sg-line); }
+/* Tema ve menü düğmeleri: fareyle üzerine gelince ve klavye odağında belirgin ama sakin geri bildirim (zemin + kontur) */
+html[data-brand="segika-green"] .hdr :is(.burger, .tema-btn) { transition: background-color .18s ease, box-shadow .18s ease, transform .16s ease; }
+html[data-brand="segika-green"] .hdr :is(.burger, .tema-btn):is(:hover, :focus-visible) { background: var(--sg-wash); box-shadow: inset 0 0 0 1px var(--sg-ink); }
+html[data-brand="segika-green"] .hdr .tema-btn svg { transition: rotate .3s ease; }
+html[data-brand="segika-green"] .hdr .tema-btn:is(:hover, :focus-visible) svg { rotate: -18deg; }
+@media (prefers-reduced-motion: reduce) { html[data-brand="segika-green"] .hdr .tema-btn:is(:hover, :focus-visible) svg { rotate: none; } }
 html[data-brand="segika-green"] .soc a { color: var(--sg-ink); background: var(--sg-surface); }
 
 html[data-brand="segika-green"] #cc-main {
@@ -132,12 +146,7 @@ html[data-brand="segika-green"] #cc-main#cc-main .cm__btn[data-role="show"] {
 html[data-brand="segika-green"] #cc-main#cc-main .cm__btn[data-role="show"]:hover { color: var(--sg-accent); }
 html[data-brand="segika-green"] #cc-main#cc-main :is(.cm__desc, .pm__section-desc) { color: var(--sg-muted); }
 
-html[data-brand="segika-green"] #cc-main#cc-main .cm__footer {
-  background: var(--sg-subtle);
-  border-color: var(--sg-line);
-}
-
-html[data-brand="segika-green"] #cc-main#cc-main :is(.cc-ic, .pm__badge) {
+html[data-brand="segika-green"] #cc-main#cc-main .pm__badge {
   color: var(--sg-accent);
   background: var(--sg-wash);
 }
@@ -171,8 +180,6 @@ html[data-brand="segika-green"] .ftr-bot nav a { display: inline-flex; align-ite
 html[data-brand="segika-green"] .ftr-bot > span { color: var(--sg-muted); font-size: .85rem; }
 
 @media (max-width: 760px) {
-  html[data-brand="segika-green"] .sticky:not(.show),
-  html[data-brand="segika-green"] body.has-sticky:has(.sticky:not(.show)) .waw,
   html[data-brand="segika-green"] body:has(.fcard:focus-within) .waw {
     visibility: hidden;
   }
@@ -206,6 +213,10 @@ html[data-brand="segika-green"] .hdr:not(.hdr-lp).scrolled:not(.open) {
   backdrop-filter: blur(16px) saturate(1.4);
 }
 html[data-brand="segika-green"] .hdr-main .container { position: relative; gap: clamp(16px, 2vw, 32px); }
+/* Dar ekran: tema ve menü düğmeleri arasında ana sayfadaki gibi 8 px (menü gizli, tek boşluk bu ikisi arasında) */
+@media (max-width: 1060px) {
+  html[data-brand="segika-green"] .hdr:not(.hdr-lp) .hdr-main .container { gap: 8px; }
+}
 html[data-brand="segika-green"] .hdr .logo { flex: none; }
 
 /* Üst öğeler */
@@ -412,10 +423,14 @@ html[data-brand="segika-green"] .hdr .hdr-cta .btn:focus-visible { outline: 2px 
 .mm-col { display: grid; align-content: start; gap: 14px; padding: 16px 12px 14px; }
 .mm-col + .mm-col { border-left: 1px solid var(--sg-line); }
 .mm-group { display: grid; gap: 2px; }
-.mm-head { margin-bottom: 4px; }
+.mm-head { margin-bottom: 2px; }
 .mm-head {
   justify-self: start;
-  padding: 2px 10px;
+  /* Dokunma hedefi en az 24 px (WCAG 2.5.8): yazı boyu aynı, dolgu artar */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 4px 10px;
   border-radius: 6px;
   color: var(--sg-muted);
   font: 600 .72rem/1.5 var(--fb);
@@ -559,7 +574,7 @@ html[data-brand="segika-green"] .it.lg.api { box-shadow: inset 0 0 0 1px var(--s
    koyu temada v2'deki koyu yeşil, açık temada sitenin açık zemini üstünde hafif ipek. ===== */
 @font-face { font-family: "Aspekta"; src: url("../fonts/AspektaVF.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 html[data-brand="segika-green"] .ftr.ftr-silk {
-  --f-mono: "Roboto Mono", ui-monospace, Menlo, monospace;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --f-ui: "Aspekta", var(--fb), system-ui, sans-serif;
   --silk-ease: cubic-bezier(.16, 1, .3, 1);
   --ftr-pad: clamp(20px, 3.2vw, 64px);
@@ -611,7 +626,10 @@ html[data-brand="segika-green"] .ftr-silk .nl-form input { height: 52px; padding
 html[data-brand="segika-green"] .ftr-silk .nl-form input::placeholder { color: var(--ftr-soft); }
 html[data-brand="segika-green"] .ftr-silk .nl-form input:focus-visible { outline: none; }
 html[data-brand="segika-green"] .ftr-silk .nl-form:focus-within { border-color: var(--sg-action); }
-html[data-brand="segika-green"] .ftr-silk .nl-form .btn { height: 52px; min-height: 52px; padding: 0 28px; font-size: 1.05rem; font-weight: 600; }
+html[data-brand="segika-green"] .ftr-silk .nl-form .btn { height: 52px; min-height: 52px; padding: 0 28px; font-size: 1.05rem; font-weight: 600; transition: background-color .18s ease, color .18s ease, box-shadow .18s ease; }
+/* "Bilgi al": üzerine gelince ters dolgu (açık temada koyu, koyu temada açık nane) + yeşil halka; yalnız ton farkı değil. */
+html[data-brand="segika-green"] .ftr-silk .nl-form .btn:is(:hover, :focus-visible) { background: var(--ftr-hover-bg); color: var(--ftr-hover-fg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sg-action) 45%, transparent); transform: none; }
+html[data-brand="segika-green"] .ftr-silk .nl-form .btn:active { background: var(--sg-action-pressed); color: var(--sg-action-ink); }
 html[data-brand="segika-green"] .ftr-silk .nl-form [aria-invalid="true"] { box-shadow: inset 0 -2px 0 var(--sg-error); }
 html[data-brand="segika-green"] .ftr-silk .nl-msg { min-height: 1.4em; margin: 12px 0 0 !important; font-size: .95rem; }
 html[data-brand="segika-green"] .ftr-silk .nl-msg.ok { color: var(--sg-accent) !important; }
@@ -675,6 +693,7 @@ html[data-brand="segika-green"] .ftr-silk :is(a, button):focus-visible { outline
 
 /* ===== Duyuru şeridi (önizlemeden) ===== */
 html[data-brand="segika-green"].theme-light .tk > .motion-btn.tk-btn { border-color: var(--sg-control-line); background: transparent; color: var(--sg-ink); }
+html[data-brand="segika-green"].theme-light .tk > .motion-btn.tk-btn:is(:hover, :focus-visible) { border-color: var(--sg-ink); background: var(--sg-wash); }
 /* Header'daki "Üye Girişi" görünürken şeritteki tekrar etmesin. */
 @media (min-width: 1321px) { html[data-brand="segika-green"] .hdr-util nav { display: none; } }
 
@@ -737,3 +756,8 @@ html[data-brand="segika-green"] .analytics-toolbar .dd-btn { height: 40px; font-
   html[data-brand="segika-green"] .hdr:not(.hdr-lp) .hdr-main .container { gap: clamp(16px, 2.4vw, 48px); }
   html[data-brand="segika-green"] .hdr:not(.hdr-lp) .hdr-main .container > .tema-btn { margin-left: 4px; }
 }
+
+/* Çerez bildirimi metnindeki satır içi bağlantılar ("Çerez Politikası", "Gizlilik ve KVKK"): yazı boyutu değişmeden
+   dikey dolgu ile dokunma alanı en az 24px olur; satır içi öğe olduğu için satır yüksekliği etkilenmez. */
+html[data-brand="segika-green"] #cc-main .cm__desc a { padding-block: 5px; text-decoration-thickness: 1px; transition: text-decoration-thickness .15s ease; }
+html[data-brand="segika-green"] #cc-main .cm__desc a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }

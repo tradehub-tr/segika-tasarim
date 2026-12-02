@@ -6,7 +6,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "audit": "node tests/browser-audit.cjs"
+    "audit": "node tests/browser-audit.cjs",
+    "audit:responsive": "node tests/responsive-matrix.cjs"
   },
   "devDependencies": {
     "axe-core": "4.13.0",

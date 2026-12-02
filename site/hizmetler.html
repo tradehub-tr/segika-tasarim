@@ -31,8 +31,7 @@
 <meta name="application-name" content="Segika">
 <meta name="apple-mobile-web-app-title" content="Segika">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://www.segika.com/"}, {"@type": "ListItem", "position": 2, "name": "Hizmetler", "item": "https://www.segika.com/hizmetler.html"}]}, {"@type": "Service", "@id": "https://www.segika.com/hizmetler.html#danismanlik", "name": "İK ve SGK Danışmanlık Hizmetleri", "serviceType": ["İş ve Sosyal Güvenlik Hukuku Danışmanlığı", "İnsan Kaynakları Yönetimi Danışmanlığı", "Personel Bulma ve İşe Alım Danışmanlığı"], "provider": {"@id": "https://www.segika.com/#org"}, "areaServed": "TR"}, {"@type": "SoftwareApplication", "@id": "https://www.segika.com/#app", "name": "Segika SGK Otomasyon Programı", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "description": "SGK teşvik hesaplama, sağlık raporu (vizite) onayı, kimlik ve İŞKUR bildirimi, iş kazası takibi ve SGK raporlarını otomatikleştiren web tabanlı program.", "inLanguage": "tr-TR", "publisher": {"@id": "https://www.segika.com/#org"}, "offers": {"@type": "AggregateOffer", "priceCurrency": "TRY", "lowPrice": "1600", "highPrice": "2600", "offerCount": "3", "url": "https://www.segika.com/program-ozellikleri/fiyatlandirma/"}}, {"@type": "Organization", "@id": "https://www.segika.com/#org", "name": "Segika", "url": "https://www.segika.com/"}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Red+Hat+Display:wght@300;400;500;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=1">
 <link rel="stylesheet" href="assets/css/base.css?v=green1">
 <link rel="stylesheet" href="assets/css/mobile-layout.css?v=3">
 <link rel="stylesheet" href="assets/css/mobile-modules.css?v=green1">
@@ -51,7 +50,7 @@
   <section class="sv-hero" aria-labelledby="h1">
     <div class="container sv-hero-in">
       <div class="sv-hero-txt">
-        <nav class="crumb fu" aria-label="Konum"><ol><li><a href="./"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Ana Sayfa</a></li><li aria-current="page">Hizmetler</li></ol></nav>
+        <nav class="crumb fu sg-crumb" aria-label="Konum"><ol><li><a href="./">Ana Sayfa</a></li><li aria-current="page">Hizmetler</li></ol></nav>
         <h1 id="h1" class="fu">SGK otomasyon yazılımı ve <em>uzman danışmanlık</em>, tek çatı altında</h1>
         <p class="fu d1">Otomatik bildirimler, onaylar ve raporlarla rutin SGK işleri sizin yerinize sistem tarafından yürütülür. İş ve sosyal güvenlik hukuku, insan kaynakları ve işe alım danışmanlığıyla da yanınızdayız.</p>
         <div class="btns fu d2"><a class="btn btn-o btn-lg" href="./#teklif">Teklif alın</a><a class="btn btn-ghost btn-lg" href="program-ozellikleri/fiyatlandirma/">Fiyatları görün</a></div>
@@ -104,10 +103,10 @@
         <div class="st-list">
           <div class="st-item" id="vizite"><small>SGK Vizite · Sağlık Raporu Otomatik Onaylama</small><h3>SMS onayı yok, hızlı ve hatasız süreç yönetimi</h3><p>SGK web servisleri ile entegre çalışarak onay bekleyen sağlık raporlarını kontrol eder ve belirlenen kurallara göre onaylama işlemini saniyeler içinde tamamlar. Tam denetimi elinizde tutmak isterseniz raporları tek tek inceleyip manuel de onaylayabilirsiniz.</p><a class="link" href="./#teklif">Teklif alın</a><div class="mob"></div></div>
           <div class="st-item" id="is-kazasi"><small>SGK İş Kazası Takibi</small><h3>İş kazası bildirimlerini kaçırmayın, cezalardan korunun</h3><p>İşyeri sicilinize ait SGK sistemindeki iş kazalarını periyodik olarak tarar, yeni bir kayıt tespit edildiğinde yetkili kişilere anında e-posta gönderir. İş kazaları kazanın gerçekleştiği tarihten itibaren en geç 3 iş günü içinde SGK'ya bildirilmelidir.</p><a class="link" href="./#teklif">Teklif alın</a><div class="mob"></div></div>
-          <div class="st-item" id="kimlik"><small>Otomatik Kimlik Bildirimi</small><h3>Yasal uyum da, vakit tasarrufu da elinizde</h3><p>SGK verilerini çekerek personel hareketlerinizi izler; bulunduğunuz bölgeye göre kentsel alanda Emniyet'e, kırsal alanda Jandarma'ya bildirimi otomatik yapar. Siz yalnızca yetkilendirmeyi tamamlayın, gerisini sistem yönetsin.</p><a class="link" href="./#teklif">Teklif alın</a><div class="mob"></div></div>
-          <div class="st-item" id="iskur"><small>İŞKUR İşgücü Çizelgesi Otomatik Bildirimi</small><h3>SGK'dan İŞKUR'a tek tuş</h3><p>SGK'nın işe giriş-çıkış servislerine bağlı çalışır ve İŞKUR'un istediği formatta aylık işgücü çizelgesini üretir. Siz sadece onayı verirsiniz; birden fazla şubenin çizelgeleri tek seferde İŞKUR'a gönderilir.</p><a class="link" href="./#teklif">Teklif alın</a><div class="mob"></div></div>
-          <div class="st-item" id="ik"><small>Deneme ve İş Güvencesi Takibi</small><h3>Proaktif İK yönetimi, risksiz gelecek</h3><p>Son 6 ayda işe girenleri her hafta tarar; 2. ve 6. ayını doldurmasına 10 günden az kalan çalışanları tespit eder, raporu ilgili yöneticilere e-postayla iletir. SGK şifresi hatalı işyerleri ayrıca raporlanır.</p><a class="link" href="./#teklif">Teklif alın</a><div class="mob"></div></div>
-          <div class="st-item" id="myk"><small>MYK Analizi ve Takibi</small><h3>Mesleki yeterlilik belgelerini tek ekrandan yönetin</h3><p>İşyerinizi seçmeniz yeterli: sistem SGK'dan son aylık bildirgeyi indirir, tüm çalışanlar için MYK kayıtlarını sorgular; belgesi olanları, süre sonlarını ve belgesi olmayanları otomatik raporlar.</p><a class="link" href="./#teklif">Teklif alın</a><div class="mob"></div></div>
+          <div class="st-item" id="kimlik"><small>Otomatik Kimlik Bildirimi</small><h3>Yasal uyum da, vakit tasarrufu da elinizde</h3><p>SGK verilerini çekerek personel hareketlerinizi izler; bulunduğunuz bölgeye göre kentsel alanda Emniyet'e, kırsal alanda Jandarma'ya bildirimi otomatik yapar. Siz yalnızca yetkilendirmeyi tamamlayın, gerisini sistem yönetsin.</p><a class="link" href="./#teklif">Teklif alın</a> <a class="link" href="kimlik-bildirimi-programi/">Kimlik Bildirimi Programı</a><div class="mob"></div></div>
+          <div class="st-item" id="iskur"><small>İŞKUR İşgücü Çizelgesi Otomatik Bildirimi</small><h3>SGK'dan İŞKUR'a tek tuş</h3><p>SGK'nın işe giriş-çıkış servislerine bağlı çalışır ve İŞKUR'un istediği formatta aylık işgücü çizelgesini üretir. Siz sadece onayı verirsiniz; birden fazla şubenin çizelgeleri tek seferde İŞKUR'a gönderilir.</p><a class="link" href="./#teklif">Teklif alın</a> <a class="link" href="iskur-bildirimi-programi/">İşkur Bildirimi Programı</a><div class="mob"></div></div>
+          <div class="st-item" id="ik"><small>Deneme ve İş Güvencesi Takibi</small><h3>Proaktif İK yönetimi, risksiz gelecek</h3><p>Son 6 ayda işe girenleri her hafta tarar; 2. ve 6. ayını doldurmasına 10 günden az kalan çalışanları tespit eder, raporu ilgili yöneticilere e-postayla iletir. SGK şifresi hatalı işyerleri ayrıca raporlanır.</p><a class="link" href="./#teklif">Teklif alın</a> <a class="link" href="program-ozellikleri/deneme-ve-is-guvencesi-takibi/">Deneme ve İş Güvencesi Takibi</a><div class="mob"></div></div>
+          <div class="st-item" id="myk"><small>MYK Analizi ve Takibi</small><h3>Mesleki yeterlilik belgelerini tek ekrandan yönetin</h3><p>İşyerinizi seçmeniz yeterli: sistem SGK'dan son aylık bildirgeyi indirir, tüm çalışanlar için MYK kayıtlarını sorgular; belgesi olanları, süre sonlarını ve belgesi olmayanları otomatik raporlar.</p><a class="link" href="./#teklif">Teklif alın</a> <a class="link" href="program-ozellikleri/myk-analizi-ve-takibi/">MYK Analizi ve Takibi</a><div class="mob"></div></div>
         </div>
         <div class="st-vis sv-vis" aria-hidden="true">
           <div class="st-panel"><div class="sv-mock"><div class="mk-h">Sağlık raporları · Kasım</div><div class="mk-r">A*** Y*** · istirahat 3 gün<span class="tg ok">Onaylandı</span></div><div class="mk-r">M*** K*** · istirahat 2 gün<span class="tg ok">Onaylandı</span></div><div class="mk-r">S*** D*** · iş kazası<span class="tg">İnceleme</span></div><div class="mk-note">SMS kodu beklenmedi · kurala göre otomatik</div></div></div>
@@ -125,7 +124,7 @@
   <!-- 5 · SGK ARAÇLARI + İK ARAÇLARI (sekmeli simge kartları) -->
   <section class="section sv-tools" id="araclar" aria-labelledby="h-tools">
     <div class="container">
-      <div class="head fu"><h2 id="h-tools">Tüm siciller <span class="grad">tek panelde</span></h2><p>Borç sorgulamadan e-borcu yoktur belgesine, tahakkuktan maaş hesaplamaya kadar birçok işlem sadece birkaç tıklama uzağınızda. Raporlar Excel olarak dışa aktarılır.</p></div>
+      <div class="head fu"><h2 id="h-tools">Tüm siciller <span class="grad">tek panelde</span></h2><p>Borç sorgulamadan e-borcu yoktur belgesine, tahakkuktan maaş hesaplamaya kadar birçok işlem sadece birkaç tıklama uzağınızda. Raporlar Excel olarak dışa aktarılır.</p><a class="link" href="sgk-araclari-ve-raporlar/">SGK Araçları ve Raporlar</a></div>
       <div class="sv-tabbar" role="tablist" aria-label="Araç grupları">
         <button role="tab" aria-selected="true" aria-controls="tp1" id="tb1">SGK listeleri</button>
         <button role="tab" aria-selected="false" aria-controls="tp2" id="tb2" tabindex="-1">Sorgulama ve belgeler</button>
@@ -305,7 +304,7 @@
 </main>
 
 <div id="footer-slot"></div>
-<script src="assets/js/layout.js?v=20261201ink5"></script>
+<script src="assets/js/layout.js?v=20261201duyuru1"></script>
 <script src="assets/js/support.js?v=20261112b" defer></script>
 <script src="assets/js/modules.js?v=3" defer></script>
 </body>

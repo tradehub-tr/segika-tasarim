@@ -143,7 +143,7 @@
   .sv-sect-grid p { grid-column: 1 / -1; font-size: .8rem; line-height: 1.45; color: #374d40; margin-top: 4px; }
 }
 
-/* Hizmetler iletişim formu: landing formuyla aynı kompakt mobil düzen */
+/* Hizmetler iletişim formu: kompakt mobil düzen */
 @media (max-width: 560px) {
   .sv-contact .fcard { padding: 20px 18px; border-radius: 22px; }
   .sv-contact .fcard h2 { font-size: 1.4rem; line-height: 1.2; margin-bottom: 6px; }

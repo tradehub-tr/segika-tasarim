@@ -1,5 +1,5 @@
 /* SEGİKA masterpage + kaydırma davranışları.
-   <body data-page="home|landing|services|trial|tesvik|thanks|about|duyuru" data-layout="full|lp"> */
+   <body data-page="home|services|trial|tesvik|thanks|about|duyuru" data-layout="full|lp"> */
 (function () {
   const siteRoot = new URL("../../", document.currentScript.src);
   const sitePath = (path) => new URL(path, siteRoot).href;
@@ -71,12 +71,101 @@
 
   // Canlı segika.com menüsü, isim, sıra ve adresleriyle birebir (1 Aralık 2026 taraması). Ek öğe yok.
   // Öğe: [ad, adres | null, alt öğeler?]. Adresi null olan öğe canlıda "#" bağlantısıdır; burada yalnız alt listeyi açar.
-  const L = (path) => "https://www.segika.com" + path;
+  // Yerelde hazır olan canlı adresler (seo/routes.json içinde `file` eşlemesi olan rotalar) göreli yerel yola,
+  // henüz taşınmamış diğer adresler canlı segika.com adresine gider. Yol ve sıra canlı menüyle aynı kalır.
+  const READY = new Set([
+    "/",
+    "/author/admin/",
+    "/blog/",
+    "/cerez-politikasi-ab/",
+    "/danismanlik-hizmetleri/",
+    "/danismanlik/insan-kaynaklari-yonetimi/",
+    "/danismanlik/is-ve-sosyal-guvenlik-hukuku-danismanligi/",
+    "/danismanlik/personel-bulma-ve-ise-alim/",
+    "/duyurular/",
+    "/duyurular/page/2/",
+    "/duyurular/page/3/",
+    "/duyurular/page/4/",
+    "/duyurular/page/5/",
+    "/gizlilik/",
+    "/hakkimizda/",
+    "/iletisim/",
+    "/iskur-bildirimi-programi/",
+    "/kategori/danismanlik/",
+    "/kategori/duyurular/",
+    "/kategori/kurallar/",
+    "/kategori/program-ozellikleri/",
+    "/kategori/sgk-isveren-rehberi/",
+    "/kategori/sgk-tesvikleri/",
+    "/kategori/uncategorized/",
+    "/kimlik-bildirimi-programi/",
+    "/konu/insan-kaynaklari-araclari/",
+    "/konu/iskur-araclari/",
+    "/konu/myk-belge-sorgulama/",
+    "/konu/raporlar/",
+    "/konu/sgk-otomasyon/",
+    "/konu/sgk-tesvik-hesaplama/",
+    "/konu/sgk-vizite-sistemi/",
+    "/konu/sgk-yardimci-araclar/",
+    "/kurallar/cerez-ayarlari/",
+    "/kurallar/gizlilik-politikasi/",
+    "/kurallar/kullanim-kosullari/",
+    "/program-ozellikleri/calisan-maas-hesaplama/",
+    "/program-ozellikleri/calisan-tazminat-hesaplama/",
+    "/program-ozellikleri/deneme-ve-is-guvencesi-takibi/",
+    "/program-ozellikleri/fiyatlandirma/",
+    "/program-ozellikleri/insan-kaynaklari-raporlari/",
+    "/program-ozellikleri/iskur-isgucu-cizelgesi-otomatik-bildirimi/",
+    "/program-ozellikleri/iskur-isgucu-cizelgesi/",
+    "/program-ozellikleri/myk-analizi-ve-takibi/",
+    "/program-ozellikleri/otomatik-kimlik-bildirimi/",
+    "/program-ozellikleri/sektorler/",
+    "/program-ozellikleri/sgk-entegrasyonu/",
+    "/program-ozellikleri/sgk-hizmet-listesi/",
+    "/program-ozellikleri/sgk-is-kazasi-takibi/",
+    "/program-ozellikleri/sgk-ise-giris-cikis-listesi/",
+    "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+    "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+    "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+    "/program-ozellikleri/sgk-tahakkuk-raporu/",
+    "/program-ozellikleri/sgk-tesvik-hesaplama/",
+    "/program-ozellikleri/sgk-tesvik-raporlari/",
+    "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+    "/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/",
+    "/program-ozellikleri/tanitim-videolari-ve-brosur/",
+    "/sgk-araclari-ve-raporlar/",
+    "/sgk-isveren-rehberi/alt-isverenle-calismak/",
+    "/sgk-isveren-rehberi/gecici-is-devri/",
+    "/sgk-isveren-rehberi/hastalik-ve-gecici-is-goremezlik/",
+    "/sgk-isveren-rehberi/is-kazasi-ve-meslek-hastaligi/",
+    "/sgk-isveren-rehberi/is-yeri-denetim-nedenleri/",
+    "/sgk-isveren-rehberi/is-yeri-denetim-sekilleri/",
+    "/sgk-isveren-rehberi/is-yeri-denetim-sonuclarina-itiraz/",
+    "/sgk-isveren-rehberi/is-yeri-denetimi/",
+    "/sgk-isveren-rehberi/is-yerini-bildirme-yukumlulugu/",
+    "/sgk-isveren-rehberi/sgk-idari-para-cezalari/",
+    "/sgk-isveren-rehberi/sgk-kontrol-listesi/",
+    "/sgk-isveren-rehberi/sgk-rehberi/",
+    "/sgk-isveren-rehberi/sigorta-primleri-odeme-yukumlulugu/",
+    "/sgk-isveren-rehberi/sigortalinin-isten-ayrilmasi/",
+    "/sgk-isveren-rehberi/sigortaliyi-bildirme-yukumlulugu/",
+    "/sgk-tesvik-programi/",
+    "/sgk-tesvikleri/14857-sgk-tesvik/",
+    "/sgk-tesvikleri/2828-sgk-tesvik/",
+    "/sgk-tesvikleri/3294-sgk-tesvik/",
+    "/sgk-tesvikleri/5510-sgk-tesvik/",
+    "/sgk-tesvikleri/5746-sgk-tesvik/",
+    "/sgk-tesvikleri/6111-sgk-tesvik/",
+    "/sgk-tesvikleri/6322-sgk-tesvik/",
+    "/sgk-vizite-programi/",
+    "/sitemap.html",
+  ]);
+  const L = (path) => (READY.has(path) ? sitePath(path.slice(1)) : "https://www.segika.com" + path);
   const PO = (slug) => L("/program-ozellikleri/" + slug + "/");
-  const RH = (slug) => L("/sgk-isveren-rehberi/" + slug + "/");
+  const RH = (slug) => sitePath("sgk-isveren-rehberi/" + slug + "/");
   const trialPath = "ucretsiz-deneme.html";
   const navGroups = [
-    { id: "mm-program", label: "Program Özellikleri", href: L("/kategori/program-ozellikleri/"), page: "services", items: [
+    { id: "mm-program", label: "Program Özellikleri", href: L("/kategori/program-ozellikleri/"), page: ["services"], items: [
       ["SGK Teşvik Hesaplama", L("/sgk-tesvik-programi/"), [
         ["SGK Teşvik Programı", L("/sgk-tesvik-programi/")],
         ["SGK Teşvik Hesaplama", PO("sgk-tesvik-hesaplama")],
@@ -119,12 +208,12 @@
       ["MYK Analizi ve Takibi", PO("myk-analizi-ve-takibi")],
       ["Tanıtım Videoları ve Brüşür", PO("tanitim-videolari-ve-brosur")],
     ] },
-    { id: "mm-danismanlik", label: "Danışmanlık Hizmetleri", href: L("/danismanlik-hizmetleri/"), items: [
+    { id: "mm-danismanlik", label: "Danışmanlık Hizmetleri", href: L("/danismanlik-hizmetleri/"), page: ["danismanlik-hizmetleri", "danismanlik-insan-kaynaklari-yonetimi", "danismanlik-isg-hukuku", "danismanlik-personel-bulma"], items: [
       ["İş ve Sosyal Güvenlik Hukuku Danışmanlığı", L("/danismanlik/is-ve-sosyal-guvenlik-hukuku-danismanligi/")],
       ["İnsan Kaynakları Yönetimi", L("/danismanlik/insan-kaynaklari-yonetimi/")],
       ["Personel Bulma ve İşe Alım", L("/danismanlik/personel-bulma-ve-ise-alim/")],
     ] },
-    { label: "Fiyatlandırma", href: sitePath(pricingPath), page: "pricing" },
+    { label: "Fiyatlandırma", href: sitePath(pricingPath), page: ["pricing"] },
     { id: "mm-rehber", label: "SGK İşveren Rehberi", href: L("/kategori/sgk-isveren-rehberi/"), items: [
       ["İşveren Yükümlülükleri", null, [
         ["İş Yerini Bildirme Yükümlülüğü", RH("is-yerini-bildirme-yukumlulugu")],
@@ -146,15 +235,10 @@
       ["SGK Kontrol Listesi", RH("sgk-kontrol-listesi")],
       ["SGK Teşvikleri", L("/kategori/sgk-tesvikleri/")],
     ] },
-    { label: "İletişim", href: L("/iletisim/") },
+    { label: "İletişim", href: L("/iletisim/"), page: ["contact"] },
   ];
 
-  // Üst şeritte sırayla dönen duyurular (önizlemeden, ahmeetseker/segika-onizleme assets/layout.js TICKER).
-  const TICKER = [
-    ["Sağlık raporları SMS onayı beklemeden otomatik onaylanır", sitePath("landing.html"), "Ücretsiz kayıt", "heart"],
-    ["Emniyet ve Jandarma bildirimi otomatik", sitePath("hizmetler.html#kimlik"), "Otomasyon", "id"],
-    ["Paketler aylık 1.600 TL'den başlar", sitePath(pricingPath), "Fiyatlar", "zap"],
-  ];
+  const announcementsUrl = sitePath("duyurular/");
   // Panel ikonları (yalnız görsel; isim ve adresler canlı menüden).
   const NAV_ICON = {
     "SGK Teşvik Programı": "calc", "SGK Teşvik Hesaplama": "zap", "SGK Teşvik Raporları": "file", "SGK Teşvik Simülasyonu": "sim",
@@ -191,7 +275,7 @@
   }
 
   function header(page, layout, offer) {
-    const cur = (p) => (page === p ? ' aria-current="page"' : "");
+    const cur = (p) => (p && p.includes(page) ? ' aria-current="page"' : "");
     const themeButton = `<button class="tema-btn" type="button" aria-pressed="false" aria-label="Açık moda geç" title="Açık / koyu mod"><svg class="tm-ay" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="tm-gunes" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`;
     // Landing / kampanya sayfaları (data-layout="lp"): aynı header tasarımında yalnız logo.
     // Sayfanın tek eylemi açılış alanında durur; header'da tekrarlanmaz. Menü, şerit, mobil menü yok; footer tam kalır.
@@ -207,14 +291,14 @@
     return `<a class="skip" href="#main">İçeriğe geç</a>
     <header class="hdr" id="hdr">
       <div class="hdr-util"><div class="container">
-        <div class="tk" role="region" aria-label="Duyuru ve kampanyalar"><ul class="tk-list">${TICKER.map(([t, h, tag, ic], i) => `<li class="tk-it${i ? "" : " is-on"}"${i ? ' aria-hidden="true" inert' : ""}><a href="${h}"${i ? ' tabindex="-1"' : ""}><span class="tk-tag">${icon(ic, 13)}${tag}</span><span class="tk-txt">${t}</span><span class="tk-go" aria-hidden="true">${icon("right", 14)}</span></a></li>`).join("")}</ul></div>
+        <div class="tk" role="region" aria-label="Duyuru şeridi"><ul class="tk-list"><li class="tk-it is-on"><a href="${announcementsUrl}"><span class="tk-tag">${icon("file", 13)}Duyuru</span><span class="tk-txt">Son duyurulara göz atın</span><span class="tk-go" aria-hidden="true">${icon("right", 14)}</span></a></li></ul></div>
         <nav aria-label="Hesap ve destek"><a href="${APP}/login">${icon("lock", 14)}Üye Girişi</a></nav></div></div>
       <div class="hdr-main"><div class="container">
         ${logo()}
         <nav class="mm-nav" aria-label="Ana menü"><ul class="menu">
           ${navGroups.map((g) => !g.items
             ? `<li><a href="${g.href}"${cur(g.page)}>${g.label}</a></li>`
-            : `<li class="mm-has"><span class="mm-top"><a href="${g.href}"${page === g.page ? ' data-current' : ""}>${g.label}</a><button type="button" class="mm-trigger" aria-expanded="false" aria-controls="${g.id}" aria-label="${g.label} alt menüsü">${icon("chev", 14, "chev")}</button></span>${megaPanel(g)}</li>`).join("")}
+            : `<li class="mm-has"><span class="mm-top"><a href="${g.href}"${g.page && g.page.includes(page) ? ' data-current' : ""}>${g.label}</a><button type="button" class="mm-trigger" aria-expanded="false" aria-controls="${g.id}" aria-label="${g.label} alt menüsü">${icon("chev", 14, "chev")}</button></span>${megaPanel(g)}</li>`).join("")}
         </ul><span class="mm-hl" aria-hidden="true"></span><div class="mm-bg" aria-hidden="true"></div></nav>
         <div class="hdr-cta"><a class="btn hdr-login" href="${APP}/login">Üye Girişi</a><a class="btn btn-o hdr-trial" href="${sitePath(trialPath)}">Ücretsiz Deneyin ${icon("arrow", 16)}</a></div>
         ${themeButton}
@@ -246,7 +330,7 @@
       ["Tanıtım Videoları ve Broşür", PO("tanitim-videolari-ve-brosur")],
     ]]],
     [["SGK İşveren Rehberi", [
-      ["SGK İşveren Rehberi", L("/kategori/sgk-isveren-rehberi/")],
+      ["SGK İşveren Rehberi", sitePath("kategori/sgk-isveren-rehberi/")],
       ["SGK Teşvikleri", L("/kategori/sgk-tesvikleri/")],
     ]], ["Danışmanlık Hizmetleri", [
       ["İş ve Sosyal Güvenlik Hukuku Danışmanlığı", L("/danismanlik/is-ve-sosyal-guvenlik-hukuku-danismanligi/")],
@@ -254,10 +338,12 @@
       ["Personel Bulma ve İşe Alım", L("/danismanlik/personel-bulma-ve-ise-alim/")],
     ]]],
     [["Segika", [
-      ["Hakkımızda", sitePath("hakkimizda.html")],
+      ["Hakkımızda", L("/hakkimizda/")],
       ["Duyurular", L("/kategori/duyurular/")],
       ["İletişim", L("/iletisim/")],
-      ["Çerez Politikası (AB)", sitePath("cerez-politikasi.html"), "cerez"],
+      ["Hukuki belgeler", sitePath("kategori/kurallar/")],
+      ["Çerez Politikası (AB)", sitePath("cerez-politikasi-ab/")],
+      ["Çerez Politikası", sitePath("kurallar/cerez-ayarlari/"), "cerez"],
     ]]],
   ];
 
@@ -277,11 +363,11 @@
         <div class="ftr-nl nl" id="teklif" tabindex="-1"><h2 class="nl-t" id="ftr-nl-t">Bilgi alın, sizi arayalım</h2><p>E-postanızı bırakın, Segika ekibi sizinle iletişime geçsin.</p>
           <form class="nl-form" novalidate aria-labelledby="ftr-nl-t"><label class="sr-only" for="nlm">E-posta adresiniz</label><input id="nlm" type="email" required placeholder="E-posta adresiniz" autocomplete="email"><button class="btn btn-o" type="submit">Bilgi al</button></form>
           <p class="nl-msg" role="status" aria-live="polite"></p>
-          <small>Bilgileriniz yalnızca size dönüş yapmak için kullanılır. Ayrıntılar <a href="${sitePath("gizlilik.html")}" data-modal="gizlilik">Gizlilik Politikası</a>’nda.</small></div>
+          <small>Bilgileriniz yalnızca size dönüş yapmak için kullanılır. Ayrıntılar <a href="${sitePath("kurallar/gizlilik-politikasi/")}" data-modal="gizlilik">Gizlilik Politikası</a>’nda.</small></div>
         <div class="ftr-cols">${cols}<button type="button" class="top-btn" aria-label="Sayfanın başına dön"><svg viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M4.2 2.3v7.3h1.2V2.3l3.36 3.36.84-.855L4.8 0 0 4.8l.84.855L4.2 2.3Z"/></svg></button></div>
         <div class="ftr-base">
           <span class="mono">© 2026 • Segika Tüm Hakları Saklıdır</span>
-          <nav class="ftr-legal" aria-label="Yasal"><a href="${sitePath("kullanim-kosullari.html")}" data-modal="kosullar">Kullanım Koşulları</a><a href="${sitePath("gizlilik.html")}" data-modal="gizlilik">Gizlilik Politikası</a><a href="#cerez-ayarlari" data-cc="show-preferencesModal">Çerez Ayarları</a></nav>
+          <nav class="ftr-legal" aria-label="Yasal"><a href="${sitePath("kurallar/kullanim-kosullari/")}" data-modal="kosullar">Kullanım Koşulları</a><a href="${sitePath("kurallar/gizlilik-politikasi/")}" data-modal="gizlilik">Gizlilik Politikası</a><a href="#cerez-ayarlari" data-cc="show-preferencesModal">Çerez Ayarları</a></nav>
           <span class="ftr-wordmark" aria-hidden="true">Segika<i></i></span>
         </div>
       </div>
@@ -358,13 +444,17 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
     const homeOffer = page === "home" && b.hasAttribute("data-home-offer");
     const offer = homeOffer ? "#teklif" : sitePath("#teklif");
     document.getElementById("header-slot").outerHTML = header(page, layout, offer);
-    // Footer başlıklarındaki mono yazı (v2: Roboto Mono). Sayfalarda yüklü değilse bir kez eklenir.
-    if (!document.querySelector('link[href*="Roboto+Mono"], link[data-segika-local-fonts]')) {
-      const mono = document.createElement("link");
-      mono.rel = "stylesheet";
-      mono.href = "https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap";
-      document.head.appendChild(mono);
-    }
+    // "İçeriğe geç" hedefi: #main yoksa ilk <main> ya da header'dan sonraki ilk öğe kullanılır; odak alabilsin diye tabindex=-1
+    (() => {
+      const skip = document.querySelector("a.skip");
+      if (!skip) return;
+      let main = document.getElementById("main") || document.querySelector("main") || document.getElementById("hdr")?.nextElementSibling;
+      if (!main) return;
+      if (!main.id) main.id = "main";
+      if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+      skip.setAttribute("href", "#" + main.id);
+      if (skip !== document.body.firstElementChild) document.body.prepend(skip);
+    })();
     document.getElementById("footer-slot").outerHTML = footer(offer);
     silk(document.querySelector(".ftr-gl"));
     document.querySelector(".ftr .top-btn")?.addEventListener("click", () => {
@@ -488,9 +578,9 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
 
     // Yasal metin penceresi: Gizlilik/KVKK, Kullanım Koşulları, Çerez Politikası (metinler ilk açılışta yüklenir)
     const DOCS = {
-      gizlilik: { title: "Gizlilik Politikası ve KVKK Aydınlatma Metni", page: "gizlilik.html" },
-      kosullar: { title: "Kullanım Koşulları", page: "kullanim-kosullari.html" },
-      cerez: { title: "Çerez Politikası", page: "cerez-politikasi.html" },
+      gizlilik: { title: "Gizlilik Politikası ve KVKK Aydınlatma Metni", page: "kurallar/gizlilik-politikasi/" },
+      kosullar: { title: "Kullanım Koşulları", page: "kurallar/kullanim-kosullari/" },
+      cerez: { title: "Çerez Politikası", page: "kurallar/cerez-ayarlari/" },
     };
     const dlg = document.createElement("dialog");
     dlg.className = "pmodal"; dlg.setAttribute("aria-labelledby", "pm-title");
@@ -550,22 +640,40 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
     (() => {
       const V = sitePath("assets/vendor/cookieconsent/");
       const css = document.createElement("link"); css.rel = "stylesheet"; css.href = V + "cookieconsent.css?v=3.1.0"; document.head.appendChild(css);
-      const js = document.createElement("script"); js.src = V + "cookieconsent.umd.js?v=3.1.0-focus1"; js.defer = true;
+      const js = document.createElement("script"); js.src = V + "cookieconsent.umd.js?v=3.1.0-p3-focus1"; js.defer = true;
+      const resetFocusStart = () => {
+        const root = document.documentElement, active = document.activeElement;
+        if (root.classList.contains("show--preferences") || (active && active !== document.body && !active.closest("#cc-main"))) return;
+        const body = document.body, had = body.hasAttribute("tabindex");
+        body.setAttribute("tabindex", "-1");
+        body.focus({ preventScroll: true });
+        if (!had) body.removeAttribute("tabindex");
+      };
       js.onload = () => window.CookieConsent && window.CookieConsent.run({
         hideFromBots: false, // otomasyonla açılan tarayıcılarda da bant ve "Çerez Ayarları" çalışsın
-        guiOptions: { consentModal: { layout: "box", position: "bottom right", equalWeightButtons: false }, preferencesModal: { layout: "box", equalWeightButtons: false } },
+        // İlk ziyaret bandı kapanınca odak gizlenen pencerede kalır ve sonraki Tab sayfa sonuna düşer. Sıralı odak
+        // başlangıcını görünür odak halkası oluşturmadan belgenin başına alır: ilk Tab "İçeriğe geç" bağlantısıdır.
+        onFirstConsent: () => setTimeout(resetFocusStart, 0),
+        onModalHide: ({ modalName }) => { if (modalName === "consentModal") setTimeout(resetFocusStart, 0); },
+        // Bant modal değildir: ekran okuyucuya sayfanın geri kalanını gizleyen aria-modal kaldırılır, bölge olarak duyurulur.
+        onModalReady: ({ modalName, modal }) => {
+          if (modalName !== "consentModal" || !modal) return;
+          modal.removeAttribute("aria-modal");
+          modal.setAttribute("role", "region");
+          modal.setAttribute("aria-label", "Çerez tercihi");
+        },
+        guiOptions: { consentModal: { layout: "bar inline", position: "bottom", equalWeightButtons: false }, preferencesModal: { layout: "box", equalWeightButtons: false } },
         categories: { necessary: { enabled: true, readOnly: true }, functionality: {}, analytics: {}, marketing: {} },
         language: { default: "tr", translations: { tr: {
           consentModal: {
-            title: '<span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle cx="12.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="16" cy="12" r="1" fill="currentColor"/></svg></span>Çerez tercihiniz',
-            description: b.hasAttribute("data-ali-page") ? "Zorunlu çerezler sitenin çalışmasını sağlar. Ek çerezler izninize bağlıdır." : "Zorunlu çerezler sitenin çalışması içindir. İzin verirseniz deneyiminizi geliştiren ek çerezler de kullanırız; seçiminizi sayfa altındaki “Çerez Ayarları”ndan değiştirebilirsiniz.",
+            // İnce alt bant: başlık yok, kısa metin; yasal bağlantılar metnin içinde (ayrı alt satır yok)
+            description: `Zorunlu çerezlerin yanında, izin verirseniz deneyimi iyileştiren ek çerezler de kullanırız. <a href="${sitePath("kurallar/cerez-ayarlari/")}" data-modal="cerez">Çerez Politikası</a><span class="cc-kvkk"> · <a href="${sitePath("kurallar/gizlilik-politikasi/")}" data-modal="gizlilik">Gizlilik ve KVKK</a></span>`,
             acceptAllBtn: "Kabul et", acceptNecessaryBtn: "Yalnızca zorunlu", showPreferencesBtn: "Tercihleri yönet",
-            footer: `<a href="${sitePath("cerez-politikasi.html")}" data-modal="cerez">Çerez Politikası</a><a href="${sitePath("gizlilik.html")}" data-modal="gizlilik">Gizlilik ve KVKK</a>`,
           },
           preferencesModal: {
             title: "Çerez tercihleri", acceptAllBtn: "Tümünü kabul et", acceptNecessaryBtn: "Tümünü reddet", savePreferencesBtn: "Seçimimi kaydet", closeIconLabel: "Kapat",
             sections: [
-              { title: "Çerezleri nasıl kullanıyoruz?", description: `Çerezleri, tarayıcınızda bilgi saklamak veya tarayıcınızdan bilgi toplamak amacıyla kullanıyoruz. Bu bilgiler çoğunlukla sitenin istediğiniz şekilde çalışmasını sağlar. Ayrıntılar için <a href="${sitePath("cerez-politikasi.html")}" data-modal="cerez">Çerez Politikası</a>’nı okuyabilirsiniz.` },
+              { title: "Çerezleri nasıl kullanıyoruz?", description: `Çerezleri, tarayıcınızda bilgi saklamak veya tarayıcınızdan bilgi toplamak amacıyla kullanıyoruz. Bu bilgiler çoğunlukla sitenin istediğiniz şekilde çalışmasını sağlar. Ayrıntılar için <a href="${sitePath("kurallar/cerez-ayarlari/")}" data-modal="cerez">Çerez Politikası</a>’nı okuyabilirsiniz.` },
               { title: "Zorunlu çerezler <span class=\"pm__badge\">Her zaman açık</span>", description: "Web sitesinin çalışması için gereklidir ve devre dışı bırakılamaz. Gizlilik tercihlerinizi belirlemek, oturum açmak veya form doldurmak gibi işlemleriniz doğrultusunda ayarlanır.", linkedCategory: "necessary" },
               { title: "İşlevsel çerezler", description: "Sitenin gelişmiş işlevsellik ve kişiselleştirme sunmasını sağlar. İzin vermezseniz bu hizmetlerin bazıları doğru çalışmayabilir.", linkedCategory: "functionality" },
               { title: "Performans çerezleri", description: "Ziyaret sayısını ve etkinlikleri ölçerek sitenin performansını iyileştirmemize yardımcı olur. İzin vermezseniz sitenin performansını izleyemeyiz.", linkedCategory: "analytics" },
@@ -576,6 +684,16 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
         } } },
       });
       document.head.appendChild(js);
+      // Bant odak tuzağı kurmasın: kütüphane bant açılınca odağı banda taşır ve Tab'ı bandın içinde döndürür.
+      // Bant modal değil; odak belgenin başında kalır (ilk Tab "İçeriğe geç"), Tab bandın düğmelerinden sayfaya doğal sırayla geçer.
+      document.addEventListener("focusin", (e) => {
+        if (e.target instanceof Element && e.target.matches("#cc-main .cm") && !document.documentElement.classList.contains("show--preferences")) setTimeout(resetFocusStart, 0);
+      }, true);
+      addEventListener("keydown", (e) => {
+        if (e.key !== "Tab" || document.documentElement.classList.contains("show--preferences")) return;
+        const a = document.activeElement;
+        if (a && a.closest && a.closest("#cc-main .cm")) e.stopPropagation();
+      }, true);
       // "Çerez Ayarları": kütüphanenin data-cc bağlamasına güvenmeden tercih penceresini aç
       let wantPrefs = false;
       js.addEventListener("load", () => { if (wantPrefs && window.CookieConsent) window.CookieConsent.showPreferences(); });
@@ -901,11 +1019,39 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
 
     // Duyuru şeridi (önizlemeden): 5 sn'de bir döner; fare/odak üstündeyken, duraklatılınca, sekme gizliyken,
     // sayfa kaydırılınca ve azaltılmış harekette durur. Gizli mesajlar inert + aria-hidden.
-    document.querySelectorAll(".tk").forEach((tk) => {
-      const its = [...tk.querySelectorAll(".tk-it")];
+    document.querySelectorAll(".tk").forEach(async (tk) => {
+      const list = tk.querySelector(".tk-list");
+      const first = list.querySelector(".tk-it");
+      let headlines = document.querySelectorAll("#dyr-sheet .dyr-t a[href]");
+      if (!headlines.length) {
+        try {
+          const response = await fetch(announcementsUrl);
+          if (!response.ok) return;
+          const archive = document.createElement("template");
+          archive.innerHTML = await response.text();
+          headlines = archive.content.querySelectorAll("#dyr-sheet .dyr-t a[href]");
+        } catch {
+          return;
+        }
+      }
+
+      const seen = new Set();
+      const its = [];
+      for (const headline of headlines) {
+        const title = headline.textContent.trim();
+        const url = new URL(headline.getAttribute("href"), announcementsUrl);
+        if (!title || seen.has(url.href) ||
+            (url.origin !== siteRoot.origin && url.origin !== "https://www.segika.com")) continue;
+        seen.add(url.href);
+        const item = its.length ? first.cloneNode(true) : first;
+        item.querySelector("a").href = url.href;
+        item.querySelector(".tk-txt").textContent = title;
+        if (its.length) list.append(item);
+        its.push(item);
+      }
       if (its.length < 2) return;
       const rmq = matchMedia("(prefers-reduced-motion: reduce)");
-      let cur = 0, userPaused = false, hover = false, focus = false;
+      let cur = 0, userPaused = false, hover = tk.matches(":hover"), focus = tk.contains(document.activeElement);
       const show = (n) => {
         const prev = cur; cur = n;
         its.forEach((it, j) => {
@@ -917,9 +1063,10 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
           const a = it.querySelector("a"); if (on) a.removeAttribute("tabindex"); else a.tabIndex = -1;
         });
       };
-      const btn = motionBtn(tk, "duyuru ve kampanya mesajları", (p) => { userPaused = p; tk.classList.toggle("is-paused", p); });
+      const btn = motionBtn(tk, "duyuru başlıkları", (p) => { userPaused = p; tk.classList.toggle("is-paused", p); });
       btn.classList.add("tk-btn");
       const setRm = () => { btn.hidden = rmq.matches; if (rmq.matches && cur !== 0) show(0); };
+      show(0);
       setRm(); rmq.addEventListener("change", setRm);
       tk.addEventListener("mouseenter", () => (hover = true));
       tk.addEventListener("mouseleave", () => (hover = false));
@@ -1084,8 +1231,8 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
       const pick = (i) => { sel.value = opts[i].value; sync(); sel.dispatchEvent(new Event("input", { bubbles: true })); sel.dispatchEvent(new Event("change", { bubbles: true })); const fl = sel.closest(".fld"); if (fl) fl.classList.remove("bad"); sel.setAttribute("aria-invalid", "false"); close(); btn.focus(); };
       btn.addEventListener("click", () => { keyboardMode = false; list.hidden ? open() : close(); });
       btn.addEventListener("keydown", (e) => {
-        const k = e.key, isOpen = !list.hidden;
         keyboardMode = true;
+        const k = e.key, isOpen = !list.hidden;
         if (["ArrowDown", "ArrowUp", "Home", "End", "Enter", " "].includes(k)) e.preventDefault();
         if (!isOpen) { if (["ArrowDown", "ArrowUp", "Enter", " ", "Home", "End"].includes(k)) { open(); if (k === "ArrowUp" || k === "End") mark(lis.length - 1); if (k === "Home") mark(0); } return; }
         if (k === "ArrowDown") mark(act + 1); else if (k === "ArrowUp") mark(act - 1); else if (k === "Home") mark(0); else if (k === "End") mark(lis.length - 1);
@@ -1133,13 +1280,6 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
         setTimeout(() => { location.assign(f.dataset.next || sitePath("tesekkurler.html")); }, 1200);
       }
     }));
-
-    // Landing yapışkan CTA
-    const sticky = document.querySelector(".sticky"), anchor = document.getElementById("kayit");
-    if (sticky && anchor && "IntersectionObserver" in window) {
-      b.classList.add("has-sticky");
-      new IntersectionObserver(([e]) => sticky.classList.toggle("show", !e.isIntersecting)).observe(anchor);
-    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

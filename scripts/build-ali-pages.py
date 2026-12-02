@@ -8,6 +8,7 @@ from ali_signatures import GUIDES
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = json.loads((ROOT/'seo/ali-pages.json').read_text())
 CONTENT = json.loads((ROOT/'site/assets/data/ali-pages-content.json').read_text())
+MEDIA = json.loads((ROOT/'site/assets/data/ali-product-media.json').read_text())['pages']
 FACTS = json.loads((ROOT/'site/assets/data/ali-live-facts.json').read_text())
 ROUTES = json.loads((ROOT/'seo/routes.json').read_text())
 BY_PATH = {p['path']: p for p in PLAN['pages']}
@@ -65,21 +66,23 @@ def render(path,p):
     layout = GUIDES[path.strip('/').split('/')[-1].split('-')[0]][0] if p['widget']=='article' else ('index-'+p['listingGroup'] if p['widget']=='listing' else p['widget'])
     entry=BY_PATH[path];prefix='../'*len(path.strip('/').split('/'));parent=V if 'vizite' in path or 'saglik' in path or 'kazasi' in path else P
     head=f'''<!doctype html>
-<html lang="tr" data-brand="segika-green"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(p['title'])} | Segika</title><meta name="description" content="{esc(p['lead'])}"><link rel="canonical" href="{SEO[path]['canonical']}"><meta name="robots" content="{SEO[path]['robots']}"><meta property="og:type" content="{'article' if p['widget']=='article' else 'website'}"><meta property="og:site_name" content="Segika"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="{esc(p['title'])} | Segika"><meta property="og:description" content="{esc(p['lead'])}"><meta property="og:url" content="{SEO[path]['canonical']}"><meta name="theme-color" content="#101713"><link rel="icon" href="{prefix}assets/media/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{prefix}assets/media/brand/apple-touch-icon.png"><link rel="manifest" href="{prefix}site.webmanifest"><script>try{{if(localStorage.getItem('segika-tema')==='acik')document.documentElement.classList.add('theme-light')}}catch(e){{}}</script><link rel="stylesheet" href="{prefix}assets/css/ali-fonts.css?v=1" data-segika-local-fonts>
+<html lang="tr" data-brand="segika-green"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(p['title'])} | Segika</title><meta name="description" content="{esc(p['lead'])}"><link rel="canonical" href="{SEO[path]['canonical']}"><meta name="robots" content="{SEO[path]['robots']}"><meta property="og:type" content="{'article' if p['widget']=='article' else 'website'}"><meta property="og:site_name" content="Segika"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="{esc(p['title'])} | Segika"><meta property="og:description" content="{esc(p['lead'])}"><meta property="og:url" content="{SEO[path]['canonical']}"><meta name="theme-color" content="#101713"><link rel="icon" href="{prefix}assets/media/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{prefix}assets/media/brand/apple-touch-icon.png"><link rel="manifest" href="{prefix}site.webmanifest"><script>try{{if(localStorage.getItem('segika-tema')==='acik')document.documentElement.classList.add('theme-light')}}catch(e){{}}</script><link rel="stylesheet" href="{prefix}assets/fonts/fonts.css?v=1" data-segika-local-fonts>
 '''
-    for f in ['base.css?v=green1','mobile-overlays.css?v=green1','light-mode.css?v=green1','palette.css?v=3','theme.css?v=25','ali-pages-base.css?v=5','ali-pages.css?v=3','ali-experience.css?v=3']:head+=f'<link rel="stylesheet" href="{prefix}assets/css/{f}">\n'
-    for font in ['figtree-latin','figtree-latin-ext','red-hat-display-latin','red-hat-display-latin-ext']:
-        head+=f'<link rel="preload" href="{prefix}assets/fonts/ali/{font}.woff2" as="font" type="font/woff2" crossorigin>\n'
+    for f in ['base.css?v=green1','mobile-overlays.css?v=green1','light-mode.css?v=green1','palette.css?v=3','theme.css?v=25','ali-pages-base.css?v=6','ali-pages.css?v=4','ali-experience.css?v=3']:head+=f'<link rel="stylesheet" href="{prefix}assets/css/{f}">\n'
+    for font in ['figtree-var-latin','figtree-var-latin-ext','red-hat-display-var-latin','red-hat-display-var-latin-ext']:
+        head+=f'<link rel="preload" href="{prefix}assets/fonts/{font}.woff2" as="font" type="font/woff2" crossorigin>\n'
     # Load consent positioning before its asynchronous script can focus the modal.
     head+=f'<link rel="stylesheet" href="{prefix}assets/vendor/cookieconsent/cookieconsent.css?v=3.1.0">\n'
-    for f in ['layout.js?v=20261201ink5','ali-ui.js?v=4','ali-pages.js?v=3','ali-experience.js?v=2']:head+=f'<script src="{prefix}assets/js/{f}" defer></script>\n'
+    for f in ['layout.js?v=20261202ali-merge1','ali-ui.js?v=4','ali-pages.js?v=3','ali-experience.js?v=2']:head+=f'<script src="{prefix}assets/js/{f}" defer></script>\n'
     social='https://www.segika.com/assets/media/ali-social/'+path.strip('/').replace('/','-')+'.png'
     head+=f'<meta property="og:image" content="{social}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(p["title"])} — Segika"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(p["title"])} | Segika"><meta name="twitter:description" content="{esc(p["lead"])}"><meta name="twitter:image" content="{social}">\n'
     schema={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Ana sayfa','item':'https://www.segika.com/'},{'@type':'ListItem','position':2,'name':p['title'],'item':SEO[path]['canonical']}]}
+    head+=MEDIA.get(path,{}).get('head','')+'\n'
     head+=f'<script type="application/ld+json">{htmljson(schema)}</script></head>\n'
-    body=f'''<body data-page="ali-{path.strip('/').split('/')[-1]}" data-layout="full" data-ali-page data-ali-family="{p['widget']}" data-ali-layout="{layout}"><div id="header-slot"><a class="skip" href="#main">İçeriğe geç</a><div class="container at-fallback"><a class="logo" href="{prefix}" aria-label="Segika ana sayfa">Segika<i></i></a><a class="btn btn-o" href="{prefix}#teklif">Teklif alın</a></div></div><main id="main" tabindex="-1"><section class="at-hero ap-hero" data-ap-surface="hero" aria-labelledby="ap-title"><div class="container"><nav class="at-breadcrumb" aria-label="İçerik yolu"><ol><li><a href="{prefix}">Ana sayfa</a></li><li aria-current="page">{esc(p['title'])}</li></ol></nav><div class="{'ap-hero-text ax-has-accessory' if p['widget'] in ['article','listing'] else 'at-hero-grid'}"><div class="at-intro"><p class="at-eyebrow">{esc(p['title'])}</p><h1 id="ap-title">{esc(p['hero'])}</h1><p class="at-lead">{esc(p['lead'])}</p><div class="at-actions"><a class="btn btn-o" href="{prefix}#teklif">Teklif alın</a><a class="at-text-link" href="#{'icerikler' if p['widget']=='listing' else 'ayrintilar'}">{'İçerikleri bulun' if p['widget']=='listing' else 'Ayrıntıları inceleyin'}</a></div></div>{screen(p)}{accessory(path,p)}</div></div></section>'''
+    body=f'''<body data-page="ali-{path.strip('/').split('/')[-1]}" data-layout="full" data-ali-page data-ali-family="{p['widget']}" data-ali-layout="{layout}"><div id="header-slot"><a class="skip" href="#main">İçeriğe geç</a><div class="container at-fallback"><a class="logo" href="{prefix}" aria-label="Segika ana sayfa">Segika<i></i></a><a class="btn btn-o" href="{prefix}#teklif">Teklif alın</a></div></div><main id="main" tabindex="-1"><section class="at-hero ap-hero" data-ap-surface="hero" aria-labelledby="ap-title"><div class="container"><nav class="at-breadcrumb sg-crumb" aria-label="Konum"><ol><li><a href="{prefix}">Ana sayfa</a></li><li aria-current="page">{esc(p['title'])}</li></ol></nav><div class="{'ap-hero-text ax-has-accessory' if p['widget'] in ['article','listing'] else 'at-hero-grid'}"><div class="at-intro"><p class="at-eyebrow">{esc(p['title'])}</p><h1 id="ap-title">{esc(p['hero'])}</h1><p class="at-lead">{esc(p['lead'])}</p><div class="at-actions"><a class="btn btn-o" href="{prefix}#teklif">Teklif alın</a><a class="at-text-link" href="#{'icerikler' if p['widget']=='listing' else 'ayrintilar'}">{'İçerikleri bulun' if p['widget']=='listing' else 'Ayrıntıları inceleyin'}</a></div></div>{screen(p)}{accessory(path,p)}</div></div></section>'''
     body+=f'<nav class="at-section-nav" aria-label="Ürünler ve rehber"><div class="container"><a href="{href(P,path)}">SGK Teşvik</a><a href="{href(V,path)}">SGK Vizite</a><a href="{href("/kategori/sgk-tesvikleri/",path)}">Teşvik rehberi</a></div></nav>'
     if p['widget'] not in ('listing','article'): body+=story(path,p)
+    body+=MEDIA.get(path,{}).get('body','')
     if p['widget']=='listing':
         group=p['listingGroup'];members=[x for x in BY_PATH if (BY_PATH[x]['template']=='article' if group=='articles' else x in ([P]+[x for x in BY_PATH if x.startswith('/program-ozellikleri/') and not any(y in x for y in ['saglik','kazasi'])] if group=='incentives' else [V,'/program-ozellikleri/sgk-saglik-raporu-takibi/','/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/','/program-ozellikleri/sgk-is-kazasi-takibi/']))]
         placeholder={'articles':'Örneğin: 6111, Ar-Ge, prim indirimi','incentives':'Örneğin: rapor, entegrasyon, simülasyon','vizite':'Örneğin: sağlık raporu, onay, iş kazası'}.get(group,'Başlık veya konu')
@@ -108,12 +111,6 @@ for entry in PLAN['pages']:
     route=SEO[entry['path']];route['file']=entry['file']
 PLAN['scope']='Ali’ye ait 21 sayfa uygulandı; kullanıcı incelemesi bekleniyor.'
 (ROOT/'seo/ali-pages.json').write_text(json.dumps(PLAN,ensure_ascii=False,indent=2)+'\n')
-# Preserve the original one-route-per-line inventory formatting for easy staging.
-route_path=ROOT/'seo/routes.json';lines=route_path.read_text().splitlines(keepends=True)
-for i,line in enumerate(lines):
-    match=re.search(r'"path": "([^"]+)"',line)
-    if match and match[1] in BY_PATH and '"file"' not in line:
-        tail=line.rstrip('\n');nl='\n' if line.endswith('\n') else ''
-        end=tail.rfind('}');lines[i]=tail[:end]+', "file": '+json.dumps(BY_PATH[match[1]]['file'])+tail[end:]+nl
-route_path.write_text(''.join(lines))
+# Keep main's JSON formatting and update route objects, including file mappings.
+(ROOT/'seo/routes.json').write_text(json.dumps(ROUTES,ensure_ascii=False,indent=2)+'\n')
 print(f'{len(CONTENT)} sayfa oluşturuldu; 21 rota eşleştirildi.')

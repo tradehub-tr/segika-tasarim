@@ -62,6 +62,12 @@ p { margin: 0 0 1em; }
 .btn-lg { height: 56px; padding: 0 28px; font-size: 1.05rem; }
 .link { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 500; }
 .link:hover { color: var(--o2); }
+/* Metin bağlantısı: üzerine gelince yalnız renk değil, 2px alt çizgi; simge varsa 2px kayar (pages.css ile aynı dil) */
+a.link { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: transparent; text-underline-offset: .3em; transition: color .15s ease, text-decoration-color .15s ease; }
+a.link:is(:hover, :focus-visible), .nx a.mc:hover .link { text-decoration-color: currentColor; }
+a.link :is(svg, [data-icon]) { transition: translate .2s ease; }
+a.link:is(:hover, :focus-visible) :is(svg, [data-icon]) { translate: 2px -2px; }
+@media (prefers-reduced-motion: reduce) { a.link :is(svg, [data-icon]) { transition: none; translate: none !important; } }
 .dark .link { color: var(--cream); }
 
 /* ===== MASTER HEADER ===== */
@@ -326,7 +332,7 @@ p { margin: 0 0 1em; }
 .cards2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .mc { background: var(--card); border-radius: 20px; padding: 22px; border: 1px solid rgba(255,255,255,.8); box-shadow: 0 14px 40px -30px rgba(17, 39, 27,.5); transition: transform .4s var(--ease); }
-.mc:hover { transform: translateY(-3px); }
+.mc:hover { transform: translateY(-2px); }
 .mc h3 { font-family: var(--fb); font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
 .mc p { font-size: .92rem; margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -400,8 +406,10 @@ p { margin: 0 0 1em; }
 @media (max-width: 960px) { .deliv { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .deliv { grid-template-columns: 1fr; } }
 
-/* Kaydırınca belirme */
-.fu { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+/* Açılışta belirme: layout.js yüklenince tüm .fu öğelerine .in ekler (kaydırma gözlemcisi yok).
+   Opaklık 0'dan başlamaz: ilk ekran başlığı/paragrafı ilk boyamada görünür (mobil LCP), JS gelmese de metin kaybolmaz.
+   Giriş yalnız küçük bir kaydırma (transform) hareketidir. */
+.fu { transform: translateY(40px); transition: transform .9s var(--ease); }
 .fu.in { opacity: 1; transform: none; }
 .fu.d1 { transition-delay: .1s; } .fu.d2 { transition-delay: .2s; } .fu.d3 { transition-delay: .3s; }
 @media (prefers-reduced-motion: reduce) {
@@ -896,6 +904,8 @@ section[id] { scroll-margin-top: 70px; }
   .stepper[data-auto] .st-item { opacity: 1; cursor: default; padding: 22px 0 22px 20px; }
   .stepper[data-auto] .st-item > p, .stepper[data-auto] .st-item > .link { max-height: none; opacity: 1; margin-top: 10px; }
   .stepper[data-auto] .st-item > .link { display: inline-flex; }
+  /* Yan yana iki bağlantı ("Teklif alın" + ürün sayfası) tek ifade gibi okunmasın */
+  .stepper[data-auto] .st-item > .link + .link { margin-left: 20px; }
   .stepper[data-auto] .st-item .st-bar i { animation: none !important; transform: scaleY(0); }
 }
 
@@ -1125,6 +1135,7 @@ section[id] { scroll-margin-top: 70px; }
 /* Yasal metin penceresi çerez bandının üstünde dursun */
 dialog.pmodal { z-index: 2147483647; }
 
+
 /* ===== Modül haritası (entegrasyon şeması) ===== */
 .sv-map-panel.mf { grid-template-columns: minmax(0, 1fr) 220px minmax(0, 1fr); gap: 88px; padding: 48px 44px; }
 .sv-map-panel.mf::before, .sv-map-panel.mf::after { display: none; }
@@ -1161,18 +1172,8 @@ dialog.pmodal { z-index: 2147483647; }
 }
 @media (prefers-reduced-motion: reduce) { .mf-flow, .mf-ring, .mf-live i { animation: none; } }
 
-/* Çerez bandı v2: sağ alt, kompakt kart; tercih penceresinde köşeli kategori kartları */
-#cc-main#cc-main#cc-main { --cc-btn-border-radius: 14px; --cc-modal-margin: 20px; }
-#cc-main#cc-main .cm--box { max-width: 380px; }
-#cc-main#cc-main .cm { border-radius: 22px; overflow: hidden; }
-#cc-main#cc-main .cm__body { padding-top: 4px; }
-#cc-main#cc-main .cm__texts { padding: 22px 22px 6px; }
-#cc-main#cc-main .cm__title { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; padding: 0 0 10px !important; }
-#cc-main#cc-main .cc-ic { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: #126533; background: linear-gradient(135deg, #edfcf2, #c9f6d9); }
-#cc-main#cc-main .cm__desc { font-size: .88rem; line-height: 1.55; color: #3d5749; padding: 0 !important; }
-#cc-main#cc-main .cm__btns { border-top: 0 !important; padding: 14px 22px 18px !important; gap: 8px; }
-#cc-main#cc-main .cm__btn-group { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 !important; }
-#cc-main#cc-main .cm__btn-group + .cm__btn-group { display: flex !important; justify-content: center; }
+/* Çerez bandı v3 aşağıda (tam genişlik ince alt bant); tercih penceresinde köşeli kategori kartları */
+#cc-main#cc-main#cc-main { --cc-btn-border-radius: 14px; }
 #cc-main#cc-main .cm__btn, #cc-main#cc-main .pm__btn { border-radius: 80px !important; min-height: 44px; font-size: .88rem; font-weight: 600; margin: 0 !important; transition: transform .25s var(--ease), box-shadow .25s, background .25s; }
 #cc-main#cc-main .cm__btn:not(.cm__btn--secondary), #cc-main#cc-main .pm__btn:not(.pm__btn--secondary) { background: linear-gradient(180deg, #1ed760, #14683a); border: 0; color: #fff; box-shadow: 0 8px 18px -10px rgba(20, 104, 58, .8); }
 #cc-main#cc-main .cm__btn:not(.cm__btn--secondary):hover, #cc-main#cc-main .pm__btn:not(.pm__btn--secondary):hover { transform: translateY(-1px); box-shadow: 0 12px 22px -10px rgba(20, 104, 58, .85); }
@@ -1180,8 +1181,6 @@ dialog.pmodal { z-index: 2147483647; }
 #cc-main#cc-main .cm__btn--secondary:hover, #cc-main#cc-main .pm__btn--secondary:hover { background: #edf6ef; border-color: rgba(17, 39, 27, .28); }
 #cc-main#cc-main .cm__btn[data-role="show"] { background: none; border: 0; min-height: 28px; padding: 0 8px; color: #3d5749; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; box-shadow: none; }
 #cc-main#cc-main .cm__btn[data-role="show"]:hover { color: #14683a; background: none; }
-#cc-main#cc-main .cm__footer { padding: 10px 22px 14px; background: #edf6ef; border-top: 1px solid #ece6de; }
-#cc-main#cc-main .cm__links, #cc-main#cc-main .cm__link-group { padding: 0 !important; gap: 16px; font-size: .8rem; }
 /* Tercih penceresi */
 #cc-main#cc-main .pm { border-radius: 22px; }
 #cc-main#cc-main .pm__header, #cc-main#cc-main .pm__footer { padding: 18px 24px; }
@@ -1194,14 +1193,45 @@ dialog.pmodal { z-index: 2147483647; }
 #cc-main#cc-main .pm__section-arrow { background: #c9f7da !important; }
 #cc-main#cc-main .pm__section-arrow svg { stroke: #126533 !important; }
 #cc-main#cc-main .pm__badge { font-size: .72rem; font-weight: 600; color: #1d6b3a; background: #e3f4e9; border-radius: 99px; padding: 3px 9px; margin-left: 8px; }
-@media (max-width: 640px) { #cc-main#cc-main .cm--box { max-width: none; } }
-
-#cc-main#cc-main .cm__texts { padding: 22px 22px 4px !important; }
-#cc-main#cc-main .cm__title { padding: 0 0 10px !important; margin: 0 !important; }
-#cc-main#cc-main .cm__desc { padding: 0 !important; margin: 0 !important; max-height: none; }
-#cc-main#cc-main .cm__footer { padding: 12px 22px 14px !important; }
-#cc-main#cc-main .cm__link-group > * { font-size: .82rem; }
 #cc-main#cc-main .pm__btn-group { display: flex; gap: 8px; }
+
+/* Çerez bandı v3: sayfanın altında tam genişlik, ince ve sade bir bant. Modal değildir, sayfayı kilitlemez.
+   Masaüstünde tek satır (metin + Kabul et + Yalnızca zorunlu + Tercihleri yönet); telefonda en çok ~120 px. */
+#cc-main#cc-main .cm--bar { left: 0; right: 0; bottom: 0; width: 100%; max-width: none; border-radius: 0; overflow: visible; background: var(--cc-bg); border-top: 1px solid var(--cc-separator-border-color); box-shadow: 0 -16px 32px -28px rgba(0, 0, 0, .55); }
+#cc-main#cc-main .cm--bar .cm__body { flex-direction: row; align-items: center; gap: 12px 28px; max-width: 1240px; margin: 0 auto; padding: 12px 24px; }
+#cc-main#cc-main .cm--bar .cm__texts { flex: 1 1 auto; min-width: 0; padding: 0 !important; }
+#cc-main#cc-main .cm--bar .cm__desc { margin: 0 !important; padding: 0 !important; max-height: none; overflow: visible; font-size: .88rem; line-height: 1.5; }
+#cc-main#cc-main .cm--bar .cm__desc a { color: inherit; font-weight: 600; white-space: nowrap; }
+#cc-main#cc-main .cm--bar .cm__btns { flex: none; flex-direction: row; align-items: center; justify-content: flex-end; gap: 8px; max-width: none; padding: 0 !important; border: 0 !important; }
+#cc-main#cc-main .cm--bar .cm__btn-group { display: flex !important; align-items: center; gap: 8px; padding: 0 !important; }
+#cc-main#cc-main .cm--bar :is(.cm__btn + .cm__btn, .cm__btn-group + .cm__btn-group) { margin: 0 !important; }
+#cc-main#cc-main .cm--bar .cm__btn { width: auto; min-width: 0; min-height: 40px; padding: 0 18px; font-size: .88rem; white-space: nowrap; box-shadow: none; transform: none; margin: 0 !important; }
+#cc-main#cc-main .cm--bar .cm__btn:not(.cm__btn--secondary):hover { box-shadow: none; transform: none; }
+#cc-main#cc-main .cm--bar .cm__btn[data-role="show"] { min-height: 40px; padding: 0 6px; }
+#cc-main#cc-main .cm--bar .cm__btn:focus-visible { outline: 2px solid var(--sg-focus, #14683a); outline-offset: 2px; }
+/* Bant düğmeleri: üzerine gelince yalnız renk değil; halka + 1px kalkış ("Kabul et", "Yalnızca zorunlu").
+   theme.css'teki html[data-brand] kuralları transform/gölgeyi sıfırladığı için seçici bir kademe daha güçlü. */
+@media (hover: hover) and (pointer: fine) {
+  html #cc-main#cc-main#cc-main .cm--bar .cm__btn:not([data-role="show"]):hover { transform: translateY(-1px); }
+  html #cc-main#cc-main#cc-main .cm--bar .cm__btn:not(.cm__btn--secondary):hover { box-shadow: 0 0 0 2px var(--cc-bg, #fff), 0 0 0 4px var(--sg-action, #14683a); }
+  html #cc-main#cc-main#cc-main .cm--bar .cm__btn--secondary:not([data-role="show"]):hover { border-color: var(--sg-ink, #11271b); box-shadow: inset 0 0 0 1px var(--sg-ink, #11271b); }
+}
+@media (prefers-reduced-motion: reduce) { html #cc-main#cc-main#cc-main .cm--bar .cm__btn:hover { transform: none; } }
+/* Bant açıkken WhatsApp düğmesi bandın üstüne binmesin */
+html.show--consent .waw { bottom: calc(var(--cc-bar-h, 72px) + 12px + env(safe-area-inset-bottom, 0px)); }
+/* Dar ekran: metin üstte, düğmeler tek satırda (kütüphanenin ≤640 px dikey yığın kuralları !important ile ezilir) */
+@media (max-width: 900px) {
+  #cc-main#cc-main .cm--bar .cm__body { flex-direction: column !important; align-items: stretch; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)) !important; }
+  #cc-main#cc-main .cm--bar :is(.cm__desc, .cm__btns) { padding-left: 0 !important; padding-right: 0 !important; }
+  #cc-main#cc-main .cm--bar .cm__desc { font-size: .8rem; line-height: 1.4; }
+  #cc-main#cc-main .cm--bar .cm__btns { flex-direction: row !important; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; border-top: 0 !important; }
+  #cc-main#cc-main .cm--bar .cm__btn-group { flex-direction: row !important; gap: 6px; }
+  #cc-main#cc-main .cm--bar .cm__btn { flex: none !important; min-height: 40px; padding: 0 14px; font-size: .82rem; }
+  #cc-main#cc-main .cm--bar .cm__btn[data-role="show"] { padding: 0 4px; }
+  html.show--consent .waw { --cc-bar-h: 100px; }
+}
+@media (max-width: 560px) { #cc-main#cc-main .cm--bar .cc-kvkk { display: none; } }
+@media (max-width: 360px) { #cc-main#cc-main .cm--bar .cm__btn { padding: 0 10px; } }
 
 /* Kapanış bölümü: çizim dağlar yerine hero'daki gerçek dağ görseli, footer'a yumuşak geçiş */
 .close-cta { position: relative; isolation: isolate; overflow: hidden; padding: 140px 0 clamp(220px, 24vw, 340px);
@@ -1254,7 +1284,6 @@ dialog.pmodal { z-index: 2147483647; }
   .stepper[data-auto] .st-item > p { color: #374d40 !important; }
 }
 .tbl-wrap:focus-visible { outline: 2px solid #14683a; outline-offset: 4px; border-radius: 12px; }
-#cc-main#cc-main .cm__link-group > a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 2px; }
 .pacc-it:not(.active) b { color: #374d40 !important; }
 .trust-row > .motion-btn { right: 0; }
 @media (max-width: 900px) { .trust-row > .motion-btn { top: auto; bottom: -50px; transform: none; } }
@@ -1355,13 +1384,13 @@ dialog.pmodal { z-index: 2147483647; }
 /* Dokunmatikte yapışan hover dönüşümlerini fareye bağla */
 .bx:hover, .mc:hover, .plan:hover, .bdg2:hover, .mf-n:hover, .ig-t:not(.ghost):hover, .bx:hover .i3d img { transform: none; }
 @media (hover: hover) and (pointer: fine) {
-  .bx:hover { transform: translateY(-4px); } .mc:hover, .plan:hover, .bdg2:hover { transform: translateY(-3px); }
+  .bx:hover { transform: translateY(-4px); } .mc:hover { transform: translateY(-2px); } .plan:hover, .bdg2:hover { transform: translateY(-3px); }
   .mf-n:hover { transform: translateY(-2px); } .ig-t:not(.ghost):hover { transform: translateY(-4px); }
   .bx:hover .i3d img { transform: translateY(-4px) rotate(-4deg); }
 }
 
 /* Kaydırınca belirme: daha kısa yol, daha güçlü eğri, doğal kademeler */
-.fu { transform: translateY(16px); transition: opacity .6s var(--e-out), transform .6s var(--e-out); }
+.fu { transform: translateY(16px); transition: transform .6s var(--e-out); }
 .fu.d1 { transition-delay: .08s; } .fu.d2 { transition-delay: .14s; } .fu.d3 { transition-delay: .18s; }
 
 /* Mega menü: giriş ve çıkış animasyonu (keyframe değil, kesilebilir geçiş) */
@@ -1433,6 +1462,7 @@ dialog.pmodal { z-index: 2147483647; }
 /* Hareketi azalt: hareket kalkar, anlamı taşıyan soluklaşmalar kalır */
 @media (prefers-reduced-motion: reduce) {
   .mega, .pmodal, .dd-list, .fu { transform: none !important; }
+  .mc:hover { transform: none !important; } /* kart kalkışı yok; gölge/kenar geri bildirimi kalır */
   .dd-list, .hdr.open .mnav { animation: cn-fade .2s ease; }
   .sv-tp:not([hidden]) { animation: cn-fade .2s ease; }
   .stepper[data-auto] .st-panel, .pacc-slide { transform: none !important; transition: opacity .2s ease, visibility 0s .2s; }
@@ -1640,20 +1670,6 @@ dialog.pmodal { z-index: 2147483647; }
 }
 @media (max-width: 1060px) { .pk-seg { top: 64px; } }
 
-/* Çerez izni kutusu, mobil: ekranın yarısını kaplamasın; ince alt bant gibi */
-@media (max-width: 560px) {
-  #cc-main#cc-main .cm--box { left: 10px !important; right: 10px !important; bottom: 10px !important; width: auto !important; max-width: none; }
-  #cc-main#cc-main .cm { border-radius: 18px; }
-  #cc-main#cc-main .cm__texts { padding: 14px 16px 2px !important; }
-  #cc-main#cc-main .cm__title { font-size: .95rem; gap: 8px; padding: 0 0 6px !important; }
-  #cc-main#cc-main .cm__title .cc-ic, #cc-main#cc-main .cm__title svg, #cc-main#cc-main .cm__title img { width: 28px; height: 28px; }
-  #cc-main#cc-main .cm__desc { font-size: .78rem; line-height: 1.45; }
-  #cc-main#cc-main .cm__btns { padding: 10px 16px 10px !important; gap: 4px; }
-  #cc-main#cc-main .cm__btn { min-height: 40px; font-size: .82rem; padding: 0 10px; }
-  #cc-main#cc-main .cm__btn[data-role="show"] { min-height: 32px; font-size: .8rem; }
-  #cc-main#cc-main .cm__footer { padding: 6px 16px 8px !important; }
-  #cc-main#cc-main .cm__link-group > a, #cc-main#cc-main .cm__link-group > * { font-size: .74rem; min-height: 28px; }
-}
 
 /* Fiyatlandırma, mobil: üstte paket sekmeleri, altta yalnız seçili kart */
 .pr-seg { display: none; }
@@ -1675,32 +1691,6 @@ dialog.pmodal { z-index: 2147483647; }
   .pk-tbl thead .pk-c .pk-per { margin-left: 6px; }
 }
 @media (max-width: 900px) { .pk-tbl thead { display: table-caption; caption-side: top; width: auto; } }
-@media (max-width: 560px) {
-  #cc-main#cc-main .cm__title > :first-child:not(:only-child) { display: none; }
-  #cc-main#cc-main .cm__btns { padding: 8px 14px 6px !important; }
-  #cc-main#cc-main .cm__texts { padding: 12px 14px 0 !important; }
-  #cc-main#cc-main .cm__footer { padding: 2px 14px 4px !important; }
-}
-@media (max-width: 560px) { #cc-main#cc-main .cm__title .cc-ic { display: none; } }
-
-/* Çerez kutusu: dar ekranlarda tam ortalı; butonlar daha ince ve kibar (tüm genişlikler) */
-@media (max-width: 640px) {
-  #cc-main#cc-main .cm--box, #cc-main#cc-main .cm-wrapper .cm { left: 0 !important; right: 0 !important; margin-left: auto !important; margin-right: auto !important; width: calc(100vw - 20px) !important; max-width: 420px !important; transform: none; }
-  #cc-main#cc-main .cm-wrapper { left: 0 !important; right: 0 !important; justify-content: center; }
-}
-#cc-main#cc-main .cm__btn { min-height: 40px; font-size: .84rem; font-weight: 600; padding: 0 14px; }
-#cc-main#cc-main .cm__btn:not(.cm__btn--secondary) { box-shadow: 0 6px 14px -8px rgba(20, 104, 58, .55); }
-#cc-main#cc-main .cm__btn--secondary { border-color: rgba(17, 39, 27, .12); }
-#cc-main#cc-main .cm__btn[data-role="show"] { min-height: 30px; font-size: .8rem; font-weight: 500; text-underline-offset: 3px; }
-@media (max-width: 560px) { #cc-main#cc-main .cm__btn { min-height: 38px; font-size: .8rem; } }
-@media (max-width: 640px) {
-  #cc-main#cc-main .cm--box { width: min(420px, calc(100% - 24px)) !important; }
-  #cc-main#cc-main .cm-wrapper .cm { width: 100% !important; max-width: none !important; }
-}
-@media (max-width: 640px) {
-  #cc-main#cc-main .cm-wrapper .cm.cm--box, #cc-main#cc-main .cm.cm--box { width: min(420px, calc(100% - 24px)) !important; max-width: none !important; left: 0 !important; right: 0 !important; margin: 0 auto !important; }
-}
-
 /* Paket ve fiyat sekmeleri: rakamlar bölümündeki hap sekme çubuğuyla aynı dil (tek satır, turuncu etkin) */
 @media (max-width: 900px) {
   .pk-seg, .pr-seg { display: flex; gap: 4px; width: 100%; padding: 4px; border-radius: 99px; background: rgba(250, 250, 250, .75); box-shadow: inset 0 0 0 1px rgba(17, 39, 27, .06); overflow-x: auto; scrollbar-width: none; grid-template-columns: none; }
@@ -1890,9 +1880,8 @@ html { overflow-x: clip; }
 /* İnceleme düzeltmeleri (11 Kasım 2026) */
 /* Vaka kartı içindeki span'ler blok davranır (button içinde div/blockquote geçersizdi) */
 :where(.case) :where(.art, .body, .num, .q) { display: block; }
-/* Çerez penceresi açık mobil menünün üstüne binmesin; landing alt çubuğu çerez kutusunun altında kalmasın */
+/* Çerez bandı açık mobil menünün üstüne binmesin */
 body.menu-open #cc-main { display: none; }
-html.show--consent .sticky { display: none; }
 /* KVKK onay kutusu hatası */
 .cons-err { display: none; margin: -10px 0 16px; font-size: .8rem; color: #aa2241; }
 .cons.bad + .cons-err { display: block; }
@@ -1962,7 +1951,7 @@ html.show--consent .sticky { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .emp-rail::after, .emp-dot { transition: none; } }
 
-/* Kabul kriterleri turu (2026-11-12): ana sayfa kanıt satırı, landing telefon satırı */
+/* Kabul kriterleri turu (2026-11-12): ana sayfa kanıt satırı, form altı telefon satırı */
 .hproof { margin-top: 22px; font-size: .92rem; color: #b7b3b0; }
 .hproof b { color: #fff; font-weight: 600; }
 .fcall { text-align: center; margin-top: 12px; font-size: .85rem; }
@@ -2074,18 +2063,18 @@ html.show--consent .sticky { display: none; }
 .tk > .motion-btn.tk-btn { position: static; flex: none; width: 24px; height: 24px; border-color: rgba(237, 246, 239,.35); background: rgba(255,255,255,.08); color: #edf6ef; box-shadow: none; transform: none; }
 .tk > .motion-btn.tk-btn svg { width: 11px; height: 11px; }
 .tk > .motion-btn.tk-btn:focus-visible { outline: 2px solid #40e87a; outline-offset: 1px; }
+/* Duraklat düğmesi: üzerine gelince zemin dolar, kontur netleşir (yalnız renk değişimi değil) */
+.tk > .motion-btn.tk-btn { transition: background-color .18s ease, border-color .18s ease; }
+.tk > .motion-btn.tk-btn:is(:hover, :focus-visible) { opacity: 1; background: rgba(237, 246, 239, .2); border-color: rgba(237, 246, 239, .8); }
 .tk > .motion-btn.tk-btn[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .tk-it { transition: none; } }
 @media (max-width: 640px) { .hdr-util { display: block; } .hdr-util nav { display: none; } .tk-list { flex: 1 1 auto; } }
 
 /* Footer'ın son satırı düğmenin altında kalmasın */
 .ftr { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
-/* landing.html mobil yapışkan CTA çubuğu: düğme çubuğun üstünde */
-@media (max-width: 760px) { body.has-sticky .waw { bottom: calc(80px + env(safe-area-inset-bottom)); } body.has-sticky .ftr { padding-bottom: calc(150px + env(safe-area-inset-bottom)); } }
 /* Duraklat düğmesi mesajların başında dursun (metin alanı sabit genişlikte olduğu için sonda ortada kalıyordu) */
 .tk > .motion-btn.tk-btn { order: -1; }
 
-@media (max-width: 760px) { body.has-sticky .waw { bottom: calc(80px + env(safe-area-inset-bottom)); } }
 
 /* ---------- WhatsApp / iletişim açılır kutusu (wa.js) — yalnız ikonlu yuvarlak düğme + panel ---------- */
 .waw { position: fixed; z-index: 95; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: flex-end; gap: 12px; pointer-events: none; }
@@ -2162,7 +2151,7 @@ body.menu-open .waw, html.show--consent .waw { display: none; }
 .waw { z-index: 110; }
 
 /* ---------- Boşluk düzeni (2026-11-12): fazla üst ve bölüm boşlukları ----------
-   Tam header (şerit + menü) 100 px; landing/kampanya header'ı (yalnız logo) 68 px. Açılış üst payı
+   Tam header (şerit + menü) 100 px; kampanya header'ı (data-layout="lp", yalnız logo) 68 px. Açılış üst payı
    header altı ~72 px masaüstü / ~44 px telefon olacak şekilde; bölüm araları bir kademe sıkı. */
 .section { padding: clamp(56px, 8vw, 112px) 0; }
 .hero { padding-top: 172px; }
@@ -2206,7 +2195,7 @@ body[data-layout="lp"] .splash { align-items: start; }
   .section { padding: 48px 0; }
 }
 
-/* Yatay telefon — 2. tur (2026-11-12): üst bar inceldi, header'da CTA, menü iki sütun, hero CTA ilk ekranda, landing formu yanda.
+/* Yatay telefon — 2. tur (2026-11-12): üst bar inceldi, header'da CTA, menü iki sütun, hero CTA ilk ekranda, kampanya formu yanda.
    Hepsi yalnız yatay + alçak ekranda; dikey düzen değişmez. */
 @media (orientation: landscape) and (max-height: 500px) {
   .hdr-util { height: 28px; }
@@ -2215,7 +2204,7 @@ body[data-layout="lp"] .splash { align-items: start; }
   .hero, .phero, .lp-hero, .sv-hero { padding-top: 112px; }
   body[data-layout="lp"] .lp-hero, body[data-layout="lp"] .phero { padding-top: 84px; }
   body[data-layout="lp"] .splash { padding-top: 80px; }
-  /* Header'da her zaman görünen birincil CTA (landing/kampanya başlığı yalnız logo kalır) */
+  /* Header'da her zaman görünen birincil CTA (kampanya başlığı yalnız logo kalır) */
   .hdr:not(.hdr-lp):not(.open) .hdr-cta { display: flex; align-items: center; margin-left: auto; margin-right: 12px; }
   .hdr-cta .hdr-login { display: none; }
   .hdr-cta .btn-o { height: 40px; padding: 0 16px; font-size: .9rem; }
@@ -2234,7 +2223,7 @@ body[data-layout="lp"] .splash { align-items: start; }
   .lp-hero > .container > .ticks, .splash-in > .ticks { order: 2; }
   .lp-hero:not(.ty) > .container:has(> .btns) > .ticks, .splash .ticks { grid-template-columns: 1fr 1fr; gap: 8px 24px; margin: 20px 0 0; max-width: none; }
   .splash-sub { margin-top: 14px; }
-  /* Landing: metin solda, form sağda */
+  /* Kampanya formu (lp-grid): metin solda, form sağda */
   .lp-grid { grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; }
   .lp-grid .f2 { grid-template-columns: minmax(0, 1fr); }
   .lp-grid .ticks { gap: 10px; margin: 18px 0; }
@@ -2291,8 +2280,8 @@ body[data-layout="lp"] .splash { align-items: start; }
 .note-bar .btns { flex-wrap: wrap; }
 @media (max-width: 560px) { .note-bar .btns { width: 100%; } .note-bar .btns .btn { flex: 1 1 100%; justify-content: center; } }
 /* Kayıt CTA'ları her yerde en az 44 px dokunma alanı (Codex CX-01) */
-a.btn[href="landing.html"], a.btn[href="#kayit"], a.link[href="landing.html"], a.link[href="#kayit"], .pk-g a[href="landing.html"], .hdr-cta .btn-o { min-height: 44px; }
-a.link[href="landing.html"], a.link[href="#kayit"] { display: inline-flex; align-items: center; }
+a.btn[href="#kayit"], a.link[href="#kayit"], .hdr-cta .btn-o { min-height: 44px; }
+a.link[href="#kayit"] { display: inline-flex; align-items: center; }
 @media (orientation: landscape) and (max-height: 500px) { .hdr:not(.hdr-lp):not(.open) .hdr-cta .btn-o { height: 44px; } }
 /* Ana sayfa kapsam (bento): masaüstünde CTA kısa kalan sol sütunun altındaki boşlukta; dar ekranda bölüm sonunda */
 .chn-cta { display: none; }
@@ -2329,9 +2318,35 @@ a.link[href="landing.html"], a.link[href="#kayit"] { display: inline-flex; align
 .theme-light .tema-btn .tm-gunes { display: block; }
 .theme-light .tema-btn .tm-ay { display: none; }
 .hdr.light .tema-btn, .theme-light .tema-btn { background: #f8fcf9; box-shadow: inset 0 0 0 1px rgba(17, 39, 27, .12); }
-@media (max-width: 960px) { .tema-btn { margin-left: 0; margin-right: 8px; } .hdr:not(.hdr-lp) .burger { margin-left: 0; } }
+/* Dar ekran: tema ve menü düğmeleri her sayfada ana sayfadaki gibi sağa yaslı (logo solda) */
+@media (max-width: 1060px) {
+  .hdr:not(.hdr-lp) .hdr-main .container > .tema-btn { margin-left: auto; margin-right: 0; }
+  .hdr:not(.hdr-lp) .burger { margin-left: 0; }
+}
+/* Yatay telefonda header CTA görünürken sağa yaslamayı CTA üstlenir */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hdr:not(.hdr-lp):not(.open) .hdr-cta + .tema-btn { margin-left: 0; }
+}
 /* Küre yüklenemezse sade yedek: yumuşak bordo parıltı */
 .plasma-ball { background: radial-gradient(circle, rgba(20, 104, 58, .28) 0 22%, rgba(20, 104, 58, .1) 45%, transparent 68%) !important; }
 .plasma-ball:has(canvas) { background: none !important; }
 /* Hero bağlantı çizgileri: pembe gökyüzü ve koyu dağ üstünde görünsün (koyu mod) */
 .dia svg.lines path { stroke: rgba(230, 251, 238, .82); stroke-width: 1.7; filter: drop-shadow(0 0 3px rgba(30, 215, 96, .55)); }
+
+/* Sayfa geçişi (aynı site içi gezinme): kısa kök çapraz geçiş, header sabit kalır. Hareketi azalt açıkken kapalı.
+   Tema düğmesinin mürekkep geçişi (html.ink-vt, document.startViewTransition) header'ı ayrı katmana almaz.
+   ÖNEMLİ: "@view-transition { navigation: auto; }" bu dosyada DEĞİL, her sayfanın <head>'inde satır içi <style> olarak
+   durur. Harici dosyada iken Chromium yeni sayfanın ilk stil güncellemesini base.css yüklenmeden yapabiliyor; kural
+   o an yok sayılıyor ve geçiş "Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+   hatasıyla atlanıyor (sert kesme). Satır içi kural ilk stil güncellemesinde hazırdır. Kural TÜM sayfalarda olmalı:
+   yalnız eski sayfada olursa da aynı hata çıkar. Şu an hiçbir sayfada yok (geçiş kapalı); açmak için her sayfanın
+   <head>'ine, <meta charset> hemen ardına:
+   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style> */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; animation-timing-function: ease; }
+  .hdr { view-transition-name: site-header; }
+  ::view-transition-group(site-header) { animation-duration: .22s; }
+  ::view-transition-old(site-header), ::view-transition-new(site-header) { animation: none; }
+  ::view-transition-old(site-header) { display: none; }
+}
+html.ink-vt .hdr { view-transition-name: none; }

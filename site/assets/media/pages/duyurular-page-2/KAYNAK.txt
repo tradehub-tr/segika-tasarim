@@ -1,0 +1,6 @@
+Duyurular sayfa 2 görselleri (1 Aralık 2026'da indirildi, webp'ye çevrildi)
+Kaynak sayfa: https://www.segika.com/duyurular/page/2/
+sgk-tesvik-logo-160.webp / -320.webp  <- https://www.segika.com/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png
+Canlı arşivde bu sayfadaki 12 yazının tamamı aynı öne çıkan görseli kullanır (alt: "SGK Teşvik Hesaplama Programı").
+Görsel yalnız logo içerir; kişisel veri ya da ürün ekranı yoktur. Sayfada süs olarak (alt="") kullanılır.
+OG görseli (assets/media/og/duyurular-page-2.jpg) sitenin yazı tipleri ve renkleriyle HTML'den üretildi; dış görsel içermez.

@@ -53,6 +53,22 @@ module.exports = async function experienceAudit(page, paths, root = 'http://127.
     const motion = await scene.evaluate(e=>e.getAnimations({subtree:true}).filter(a=>a.playState==='running').length);
     check(path,'Reduced motion leaves the scene still',motion===0,{runningAnimations:motion});
     if (await scene.locator('[data-ax-play]').count()) check(path,'Reduced motion removes the play control',!await scene.locator('[data-ax-play]').isVisible());
+    // A pointer click does not focus links in WebKit; modal closure must restore
+    // the actual trigger explicitly, for Escape and the close control alike.
+    const zoomTrigger = page.locator('[data-device-zoom]').first();
+    if (await zoomTrigger.count()) {
+      const dialog = page.getByRole('dialog',{name:'Uygulama ekranı önizlemesi',exact:true});
+      for (const method of ['Escape','close button']) {
+        await zoomTrigger.click();
+        await dialog.waitFor();
+        await page.waitForFunction(()=>{const image=document.querySelector('.sg-device-dialog img');return image?.complete && image.naturalWidth>0});
+        if (method === 'Escape') await page.keyboard.press('Escape');
+        else await dialog.getByRole('button',{name:'Kapat',exact:true}).click();
+        await dialog.waitFor({state:'hidden'});
+        const restored = await page.waitForFunction(el=>document.activeElement===el,await zoomTrigger.elementHandle(),{timeout:2000}).then(()=>true,()=>false);
+        check(path,'Product image '+method+' restores trigger focus',restored);
+      }
+    }
     await page.addScriptTag({content:axeSource});
     const violations = await page.evaluate(async () => (await axe.run()).violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({id:v.id,count:v.nodes.length})));
     check(path,'No serious accessibility violations',violations.length===0,violations);

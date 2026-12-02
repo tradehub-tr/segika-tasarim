@@ -1,6 +1,6 @@
 /* m-a: mobil uyarlama (10 Kasım 2026)
    Kapsam: genel bölüm tipografisi, "Tek platform" sekmeleri + kartlar, teşvik araçları akordeonu,
-   vaka kartları (ana sayfa + landing), rakamlar, entegrasyon bandı. Masaüstü (≥901 px) etkilenmez. */
+   vaka kartları (ana sayfa), rakamlar, entegrasyon bandı. Masaüstü (≥901 px) etkilenmez. */
 
 /* ===== 1. Genel bölüm tipografisi ve boşluklar ===== */
 @media (max-width: 560px) {
@@ -76,9 +76,9 @@
   [data-page="home"] .stepper[data-auto] .st-item .st-bar i { transition: none; }
 }
 
-/* ===== 4. Vaka kartları (ana sayfa + landing) ===== */
+/* ===== 4. Vaka kartları (ana sayfa) ===== */
 @media (max-width: 900px) {
-  /* landing.html satır içi height:380px veriyor; dikey yığında taşma yapıp sonraki başlığın üstüne biniyordu */
+  /* Satır içi sabit yükseklik dikey yığında taşma yapıp sonraki başlığın üstüne biniyordu */
   .cases { height: auto !important; gap: 10px; }
   .case { height: 60px; }
   .case.active { height: 340px; }

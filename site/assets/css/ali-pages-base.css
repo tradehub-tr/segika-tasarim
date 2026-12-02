@@ -13,10 +13,6 @@ body[data-ali-page] main h3 { font-size: 1.3rem; line-height: 1.25; }
 body[data-ali-page] main :is(section[id],article[id]) { scroll-margin-top: 100px; }
 body[data-ali-page] .at-section { padding-block: var(--at-space); }
 body[data-ali-page] .at-fallback { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 16px; }
-body[data-ali-page] .at-breadcrumb { font-size: max(14px,.875rem); margin-bottom: 32px; }
-body[data-ali-page] .at-breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin: 0; padding: 0; }
-body[data-ali-page] .at-breadcrumb li + li::before { content: "/"; margin-right: 12px; }
-body[data-ali-page] .at-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
 body[data-ali-page] .at-hero { padding-block: 8px var(--at-space); background: radial-gradient(ellipse at 95% 55%,var(--sg-hero-glow),transparent 65%); }
 body[data-ali-page] :is(.at-hero-grid,.at-use-grid,.at-faq-grid) { display: grid; grid-template-columns: minmax(0,1fr); gap: 40px; align-items: center; }
 body[data-ali-page] .at-eyebrow { display: block; margin-bottom: 16px; color: var(--sg-accent); font-size: max(14px,.875rem); font-weight: 700; letter-spacing: .035em; }
@@ -173,3 +169,16 @@ body[data-ali-page] #cc-main#cc-main :is(p,a,button,span,.cm__desc,.pm__section-
   html:has(body[data-ali-page]) { scroll-behavior:auto; }
   body[data-ali-page] *,body[data-ali-page] *::before,body[data-ali-page] *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
 }
+
+/* Konum izi (breadcrumb): sitenin tek biçimi. Küçük sans, "›" ayraç, soluk bağlantı, mevcut sayfa net.
+   Aynı blok birden çok sayfa CSS dosyasında tekrarlanır; değiştirirken "sg-crumb" araması ile hepsini birlikte güncelleyin. */
+nav.sg-crumb[aria-label] { margin: 0 0 1.25rem; font-family: inherit; font-size: max(14px,.85rem); line-height: 1.4; letter-spacing: normal; text-transform: none; }
+nav.sg-crumb[aria-label] ol { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .4rem; margin: 0; padding: 0; list-style: none; font: inherit; letter-spacing: inherit; text-transform: none; }
+nav.sg-crumb[aria-label] li { display: inline-flex; align-items: center; gap: .4rem; color: var(--sg-muted); }
+nav.sg-crumb[aria-label] li + li::before { content: "›"; width: auto; height: auto; margin: 0; background: none; opacity: 1; -webkit-mask: none; mask: none; color: var(--sg-control-line); }
+nav.sg-crumb[aria-label] a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0; color: var(--sg-muted); text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: .2em; border-radius: 2px; }
+nav.sg-crumb[aria-label] a { transition: color .15s ease, text-decoration-color .15s ease; }
+/* Üzerine gelince: renk koyulaşır, alt çizgi kalınlaşıp yeşile döner ve biraz aşağı iner (yalnız renk değişimi değil). */
+nav.sg-crumb[aria-label] a:is(:hover, :focus-visible) { color: var(--sg-ink); text-decoration-thickness: 2px; text-decoration-color: var(--sg-accent); text-underline-offset: .3em; }
+nav.sg-crumb[aria-label] a:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 2px; }
+nav.sg-crumb[aria-label] [aria-current="page"] { color: var(--sg-ink); font-weight: 500; }

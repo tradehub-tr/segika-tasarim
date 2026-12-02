@@ -8,6 +8,8 @@ body[data-home-offer] :is(#main, #moduller, #teklif, input, select, .home-offer-
 body[data-home-offer] :is(.home-section, .home-use) { padding-block: var(--home-section-space); }
 body[data-home-offer] :is(.home-fallback-header, .home-fallback-footer) { padding-block: 1rem; }
 body[data-home-offer] .home-fallback-header { display: flex; align-items: center; justify-content: space-between; }
+/* Yedek başlık akış dışında: layout.js sabit (fixed) başlığı yerleştirdiğinde sayfa yukarı kaymasın (CLS). */
+body[data-home-offer] .home-fallback-header { position: absolute; inset: 0 0 auto; z-index: 100; }
 
 body[data-home-offer] .hdr-main .container { gap: clamp(.5rem, 1.8vw, 1.5rem); }
 body[data-home-offer] .hdr :is(.menu > li > a, .menu > li > button) { min-height: 44px; }
@@ -201,19 +203,54 @@ body[data-home-offer] .home-text-link:hover { color: var(--sg-accent); }
 .home-print-toggle:hover { color: var(--sg-accent); }
 .home-print-toggle:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 3px; border-radius: .25rem; }
 
-/* Basım animasyonu yalnız JS ve hareket izniyle çalışır; aksi hâlde döküm tamamıyla görünür. */
-.home-print.is-printing .home-print-window {
-  height: calc(5 * var(--pp-row));
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  mask-image: linear-gradient(to bottom, transparent, #000 calc(1.4 * var(--pp-row)));
+/* Basım animasyonu yalnız JS ve hareket izniyle çalışır; aksi hâlde döküm tamamıyla görünür.
+
+   Pencerenin kutusu is-printing sınıfına DEĞİL, doğrudan hareket tercihine
+   bağlı. Sınıfı JS ekliyor ve eskiden kutu onunla doğuyordu: ilk boyamada
+   yedi satır tam boy duruyor, sınıf gelince pencere sabit yüksekliğe
+   iniyordu. Telefonda 0,123 CLS'in tamamı buydu. JS'in sınıf eklemesi artık
+   yalnız satırları ve animasyonu açar, kutuyu değiştirmez.
+   JS çalışmazsa pencere yine sabit: flex-end ile son satırlar görünür, fiş
+   yine fiş gibi okunur (veri zaten TEMSİLİ olarak işaretli). */
+@media (prefers-reduced-motion: no-preference) {
+  .home-print-window {
+    height: calc(5 * var(--pp-row));
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    mask-image: linear-gradient(to bottom, transparent, #000 calc(1.4 * var(--pp-row)));
+  }
 }
-.home-print.is-printing .home-print-rows li:not(.is-printed) { display: none; }
+/* Gizleme de sınıfa değil hareket tercihine bağlı: HTML ilk üç satırı
+   is-printed olarak getiriyor; bu, JS'in startCount() ile başladığı sayıdır.
+   Böylece ilk boyama JS'in başlangıç durumuyla birebir aynı ve sınıf
+   eklendiğinde liste yer değiştirmiyor. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-print-rows li:not(.is-printed) { display: none; }
+}
 .home-print.is-printing .home-print-rows li.is-new { animation: home-print-line .7s var(--pp-ease) both; }
 .home-print.is-printing .home-print-rows li.is-new .home-print-out { animation: home-print-stamp .45s .55s var(--pp-ease) both; }
 .home-print.is-printing .home-print-rows.is-cleared { opacity: 0; transition: opacity .5s ease; }
+/* home.js çalışmadan önce de pencere aynı yükseklikte ve aynı başlangıç satırlarıyla çizilir; böylece basım
+   başladığında kâğıt kısalıp hero yer değiştirmez (CLS). Satır sayısı home.js startCount() ile aynıdır. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .home-print .home-print-window {
+    height: calc(5 * var(--pp-row));
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    mask-image: linear-gradient(to bottom, transparent, #000 calc(1.4 * var(--pp-row)));
+  }
+  html.js .home-print:not(.is-printing) .home-print-rows li:nth-child(n+5) { display: none; }
+  /* "Dökümü duraklat" düğmesi home.js ile görünür; yeri önceden ayrılır (min-height 44px + margin-top 1.1rem). */
+  html.js .home-print:not(.is-printing) { padding-bottom: calc(44px + 1.1rem); }
+}
+@media (max-width: 520px) and (prefers-reduced-motion: no-preference) {
+  html.js .home-print .home-print-window { height: calc(4 * var(--pp-row)); }
+  html.js .home-print:not(.is-printing) .home-print-rows li:nth-child(n+4) { display: none; }
+}
 @keyframes home-print-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes home-print-stamp { from { opacity: 0; scale: 1.5; } to { opacity: 1; scale: 1; } }
 .home-print.is-printing .home-print-total strong.is-ticking { color: var(--pp-stamp); transition: color .3s ease; }
@@ -226,8 +263,11 @@ body[data-home-offer] .home-text-link:hover { color: var(--sg-accent); }
   .home-print-rows li { grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .7rem; }
   .home-print-rows time { grid-column: 1 / -1; font-size: .78em; }
   .home-print-head, .home-print-rows li, .home-print-total { padding-inline: .55rem; }
-  .home-print.is-printing .home-print-window { height: calc(4 * var(--pp-row)); }
   .home-print-total strong { font-size: 1.2rem; white-space: nowrap; }
+}
+/* Dar ekranda satırlar iki satıra yayıldığı için pencere dört satırlık */
+@media (max-width: 520px) and (prefers-reduced-motion: no-preference) {
+  .home-print-window { height: calc(4 * var(--pp-row)); }
 }
 
 body[data-home-offer] .home-use { background: var(--bg-2); border-block: 1px solid var(--sg-line); }
@@ -317,17 +357,19 @@ body[data-home-offer] .home-integrations-head h2 {
 .home-integrations-list img.home-integration-sap { filter: grayscale(1); }
 .home-integrations-copy { display: none; }
 
+/* Kayan yerleşim home.js'in .is-looping sınıfını beklemez; <head>'deki betiğin koyduğu html.js ile ilk boyamadan
+   uygulanır. Aksi halde kanıt bloğu ve logolar ilk boyamadan sonra yer değiştiriyordu (masaüstü CLS 0,22). */
 @media (prefers-reduced-motion: no-preference) {
-  .home-integrations.is-looping .home-integrations-window {
+  html.js .home-integrations .home-integrations-window {
     overflow: hidden;
     mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
   }
-  .home-integrations.is-looping .home-integrations-track {
+  html.js .home-integrations .home-integrations-track {
     display: flex;
     width: max-content;
     animation: home-integrations-scroll 36s linear infinite;
   }
-  .home-integrations.is-looping .home-integrations-list {
+  html.js .home-integrations .home-integrations-list {
     display: grid;
     flex: none;
     grid-auto-columns: minmax(0, 1fr);
@@ -337,27 +379,27 @@ body[data-home-offer] .home-integrations-head h2 {
     max-width: none;
     margin: 0;
   }
-  .home-integrations.is-paused .home-integrations-track { animation-play-state: paused; }
+  html.js .home-integrations.is-paused .home-integrations-track { animation-play-state: paused; }
 }
 @keyframes home-integrations-scroll { to { transform: translateX(-50%); } }
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .home-integrations.is-looping .home-integrations-content {
+  html.js .home-integrations .home-integrations-content {
     --proof-half: clamp(14rem, 23vw, 22rem);
     --proof-fade: clamp(1.5rem, 4vw, 4rem);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
   }
-  .home-integrations.is-looping :is(.home-integrations-proof, .home-integrations-window) {
+  html.js .home-integrations :is(.home-integrations-proof, .home-integrations-window) {
     grid-area: 1 / 1;
   }
-  .home-integrations.is-looping .home-integrations-proof {
+  html.js .home-integrations .home-integrations-proof {
     width: calc(2 * var(--proof-half));
     justify-self: center;
     z-index: 1;
   }
-  .home-integrations.is-looping .home-integrations-window {
+  html.js .home-integrations .home-integrations-window {
     mask-image: linear-gradient(to right,
       transparent, #000 var(--proof-fade),
       #000 calc(50% - var(--proof-half) - var(--proof-fade)),
@@ -503,9 +545,10 @@ body[data-home-offer] .home-module-ic {
   color: var(--sg-accent);
   transition: rotate .5s var(--m-ease), background-color .3s ease, color .3s ease;
 }
+/* Mono etiketler 400: IBM Plex Mono 500 yalnız bunlar için ayrıca indirilmesin (önceden de 400 ile çiziliyordu). */
 body[data-home-offer] .home-module-tag {
   color: var(--sg-muted);
-  font: 500 .74rem/1 "IBM Plex Mono", ui-monospace, monospace;
+  font: 400 .74rem/1 "IBM Plex Mono", ui-monospace, monospace;
   letter-spacing: .06em;
   text-transform: uppercase;
   text-align: right;
@@ -527,7 +570,7 @@ body[data-home-offer] .home-module-slip {
   border-top: 1px dashed var(--sg-control-line);
   background: var(--sg-subtle);
   color: var(--sg-muted);
-  font: 500 .86rem/1.2 "IBM Plex Mono", ui-monospace, monospace;
+  font: 400 .86rem/1.2 "IBM Plex Mono", ui-monospace, monospace;
   transition: background-color .35s ease, color .35s ease;
 }
 body[data-home-offer] .home-module-slip b { color: var(--sg-ink); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -587,3 +630,88 @@ body[data-home-offer] .home-modules-note { margin: 14px 0 0; color: var(--sg-mut
   body[data-home-offer] :is(.home-module, .home-module-ic, .home-module-go, .is-stamp) { transition: none; }
 }
 body[data-home-offer] main h2 { font-weight: 600; letter-spacing: -.028em; line-height: 1.08; }
+
+/* ===== Danışmanlık dizini =====
+   Kartlardan sonra bilinçli olarak sade bir dizin: çizgili satırlar, mono sıra numarası, büyük başlık.
+   Tek vurgu, satırın üzerine gelince yeşile dönen numara ve başlık. Bağlantı satırın tamamını kaplar. */
+body[data-home-offer] .home-consult {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.75rem, 5vw, 5rem);
+  align-items: start;
+}
+body[data-home-offer] .home-consult-head { position: sticky; top: 7rem; }
+body[data-home-offer] .home-consult-head h2 { margin: 0 0 .6em; font-size: clamp(2rem, 4.2vw, 3.4rem); letter-spacing: -.04em; line-height: 1.02; }
+body[data-home-offer] .home-consult-head h2 span { color: var(--sg-accent); }
+body[data-home-offer] .home-consult-head p { margin: 0 0 1.4rem; max-width: 40ch; color: var(--sg-muted); }
+body[data-home-offer] .home-consult .home-text-link { color: var(--sg-ink); }
+body[data-home-offer] .home-consult .home-text-link:hover { color: var(--sg-accent); }
+body[data-home-offer] .home-consult-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sg-line); }
+body[data-home-offer] .home-consult-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  column-gap: 1rem;
+  padding: clamp(1.25rem, 2.4vw, 1.9rem) 0;
+  border-bottom: 1px solid var(--sg-line);
+}
+body[data-home-offer] .home-consult-n,
+body[data-home-offer] .home-consult-count {
+  color: var(--sg-muted);
+  font: 400 .8rem/1.6 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: .06em;
+  transition: color .3s ease;
+}
+body[data-home-offer] .home-consult-n { grid-row: 1 / span 2; padding-top: .45rem; }
+body[data-home-offer] .home-consult-count { grid-column: 3; grid-row: 1; padding-top: .45rem; white-space: nowrap; text-transform: uppercase; }
+body[data-home-offer] .home-consult-item h3 { grid-column: 2; margin: 0; font: 600 clamp(1.3rem, 2.2vw, 1.8rem) / 1.15 var(--fh); letter-spacing: -.025em; }
+body[data-home-offer] .home-consult-item h3 a { color: inherit; text-decoration: none; transition: color .3s ease; }
+body[data-home-offer] .home-consult-item h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+body[data-home-offer] .home-consult-item p { grid-column: 2 / -1; margin: .55rem 0 0; max-width: 58ch; color: var(--sg-muted); font-size: 1rem; line-height: 1.5; }
+@media (hover: hover) and (pointer: fine) {
+  body[data-home-offer] .home-consult-item:hover :is(.home-consult-n, h3 a) { color: var(--sg-accent); }
+}
+body[data-home-offer] .home-consult-item:has(a:focus-visible) { outline: 2px solid var(--sg-focus); outline-offset: 4px; border-radius: 6px; }
+body[data-home-offer] .home-consult-item a:focus-visible { outline: none; }
+@media (max-width: 860px) {
+  body[data-home-offer] .home-consult { grid-template-columns: 1fr; }
+  body[data-home-offer] .home-consult-head { position: static; }
+}
+@media (max-width: 520px) {
+  body[data-home-offer] .home-consult-item { grid-template-columns: 2.25rem minmax(0, 1fr); }
+  body[data-home-offer] .home-consult-count { grid-column: 2; grid-row: 3; padding-top: .7rem; }
+  body[data-home-offer] .home-consult-item p { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-home-offer] :is(.home-consult-n, .home-consult-count, .home-consult-item h3 a) { transition: none; }
+}
+
+/* ===== Fareyle üzerine gelme geri bildirimi (yalnız renk değil) =====
+   Duraklat düğmeleri hafif bir zemin alır, metin bağlantılarında alt çizgi kalınlaşıp açılır, ok simgesi yönünde
+   küçük bir adım atar. Hareket yalnız azaltılmış hareket istenmediğinde çalışır; renk ve zemin her durumda kalır. */
+.home-print-toggle { padding-inline: .6rem; margin-left: -.6rem; border-radius: .4rem; }
+.home-integrations-toggle { border-radius: .4rem; }
+:is(.home-print-toggle, .home-integrations-toggle) { transition: background-color .16s ease, color .16s ease, text-decoration-color .16s ease; }
+:is(.home-print-toggle, .home-integrations-toggle):hover {
+  background: color-mix(in srgb, var(--sg-ink) 9%, transparent);
+  color: var(--sg-ink);
+  text-decoration-thickness: 2px;
+}
+.home-integrations-toggle:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 2px; }
+
+body[data-home-offer] main :is(.home-text-link, .home-proof-link, .home-calc-link, .sec-cta .link, .head .link) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+  transition: color .16s ease, text-decoration-thickness .16s ease, text-underline-offset .16s ease;
+}
+body[data-home-offer] main :is(.sec-cta .link, .head .link) { text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+body[data-home-offer] main :is(.home-text-link, .home-proof-link, .home-calc-link, .sec-cta .link, .head .link):hover {
+  text-decoration-thickness: 2px;
+  text-underline-offset: .32em;
+  text-decoration-color: currentColor;
+}
+body[data-home-offer] main :is(.home-proof-link, .sec-cta .link, .head .link) :is(span, svg) { transition: translate .2s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  body[data-home-offer] main :is(.home-proof-link, .sec-cta .link, .head .link):hover > span { translate: 2px -2px; }
+}
