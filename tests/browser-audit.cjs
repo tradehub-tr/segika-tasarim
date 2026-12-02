@@ -41,13 +41,14 @@ const compactAxe = (results) => results.violations.map(({ id, impact, nodes }) =
 }));
 
 async function launchPage(browser, spec) {
-  const { route, theme, width } = spec;
+  /* consent: false — çerez onayını önceden verme, şerit görünsün (cookieBar). */
+  const { route, theme, width, consent = true } = spec;
   const page = await browser.newPage({
     viewport: { width, height: width <= 320 ? 680 : width < 1000 ? 844 : 950 },
     hasTouch: width < 700,
     reducedMotion: 'reduce',
   });
-  if (route !== '404') {
+  if (route !== '404' && consent) {
     const now = Date.now();
     await page.context().addCookies([{
       url: root, name: 'cc_cookie',
@@ -338,6 +339,67 @@ async function landingFormOverlays(browser) {
   } finally { await page.close(); }
 }
 
+/* Çerez şeridi: klavye tuzağı olmamalı, şerit içeriği örtmemeli.
+   vanilla-cookieconsent bandı bir dialog gibi sayıp odağı içine hapsediyordu:
+   Tab'a kaç basılırsa basılsın odak beş denetim arasında dönüyor, sayfaya
+   çıkamıyordu (WCAG 2.1.2, A seviyesi; axe bunu yakalamaz). Yama
+   vendor/cookieconsent/KAYNAK.txt'de; sürüm yükseltmede kaybolursa bu test
+   başarısız olur. Tercih penceresi gerçek bir dialog, onun tuzağı korunmalı. */
+async function cookieBar(browser) {
+  const page = await launchPage(browser, { route: 'home', width: 1440, theme: 'dark', consent: false });
+  try {
+    await page.goto(root + '/', { waitUntil: 'load' });
+    await page.locator('#cc-main .cm__btn').first().waitFor({ state: 'visible' });
+    // Şerit yerine taşınıp ölçülene kadar bekle (uyku yerine koşul)
+    await page.waitForFunction(() => {
+      const el = document.getElementById('cc-main');
+      const skip = document.querySelector('body > a.skip');
+      return el && skip && skip.nextElementSibling === el
+        && document.documentElement.classList.contains('cc-bar-on');
+    }, null, { timeout: 8000, polling: 100 });
+
+    /* Şerit odağı çalmamalı: ilk Tab durağı atlama bağlantısı olmalı.
+       Odak bir kez banda düşerse Chrome'un sıralı gezinme başlangıcı orada
+       kalır ve odak geri bırakılsa bile ilk Tab atlama bağlantısını atlar. */
+    assert(
+      await page.evaluate(() => !document.activeElement.closest('#cc-main')),
+      'şerit açılışta odağı çalıyor',
+    );
+    await page.keyboard.press('Tab');
+    const first = await page.evaluate(() => (document.activeElement.textContent || '').trim());
+    assert.equal(first, 'İçeriğe geç', 'ilk Tab durağı atlama bağlantısı olmalı');
+
+    // Şeridi geçip sayfaya çıkabilmeli — tuzak olmamalı
+    const stops = [];
+    for (let i = 0; i < 10; i += 1) {
+      await page.keyboard.press('Tab');
+      stops.push(await page.evaluate(() => !!document.activeElement.closest('#cc-main')));
+    }
+    assert(stops.includes(false), 'Tab şeridin dışına çıkamıyor: klavye tuzağı geri gelmiş');
+
+    // Şerit içeriği örtmemeli: gövdeye şerit yüksekliği kadar boşluk eklenir
+    const fit = await page.evaluate(() => ({
+      bar: Math.round(document.querySelector('#cc-main .cm').getBoundingClientRect().height),
+      pad: parseInt(getComputedStyle(document.body).paddingBottom) || 0,
+      onBar: document.documentElement.classList.contains('cc-bar-on'),
+    }));
+    assert(fit.onBar, 'cc-bar-on sınıfı yok: gövde boşluğu uygulanmıyor');
+    assert(fit.pad >= fit.bar, `gövde boşluğu (${fit.pad}px) şerit yüksekliğinden (${fit.bar}px) küçük`);
+
+    // Tercih penceresinin tuzağı korunmalı (o gerçek bir dialog)
+    await page.locator('#cc-main .cm__btn[data-role="show"]').click();
+    await page.locator('#cc-main .pm').waitFor({ state: 'visible' });
+    const inModal = [];
+    for (let i = 0; i < 12; i += 1) {
+      await page.keyboard.press('Tab');
+      inModal.push(await page.evaluate(() => !!document.activeElement.closest('.pm')));
+    }
+    assert(inModal.every(Boolean), 'tercih penceresinin odak tuzağı kaybolmuş');
+
+    return { check: 'cookie bar keyboard and coverage', firstStop: first, barHeight: fit.bar, bodyPad: fit.pad, escapesBar: true, modalTrapKept: true };
+  } finally { await page.close(); }
+}
+
 async function legalPages(browser) {
   const page = await launchPage(browser, { route: 'index', width: 390, theme: 'dark' });
   try {
@@ -514,6 +576,7 @@ async function flows(browser) {
     ['prices', () => prices(browser)],
     ['404', () => fallback404(browser)],
     ['quote navigation', () => quoteNavigation(browser)],
+    ['cookie bar', () => cookieBar(browser)],
     ['legal pages', () => legalPages(browser)],
     ['landing form overlays', () => landingFormOverlays(browser)],
     ...['hizmetler','hakkimizda','landing','ucretsiz-deneme'].map((route) => ['lead-' + route, () => legacyLead(browser, route)]),

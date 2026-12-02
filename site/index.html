@@ -19,7 +19,7 @@
 <script>try { if (localStorage.getItem("segika-tema") === "acik") document.documentElement.classList.add("theme-light"); } catch {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Red+Hat+Display:wght@400;500;600;700&family=Poppins:wght@700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Poppins:wght@700&family=Red+Hat+Display:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css?v=green1">
 <link rel="stylesheet" href="assets/css/mobile-overlays.css?v=green1">
 <link rel="stylesheet" href="assets/css/light-mode.css?v=green1">
@@ -61,9 +61,9 @@
           </div>
           <div class="home-print-window">
             <ol class="home-print-rows" role="list">
-              <li data-amount="463828.23" data-workers="174"><time datetime="09:02">09:02</time><span class="home-print-op"><b>05510 teşviki</b><small>174 çalışan</small></span><span class="home-print-out">463.828,23 TL</span></li>
-              <li><time datetime="09:04">09:04</time><span class="home-print-op"><b>Vizite</b><small>3 rapor, SMS onayı olmadan</small></span><span class="home-print-out">Onaylandı</span></li>
-              <li data-amount="109008.63" data-workers="11"><time datetime="09:05">09:05</time><span class="home-print-op"><b>06111 teşviki</b><small>11 çalışan</small></span><span class="home-print-out">109.008,63 TL</span></li>
+              <li class="is-printed" data-amount="463828.23" data-workers="174"><time datetime="09:02">09:02</time><span class="home-print-op"><b>05510 teşviki</b><small>174 çalışan</small></span><span class="home-print-out">463.828,23 TL</span></li>
+              <li class="is-printed"><time datetime="09:04">09:04</time><span class="home-print-op"><b>Vizite</b><small>3 rapor, SMS onayı olmadan</small></span><span class="home-print-out">Onaylandı</span></li>
+              <li class="is-printed" data-amount="109008.63" data-workers="11"><time datetime="09:05">09:05</time><span class="home-print-op"><b>06111 teşviki</b><small>11 çalışan</small></span><span class="home-print-out">109.008,63 TL</span></li>
               <li><time datetime="09:07">09:07</time><span class="home-print-op"><b>Kimlik bildirimi</b><small>2 işe giriş, Emniyet</small></span><span class="home-print-out">İletildi</span></li>
               <li data-amount="33106.46" data-workers="6"><time datetime="09:08">09:08</time><span class="home-print-op"><b>14857 teşviki</b><small>6 çalışan</small></span><span class="home-print-out">33.106,46 TL</span></li>
               <li><time datetime="09:10">09:10</time><span class="home-print-op"><b>İŞKUR çizelgesi</b><small>Kasım dönemi</small></span><span class="home-print-out">Hazırlandı</span></li>
@@ -78,7 +78,12 @@
         <button type="button" class="home-print-toggle" hidden>Dökümü duraklat</button>
       </figure>
     </div>
-    <section class="home-integrations" aria-labelledby="home-integrations-title">
+    <!-- is-looping sunucu tarafında: sınıfı JS eklediğinde şerit sarmalı
+         ızgaradan tek satırlık akışa geçiyor, bölüm 48px büyüyor ve dikey
+         ortalanan kahraman 24px yukarı kayıyordu (ana sayfanın 0,224 CLS'inin
+         tamamı). Hareket koşulunu zaten CSS'teki
+         prefers-reduced-motion: no-preference sorgusu yönetiyor. -->
+    <section class="home-integrations is-looping" aria-labelledby="home-integrations-title">
       <div class="container home-integrations-head">
         <h2 id="home-integrations-title">Entegrasyonlar</h2>
         <button type="button" class="home-integrations-toggle" aria-controls="home-integrations-logos" hidden>Akışı duraklat</button>

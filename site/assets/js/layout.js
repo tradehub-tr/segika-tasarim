@@ -358,13 +358,10 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
     const homeOffer = page === "home" && b.hasAttribute("data-home-offer");
     const offer = homeOffer ? "#teklif" : sitePath("#teklif");
     document.getElementById("header-slot").outerHTML = header(page, layout, offer);
-    // Footer başlıklarındaki mono yazı (v2: Roboto Mono). Sayfalarda yüklü değilse bir kez eklenir.
-    if (!document.querySelector('link[href*="Roboto+Mono"]')) {
-      const mono = document.createElement("link");
-      mono.rel = "stylesheet";
-      mono.href = "https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap";
-      document.head.appendChild(mono);
-    }
+    /* Footer başlıklarının mono yazısı için burada ayrıca Roboto Mono
+       yükleniyordu: her sayfada ikinci bir stylesheet isteği, üstelik kabuk
+       kurulduktan sonra. Footer artık sayfanın zaten yüklediği IBM Plex Mono
+       ile yazılıyor (theme.css --f-mono) — bir aile ve bir gidiş dönüş eksik. */
     document.getElementById("footer-slot").outerHTML = footer(offer);
     silk(document.querySelector(".ftr-gl"));
     document.querySelector(".ftr .top-btn")?.addEventListener("click", () => {
@@ -550,15 +547,76 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
     (() => {
       const V = sitePath("assets/vendor/cookieconsent/");
       const css = document.createElement("link"); css.rel = "stylesheet"; css.href = V + "cookieconsent.css?v=3.1.0"; document.head.appendChild(css);
-      const js = document.createElement("script"); js.src = V + "cookieconsent.umd.js?v=3.1.0"; js.defer = true;
+      /* -p1: umd dosyasında bandın odak tuzağı kapatıldı, bkz. vendor/cookieconsent/KAYNAK.txt */
+      const js = document.createElement("script"); js.src = V + "cookieconsent.umd.js?v=3.1.0-p3"; js.defer = true;
+
+      /* Bant içeriği örtmesin: yüksekliği ölçülür, gövdenin altına o kadar boşluk
+         eklenir. Kaydırma yüksekliği uzar ama görünür alandaki hiçbir öğe yer
+         değiştirmediği için düzen kayması (CLS) doğurmaz. */
+      const bar = () => document.getElementById("cc-main");
+      const fit = () => {
+        const el = bar() && bar().querySelector(".cm");
+        /* Görünürlük offsetParent ile ölçülemez: şerit position:fixed, onda
+           offsetParent her zaman null döner. Kütüphane bandı html'e koyduğu
+           show--consent sınıfıyla açar. */
+        const open = document.documentElement.classList.contains("show--consent");
+        const h = el && open ? Math.ceil(el.getBoundingClientRect().height) : 0;
+        document.documentElement.style.setProperty("--cc-bar-h", h ? h + "px" : "0px");
+        document.documentElement.classList.toggle("cc-bar-on", !!h);
+      };
+
+      /* Bant DOM'un sonunda doğuyor. Görsel olarak altta sabit durduğu için yeri
+         önemsiz sanılır ama klavye sırasını belirleyen DOM'dur: sonda kalırsa
+         banda ulaşmak için tüm sayfayı gezmek gerekir. Atlama bağlantısının
+         hemen arkasına alınır — sıra "İçeriğe geç", çerez denetimleri, sayfa.
+         Bu ancak kütüphanenin otomatik odaklaması kapatıldığı için işe yarar
+         (KAYNAK.txt, yama 2-3): odak bir kez banda düşerse Chrome'un sıralı
+         gezinme başlangıcı orada kalıyor ve ilk Tab atlama bağlantısını atlıyor. */
+      const place = () => {
+        const el = bar(), skip = document.querySelector("body > a.skip");
+        if (el && skip && skip.nextElementSibling !== el) skip.after(el);
+      };
+
+      /* Kütüphane bandı modal sayıp kapsayıcısını odaklıyordu; odak kullanıcı
+         istemeden bandın içine atlıyor ve ilk Tab durağı "İçeriğe geç"
+         olmuyordu. Bant modal değil, odağı çalmamalı.
+         Tek seferlik blur yetmiyor: kütüphane odağı geri çağrılardan sonra da
+         alıyor. Bunun yerine kalıcı bir koruma — kapsayıcının kendisine odak
+         yalnızca programatik gelir; kullanıcı Tab'la düğmeye veya bağlantıya
+         gelir, onlara dokunulmaz. */
+      const guard = () => {
+        const el = bar();
+        if (!el || el.dataset.ccGuard) return;
+        el.dataset.ccGuard = "1";
+        el.addEventListener("focusin", (e) => {
+          const t = e.target;
+          if (!t || !t.blur) return;
+          /* Tercih penceresi (.pm) de #cc-main içinde ve o gerçek bir dialog:
+             odak yönetimine karışılmaz. Koruma yalnız şeridi kapsar. */
+          if (t.closest(".pm")) return;
+          if (t.tagName === "BUTTON" || t.tagName === "A" || t.tagName === "INPUT") return;
+          t.blur();
+        });
+      };
+      const release = () => {
+        guard();
+        const a = document.activeElement;
+        if (a && a.closest("#cc-main") && a.tagName !== "BUTTON" && a.tagName !== "A") a.blur();
+      };
+
       js.onload = () => window.CookieConsent && window.CookieConsent.run({
         hideFromBots: false, // otomasyonla açılan tarayıcılarda da bant ve "Çerez Ayarları" çalışsın
-        guiOptions: { consentModal: { layout: "box", position: "bottom right", equalWeightButtons: false }, preferencesModal: { layout: "box", equalWeightButtons: false } },
+        /* "bar inline": tam genişlik ince şerit, metin ve düğmeler aynı satırda.
+           Önce sağ altta 380x340 yüzen kart vardı; fiş toplamını ve bir fiyat
+           kartını tamamen örtüyordu. */
+        guiOptions: { consentModal: { layout: "bar inline", position: "bottom", equalWeightButtons: false }, preferencesModal: { layout: "box", equalWeightButtons: false } },
         categories: { necessary: { enabled: true, readOnly: true }, functionality: {}, analytics: {}, marketing: {} },
         language: { default: "tr", translations: { tr: {
           consentModal: {
             title: '<span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle cx="12.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="16" cy="12" r="1" fill="currentColor"/></svg></span>Çerez tercihiniz',
-            description: "Zorunlu çerezler sitenin çalışması içindir. İzin verirseniz deneyiminizi geliştiren ek çerezler de kullanırız; seçiminizi sayfa altındaki “Çerez Ayarları”ndan değiştirebilirsiniz.",
+            /* Şerit ince kalsın diye tek kısa cümle. Seçimin sonradan nereden
+               değiştirileceği tercih penceresinde ve footer'da yazıyor. */
+            description: "Zorunlu çerezler sitenin çalışması içindir; izin verirseniz deneyimi geliştiren ek çerezler de kullanırız.",
             acceptAllBtn: "Kabul et", acceptNecessaryBtn: "Yalnızca zorunlu", showPreferencesBtn: "Tercihleri yönet",
             footer: `<a href="${sitePath("cerez-politikasi.html")}" data-modal="cerez">Çerez Politikası</a><a href="${sitePath("gizlilik.html")}" data-modal="gizlilik">Gizlilik ve KVKK</a>`,
           },
@@ -574,6 +632,33 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
             ],
           },
         } } },
+
+        /* onModalReady, bant henüz body'ye eklenmeden ateşleyebiliyor; taşıma ve
+           ölçüm bu yüzden bir kare sonraya bırakılır. */
+        onModalReady: ({ modalName }) => {
+          if (modalName !== "consentModal") return;
+          requestAnimationFrame(() => {
+            place(); fit(); guard();
+            const el = bar();
+            if (window.ResizeObserver && el) new ResizeObserver(fit).observe(el);
+            addEventListener("resize", fit);
+          });
+        },
+
+        /* Kütüphane bandı modal sayıp açılışta odaklıyordu; odak kullanıcı
+           istemeden sayfanın dışına atlıyor ve ilk Tab durağı "İçeriğe geç"
+           olmuyordu. Bant modal değil, bu yüzden odak serbest bırakılır. */
+        onModalShow: ({ modalName }) => {
+          if (modalName !== "consentModal") return;
+          /* Kütüphane odağı geri çağrıdan sonra da alabiliyor, bu yüzden hem
+             şimdi hem bir kare sonra serbest bırakılır. */
+          release();
+          requestAnimationFrame(() => { place(); fit(); release(); });
+        },
+
+        onModalHide: ({ modalName }) => { if (modalName === "consentModal") requestAnimationFrame(fit); },
+        onConsent: () => requestAnimationFrame(fit),
+        onChange: () => requestAnimationFrame(fit),
       });
       document.head.appendChild(js);
       // "Çerez Ayarları": kütüphanenin data-cc bağlamasına güvenmeden tercih penceresini aç
