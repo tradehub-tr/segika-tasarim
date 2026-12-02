@@ -435,7 +435,8 @@ async function integrationLoop(browser) {
     const track = strip.locator('.home-integrations-track');
     const proof = strip.locator('.home-integrations-proof');
     assert.match(await proof.innerText(), /1,7 milyon\+ çalışan \/ ay/);
-    assert.match(await proof.innerText(), /20\.000\+ firmanın tercihi/);
+    // "firmanın tercihi" kanıtlanmayan müşteri iddiasıydı; işlem hacmi çerçevesine alındı
+    assert.match(await proof.innerText(), /Her ay 20\.000\+ firma işlem yapıyor/);
     const pause = strip.getByRole('button', { name: 'Akışı duraklat' });
     assert.equal(await strip.getByRole('listitem').count(), 9);
     assert.equal(await page.locator('.home-hero [data-badge]').count(), 0);
