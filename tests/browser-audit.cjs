@@ -31,13 +31,14 @@ const compactAxe = (results) => results.violations.map(({ id, impact, nodes }) =
 }));
 
 async function launchPage(browser, spec) {
-  const { route, theme, width } = spec;
+  /* consent: false — çerez onayını önceden verme, şerit görünsün (cookieBar). */
+  const { route, theme, width, consent = true } = spec;
   const page = await browser.newPage({
     viewport: { width, height: width <= 320 ? 680 : width < 1000 ? 844 : 950 },
     hasTouch: width < 700,
     reducedMotion: 'reduce',
   });
-  if (route !== '404') {
+  if (route !== '404' && consent) {
     const now = Date.now();
     await page.context().addCookies([{
       url: root, name: 'cc_cookie',

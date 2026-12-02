@@ -1135,6 +1135,7 @@ section[id] { scroll-margin-top: 70px; }
 /* Yasal metin penceresi çerez bandının üstünde dursun */
 dialog.pmodal { z-index: 2147483647; }
 
+
 /* ===== Modül haritası (entegrasyon şeması) ===== */
 .sv-map-panel.mf { grid-template-columns: minmax(0, 1fr) 220px minmax(0, 1fr); gap: 88px; padding: 48px 44px; }
 .sv-map-panel.mf::before, .sv-map-panel.mf::after { display: none; }

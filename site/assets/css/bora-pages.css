@@ -96,6 +96,9 @@ body[data-bp] .bp-back {
   text-decoration-color: var(--sg-control-line);
 }
 body[data-bp] .bp-back:hover { color: var(--sg-accent); }
+/* İkon layout.js tarafından sonradan basılıyor; yeri önceden ayrılmazsa bağlantı
+   büyüyüp altındaki içeriği kaydırıyor (CLS 0,088). */
+body[data-bp] .bp-back [data-icon] { display: inline-block; flex: none; width: 18px; height: 18px; }
 
 /* Breadcrumb: base.css .crumb rengi koyu temaya sabit, bu yüzden kendi rolümüzü kullanıyoruz. */
 

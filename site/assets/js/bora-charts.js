@@ -120,13 +120,21 @@
 
     const draw = () => chart && chart.setOption(option(kind, readTable(table), palette(), unit), true);
 
+    /* Yer ayırma, grafiğin yüklenmesini BEKLEMEZ. Önce tablo katlanır ve tuval
+       yüksekliği ayrılır; ECharts sonra bu hazır kutuya çizer. Önceden tablo açık
+       durup grafik gelince kapandığı için sayfa zıplıyordu (CLS 0,064).
+       Kütüphane yüklenemezse adım geri alınır, tablo yeniden açılır. */
+    fig.classList.add("has-chart");
+    if (details) details.open = false;
+
     const start = async () => {
       const echarts = await load();
-      if (!echarts) return;                     // yüklenemezse tablo açık kalır
-      // Sınıf init'ten ÖNCE eklenir: kapsayıcı display:none iken ECharts 0x0 ölçer ve boş çizer.
-      fig.classList.add("has-chart");
+      if (!echarts) {                           // yüklenemedi: tabloyu geri aç
+        fig.classList.remove("has-chart");
+        if (details) details.open = true;
+        return;
+      }
       chart = echarts.init(host, null, { renderer: "svg" });
-      if (details) details.open = false;        // grafik çizildi, tabloyu katla
       draw();
       addEventListener("resize", () => chart.resize());
       new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });

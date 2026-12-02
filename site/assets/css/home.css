@@ -203,16 +203,32 @@ body[data-home-offer] .home-text-link:hover { color: var(--sg-accent); }
 .home-print-toggle:hover { color: var(--sg-accent); }
 .home-print-toggle:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 3px; border-radius: .25rem; }
 
-/* Basım animasyonu yalnız JS ve hareket izniyle çalışır; aksi hâlde döküm tamamıyla görünür. */
-.home-print.is-printing .home-print-window {
-  height: calc(5 * var(--pp-row));
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  mask-image: linear-gradient(to bottom, transparent, #000 calc(1.4 * var(--pp-row)));
+/* Basım animasyonu yalnız JS ve hareket izniyle çalışır; aksi hâlde döküm tamamıyla görünür.
+
+   Pencerenin kutusu is-printing sınıfına DEĞİL, doğrudan hareket tercihine
+   bağlı. Sınıfı JS ekliyor ve eskiden kutu onunla doğuyordu: ilk boyamada
+   yedi satır tam boy duruyor, sınıf gelince pencere sabit yüksekliğe
+   iniyordu. Telefonda 0,123 CLS'in tamamı buydu. JS'in sınıf eklemesi artık
+   yalnız satırları ve animasyonu açar, kutuyu değiştirmez.
+   JS çalışmazsa pencere yine sabit: flex-end ile son satırlar görünür, fiş
+   yine fiş gibi okunur (veri zaten TEMSİLİ olarak işaretli). */
+@media (prefers-reduced-motion: no-preference) {
+  .home-print-window {
+    height: calc(5 * var(--pp-row));
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    mask-image: linear-gradient(to bottom, transparent, #000 calc(1.4 * var(--pp-row)));
+  }
 }
-.home-print.is-printing .home-print-rows li:not(.is-printed) { display: none; }
+/* Gizleme de sınıfa değil hareket tercihine bağlı: HTML ilk üç satırı
+   is-printed olarak getiriyor; bu, JS'in startCount() ile başladığı sayıdır.
+   Böylece ilk boyama JS'in başlangıç durumuyla birebir aynı ve sınıf
+   eklendiğinde liste yer değiştirmiyor. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-print-rows li:not(.is-printed) { display: none; }
+}
 .home-print.is-printing .home-print-rows li.is-new { animation: home-print-line .7s var(--pp-ease) both; }
 .home-print.is-printing .home-print-rows li.is-new .home-print-out { animation: home-print-stamp .45s .55s var(--pp-ease) both; }
 .home-print.is-printing .home-print-rows.is-cleared { opacity: 0; transition: opacity .5s ease; }
@@ -247,8 +263,11 @@ body[data-home-offer] .home-text-link:hover { color: var(--sg-accent); }
   .home-print-rows li { grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .7rem; }
   .home-print-rows time { grid-column: 1 / -1; font-size: .78em; }
   .home-print-head, .home-print-rows li, .home-print-total { padding-inline: .55rem; }
-  .home-print.is-printing .home-print-window { height: calc(4 * var(--pp-row)); }
   .home-print-total strong { font-size: 1.2rem; white-space: nowrap; }
+}
+/* Dar ekranda satırlar iki satıra yayıldığı için pencere dört satırlık */
+@media (max-width: 520px) and (prefers-reduced-motion: no-preference) {
+  .home-print-window { height: calc(4 * var(--pp-row)); }
 }
 
 body[data-home-offer] .home-use { background: var(--bg-2); border-block: 1px solid var(--sg-line); }
