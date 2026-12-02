@@ -190,7 +190,8 @@
       <div class="home-report-intro">
         <div>
           <h2 id="home-report-title">Rakamların arkasındaki dağılımı görün</h2>
-          <p>Dönemi ve iş yerini seçin. Teşvik eğrisi, iş yeri dağılımı ve sonuç tablosu aynı verilerle birlikte güncellenir.</p>
+          <!-- Grafikleri tek tek saymaz: dar ekranda grafik paneli gizli -->
+          <p>Dönemi ve iş yerini seçin. Özet, dağılım ve tablolar aynı verilerle birlikte güncellenir.</p>
         </div>
         <span class="home-report-badge">Örnek veri seti · 2026</span>
       </div>
@@ -239,7 +240,8 @@
           <summary>Aylık verileri tablo olarak inceleyin</summary>
           <div class="analytics-table-wrap" tabindex="0" role="region" aria-label="Aylık tutarlar tablosu">
             <table class="monthly-table analytics-table">
-              <caption>Grafikte gösterilen aylık tutarlar</caption>
+              <!-- Dar ekranda grafik paneli gizli; başlık her iki durumda doğru -->
+              <caption>Aylık tutarlar</caption>
               <thead><tr><th scope="col">Ay</th><th scope="col">Hesaplanan</th><th scope="col">Önceki yıl</th><th scope="col">Potansiyel</th></tr></thead>
               <tbody></tbody>
             </table>

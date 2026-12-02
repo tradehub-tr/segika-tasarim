@@ -66,6 +66,12 @@
   .monthly-data { margin-inline: 18px; }
   .analytics-note { padding-inline: 18px; }
   .trend-chart { height: 260px; }
+
+  /* Dar ekranda grafik paneli yok: ECharts 327 KB (gz) ve kısıtlı bir telefonda
+     indirilip ayrıştırılması ölçümle ~15 saniye sürüyor. O süre boyunca
+     efsanesi basılı ama boş bir kutu duruyordu. Aynı eşik home-tools.js'te:
+     kütüphane burada hiç indirilmez. Veri aşağıdaki iki tabloda duruyor. */
+  .analytics-charts { display: none; }
 }
 
 /* ---------- Paket fiyat hesaplayıcı ---------- */

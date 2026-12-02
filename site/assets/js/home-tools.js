@@ -126,7 +126,25 @@
       new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
       reduced.addEventListener("change", render);
     };
-    new IntersectionObserver((entries, io) => { if (entries.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: "400px 0px" }).observe(board);
+    /* ECharts 1 MB (327 KB gz). Kısıtlı bir telefonda (4x CPU, yavaş 4G)
+       indirip ayrıştırması ölçümle ~15 saniye sürüyordu; o süre boyunca
+       ekranda efsanesi basılı ama boş bir grafik kutusu duruyor, kırık
+       görünüyordu. Dar ekranda kütüphane hiç indirilmez; aynı veri zaten
+       sayfadaki tablolarda. Geniş ekranda grafik eskisi gibi, görünür alana
+       yaklaşınca yüklenir.
+       Paneli gizleyen kural CSS'te aynı eşikle duruyor: gizlemeyi JS yaparsa
+       panel ilk boyamadan sonra kaybolur ve 500px'lik bir kayma doğar. */
+    const wide = matchMedia("(min-width: 641px)");
+    let mounted = false;
+
+    function mount() {
+      if (mounted || !wide.matches) return;
+      mounted = true;
+      new IntersectionObserver((entries, io) => { if (entries.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: "400px 0px" }).observe(board);
+    }
+
+    wide.addEventListener("change", mount);
+    mount();
   });
 
   // ---------- Paket fiyat hesaplayıcı ----------
