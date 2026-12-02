@@ -1,0 +1,30 @@
+{
+  "checkedOn": "2026-12-01",
+  "productSource": "https://www.segika.com/",
+  "officialIncentiveSource": "https://sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+  "editorialChanges": [
+    {
+      "route": "/sgk-tesvikleri/5510-sgk-tesvik/",
+      "old": "Tüm işyerleri için 5 puan",
+      "new": "2026 SGK açıklaması: genel 2 puan; imalat için 2026 sonuna kadar 5 puan."
+    },
+    {
+      "route": "/sgk-tesvikleri/5746-sgk-tesvik/",
+      "old": "31.12.2023",
+      "new": "SGK güncel açıklamasındaki 31.12.2028 tarihi esas alındı."
+    },
+    {
+      "route": "/sgk-tesvikleri/6111-sgk-tesvik/",
+      "old": "İşe giriş aralığı 31.12.2020 tarihinde bitiyor",
+      "new": "SGK güncel açıklamasındaki 31.12.2026 işe giriş aralığı esas alındı."
+    },
+    {
+      "route": "/sgk-tesvikleri/6322-sgk-tesvik/",
+      "old": "Eski sabit il/bölge ve tutar tabloları",
+      "new": "Yatırım belgesi, ilgili karar, süre ve bölge koşullarına göre değerlendirme anlatıldı."
+    }
+  ],
+  "sharedFacts": "site/assets/data/ali-live-facts.json",
+  "syntheticData": "Cihaz ekranlarındaki örnek kayıtlar, rapor tutarları ve senaryo varsayımları kurumsal istatistiklerden ayrıdır. Gerçek SGK veya teşvik hesabı yapılmaz.",
+  "ownership": "Ortak kabuk, ana sayfa ve diğer geliştiricilerin sayfaları değiştirilmedi."
+}

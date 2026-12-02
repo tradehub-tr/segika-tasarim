@@ -1,0 +1,305 @@
+/* İletişim sayfası (site/iletisim/index.html). Tüm kurallar body[data-page="contact"] altında.
+   İmza: iletişim bilgileri ana sayfadaki yeşil çizgili döküm kâğıdına basılır; satırlar yazıcıdan çıkar gibi açılır.
+   Kâğıt iki temada da açık yüzeydir; renkler --sg-* değişkenlerinden gelir. */
+
+body[data-page="contact"] {
+  --ilt-ease: cubic-bezier(.2, .8, .2, 1);
+  --ilt-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* ---------- Açılış ---------- */
+body[data-page="contact"] .ilt-hero { padding-bottom: clamp(64px, 8vw, 112px); }
+body[data-page="contact"] .ilt-hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+}
+
+
+body[data-page="contact"] .ilt-hero h1 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(3.1rem, 8.2vw, 7rem);
+  line-height: .92;
+  letter-spacing: -.055em;
+  font-weight: 600;
+}
+body[data-page="contact"] .ilt-dot { color: var(--sg-action); }
+body[data-page="contact"] .ilt-lead {
+  max-width: 30ch;
+  margin: clamp(20px, 2.4vw, 28px) 0 0;
+  font-size: clamp(1.12rem, 1.6vw, 1.35rem);
+  line-height: 1.45;
+  color: var(--sg-muted);
+}
+body[data-page="contact"] .ilt-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(28px, 3.4vw, 40px);
+}
+body[data-page="contact"] .ilt-acts .btn-o {
+  background: var(--sg-action);
+  color: var(--sg-action-ink);
+  box-shadow: none;
+}
+body[data-page="contact"] .ilt-acts .btn-o:hover { background: var(--sg-action-hover); }
+body[data-page="contact"] .ilt-acts .btn-o:active { background: var(--sg-action-pressed); }
+body[data-page="contact"] .ilt-num {
+  font: 600 .92em var(--ilt-mono);
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  opacity: .78;
+}
+
+/* ---------- Döküm kâğıdı fişi ---------- */
+body[data-page="contact"] .ilt-slip {
+  --pp-paper: #f4f8f1;
+  --pp-band: #dcefdf;
+  --pp-ink: #12261a;
+  --pp-muted: #4a6152;
+  --pp-stamp: #0b6b33;
+  --pp-margin: clamp(1.5rem, 2.6vw, 2.1rem);
+  --pp-hole: var(--sg-page);
+  min-width: 0;
+  margin: 0;
+  rotate: 1.6deg;
+}
+.theme-light body[data-page="contact"] .ilt-slip { --pp-hole: #c3d8c8; }
+body[data-page="contact"] .ilt-slip-sheet {
+  position: relative;
+  padding: 0 var(--pp-margin);
+  color: var(--pp-ink);
+  font-family: var(--ilt-mono);
+  background:
+    radial-gradient(circle at 50% 50%, var(--pp-hole) 0 .3rem, transparent .34rem) 0 .55rem / var(--pp-margin) 1.2rem repeat-y,
+    radial-gradient(circle at 50% 50%, var(--pp-hole) 0 .3rem, transparent .34rem) 100% .55rem / var(--pp-margin) 1.2rem repeat-y,
+    linear-gradient(to right, transparent calc(var(--pp-margin) - 1px), #b9cdbd calc(var(--pp-margin) - 1px) var(--pp-margin), transparent var(--pp-margin) calc(100% - var(--pp-margin)), #b9cdbd calc(100% - var(--pp-margin)) calc(100% - var(--pp-margin) + 1px), transparent calc(100% - var(--pp-margin) + 1px)),
+    var(--pp-paper);
+  box-shadow: 0 2px 0 #c9dbcc, 0 40px 80px -40px var(--sg-shadow);
+}
+body[data-page="contact"] .ilt-slip-sheet::before,
+body[data-page="contact"] .ilt-slip-sheet::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: .5rem;
+  background: conic-gradient(from 135deg at 50% 0, var(--pp-paper) 90deg, transparent 0) 0 0 / .8rem .5rem repeat-x;
+}
+body[data-page="contact"] .ilt-slip-sheet::before { bottom: 100%; transform: scaleY(-1); }
+body[data-page="contact"] .ilt-slip-sheet::after { top: 100%; }
+
+body[data-page="contact"] .ilt-slip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  padding: 1.2rem .9rem .9rem;
+  border-bottom: 1px dashed #9db3a2;
+  font-size: .78rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+body[data-page="contact"] .ilt-slip-head strong { font-weight: 600; }
+body[data-page="contact"] .ilt-slip-head span { color: var(--pp-muted); }
+
+body[data-page="contact"] .ilt-slip-rows { list-style: none; margin: 0; padding: 0; }
+body[data-page="contact"] .ilt-slip-rows li {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .4rem .9rem;
+  min-height: 3.7rem;
+  padding: .7rem .9rem;
+  font-size: clamp(.84rem, 1.05vw, .95rem);
+  line-height: 1.35;
+  transition: background-color .2s var(--ilt-ease);
+}
+body[data-page="contact"] .ilt-slip-rows li:nth-child(odd) { background: var(--pp-band); }
+body[data-page="contact"] .ilt-slip-k {
+  color: var(--pp-muted);
+  font-size: .78em;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+body[data-page="contact"] .ilt-slip-v {
+  min-width: 0;
+  color: var(--pp-ink);
+  font-style: normal;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+body[data-page="contact"] .ilt-slip-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -10px;
+  font-size: 1.12em;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: .22em;
+  transition: text-decoration-color .2s var(--ilt-ease);
+}
+body[data-page="contact"] .ilt-slip-link:hover { text-decoration-color: currentColor; }
+body[data-page="contact"] .ilt-slip-go {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  min-height: 32px;
+  padding: .12rem .5rem;
+  border: 1.5px solid var(--pp-stamp);
+  border-radius: .25rem;
+  color: var(--pp-stamp);
+  font-size: .72em;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  rotate: -3deg;
+  transition: rotate .2s var(--ilt-ease), background-color .2s var(--ilt-ease), color .2s var(--ilt-ease);
+}
+body[data-page="contact"] .ilt-slip-rows li:first-child .ilt-slip-go { position: relative; }
+body[data-page="contact"] .ilt-slip-rows li:first-child .ilt-slip-go::after { content: ""; position: absolute; inset: -8px -6px; }
+body[data-page="contact"] .ilt-slip-go:hover,
+body[data-page="contact"] .ilt-slip-rows li:hover .ilt-slip-go {
+  rotate: 0deg;
+  background: var(--pp-stamp);
+  color: var(--pp-paper);
+}
+body[data-page="contact"] .ilt-slip :focus-visible { outline: 2px solid var(--pp-stamp); outline-offset: 3px; }
+
+body[data-page="contact"] .ilt-slip-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: .7rem .9rem 1.2rem;
+  border-top: 2px solid var(--pp-ink);
+  font-size: .8rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+body[data-page="contact"] .ilt-slip-foot span { color: var(--pp-muted); }
+body[data-page="contact"] .ilt-slip-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--pp-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+body[data-page="contact"] .ilt-slip-foot a::after { content: "↓"; margin-left: .4rem; text-decoration: none; }
+
+/* Basım hareketi: fiş yukarıdan iner, satırlar soldan sağa basılır. Yalnız hareket izni varken. */
+@media (prefers-reduced-motion: no-preference) {
+  body[data-page="contact"] .ilt-slip-sheet { animation: ilt-feed .9s var(--ilt-ease) both; }
+  body[data-page="contact"] .ilt-slip-rows li,
+  body[data-page="contact"] .ilt-slip-foot {
+    animation: ilt-print .55s steps(14, end) both;
+    animation-delay: calc(.45s + var(--i, 4) * .22s);
+  }
+  body[data-page="contact"] .ilt-slip-go { animation: ilt-stamp .35s var(--ilt-ease) both; animation-delay: calc(.85s + var(--i, 4) * .22s); }
+}
+@keyframes ilt-feed { from { transform: translateY(-28px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ilt-print { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ilt-stamp { from { scale: 1.6; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+/* ---------- Form bölümü (açık kâğıt yüzeyi) ---------- */
+body[data-page="contact"] .ilt-form-sec { scroll-margin-top: 80px; padding-block: clamp(64px, 8vw, 112px); }
+body[data-page="contact"] .ilt-form-sec:focus { outline: none; }
+body[data-page="contact"] .ilt-form-in {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+}
+body[data-page="contact"] .ilt-form-txt .kick { margin: 0 0 14px; color: var(--sg-paper-accent); font-family: var(--ilt-mono); font-weight: 600; }
+body[data-page="contact"] .ilt-form-txt h2 {
+  margin: 0;
+  max-width: 14ch;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+body[data-page="contact"] .ilt-form-txt > p:not(.kick) { max-width: 46ch; margin: 18px 0 0; color: var(--muted); }
+body[data-page="contact"] .ilt-form-txt a { color: var(--sg-paper-accent); text-decoration: underline; text-underline-offset: .2em; }
+
+body[data-page="contact"] .ilt-steps {
+  margin: clamp(28px, 4vw, 44px) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ilt;
+  border-top: 1px solid var(--line);
+}
+body[data-page="contact"] .ilt-steps li {
+  counter-increment: ilt;
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  gap: 2px 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .98rem;
+  line-height: 1.5;
+}
+body[data-page="contact"] .ilt-steps li::before {
+  content: counter(ilt, decimal-leading-zero);
+  grid-row: span 2;
+  color: var(--sg-paper-accent);
+  font: 600 1.35rem/1.1 var(--ilt-mono);
+  letter-spacing: -.03em;
+}
+body[data-page="contact"] .ilt-steps b { color: var(--ink); font-weight: 600; }
+
+body[data-page="contact"] .ilt-card { padding: clamp(24px, 3.2vw, 40px); border-radius: var(--r, 24px); box-shadow: none; }
+body[data-page="contact"] .ilt-card-h { margin: 0 0 4px; color: var(--ink); font-size: 1.5rem; letter-spacing: -.02em; }
+body[data-page="contact"] .ilt-card .fld textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 16px;
+  border: 1px solid var(--sg-paper-control);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+body[data-page="contact"] .ilt-card .fld textarea:focus { outline: none; border-color: var(--o1); box-shadow: 0 0 0 4px rgba(30, 215, 96, .15); }
+body[data-page="contact"] .ilt-card .btn-o { background: var(--sg-action); color: var(--sg-action-ink); box-shadow: none; }
+body[data-page="contact"] .ilt-card .btn-o:hover { background: var(--sg-action-hover); }
+body[data-page="contact"] .ilt-card .okbox .btn { width: auto; margin-top: 8px; }
+
+/* ---------- Yerleşim eşikleri ---------- */
+@media (max-width: 1000px) {
+  body[data-page="contact"] .ilt-hero-in,
+  body[data-page="contact"] .ilt-form-in { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="contact"] .ilt-slip { rotate: 0deg; max-width: 560px; }
+  body[data-page="contact"] .ilt-form-txt h2 { max-width: 20ch; }
+}
+@media (max-width: 640px) {
+  body[data-page="contact"] .ilt-hero h1 { font-size: clamp(2.9rem, 15vw, 3.6rem); line-height: .95; }
+  body[data-page="contact"] .ilt-lead { font-size: 1.06rem; }
+  body[data-page="contact"] .ilt-acts { flex-direction: column; }
+  body[data-page="contact"] .ilt-acts .btn { width: 100%; height: auto; min-height: 52px; padding: 10px 18px; white-space: normal; flex-wrap: wrap; text-align: center; }
+  body[data-page="contact"] .ilt-slip { --pp-margin: 1.15rem; margin-inline: -4px; }
+  body[data-page="contact"] .ilt-slip-rows li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .25rem .75rem;
+    padding: .75rem .65rem;
+  }
+  body[data-page="contact"] .ilt-slip-k { grid-column: 1 / -1; }
+  body[data-page="contact"] .ilt-slip-head,
+  body[data-page="contact"] .ilt-slip-foot { padding-inline: .65rem; }
+  body[data-page="contact"] .ilt-steps li { grid-template-columns: 2.6rem minmax(0, 1fr); }
+}

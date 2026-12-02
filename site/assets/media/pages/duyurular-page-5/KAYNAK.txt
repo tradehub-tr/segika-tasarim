@@ -1,0 +1,8 @@
+Duyurular sayfa 5 görselleri (1 Aralık 2026'da indirildi, kırpılıp webp'ye çevrildi)
+Kaynak sayfa: https://www.segika.com/duyurular/page/5/
+sgk-potansiyel-tesvik-sorgulama-480/-800.webp <- https://www.segika.com/wp-content/uploads/2025/07/sgk-potansiyel-tesvik-sorgulama-i01-800.jpg (y=85'ten 800x448 kırpıldı)
+sgk-tesvik-raporlari-480/-800.webp            <- https://www.segika.com/wp-content/uploads/2025/07/sgk-tesvik-raporlari-i01-800.jpg (y=0'dan 800x448 kırpıldı)
+sgk-tesvik-hesaplama-480/-800.webp            <- https://www.segika.com/wp-content/uploads/2025/07/sgk-tesvik-hesaplama-i02-800.jpg (y=0'dan 800x448 kırpıldı)
+Özgün görsellerin alt kısmında ürün ekranı kesiti vardır; bu kesitlerde TC kimlik numaraları, kişi adları ve bir şirket unvanı görünür.
+Özel veri taşımaması için ekran kesitleri kırpılarak çıkarıldı; yerel dosyalarda yalnız fotoğraf bölümü kalır. Sayfada süs olarak (alt="") kullanılır.
+OG görseli (assets/media/og/duyurular-page-5.jpg) sitenin yazı tipleri, renkleri ve bu üç kırpılmış görselle HTML'den üretildi.

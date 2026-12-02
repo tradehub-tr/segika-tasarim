@@ -1,0 +1,1290 @@
+{
+  "/program-ozellikleri/sgk-tesvik-hesaplama/": {
+    "title": "SGK Teşvik Hesaplama",
+    "hero": "Bordronuz hazırsa, teşvik hesabına geçin.",
+    "lead": "Cari ay teşvik hesabınız için veri aktarım yolunu seçin. Çalışan bilgilerini değerlendirin, değişiklikleri inceleyin ve bildirgenizi kendi onay sürecinizle tamamlayın.",
+    "widget": "methods",
+    "panels": [
+      {
+        "label": "Otomatik",
+        "heading": "Önceki dönemden başlayın.",
+        "text": "Önceki veriler ve cari aydaki giriş-çıkışlarla hazırlanan hesabı inceleyin. Gün ve kazanç eksikleri sonucu etkileyebilir.",
+        "items": [
+          "Önceki dönem verisi",
+          "Cari ay hareketleri",
+          "Eksik gün ve kazanç kontrolü"
+        ]
+      },
+      {
+        "label": "Dosya",
+        "heading": "Bordro dosyanızla ilerleyin.",
+        "text": "XML, TXT veya XLS verinizi hesaplama sürecinde kullanın. Sayfadaki cihaz ekranı örnek dosya yapısını gösterir.",
+        "items": [
+          "Çalışan listesi",
+          "Gün ve kazanç bilgisi",
+          "İşyeri eşleşmesi"
+        ]
+      },
+      {
+        "label": "MuhSGK",
+        "heading": "Onay bekleyen belgeyi değerlendirin.",
+        "text": "MuhSGK’ya yüklediğiniz belge üzerinden hesabı inceleyin; güncellenen belgeyi yeniden gönderip onaylayın.",
+        "items": [
+          "Onay bekleyen belge",
+          "Teşvik karşılaştırması",
+          "Yeniden gönderim ve onay"
+        ]
+      },
+      {
+        "label": "Entegrasyon",
+        "heading": "Bordro yazılımınızdan veri alın.",
+        "text": "Kullandığınız yazılımla bağlantı kapsamını belirleyin. Hazırladığınız bordroyla teşvik hesabını aynı akışa bağlayın.",
+        "items": [
+          "Bordro verisi",
+          "Hesaplama sonuçları",
+          "Yazılıma geri aktarım"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Cari ayda doğru veriyle başlayın.",
+        "text": "Çalışma günü, kazanç ve işe giriş-çıkış hareketleri hesaplamanın temelini oluşturur. Özellikle çalışan ortalamalarının sınırında olan işyerlerinde eksik cari ay verisi değerlendirmeyi etkileyebilir.",
+        "items": [
+          "İşyeri ve dönemi doğrulayın.",
+          "Çalışan gün ve kazançlarını kontrol edin.",
+          "Sonucu bildirgeyi onaylamadan inceleyin."
+        ]
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Geçmiş dönemleri karşılaştırın.",
+        "text": "Geçmiş dönem hesabı, bildirilen ve hesaplanan sonuçları incelemek için kullanılabilir. Bu inceleme, geçmiş teşviklerin geri alınabileceği anlamına gelmez.",
+        "items": [
+          "Dönemsel farkları raporlayın.",
+          "Çalışan bazındaki değişiklikleri takip edin."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Otomatik hesaplama ile dosyadan hesaplama aynı mı?",
+        "answer": "Veri kaynakları farklıdır. Otomatik yöntemde cari ayın tüm gün ve kazanç bilgileri bulunmayabilir; dosya yönteminde hazırladığınız bordro verileri kullanılır."
+      },
+      {
+        "question": "Buradan gerçek dosya yükleyebilir miyim?",
+        "answer": "Bu tanıtım sayfasındaki ekranlar temsili gösterimlerdir. Gerçek işlemler Segika hesabınızda yürütülür."
+      }
+    ],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/program-ozellikleri/sgk-tesvik-raporlari/",
+      "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+      "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+      "/program-ozellikleri/sgk-entegrasyonu/"
+    ],
+    "source": "https://www.segika.com/program-ozellikleri/sgk-tesvik-hesaplama/"
+  },
+  "/program-ozellikleri/sgk-tesvik-raporlari/": {
+    "title": "SGK Teşvik Raporları",
+    "hero": "Teşvik sonuçlarını dönem ve işyeriyle birlikte görün.",
+    "lead": "Çalışan, işletme ve işletme grubu bazında raporlar alın. Bildirilen, hesaplanan ve fark teşvikleri aynı dönem içinde karşılaştırın.",
+    "widget": "reports",
+    "panels": [],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Çalışan bazında ayrıntı.",
+        "text": "Cari ay raporunda teşvik kanunlarına göre özeti ve çalışan listesini birlikte değerlendirin. Değişiklik gerektiren kayıtları sonuçlardan takip edin.",
+        "items": [
+          "Kanun bazında özet",
+          "Hesaplanan ve bildirilen sonuçlar",
+          "İncelenecek çalışan kayıtları"
+        ]
+      },
+      {
+        "id": "bolum-2",
+        "heading": "İşletme grupları ve dönemler.",
+        "text": "Birden fazla işletmenin cari ay raporunu tek listede inceleyin. Dönemler arası raporlarda işletme ve grup bazındaki farkları karşılaştırın.",
+        "items": [
+          "Cari ay veya geçmiş dönem",
+          "İşletme ve işletme grubu",
+          "Teşvikli personel takibi"
+        ]
+      },
+      {
+        "id": "bolum-3",
+        "heading": "Raporu çalışma akışınıza taşıyın.",
+        "text": "Üründe raporları Excel olarak indirebilirsiniz. Aşağıdaki temsili raporda ise seçtiğiniz örnek verileri CSV olarak indirebilirsiniz.",
+        "items": [
+          "Üründe Excel raporları",
+          "Bu sayfada örnek CSV çıktısı"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Filtreler gerçek işletme verisi mi gösteriyor?",
+        "answer": "Hayır. Bu sayfadaki tutarlar ve işletmeler yalnızca raporun nasıl okunacağını göstermek için hazırlanmış örneklerdir."
+      },
+      {
+        "question": "Raporları tekrar oluşturabilir miyim?",
+        "answer": "Canlı ürün, teşvik hesabı çalıştırıldığında SGK’dan alınan son verilere göre raporu yeniden oluşturabilir."
+      }
+    ],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "/program-ozellikleri/sgk-tesvik-simulasyonu/"
+    ],
+    "source": "https://www.segika.com/program-ozellikleri/sgk-tesvik-raporlari/"
+  },
+  "/program-ozellikleri/sgk-tesvik-simulasyonu/": {
+    "title": "SGK Teşvik Simülasyonu",
+    "hero": "Personel planınızı bir senaryoda değerlendirin.",
+    "lead": "İşe giriş ve çıkışların çalışan sayısına etkisini planlayın. Segika’nın teşvik simülasyonu, son hesaplanan referans dönem üzerinden değerlendirme yapmanıza yardımcı olur.",
+    "widget": "simulation",
+    "panels": [],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Referans dönemi bilin.",
+        "text": "Üründeki simülasyon son teşvik hesaplaması yapılan dönemi esas alır. Değerlendirmenin hangi döneme ait olduğunu bilerek personel planınızı inceleyin.",
+        "items": [
+          "Son hesaplanan dönem",
+          "İşe giriş ve çıkış planı",
+          "Çalışan ortalamaları"
+        ]
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Aday uygunluğu ayrı bir adımdır.",
+        "text": "Çalışan sayısındaki değişimin incelenmesi, işe alınacak adayın teşvik koşullarını sağladığını tek başına göstermez. Adaylar için potansiyel teşvik sorgulamasını ayrıca değerlendirin.",
+        "items": [
+          "Personel sayısı etkisi",
+          "Adayın teşvik koşulları",
+          "Dönem verileri"
+        ]
+      },
+      {
+        "id": "bolum-3",
+        "heading": "Örnek senaryoyu nasıl okuyacaksınız?",
+        "text": "Bu sayfadaki araç, çalışan sayısı ile sizin belirlediğiniz çalışan başına örnek tutarı çarpar ve işyerlerine dağıtır. Yasal teşvik oranı veya hak kazanımı hesaplamaz.",
+        "items": [
+          "Varsayımlarınızı değiştirin.",
+          "Toplam ve dağılımı karşılaştırın.",
+          "Gerçek değerlendirmeyi hesap verileriyle yapın."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "800 TL bir teşvik oranı mı?",
+        "answer": "Hayır. Araçtaki başlangıç tutarı yalnızca değiştirilebilir bir örnek varsayımdır."
+      },
+      {
+        "question": "İşyeri sayısı toplamı değiştirir mi?",
+        "answer": "Bu basit örnekte toplam, çalışan sayısı ve örnek birim tutara bağlıdır. İşyeri seçimi aynı toplamın dağılımını değiştirir."
+      }
+    ],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+      "/program-ozellikleri/sgk-tesvik-raporlari/"
+    ],
+    "source": "https://www.segika.com/program-ozellikleri/sgk-tesvik-simulasyonu/"
+  },
+  "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/": {
+    "title": "SGK Potansiyel Teşvik Sorgulama",
+    "hero": "Adayları işe alımdan önce birlikte değerlendirin.",
+    "lead": "Tek bir aday veya toplu aday listesi için potansiyel teşvik durumunu işyerlerinizle birlikte inceleyin. Sorgulama sonucu, işe alım planınıza bilgi sağlar.",
+    "widget": "potential",
+    "panels": [
+      {
+        "label": "Tek aday",
+        "heading": "Bir aday, birden fazla işyeri.",
+        "text": "Adayın sorgulama tarihindeki teşvik durumunu ilgili siciller için inceleyin. Gerçek kişisel veriler bu sayfada istenmez.",
+        "items": [
+          "İşyeri seçimi",
+          "Teşvik süresi ve ortalama bilgisi",
+          "Sonuçların değerlendirilmesi"
+        ]
+      },
+      {
+        "label": "Toplu sorgu",
+        "heading": "Aday listesini birlikte görün.",
+        "text": "Yoğun işe alımda adayları tek tek incelemek yerine toplu sorgulama sonuçlarını aynı listede değerlendirin.",
+        "items": [
+          "Örnek aday listesi",
+          "İşyeri bazında değerlendirme",
+          "Karşılaştırılabilir sonuçlar"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "İşe alım hazırlığına bilgi ekleyin.",
+        "text": "Üründe potansiyel sorgulama, adayın sorgu tarihindeki teşvik durumunu işyerleriyle birlikte ele alır. İşe başlama anındaki koşullar ayrıca önem taşır.",
+        "items": [
+          "Teşvik durumu",
+          "Teşvik süresi",
+          "İlgili çalışan ortalaması"
+        ]
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Toplu listelerle çalışın.",
+        "text": "İşe alım hacmi yüksek işletmelerde aday sonuçlarını toplu raporda karşılaştırmak değerlendirme sürecini bir arada tutar.",
+        "items": [
+          "Tek panelde siciller",
+          "Toplu aday değerlendirmesi",
+          "İşe alım ekibiyle paylaşılabilir rapor"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Sorgu sonucu kesin teşvik hakkı mı verir?",
+        "answer": "Sonuç, sorgulama tarihindeki verilerle değerlendirilir. İşe giriş ve ilgili dönem koşullarıyla birlikte kontrol edilmelidir."
+      },
+      {
+        "question": "Bu sayfada kimlik bilgisi girecek miyim?",
+        "answer": "Hayır. Gösterim temsili aday kayıtları kullanır; kişisel veri toplanmaz."
+      }
+    ],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "/program-ozellikleri/sgk-tesvik-simulasyonu/"
+    ],
+    "source": "https://www.segika.com/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/"
+  },
+  "/program-ozellikleri/sgk-entegrasyonu/": {
+    "title": "SGK Entegrasyonu",
+    "hero": "Bordro verisiyle SGK sürecini birbirine bağlayın.",
+    "lead": "Luca, Logo, Mikro ve Eta entegrasyonları ile Web API seçeneklerini değerlendirin. Mevcut yazılımınıza uygun veri akışını birlikte netleştirelim.",
+    "widget": "integration",
+    "panels": [
+      {
+        "label": "Luca",
+        "heading": "Luca ile veri akışı.",
+        "text": "Bağlantı kapsamını kullanılan sürüm ve kurulumla birlikte belirleyin. Temsili akış, bordro verisinden hesaplama ve raporlamaya geçişi gösterir.",
+        "items": [
+          "Bordro verileri",
+          "Teşvik hesaplaması",
+          "Sonuçların takibi"
+        ]
+      },
+      {
+        "label": "Logo",
+        "heading": "Logo ile veri akışı.",
+        "text": "Bağlantı kapsamını kullanılan sürüm ve kurulumla birlikte belirleyin. Temsili akış, bordro verisinden hesaplama ve raporlamaya geçişi gösterir.",
+        "items": [
+          "Bordro verileri",
+          "Teşvik hesaplaması",
+          "Sonuçların takibi"
+        ]
+      },
+      {
+        "label": "Mikro",
+        "heading": "Mikro ile veri akışı.",
+        "text": "Bağlantı kapsamını kullanılan sürüm ve kurulumla birlikte belirleyin. Temsili akış, bordro verisinden hesaplama ve raporlamaya geçişi gösterir.",
+        "items": [
+          "Bordro verileri",
+          "Teşvik hesaplaması",
+          "Sonuçların takibi"
+        ]
+      },
+      {
+        "label": "Eta",
+        "heading": "Eta ile veri akışı.",
+        "text": "Bağlantı kapsamını kullanılan sürüm ve kurulumla birlikte belirleyin. Temsili akış, bordro verisinden hesaplama ve raporlamaya geçişi gösterir.",
+        "items": [
+          "Bordro verileri",
+          "Teşvik hesaplaması",
+          "Sonuçların takibi"
+        ]
+      },
+      {
+        "label": "Web API",
+        "heading": "Web API ile veri akışı.",
+        "text": "Bağlantı kapsamını kullanılan sürüm ve kurulumla birlikte belirleyin. Temsili akış, bordro verisinden hesaplama ve raporlamaya geçişi gösterir.",
+        "items": [
+          "Bordro verileri",
+          "Teşvik hesaplaması",
+          "Sonuçların takibi"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Mevcut yazılımınızı merkeze alın.",
+        "text": "Entegrasyon, bordro ve SGK işlemlerinde tekrar veri girişi ihtiyacını azaltmaya yardımcı olur. Kullandığınız yazılımı ve beklediğiniz aktarım yönünü görüşmede belirtin.",
+        "items": [
+          "Yazılım ve sürüm",
+          "İşyeri ve sicil yapısı",
+          "Aktarılacak veri alanları"
+        ]
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Kapsamı kurulumunuzla birlikte belirleyin.",
+        "text": "Hesaplama, raporlama ve sağlık raporu süreçleri için gereksinimler farklı olabilir. Ürünün ilgili modüllerini kullandığınız bordro düzeniyle birlikte değerlendirin.",
+        "items": [
+          "Veri aktarımı",
+          "Teşvik sonuçları",
+          "Sağlık raporu süreçleri"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Her sürümde aynı kapsam mı var?",
+        "answer": "Bağlantı kapsamını kullandığınız yazılım, sürüm ve kurulumla birlikte netleştirmek gerekir."
+      },
+      {
+        "question": "Listede olmayan yazılımım için ne yapmalıyım?",
+        "answer": "Web API seçeneğini ve özel bağlantı ihtiyacınızı ekibimizle görüşebilirsiniz."
+      }
+    ],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "/program-ozellikleri/sgk-tesvik-raporlari/",
+      "/sgk-vizite-programi/"
+    ],
+    "source": "https://www.segika.com/program-ozellikleri/sgk-entegrasyonu/"
+  },
+  "/program-ozellikleri/sektorler/": {
+    "title": "Sektörel Faydalar",
+    "hero": "İşletmenizin çalışma şekline uygun araçlar.",
+    "lead": "Sektörünüzü seçin; çalışan hareketleri, sicil yapısı ve bordro düzeniniz için hangi süreçleri birlikte değerlendirebileceğinizi görün.",
+    "widget": "sectors",
+    "panels": [
+      {
+        "label": "İmalat ve ağır sanayi",
+        "heading": "Çalışan hareketlerini dönemle birlikte izleyin.",
+        "text": "Yoğun çalışan hareketlerinde giriş-çıkışları ve dönemsel teşvik sonuçlarını birlikte takip edin.",
+        "items": [
+          "Çalışan hareketleri",
+          "Teşvik hesaplama",
+          "Dönemsel raporlar"
+        ]
+      },
+      {
+        "label": "Tekstil ve konfeksiyon",
+        "heading": "Değişen kadroyu görün.",
+        "text": "İstihdamın artıp azaldığı dönemlerde personel planıyla teşvik değerlendirmesini yan yana ele alın.",
+        "items": [
+          "Kadro değişimleri",
+          "Çalışan ortalamaları",
+          "Simülasyon"
+        ]
+      },
+      {
+        "label": "İnşaat",
+        "heading": "İşyeri ve alt işveren yapısını izleyin.",
+        "text": "Birden fazla şantiye ve sicilde çalışan hareketlerini, alt işveren yapısını ve iş kazası kayıtlarını değerlendirin.",
+        "items": [
+          "Sicil bazlı takip",
+          "Alt işveren verileri",
+          "İş kazası takibi"
+        ]
+      },
+      {
+        "label": "Perakende",
+        "heading": "Mağazaları tek görünümde takip edin.",
+        "text": "Çok mağazalı işletmelerde işyeri bazındaki teşvik sonuçlarını ve bordro verilerini birlikte inceleyin.",
+        "items": [
+          "Mağaza ve siciller",
+          "İşletme raporları",
+          "Bordro entegrasyonu"
+        ]
+      },
+      {
+        "label": "Bilişim ve teknoloji",
+        "heading": "Ar-Ge kapsamını birlikte değerlendirin.",
+        "text": "Nitelikli personel ve Ar-Ge faaliyetleriyle ilgili koşulları dönem verileriyle birlikte kontrol edin.",
+        "items": [
+          "Ar-Ge kapsamı",
+          "Çalışan bazında hesap",
+          "Raporlama"
+        ]
+      },
+      {
+        "label": "Sağlık",
+        "heading": "Raporları ve bordroyu birlikte izleyin.",
+        "text": "Özel sağlık işletmelerinde sicil, belge türü ve sağlık raporu kayıtlarını ilgili modüllerle takip edin.",
+        "items": [
+          "Belge türleri",
+          "Vizite takibi",
+          "Sicil görünümü"
+        ]
+      },
+      {
+        "label": "Otel ve konaklama",
+        "heading": "Mevsimsel personel planını değerlendirin.",
+        "text": "Sezon içindeki giriş-çıkışları planlayıp aday sorgulama ve simülasyon araçlarıyla birlikte inceleyin.",
+        "items": [
+          "Sezonluk kadro",
+          "Potansiyel sorgulama",
+          "Simülasyon"
+        ]
+      },
+      {
+        "label": "Restoran ve kafe",
+        "heading": "Şubelerin çalışan hareketlerini birleştirin.",
+        "text": "Zincir işletmelerde farklı işyerlerinin teşvik ve raporlarını aynı çalışma düzeninde ele alın.",
+        "items": [
+          "Şube yapısı",
+          "Çalışan hareketleri",
+          "Grup raporları"
+        ]
+      },
+      {
+        "label": "Özel eğitim",
+        "heading": "Kurumlar arasında dönem takibi yapın.",
+        "text": "Eğitim kurumlarının çalışan ve sicil yapısını bordro dönemiyle birlikte değerlendirin.",
+        "items": [
+          "Kurum ve siciller",
+          "Bordro dönemi",
+          "Teşvik sonuçları"
+        ]
+      },
+      {
+        "label": "Güvenlik ve temizlik",
+        "heading": "Dağınık işyerlerini aynı panelde izleyin.",
+        "text": "Farklı hizmet noktalarına ait sicilleri, çalışan hareketlerini ve sonuçları bir arada takip edin.",
+        "items": [
+          "Hizmet noktaları",
+          "Çoklu sicil",
+          "İşletme grupları"
+        ]
+      },
+      {
+        "label": "Mali müşavirlik",
+        "heading": "Mükellef işletmeleri bir arada görün.",
+        "text": "Hizmet verdiğiniz işletmelerin dönemsel hesaplarını ve raporlarını ortak bir çalışma alanında değerlendirin.",
+        "items": [
+          "İşletme grupları",
+          "Cari ay hesapları",
+          "Toplu raporlar"
+        ]
+      },
+      {
+        "label": "İK danışmanlığı",
+        "heading": "Müşteri işletmelerin süreçlerini izleyin.",
+        "text": "Bordro, personel ve SGK süreçleri için ilgili modülleri müşteri işletmelerin gereksinimleriyle eşleştirin.",
+        "items": [
+          "Çalışan planlaması",
+          "Rapor takibi",
+          "Teşvik hesaplama"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Sektörünüz başlangıç noktasıdır.",
+        "text": "Aynı sektördeki işletmelerin sicil, çalışan ve dönem yapıları farklı olabilir. İhtiyacınızı kendi işleyişiniz üzerinden değerlendirelim.",
+        "items": [
+          "İşyeri ve sicil sayısı",
+          "Personel hareketleri",
+          "Kullanılan bordro yazılımı"
+        ]
+      },
+      {
+        "id": "bolum-2",
+        "heading": "İhtiyacınıza uygun modülleri birleştirin.",
+        "text": "Teşvik hesaplama, potansiyel sorgulama, raporlama ve vizite araçlarını işletmenizin takip ettiği işlere göre ele alın.",
+        "items": [
+          "Teşvik ve bordro",
+          "Sağlık raporları",
+          "İşletme ve dönem raporları"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Sektörüm listede değilse?",
+        "answer": "Çalışan ve SGK süreçlerinizi teklif talebinizde anlatabilirsiniz; ihtiyaçlarınızı birlikte değerlendirebiliriz."
+      },
+      {
+        "question": "Sektör seçimi teşvik uygunluğu belirler mi?",
+        "answer": "Hayır. Sektör anlatımı ürün kullanımını örnekler. Teşvik uygunluğu ilgili dönem, işyeri ve çalışan koşullarına göre değerlendirilir."
+      }
+    ],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+      "/sgk-vizite-programi/"
+    ],
+    "source": "https://www.segika.com/program-ozellikleri/sektorler/"
+  },
+  "/sgk-vizite-programi/": {
+    "title": "SGK Vizite Programı",
+    "hero": "Sağlık raporlarını ve iş kazası kayıtlarını birlikte izleyin.",
+    "lead": "Siciller arasında tek tek geçiş yapmak yerine sağlık raporu takibi, kurallara göre onaylama ve iş kazası bilgilendirmesini aynı ürün ailesinde değerlendirin.",
+    "widget": "vizite",
+    "panels": [
+      {
+        "label": "Takip",
+        "heading": "Raporları tek listede görün.",
+        "text": "Onaylı ve onay bekleyen raporları sicil ve rapor türüyle birlikte inceleyin.",
+        "items": [
+          "Sicil görünümü",
+          "Başlangıç ve bitiş",
+          "Rapor durumu"
+        ]
+      },
+      {
+        "label": "Onay",
+        "heading": "İşletmenizin kurallarına göre ilerleyin.",
+        "text": "Otomatik onaylama kapsamını belirleyin; inceleme gerektiren kayıtları kendi kontrol sürecinizle değerlendirin.",
+        "items": [
+          "Kural tanımı",
+          "Otomatik onay",
+          "Manuel kontrol"
+        ]
+      },
+      {
+        "label": "İş kazası",
+        "heading": "Yeni kayıtları takip edin.",
+        "text": "SGK’da kayıtlı iş kazalarının takibini ve yetkili kişilere e-posta bilgilendirmesini birlikte değerlendirin.",
+        "items": [
+          "Kayıt kontrolü",
+          "Bilgilendirme",
+          "Süreç takibi"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Tüm siciller için aynı çalışma alanı.",
+        "text": "Sağlık raporlarını ilgili sicil, rapor türü ve tarih bilgileriyle değerlendirin. Farklı işyerlerine ait kayıtları tek panelde takip edin.",
+        "items": [
+          "Onaylı ve onay bekleyen kayıtlar",
+          "Sicil ve rapor türü",
+          "Rapor geçmişi"
+        ]
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Takip ile onaylama ayrı işlerdir.",
+        "text": "Raporları görmek, kurum bildiriminin tamamlandığı anlamına gelmez. Takip, otomatik onaylama ve manuel kontrol kapsamlarını işletmenizin işleyişine göre belirleyin.",
+        "items": [
+          "Takip listesi",
+          "Onay kuralları",
+          "İnceleme gereken kayıtlar"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Otomatik ve manuel onay farkı nedir?",
+        "answer": "Canlı ürün açıklamasına göre otomatik onay akışı SMS beklemeden çalışabilir; manuel onay işlemlerinde SMS onayı gerekebilir."
+      },
+      {
+        "question": "Buradaki ekran gerçek sağlık verisi içeriyor mu?",
+        "answer": "Hayır. Tüm kayıtlar temsili örneklerdir; çalışan veya sağlık verisi toplanmaz."
+      }
+    ],
+    "related": [
+      "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+      "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+      "/program-ozellikleri/sgk-is-kazasi-takibi/",
+      "/sgk-tesvik-programi/",
+      "/konu/sgk-vizite-sistemi/"
+    ],
+    "source": "https://www.segika.com/sgk-vizite-programi/",
+    "phone": true,
+    "statistics": true
+  },
+  "/program-ozellikleri/sgk-saglik-raporu-takibi/": {
+    "title": "SGK Sağlık Raporu Takibi",
+    "hero": "Onaylı ve bekleyen raporları aynı listede görün.",
+    "lead": "Sicil, rapor türü ve tarih bilgileriyle sağlık raporlarını takip edin. İhtiyacınız olan kaydı filtreleyerek inceleyin.",
+    "widget": "health",
+    "panels": [],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Sicil bazında düzenli takip.",
+        "text": "Ürün, farklı işyerlerine ait sağlık raporlarını tek panelde birleştirir. Hangi kaydın hangi sicile ait olduğunu sonuç listesinde birlikte değerlendirebilirsiniz.",
+        "items": [
+          "İşyeri sicili",
+          "Rapor başlangıç ve bitişi",
+          "Onay durumu"
+        ]
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Rapor türünü ayırt edin.",
+        "text": "İstirahat, analık ve iş kazasıyla ilgili kayıtları tür ve tarih bilgileriyle inceleyin. Sağlık raporu takibini iş kazası kayıt kontrolüyle birlikte değerlendirin.",
+        "items": [
+          "Rapor türü filtresi",
+          "Dönemsel inceleme",
+          "İlgili iş kazası kayıtları"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Takip listesi otomatik onaylama yapar mı?",
+        "answer": "Takip ve onay ayrı özelliklerdir. Onaylama kapsamı için otomatik onaylama sayfasını inceleyebilirsiniz."
+      },
+      {
+        "question": "Örnek listedeki kayıtlar gerçek mi?",
+        "answer": "Hayır. İsim yerine örnek kayıt kodları kullanılır; gerçek sağlık verisi gösterilmez."
+      }
+    ],
+    "related": [
+      "/sgk-vizite-programi/",
+      "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+      "/program-ozellikleri/sgk-is-kazasi-takibi/"
+    ],
+    "source": "https://www.segika.com/program-ozellikleri/sgk-saglik-raporu-takibi/"
+  },
+  "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/": {
+    "title": "SGK Sağlık Raporu Otomatik Onaylama",
+    "hero": "Rapor onayını işletmenizin kurallarıyla yönetin.",
+    "lead": "Onay bekleyen sağlık raporlarını takip edin; otomatik işlenecek kayıtlarla manuel inceleme gerektirenleri kendi sürecinize göre ayırın.",
+    "widget": "approval",
+    "panels": [
+      {
+        "label": "Otomatik akış",
+        "heading": "Kuralları belirleyin, akışı izleyin.",
+        "text": "Canlı ürün, onay bekleyen raporları kontrol edip belirlediğiniz kurallar çerçevesinde otomatik işleyebilir.",
+        "items": [
+          "Onay bekleyen rapor",
+          "Kural değerlendirmesi",
+          "İşlem kaydı"
+        ]
+      },
+      {
+        "label": "Manuel kontrol",
+        "heading": "İnceleme gereken kaydı değerlendirin.",
+        "text": "Özel durumlarda raporları tek tek inceleyin. Canlı ürün açıklamasına göre manuel onayda SMS doğrulaması gerekebilir.",
+        "items": [
+          "Sicil ve rapor kontrolü",
+          "Yetkili değerlendirmesi",
+          "SMS doğrulaması gerekebilir"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Kurumunuza uygun kapsam.",
+        "text": "Tam otomasyon ve manuel kontrol ihtiyacı işletmeye göre değişebilir. Hangi kayıtların otomatik işleneceğini kendi süreçlerinizle birlikte netleştirin.",
+        "items": [
+          "Sicil yapısı",
+          "Yetkili kullanıcılar",
+          "Özel durumların değerlendirilmesi"
+        ]
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Takip ve onay birbirini tamamlar.",
+        "text": "Rapor listelerini düzenli incelemek ve kuralları gözden geçirmek aynı iş akışının parçalarıdır. İşlem sonuçlarını dönem takibinizle birlikte ele alın.",
+        "items": [
+          "Onay bekleyen kayıtlar",
+          "Kural kapsamı",
+          "Sonuç takibi"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "SMS onayı her iki akışta da gereksiz mi?",
+        "answer": "Hayır. Canlı ürün açıklaması otomatik akış ile manuel onayı ayırır; manuel onayda SMS doğrulaması gerekebilir."
+      },
+      {
+        "question": "Örnekteki düğmeler kuruma bildirim yapar mı?",
+        "answer": "Hayır. Bu sayfadaki kontrol yalnızca temsili akışın görünümünü değiştirir."
+      }
+    ],
+    "related": [
+      "/sgk-vizite-programi/",
+      "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+      "/program-ozellikleri/sgk-is-kazasi-takibi/"
+    ],
+    "source": "https://www.segika.com/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/"
+  },
+  "/program-ozellikleri/sgk-is-kazasi-takibi/": {
+    "title": "SGK İş Kazası Takibi",
+    "hero": "İş kazası kayıtlarından zamanında haberdar olun.",
+    "lead": "İşyeri sicillerine ait SGK iş kazası kayıtlarını takip edin ve yetkili kişilere e-posta bilgilendirmesiyle süreci görünür tutun.",
+    "widget": "accident",
+    "panels": [
+      {
+        "label": "Kayıt",
+        "heading": "SGK kayıtlarını takip edin.",
+        "text": "Sicile ait iş kazası kayıtlarını kontrol ederek yeni kaydı ilgili işyerinin görünümünde değerlendirin.",
+        "items": [
+          "İşyeri sicili",
+          "Kayıt kontrolü",
+          "Yeni kayıt"
+        ]
+      },
+      {
+        "label": "Bilgilendirme",
+        "heading": "Yetkili ekibe bilgi verin.",
+        "text": "Üründeki e-posta bilgilendirmesi İK, iş sağlığı ve güvenliği veya hukuk ekibinin süreci takip etmesine yardımcı olur.",
+        "items": [
+          "Yetkili kişiler",
+          "E-posta bilgisi",
+          "Kayıt incelemesi"
+        ]
+      },
+      {
+        "label": "Takip",
+        "heading": "İlgili adımları ayrıca tamamlayın.",
+        "text": "Bilgilendirme almak ile iş kazası bildirimi yapmak farklı işlemlerdir. Gerekli kurum işlemlerini ilgili sürede ayrıca tamamlayın.",
+        "items": [
+          "Bildirim yükümlülüğü",
+          "Kurum işlemleri",
+          "İç süreç takibi"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Kayıt takibi ile bildirimi ayırın.",
+        "text": "Sistem, SGK’da kayıtlı iş kazalarını takip etmenize ve yeni kayıttan haberdar olmanıza yardımcı olur. Bu bilgilendirme, işverenin bildirim yükümlülüğünün yerine geçtiği anlamına gelmez.",
+        "items": [
+          "Sicil bazlı kayıt",
+          "Yetkiliye bilgilendirme",
+          "Kurum bildiriminin ayrıca takibi"
+        ]
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Ekiplerinizi aynı kayıt etrafında buluşturun.",
+        "text": "İK, iş sağlığı ve güvenliği ile hukuk birimlerinin ilgili kaydı görmesi, kurum içi sürecin takibini kolaylaştırır.",
+        "items": [
+          "Kayıt incelemesi",
+          "Yetkili kişilerin belirlenmesi",
+          "Sağlık raporlarıyla birlikte takip"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "E-posta almak resmi bildirim yapmak mıdır?",
+        "answer": "Hayır. E-posta bilgilendirmesi ile kuruma yapılması gereken bildirim farklı işlemlerdir."
+      },
+      {
+        "question": "Örnek akış gerçek e-posta gönderiyor mu?",
+        "answer": "Hayır. Buradaki ekran yalnızca işleyişi gösterir."
+      }
+    ],
+    "related": [
+      "/sgk-vizite-programi/",
+      "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+      "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/"
+    ],
+    "source": "https://www.segika.com/program-ozellikleri/sgk-is-kazasi-takibi/"
+  },
+  "/sgk-tesvikleri/14857-sgk-tesvik/": {
+    "title": "14857 SGK Teşvik",
+    "hero": "Engelli istihdamında prim desteği",
+    "lead": "Engelli sigortalıların istihdamına yönelik desteğin kapsamını ve işyeri kontrollerini birlikte inceleyin.",
+    "widget": "article",
+    "panels": [],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Kapsam ve amaç",
+        "text": "Engelli sigortalı çalıştıran özel sektör işyerlerine yönelik prim desteğidir. Destek kapsamı prime esas kazanç alt sınırı üzerinden değerlendirilir.",
+        "items": []
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Yararlanma koşullarını birlikte kontrol edin.",
+        "text": "Çalışan ve işyeri koşullarını ilgili bordro dönemi için birlikte ele alın. Aşağıdaki başlıklar bir kontrol özeti sunar; ayrıntılar resmi kaynakta yer alır.",
+        "items": [
+          "Engelli sigortalı çalıştırılması",
+          "Beyannamenin ilgili kanun numarasıyla süresinde verilmesi",
+          "Prim ödeme koşullarının kontrol edilmesi"
+        ]
+      },
+      {
+        "id": "bolum-3",
+        "heading": "Dönem ve destek kapsamı",
+        "text": "İşyeri, sigortalının engellilik durumunu ve ilgili dönem bildirimini birlikte değerlendirmelidir. Güncel uygulama, bildirilen kazanç ve destek kapsamına göre kontrol edilir.",
+        "items": []
+      },
+      {
+        "id": "bolum-4",
+        "heading": "Başvuru ve dönem hazırlığı",
+        "text": "Engellilik ve istihdam bilgisi, ilgili dönem bildirimi ve prim ödeme kayıtları aynı dosyada izlenmelidir.",
+        "items": [
+          "İşyeri ve çalışan kayıtlarını doğrulayın.",
+          "İlgili kanun numarası ve dönem bilgisini kontrol edin.",
+          "Sonuçları dönem raporuyla karşılaştırın."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Bu sayfa kişiye özel uygunluk sonucu verir mi?",
+        "answer": "Hayır. Bu içerik ilgili teşviki anlamaya yardımcı olur. İşletme ve çalışan koşulları ilgili dönem için birlikte değerlendirilmelidir."
+      },
+      {
+        "question": "Hesaplama ve raporlamayı nereden inceleyebilirim?",
+        "answer": "SGK Teşvik Programı ve hesaplama özellikleri sayfalarından ürünün işleyişini inceleyebilirsiniz."
+      }
+    ],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "/program-ozellikleri/sgk-tesvik-raporlari/",
+      "/kategori/sgk-tesvikleri/"
+    ],
+    "source": "https://www.segika.com/sgk-tesvikleri/14857-sgk-tesvik/",
+    "code": "14857",
+    "reportCode": "14857",
+    "basis": "4857 sayılı Kanun, madde 30",
+    "officialSource": "https://sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+    "checkedOn": "2026-12-01"
+  },
+  "/sgk-tesvikleri/2828-sgk-tesvik/": {
+    "title": "2828 SGK Teşvik",
+    "hero": "Sosyal hizmetlerden yararlananların istihdamı",
+    "lead": "2828 kapsamındaki hak sahiplerinin özel sektör istihdamında uygulanan prim desteğini inceleyin.",
+    "widget": "article",
+    "panels": [],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Kapsam ve amaç",
+        "text": "Kanunun ilgili hak sahipliği kapsamındaki kişilerin özel sektör istihdamına yöneliktir. SGK açıklamasında destek süresi her sigortalı için beş yıl olarak belirtilir.",
+        "items": []
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Yararlanma koşullarını birlikte kontrol edin.",
+        "text": "Çalışan ve işyeri koşullarını ilgili bordro dönemi için birlikte ele alın. Aşağıdaki başlıklar bir kontrol özeti sunar; ayrıntılar resmi kaynakta yer alır.",
+        "items": [
+          "İlgili hak sahipliği kapsamının doğrulanması",
+          "İşe giriş ve kapsama ilişkin kayıtların incelenmesi",
+          "Bildirimlerin süresinde verilmesi ve prim ödeme koşullarının takibi"
+        ]
+      },
+      {
+        "id": "bolum-3",
+        "heading": "Dönem ve destek kapsamı",
+        "text": "Destek, prime esas kazanç alt sınırına göre sigorta ve işsizlik sigortası primlerinin sigortalı ve işveren paylarını kapsar. Kişinin ilgili kanun kapsamına girdiği ayrıca doğrulanmalıdır.",
+        "items": []
+      },
+      {
+        "id": "bolum-4",
+        "heading": "Başvuru ve dönem hazırlığı",
+        "text": "Hak sahipliği belgesi, işe giriş bilgisi ve dönem kayıtlarını birlikte saklayın. Aynı kişinin hangi istihdam hakkından yararlandığını ayrıca inceleyin.",
+        "items": [
+          "İşyeri ve çalışan kayıtlarını doğrulayın.",
+          "İlgili kanun numarası ve dönem bilgisini kontrol edin.",
+          "Sonuçları dönem raporuyla karşılaştırın."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Bu sayfa kişiye özel uygunluk sonucu verir mi?",
+        "answer": "Hayır. Bu içerik ilgili teşviki anlamaya yardımcı olur. İşletme ve çalışan koşulları ilgili dönem için birlikte değerlendirilmelidir."
+      },
+      {
+        "question": "Hesaplama ve raporlamayı nereden inceleyebilirim?",
+        "answer": "SGK Teşvik Programı ve hesaplama özellikleri sayfalarından ürünün işleyişini inceleyebilirsiniz."
+      }
+    ],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "/program-ozellikleri/sgk-tesvik-raporlari/",
+      "/kategori/sgk-tesvikleri/"
+    ],
+    "source": "https://www.segika.com/sgk-tesvikleri/2828-sgk-tesvik/",
+    "code": "2828",
+    "reportCode": "02828",
+    "basis": "2828 sayılı Kanun, ek madde 1",
+    "officialSource": "https://sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+    "checkedOn": "2026-12-01"
+  },
+  "/sgk-tesvikleri/3294-sgk-tesvik/": {
+    "title": "3294 SGK Teşvik",
+    "hero": "Sosyal yardım alanların istihdamı",
+    "lead": "Sosyal yardım kapsamındaki hanede yaşayan kişilerin istihdamına yönelik teşvikin koşullarını inceleyin.",
+    "widget": "article",
+    "panels": [],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Kapsam ve amaç",
+        "text": "Belirli sosyal yardım ve sigortalılık koşullarını sağlayan kişilerin istihdamına yöneliktir. Destek, ilgili işveren prim payı için bir yıl uygulanır.",
+        "items": []
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Yararlanma koşullarını birlikte kontrol edin.",
+        "text": "Çalışan ve işyeri koşullarını ilgili bordro dönemi için birlikte ele alın. Aşağıdaki başlıklar bir kontrol özeti sunar; ayrıntılar resmi kaynakta yer alır.",
+        "items": [
+          "İlgili sosyal yardım ve sigortalılık koşulları",
+          "İŞKUR işsiz kaydı",
+          "Önceki yıl ortalamasına ilave istihdam koşulu",
+          "Süresinde bildirim, ödeme ve borç koşulları"
+        ]
+      },
+      {
+        "id": "bolum-3",
+        "heading": "Dönem ve destek kapsamı",
+        "text": "Sosyal yardım ilişkisi, adayın kayıt durumu ve işyerinin istihdam ortalaması birlikte ele alınır. Yalnızca sosyal yardım alınmış olması bütün koşulların sağlandığı anlamına gelmez.",
+        "items": []
+      },
+      {
+        "id": "bolum-4",
+        "heading": "Başvuru ve dönem hazırlığı",
+        "text": "Adayın sosyal yardım, İŞKUR ve işe giriş bilgilerini; işyerinin önceki yıl ortalamasıyla birlikte değerlendirin.",
+        "items": [
+          "İşyeri ve çalışan kayıtlarını doğrulayın.",
+          "İlgili kanun numarası ve dönem bilgisini kontrol edin.",
+          "Sonuçları dönem raporuyla karşılaştırın."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Bu sayfa kişiye özel uygunluk sonucu verir mi?",
+        "answer": "Hayır. Bu içerik ilgili teşviki anlamaya yardımcı olur. İşletme ve çalışan koşulları ilgili dönem için birlikte değerlendirilmelidir."
+      },
+      {
+        "question": "Hesaplama ve raporlamayı nereden inceleyebilirim?",
+        "answer": "SGK Teşvik Programı ve hesaplama özellikleri sayfalarından ürünün işleyişini inceleyebilirsiniz."
+      }
+    ],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "/program-ozellikleri/sgk-tesvik-raporlari/",
+      "/kategori/sgk-tesvikleri/"
+    ],
+    "source": "https://www.segika.com/sgk-tesvikleri/3294-sgk-tesvik/",
+    "code": "3294",
+    "reportCode": "03294",
+    "basis": "3294 sayılı Kanun, ek madde 5",
+    "officialSource": "https://sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+    "checkedOn": "2026-12-01"
+  },
+  "/sgk-tesvikleri/5510-sgk-tesvik/": {
+    "title": "5510 SGK Teşvik",
+    "hero": "İşveren prim indirimi",
+    "lead": "İşveren prim indirimini ilgili dönem ve sektör ayrımıyla değerlendirin.",
+    "widget": "article",
+    "panels": [],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Kapsam ve amaç",
+        "text": "Özel sektör işverenlerinin ilgili sigorta primi işveren payına uygulanan indirimdir. Oran, dönem ve sektör kapsamına göre kontrol edilmelidir.",
+        "items": []
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Yararlanma koşullarını birlikte kontrol edin.",
+        "text": "Çalışan ve işyeri koşullarını ilgili bordro dönemi için birlikte ele alın. Aşağıdaki başlıklar bir kontrol özeti sunar; ayrıntılar resmi kaynakta yer alır.",
+        "items": [
+          "Bildirimlerin ve prim ödemelerinin süresinde olması",
+          "Türkiye genelindeki borç ve yapılandırma koşulları",
+          "Kayıt dışı veya sahte sigortalı bildirimi bulunmaması",
+          "İşin ihale ve diğer kapsam dışı durumlar yönünden kontrolü"
+        ]
+      },
+      {
+        "id": "bolum-3",
+        "heading": "Dönem ve destek kapsamı",
+        "text": "SGK’nın 2026 açıklamasında genel indirim iki puan, imalat sektörü için 2026 sonuna kadar beş puandır. Bu nedenle her işletme için tek bir sabit oran kullanılmamalıdır.",
+        "items": []
+      },
+      {
+        "id": "bolum-4",
+        "heading": "Başvuru ve dönem hazırlığı",
+        "text": "İşyeri faaliyet kodu, bordro dönemi ve bildirim türünü birlikte kontrol edin. Eski dönem hesabı yaparken o dönemin oranını esas alın.",
+        "items": [
+          "İşyeri ve çalışan kayıtlarını doğrulayın.",
+          "İlgili kanun numarası ve dönem bilgisini kontrol edin.",
+          "Sonuçları dönem raporuyla karşılaştırın."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Bu sayfa kişiye özel uygunluk sonucu verir mi?",
+        "answer": "Hayır. Bu içerik ilgili teşviki anlamaya yardımcı olur. İşletme ve çalışan koşulları ilgili dönem için birlikte değerlendirilmelidir."
+      },
+      {
+        "question": "Hesaplama ve raporlamayı nereden inceleyebilirim?",
+        "answer": "SGK Teşvik Programı ve hesaplama özellikleri sayfalarından ürünün işleyişini inceleyebilirsiniz."
+      }
+    ],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "/program-ozellikleri/sgk-tesvik-raporlari/",
+      "/kategori/sgk-tesvikleri/"
+    ],
+    "source": "https://www.segika.com/sgk-tesvikleri/5510-sgk-tesvik/",
+    "code": "5510",
+    "reportCode": "05510",
+    "basis": "5510 sayılı Kanun, madde 81/ı ve geçici madde 108",
+    "officialSource": "https://sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+    "checkedOn": "2026-12-01"
+  },
+  "/sgk-tesvikleri/5746-sgk-tesvik/": {
+    "title": "5746 SGK Teşvik",
+    "hero": "Ar-Ge ve tasarım faaliyetlerinde prim desteği",
+    "lead": "Ar-Ge, tasarım ve destek personelinin kapsamını dönem kayıtlarıyla birlikte değerlendirin.",
+    "widget": "article",
+    "panels": [],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Kapsam ve amaç",
+        "text": "Ar-Ge, tasarım ve kapsama giren destek personeline yönelik sigorta primi desteğidir. Personel niteliği ve fiili çalışma kapsamı önem taşır.",
+        "items": []
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Yararlanma koşullarını birlikte kontrol edin.",
+        "text": "Çalışan ve işyeri koşullarını ilgili bordro dönemi için birlikte ele alın. Aşağıdaki başlıklar bir kontrol özeti sunar; ayrıntılar resmi kaynakta yer alır.",
+        "items": [
+          "Ar-Ge veya tasarım kapsamının doğrulanması",
+          "Fiili çalışma ve personel niteliği",
+          "Destek personeli için ilgili sınırların kontrolü",
+          "Bildirim, ödeme ve borç koşulları"
+        ]
+      },
+      {
+        "id": "bolum-3",
+        "heading": "Dönem ve destek kapsamı",
+        "text": "Güncel SGK açıklamasında işveren prim payının yarısına ilişkin destek 31 Aralık 2028 tarihine kadar yer alır. Personelin hangi faaliyet kapsamında çalıştığı ayrıca değerlendirilmelidir.",
+        "items": []
+      },
+      {
+        "id": "bolum-4",
+        "heading": "Başvuru ve dönem hazırlığı",
+        "text": "Proje ve personel kapsamını, ilgili onayları ve fiili çalışma kayıtlarını dönem bazında birlikte takip edin.",
+        "items": [
+          "İşyeri ve çalışan kayıtlarını doğrulayın.",
+          "İlgili kanun numarası ve dönem bilgisini kontrol edin.",
+          "Sonuçları dönem raporuyla karşılaştırın."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Bu sayfa kişiye özel uygunluk sonucu verir mi?",
+        "answer": "Hayır. Bu içerik ilgili teşviki anlamaya yardımcı olur. İşletme ve çalışan koşulları ilgili dönem için birlikte değerlendirilmelidir."
+      },
+      {
+        "question": "Hesaplama ve raporlamayı nereden inceleyebilirim?",
+        "answer": "SGK Teşvik Programı ve hesaplama özellikleri sayfalarından ürünün işleyişini inceleyebilirsiniz."
+      }
+    ],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "/program-ozellikleri/sgk-tesvik-raporlari/",
+      "/kategori/sgk-tesvikleri/"
+    ],
+    "source": "https://www.segika.com/sgk-tesvikleri/5746-sgk-tesvik/",
+    "code": "5746",
+    "reportCode": "05746 / 15746",
+    "basis": "5746 sayılı Kanun, madde 3",
+    "officialSource": "https://sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+    "checkedOn": "2026-12-01"
+  },
+  "/sgk-tesvikleri/6111-sgk-tesvik/": {
+    "title": "6111 SGK Teşvik",
+    "hero": "Genç, kadın ve mesleki belgeli istihdamı",
+    "lead": "İşe giriş, yaş, belge ve istihdam ortalaması koşullarını birlikte inceleyin.",
+    "widget": "article",
+    "panels": [],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Kapsam ve amaç",
+        "text": "Genç, kadın ve mesleki belge sahibi kişilerin istihdamına yönelik işveren prim desteğidir. Yararlanma süresi kişinin özelliklerine göre farklılaşır.",
+        "items": []
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Yararlanma koşullarını birlikte kontrol edin.",
+        "text": "Çalışan ve işyeri koşullarını ilgili bordro dönemi için birlikte ele alın. Aşağıdaki başlıklar bir kontrol özeti sunar; ayrıntılar resmi kaynakta yer alır.",
+        "items": [
+          "İlgili işe giriş tarih aralığı",
+          "Yaş ve önceki sigortalılık durumu",
+          "Mesleki belge ve eğitim bilgileri",
+          "İstihdam ortalamasına ilave çalışma",
+          "İşyeri bildirim, ödeme ve borç koşulları"
+        ]
+      },
+      {
+        "id": "bolum-3",
+        "heading": "Dönem ve destek kapsamı",
+        "text": "Güncel SGK açıklaması işe giriş aralığını 31 Aralık 2026 tarihine kadar belirtir. Süre değerlendirmesinde yaş, cinsiyet, eğitim, belge ve İŞKUR kaydı birlikte önem taşır.",
+        "items": []
+      },
+      {
+        "id": "bolum-4",
+        "heading": "Başvuru ve dönem hazırlığı",
+        "text": "Adayın işe giriş öncesi durumu ve işyerinin çalışan ortalamasını belgeleyin. Tek bir süreyi bütün çalışanlara uygulamayın.",
+        "items": [
+          "İşyeri ve çalışan kayıtlarını doğrulayın.",
+          "İlgili kanun numarası ve dönem bilgisini kontrol edin.",
+          "Sonuçları dönem raporuyla karşılaştırın."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Bu sayfa kişiye özel uygunluk sonucu verir mi?",
+        "answer": "Hayır. Bu içerik ilgili teşviki anlamaya yardımcı olur. İşletme ve çalışan koşulları ilgili dönem için birlikte değerlendirilmelidir."
+      },
+      {
+        "question": "Hesaplama ve raporlamayı nereden inceleyebilirim?",
+        "answer": "SGK Teşvik Programı ve hesaplama özellikleri sayfalarından ürünün işleyişini inceleyebilirsiniz."
+      }
+    ],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "/program-ozellikleri/sgk-tesvik-raporlari/",
+      "/kategori/sgk-tesvikleri/"
+    ],
+    "source": "https://www.segika.com/sgk-tesvikleri/6111-sgk-tesvik/",
+    "code": "6111",
+    "reportCode": "06111",
+    "basis": "4447 sayılı Kanun, geçici madde 10",
+    "officialSource": "https://sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+    "checkedOn": "2026-12-01"
+  },
+  "/sgk-tesvikleri/6322-sgk-tesvik/": {
+    "title": "6322 SGK Teşvik",
+    "hero": "Yatırım ve istihdama bağlı prim desteği",
+    "lead": "Yatırım teşvik belgesi, bölge ve istihdam kapsamını birlikte inceleyin.",
+    "widget": "article",
+    "panels": [],
+    "sections": [
+      {
+        "id": "bolum-1",
+        "heading": "Kapsam ve amaç",
+        "text": "Yatırım teşvik belgesine bağlı sigorta primi desteğidir. Kapsam ve süre yatırım kararına, belgeye ve işyerinin bulunduğu yere göre farklılaşabilir.",
+        "items": []
+      },
+      {
+        "id": "bolum-2",
+        "heading": "Yararlanma koşullarını birlikte kontrol edin.",
+        "text": "Çalışan ve işyeri koşullarını ilgili bordro dönemi için birlikte ele alın. Aşağıdaki başlıklar bir kontrol özeti sunar; ayrıntılar resmi kaynakta yer alır.",
+        "items": [
+          "Yatırım teşvik belgesi",
+          "Gereken hallerde tamamlama vizesi",
+          "Bildirimlerin ve prim ödemelerinin süresinde olması",
+          "SGK ve vergi borcu koşulları",
+          "Kayıt dışı ve sahte sigortalılık kontrolü"
+        ]
+      },
+      {
+        "id": "bolum-3",
+        "heading": "Dönem ve destek kapsamı",
+        "text": "Destek süresi ve kapsamı yatırım belgesiyle ilgili kararlar üzerinden değerlendirilir. Geçmişte yayımlanan sabit bölge tablolarını yeni yatırım için doğrudan kullanmayın.",
+        "items": []
+      },
+      {
+        "id": "bolum-4",
+        "heading": "Başvuru ve dönem hazırlığı",
+        "text": "Yatırım belgesi, tamamlama vizesi, destek süresi ve ilgili istihdam kayıtlarını aynı çalışma dosyasında izleyin.",
+        "items": [
+          "İşyeri ve çalışan kayıtlarını doğrulayın.",
+          "İlgili kanun numarası ve dönem bilgisini kontrol edin.",
+          "Sonuçları dönem raporuyla karşılaştırın."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Bu sayfa kişiye özel uygunluk sonucu verir mi?",
+        "answer": "Hayır. Bu içerik ilgili teşviki anlamaya yardımcı olur. İşletme ve çalışan koşulları ilgili dönem için birlikte değerlendirilmelidir."
+      },
+      {
+        "question": "Hesaplama ve raporlamayı nereden inceleyebilirim?",
+        "answer": "SGK Teşvik Programı ve hesaplama özellikleri sayfalarından ürünün işleyişini inceleyebilirsiniz."
+      }
+    ],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "/program-ozellikleri/sgk-tesvik-raporlari/",
+      "/kategori/sgk-tesvikleri/"
+    ],
+    "source": "https://www.segika.com/sgk-tesvikleri/6322-sgk-tesvik/",
+    "code": "6322",
+    "reportCode": "16322 / 26322",
+    "basis": "5510 sayılı Kanun, ek madde 2 ve ilgili yatırım kararları",
+    "officialSource": "https://sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+    "checkedOn": "2026-12-01"
+  },
+  "/kategori/sgk-tesvikleri/": {
+    "title": "SGK Teşvikleri",
+    "hero": "Teşvikleri konularına göre inceleyin.",
+    "lead": "Engelli istihdamından Ar-Ge’ye, yatırım desteğinden prim indirimine kadar teşvik içeriklerini bulun.",
+    "widget": "listing",
+    "panels": [],
+    "sections": [],
+    "faq": [],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/sgk-vizite-programi/",
+      "/konu/sgk-tesvik-hesaplama/"
+    ],
+    "source": "https://www.segika.com/kategori/sgk-tesvikleri/",
+    "listingGroup": "articles"
+  },
+  "/konu/sgk-tesvik-hesaplama/": {
+    "title": "SGK Teşvik Hesaplama İçerikleri",
+    "hero": "Teşvik hesabını ilgilendiren içerikler.",
+    "lead": "Hesaplama, raporlama, simülasyon ve aday sorgulama özellikleri arasında ihtiyacınıza uygun konuyu bulun.",
+    "widget": "listing",
+    "panels": [],
+    "sections": [],
+    "faq": [],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/sgk-vizite-programi/"
+    ],
+    "source": "https://www.segika.com/konu/sgk-tesvik-hesaplama/",
+    "listingGroup": "incentives"
+  },
+  "/konu/sgk-vizite-sistemi/": {
+    "title": "SGK Vizite Sistemi İçerikleri",
+    "hero": "Vizite süreçlerini birlikte inceleyin.",
+    "lead": "Sağlık raporu takibi, otomatik onaylama ve iş kazası kayıt takibi hakkında bilgi alın.",
+    "widget": "listing",
+    "panels": [],
+    "sections": [],
+    "faq": [],
+    "related": [
+      "/sgk-tesvik-programi/",
+      "/sgk-vizite-programi/"
+    ],
+    "source": "https://www.segika.com/konu/sgk-vizite-sistemi/",
+    "listingGroup": "vizite"
+  }
+}

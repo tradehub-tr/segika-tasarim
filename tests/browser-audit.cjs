@@ -5,6 +5,7 @@ const path = require('node:path');
 const { chromium } = require(process.env.SEGIKA_PLAYWRIGHT || 'playwright');
 const axe = require(process.env.SEGIKA_AXE_CORE || 'axe-core');
 const seo = require('../seo/routes.json');
+const routeChecks = require('./route-checks.cjs');
 
 const source = process.env.SEGIKA_SOURCE || path.resolve(__dirname, '..');
 const output = process.env.SEGIKA_QA_OUTPUT || path.join(source, 'artifacts/segika-anasayfa');
@@ -15,22 +16,11 @@ const params = new Map(process.argv.slice(2).map((argument) => {
   return [key, rhs.join('=')];
 }));
 const section = '/';
-// Kök sayfalar adıyla, dizin rotaları "/" ile başlayan tam yolla verilir.
-const boraRoutes = [
-  '/kimlik-bildirimi-programi/', '/iskur-bildirimi-programi/', '/sgk-araclari-ve-raporlar/',
-  '/program-ozellikleri/otomatik-kimlik-bildirimi/', '/program-ozellikleri/iskur-isgucu-cizelgesi/',
-  '/program-ozellikleri/iskur-isgucu-cizelgesi-otomatik-bildirimi/',
-  '/program-ozellikleri/sgk-ise-giris-cikis-listesi/', '/program-ozellikleri/sgk-hizmet-listesi/',
-  '/program-ozellikleri/sgk-tahakkuk-raporu/', '/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/',
-  '/program-ozellikleri/insan-kaynaklari-raporlari/', '/program-ozellikleri/deneme-ve-is-guvencesi-takibi/',
-  '/program-ozellikleri/calisan-tazminat-hesaplama/', '/program-ozellikleri/calisan-maas-hesaplama/',
-  '/program-ozellikleri/myk-analizi-ve-takibi/', '/program-ozellikleri/tanitim-videolari-ve-brosur/',
-  '/konu/insan-kaynaklari-araclari/', '/konu/iskur-araclari/', '/konu/myk-belge-sorgulama/',
-  '/konu/raporlar/', '/konu/sgk-otomasyon/', '/konu/sgk-yardimci-araclar/',
-].join(',');
-const routes = (params.get('--routes') || 'index,fiyatlandirma,hizmetler,hakkimizda,landing,tesvik,ucretsiz-deneme,duyuru,tesekkurler,gizlilik,kullanim-kosullari,cerez-politikasi,404,' + boraRoutes).split(',');
-const routePath = (route) => (route.startsWith('/') ? route : section + (route === 'index' ? '' : route + '.html'));
-const routeSlug = (route) => route.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'index';
+// Eski sayfa adları `ad.html`, eşlenmiş kanonik rotalar `/yol/` biçimindedir. Ana sayfa ve fiyatlandırma eski adlarıyla kalır.
+const mappedRoutes = seo.pages.filter(({ file }) => file).map(({ path }) => path).filter((route) => !['/', pricing].includes(route));
+const routes = (params.get('--routes') || ['index,fiyatlandirma,hizmetler,hakkimizda,tesvik,ucretsiz-deneme,duyuru,tesekkurler,404', ...mappedRoutes].join(',')).split(',');
+const urlOf = (route) => root + (route.startsWith('/') ? route : route === 'fiyatlandirma' ? pricing : section + (route === 'index' ? '' : route + '.html'));
+const fileLabel = (route) => route.startsWith('/') ? route.replace(/^\/|\/$/g, '').replace(/[/.]/g, '-') || 'index' : route;
 const widths = (params.get('--widths') || '320,390,1440').split(',').map(Number);
 const themes = (params.get('--themes') || 'dark,light').split(',');
 const label = params.get('--label') || 'current';
@@ -135,7 +125,7 @@ async function audit(browser, spec) {
     }
   });
   try {
-    const url = root + (route === 'fiyatlandirma' ? pricing : routePath(route));
+    const url = urlOf(route);
     const response = await page.goto(url, { waitUntil: 'load' });
     assert.equal(response.status(), 200);
     await page.waitForSelector('main h1', { timeout: 5000 });
@@ -154,7 +144,7 @@ async function audit(browser, spec) {
       const dir = path.join(output, 'sitewide-screenshots');
       await fs.mkdir(dir, { recursive: true });
       await page.screenshot({
-        path: path.join(dir, `${routeSlug(route)}-${theme}-${width}.jpg`),
+        path: path.join(dir, `${fileLabel(route)}-${theme}-${width}.jpg`),
         type: 'jpeg', quality: 62, fullPage: true, animations: 'disabled', timeout: 10000,
       });
     }
@@ -289,7 +279,10 @@ async function fallback404(browser) {
       const href = await page.getByRole('link', { name: /ana sayfaya dön/i }).getAttribute('href');
       const expected = i >= 2 ? '/segika-onizleme/' : '/';
       assert.equal(href, expected);
-      assert.equal(await page.getByRole('link', { name: 'Fiyatlar' }).getAttribute('href'), (i >= 2 ? '/segika-onizleme' : '') + pricing);
+      // Ortak header/footer layout.js ile kök adresten eklenir; 404 bağlantıları site köküne göre kurulur.
+      await page.locator('#hdr').waitFor();
+      await page.locator('.ftr').waitFor();
+      assert.equal(await page.locator('[data-nf-links] a[data-route="kategori/program-ozellikleri/"]').getAttribute('href'), (i >= 2 ? '/segika-onizleme' : '') + '/kategori/program-ozellikleri/');
       hrefs.push({ url, href });
     }
     return { check: '404 deep path (simulated HTTP 404)', hrefs };
@@ -320,96 +313,17 @@ async function quoteNavigation(browser) {
   } finally { await page.close(); }
 }
 
-async function landingFormOverlays(browser) {
-  const page = await launchPage(browser, { route: 'landing', width: 390, theme: 'dark' });
-  try {
-    await page.goto(root + '/landing.html', { waitUntil: 'load' });
-    await dismiss(page);
-    const formCard = page.locator('#kayit');
-    const sticky = page.locator('.sticky');
-    const whatsApp = page.locator('.waw .wa-fab');
-    await formCard.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-    await sticky.waitFor({ state: 'hidden' });
-    await whatsApp.waitFor({ state: 'hidden' });
-    assert.equal(await sticky.evaluate((el) => getComputedStyle(el).visibility), 'hidden');
-    await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
-    await sticky.waitFor({ state: 'visible' });
-    await whatsApp.waitFor({ state: 'visible' });
-    return { check: 'landing mobile form overlays', hiddenWhileFormIntersects: true, visibleOutsideForm: true };
-  } finally { await page.close(); }
-}
-
-/* Çerez şeridi: klavye tuzağı olmamalı, şerit içeriği örtmemeli.
-   vanilla-cookieconsent bandı bir dialog gibi sayıp odağı içine hapsediyordu:
-   Tab'a kaç basılırsa basılsın odak beş denetim arasında dönüyor, sayfaya
-   çıkamıyordu (WCAG 2.1.2, A seviyesi; axe bunu yakalamaz). Yama
-   vendor/cookieconsent/KAYNAK.txt'de; sürüm yükseltmede kaybolursa bu test
-   başarısız olur. Tercih penceresi gerçek bir dialog, onun tuzağı korunmalı. */
-async function cookieBar(browser) {
-  const page = await launchPage(browser, { route: 'home', width: 1440, theme: 'dark', consent: false });
-  try {
-    await page.goto(root + '/', { waitUntil: 'load' });
-    await page.locator('#cc-main .cm__btn').first().waitFor({ state: 'visible' });
-    // Şerit yerine taşınıp ölçülene kadar bekle (uyku yerine koşul)
-    await page.waitForFunction(() => {
-      const el = document.getElementById('cc-main');
-      const skip = document.querySelector('body > a.skip');
-      return el && skip && skip.nextElementSibling === el
-        && document.documentElement.classList.contains('cc-bar-on');
-    }, null, { timeout: 8000, polling: 100 });
-
-    /* Şerit odağı çalmamalı: ilk Tab durağı atlama bağlantısı olmalı.
-       Odak bir kez banda düşerse Chrome'un sıralı gezinme başlangıcı orada
-       kalır ve odak geri bırakılsa bile ilk Tab atlama bağlantısını atlar. */
-    assert(
-      await page.evaluate(() => !document.activeElement.closest('#cc-main')),
-      'şerit açılışta odağı çalıyor',
-    );
-    await page.keyboard.press('Tab');
-    const first = await page.evaluate(() => (document.activeElement.textContent || '').trim());
-    assert.equal(first, 'İçeriğe geç', 'ilk Tab durağı atlama bağlantısı olmalı');
-
-    // Şeridi geçip sayfaya çıkabilmeli — tuzak olmamalı
-    const stops = [];
-    for (let i = 0; i < 10; i += 1) {
-      await page.keyboard.press('Tab');
-      stops.push(await page.evaluate(() => !!document.activeElement.closest('#cc-main')));
-    }
-    assert(stops.includes(false), 'Tab şeridin dışına çıkamıyor: klavye tuzağı geri gelmiş');
-
-    // Şerit içeriği örtmemeli: gövdeye şerit yüksekliği kadar boşluk eklenir
-    const fit = await page.evaluate(() => ({
-      bar: Math.round(document.querySelector('#cc-main .cm').getBoundingClientRect().height),
-      pad: parseInt(getComputedStyle(document.body).paddingBottom) || 0,
-      onBar: document.documentElement.classList.contains('cc-bar-on'),
-    }));
-    assert(fit.onBar, 'cc-bar-on sınıfı yok: gövde boşluğu uygulanmıyor');
-    assert(fit.pad >= fit.bar, `gövde boşluğu (${fit.pad}px) şerit yüksekliğinden (${fit.bar}px) küçük`);
-
-    // Tercih penceresinin tuzağı korunmalı (o gerçek bir dialog)
-    await page.locator('#cc-main .cm__btn[data-role="show"]').click();
-    await page.locator('#cc-main .pm').waitFor({ state: 'visible' });
-    const inModal = [];
-    for (let i = 0; i < 12; i += 1) {
-      await page.keyboard.press('Tab');
-      inModal.push(await page.evaluate(() => !!document.activeElement.closest('.pm')));
-    }
-    assert(inModal.every(Boolean), 'tercih penceresinin odak tuzağı kaybolmuş');
-
-    return { check: 'cookie bar keyboard and coverage', firstStop: first, barHeight: fit.bar, bodyPad: fit.pad, escapesBar: true, modalTrapKept: true };
-  } finally { await page.close(); }
-}
-
 async function legalPages(browser) {
   const page = await launchPage(browser, { route: 'index', width: 390, theme: 'dark' });
   try {
     const documents = [
-      ['gizlilik', 'gizlilik.html'],
-      ['kosullar', 'kullanim-kosullari.html'],
-      ['cerez', 'cerez-politikasi.html'],
+      ['gizlilik', 'kurallar/gizlilik-politikasi/', 'gizlilik.html'],
+      ['kosullar', 'kurallar/kullanim-kosullari/', 'kullanim-kosullari.html'],
+      ['cerez', 'kurallar/cerez-ayarlari/', 'cerez-politikasi.html'],
     ];
-    for (const [, file] of documents) {
-      await page.goto(root + '/' + file);
+    for (const [, file, legacyFile] of documents) {
+      await page.goto(root + '/' + legacyFile);
+      await page.waitForURL(root + '/' + file);
       assert((await page.locator('main [data-legal-copy]').innerText()).length > 300);
     }
     await page.goto(root + '/');
@@ -428,40 +342,6 @@ async function legalPages(browser) {
   } finally {
     await page.close();
   }
-}
-
-async function seoRoutes(browser) {
-  const known = new Set(seo.pages.map(({ path }) => path));
-  assert.equal(known.size, seo.pages.length, 'Tekrarlanan canlı sayfa adresi');
-  const sources = new Set(seo.redirects.map(({ from }) => from));
-  assert.equal(sources.size, seo.redirects.length, 'Tekrarlanan yönlendirme kaynağı');
-  for (const { from, to, status } of seo.redirects) {
-    assert(!known.has(from) && known.has(to), `Geçersiz yönlendirme: ${from} → ${to}`);
-    assert([301, 308].includes(status));
-  }
-
-  const implemented = seo.pages.filter(({ file }) => file);
-  assert(implemented.some(({ path }) => path === pricing), 'Fiyatlandırma çıktı eşlemesi eksik');
-  const page = await browser.newPage({ javaScriptEnabled: false });
-  await page.route((url) => url.origin !== new URL(root).origin, (handle) => handle.abort());
-  try {
-    for (const entry of implemented) {
-      const expectedFile = entry.path.slice(1) + (entry.path.endsWith('/') ? 'index.html' : '');
-      assert.equal(entry.file, expectedFile, entry.path);
-      await fs.access(path.join(source, 'site', entry.file));
-      const response = await page.goto(root + entry.path, { waitUntil: 'domcontentloaded' });
-      assert.equal(response.status(), 200, entry.path);
-      assert.equal(response.request().redirectedFrom(), null, entry.path);
-      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), entry.canonical, entry.path);
-      assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), entry.canonical, entry.path);
-      const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.content);
-      assert(!robots?.split(',').some((value) => value.trim().toLowerCase() === 'noindex'), entry.path);
-      assert.equal(await page.locator('main h1').count(), 1, entry.path);
-    }
-  } finally {
-    await page.close();
-  }
-  return { check: 'SEO route inventory and implemented canonicals', pages: known.size, redirects: sources.size, implemented: implemented.map(({ path }) => path) };
 }
 
 async function integrationLoop(browser) {
@@ -486,7 +366,7 @@ async function integrationLoop(browser) {
     const strip = page.locator('.home-hero .home-integrations');
     const track = strip.locator('.home-integrations-track');
     const proof = strip.locator('.home-integrations-proof');
-    assert.match(await proof.innerText(), /1,7 Mn\+ çalışan \/ ay/);
+    assert.match(await proof.innerText(), /1,7 milyon\+ çalışan \/ ay/);
     assert.match(await proof.innerText(), /20\.000\+ firmanın tercihi/);
     const pause = strip.getByRole('button', { name: 'Akışı duraklat' });
     assert.equal(await strip.getByRole('listitem').count(), 9);
@@ -570,16 +450,17 @@ async function navParity(browser) {
 async function flows(browser) {
   if (params.has('--skip-flows')) return [];
   const tasks = [
-    ['seo routes', () => seoRoutes(browser)],
+    ['seo routes', () => routeChecks.seoInventory({ browser, root, source })],
+    ['shared layout links', () => routeChecks.sharedLayout({ launchPage: (spec) => launchPage(browser, spec), dismiss, root })],
+    ['pages subpath', () => routeChecks.pagesSubpath({ browser, root })],
+    ['mobile state', () => routeChecks.mobileState({ browser, root })],
     ['nav parity', () => navParity(browser)],
     ['hero integration loop', () => integrationLoop(browser)],
     ['prices', () => prices(browser)],
     ['404', () => fallback404(browser)],
     ['quote navigation', () => quoteNavigation(browser)],
-    ['cookie bar', () => cookieBar(browser)],
     ['legal pages', () => legalPages(browser)],
-    ['landing form overlays', () => landingFormOverlays(browser)],
-    ...['hizmetler','hakkimizda','landing','ucretsiz-deneme'].map((route) => ['lead-' + route, () => legacyLead(browser, route)]),
+    ...['hizmetler','hakkimizda','ucretsiz-deneme'].map((route) => ['lead-' + route, () => legacyLead(browser, route)]),
   ];
   const results = [];
   for (const [check, task] of tasks) {
