@@ -1,0 +1,18 @@
+{
+  "kind": "sector-map",
+  "componentFramesOmitFixedHeader": true,
+  "consentDismissedViaVisibleControl": true,
+  "normal": {
+    "animationsDuringTransition": 10,
+    "selectedStage": "2",
+    "manualSelectionPaused": true
+  },
+  "reduced": {
+    "running": "false",
+    "animations": 0
+  },
+  "mobile320": {
+    "overflow": false,
+    "smallMainText": []
+  }
+}

@@ -1,0 +1,18 @@
+WARN  /sgk-tesvik-programi/         missing og:image
+WARN  /sgk-tesvik-programi/         missing twitter:card
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+WARN  /sgk-tesvik-programi/         ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_d_QF5e.ttf (use woff2)
+WARN  /sgk-tesvik-programi/         ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_dNQF5e.ttf (use woff2)
+WARN  /sgk-tesvik-programi/         ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_ehR15e.ttf (use woff2)
+WARN  /sgk-tesvik-programi/         ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_eYR15e.ttf (use woff2)
+WARN  /sgk-tesvik-programi/         ttf/otf font shipped: pxiByp8kv8JHgFVrLCz7V1s.ttf (use woff2)
+WARN  /sgk-tesvik-programi/         ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbmyWckg.ttf (use woff2)
+WARN  /sgk-tesvik-programi/         ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbl6Wckg.ttf (use woff2)
+WARN  /sgk-tesvik-programi/         ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbrKRckg.ttf (use woff2)
+WARN  /sgk-tesvik-programi/         ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbouRckg.ttf (use woff2)
+WARN  /sgk-tesvik-programi/         fonts 502 KB (fewer weights, variable font, subset)
+
+1 pages crawled from http://127.0.0.1:8765/sgk-tesvik-programi/
+heaviest page /sgk-tesvik-programi/: ~624 KB | html 5 | JS 30 (gz) | CSS 62 (gz) | fonts 502 | images 25
+0 FAIL, 14 WARN

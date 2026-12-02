@@ -1,0 +1,27 @@
+{
+  "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+  "consentDismissed": true,
+  "keyboard": [
+    {
+      "tag": "A",
+      "id": "",
+      "text": "İçeriğe geç"
+    },
+    {
+      "tag": "MAIN",
+      "id": "main",
+      "text": "Ana sayfa\n\n6322 SGK Teşvik\n\n\n\n\n6322 SGK Teşvik\nYat"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "text": "Ana sayfa"
+    }
+  ],
+  "mainHiddenText": [],
+  "mobile320": {
+    "overflow": false,
+    "scrollY": 398,
+    "tableScroll": []
+  }
+}

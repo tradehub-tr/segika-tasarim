@@ -1,0 +1,75 @@
+{
+  "idea": "Segika makes SGK incentive reporting understandable through an example dashboard and a staged comparison of calculated, declared and difference amounts.",
+  "criteria": {
+    "Design": {
+      "score": 7,
+      "evidence": "d-01-hero.png and s-desktop-consented.png show controlled dark-green typography, a strong two-column hierarchy and a legible example dashboard; s-reduced-scene.png extends the palette into a subject-specific comparison. d-02-scroll.png uses much safer text-and-rule composition, and the large consent panel obscures the dashboard in d-01 and much of the phone viewport in m-01."
+    },
+    "Usability": {
+      "score": 7,
+      "evidence": "s-desktop-consented.png makes the purpose and CTA clear; m-01-hero.png and s-mobile320-hero.png preserve hierarchy. final-verification.json confirms a working first post-consent skip link, keyboard selection that pauses playback and no serious accessibility violations. report.json mobile LCP is 3240 ms; the initial phone consent panel occupies roughly a quarter of the viewport. Hover evidence covers only two controls, so complete primary-target feedback is unverified."
+    },
+    "Creativity": {
+      "score": 7,
+      "evidence": "s-scene-stage0.png and s-scene-stage2.png express the reporting subject through calculated-versus-declared totals and a highlighted 15.600 TL difference, rather than unrelated decoration. The concept is specific but the dashboard, bars, rounded cards and three-step treatment remain familiar UI patterns."
+    },
+    "Content": {
+      "score": 7,
+      "evidence": "s-desktop-consented.png provides concrete months, TL values and a calculated/declared/difference table; m-02-scroll.png distinguishes product Excel export from the page's example CSV. s-reduced-scene.png labels representative data honestly. No customer outcome or substantive real reporting example is present in the supplied frames to earn an 8."
+    }
+  },
+  "developer": {
+    "SemanticsSEO": {
+      "score": 8,
+      "evidence": "audit.txt records 0 FAIL for the crawled page; report.json has one descriptive h1 and the specific title 'SGK Teşvik Raporları | Segika'. audit.txt warns that robots.txt and sitemap are absent. The evidence covers only this page, not cross-page uniqueness."
+    },
+    "Animations": {
+      "score": 7,
+      "evidence": "h-01 rest/hover visibly changes the pause control treatment; h-02 rest/hover changes its background and chevron orientation. report.json hover.noHoverChange and colorOnly are empty for those two sampled controls. s-scene-stage0/stage2 show meaningful stage emphasis, supplement.json records six transition animations, and final-verification.json confirms keyboard pause, offscreen stop and still reduced motion. Both scrollFps fields are 60. Page-to-page continuity and the motion's feel are not evidenced."
+    },
+    "Accessibility": {
+      "score": 7,
+      "evidence": "k-01 through k-04 show clear focus rings. Later final-verification.json supersedes the earlier serious accessible-name violations and confirms the skip link activates main after consent. Reduced motion is still in report.json and supplement.json. report.json reduced.hiddenText remains 52 without later text-parity evidence; the visible reduced frames retain their displayed text, so this count needs explanation rather than being treated as 52 proven missing passages."
+    },
+    "WPO": {
+      "score": 7,
+      "evidence": "audit.txt reports approximately 235 KB total and 36 KB gzipped JS; report.json mobile CLS is 0, no loader, and mobile scroll is 60 fps. Throttled mobile LCP of 3240 ms exceeds the 2500 ms rubric threshold, despite fast desktop LCP of 76 ms."
+    },
+    "Responsive": {
+      "score": 8,
+      "evidence": "m-01 through m-03 compose the content in readable single columns with generous controls. s-mobile320-hero.png and s-mobile320-scene.png preserve the dashboard and stack the comparison coherently at 320 px. report.json mobile overflowX is false and smallTargets is empty; supplement.json confirms no 320 px overflow or small main text."
+    },
+    "Metadata": {
+      "score": 8,
+      "evidence": "audit.txt has 0 FAIL, including no reported metadata failures; report.json confirms a page-specific title. No positive evidence of additional metadata craft beyond the passing audit warrants a higher score."
+    }
+  },
+  "overall": 7,
+  "fixes": [
+    {
+      "issue": "The consent panel competes with the main product explanation.",
+      "evidence": "d-01-hero.png covers the report's right columns; m-01-hero.png and m-02-scroll.png devote roughly a quarter of the viewport to the persistent panel.",
+      "change": "Reduce consent-panel padding and secondary-link footprint on phones, and use a compact initial presentation that keeps both consent choices readily available while exposing more of the reporting example."
+    },
+    {
+      "issue": "Throttled mobile first content is slower than the rubric target.",
+      "evidence": "report.json mobile.vitals.lcpMs = 3240 for h1#ap-title; audit.txt reports 123 KB fonts out of approximately 235 KB total.",
+      "change": "Investigate the heading's critical font and stylesheet path, prioritize the needed font subset or a metrically compatible immediate fallback, and remeasure throttled LCP below 2500 ms."
+    },
+    {
+      "issue": "The reporting comparison has a useful idea but its graphics explain little beyond the totals.",
+      "evidence": "s-reduced-scene.png contrasts three calculated bars against three unlabeled declared strokes; stage0/stage2 mainly shift emphasis while the figures remain visible.",
+      "change": "Label corresponding periods on both sides and display their matched calculated, declared and difference figures so each selected stage explains how the total difference is formed."
+    },
+    {
+      "issue": "Reduced-motion text parity is unresolved.",
+      "evidence": "report.json reduced.hiddenText = 52; final-verification.json verifies stillness and accessible-name repairs but contains no later hidden-text result.",
+      "change": "Inspect the flagged nodes, distinguish inactive duplicate scene content from essential prose, and record a fresh reduced-motion text-parity result; keep all essential content readable."
+    },
+    {
+      "issue": "Discovery support is absent from the audited site.",
+      "evidence": "audit.txt warns of no robots.txt and no sitemap.",
+      "change": "Provide a valid robots.txt and sitemap covering canonical public pages."
+    }
+  ]
+}

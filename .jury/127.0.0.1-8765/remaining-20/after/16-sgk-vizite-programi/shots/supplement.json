@@ -1,0 +1,27 @@
+{
+  "path": "/sgk-vizite-programi/",
+  "consentDismissed": true,
+  "keyboard": [
+    {
+      "tag": "A",
+      "id": "",
+      "text": "İçeriğe geç"
+    },
+    {
+      "tag": "MAIN",
+      "id": "main",
+      "text": "Ana sayfa\n\nSGK Vizite Programı\n\n\n\n\nSGK Vizite Prog"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "text": "Ana sayfa"
+    }
+  ],
+  "mainHiddenText": [],
+  "mobile320": {
+    "overflow": false,
+    "scrollY": 325,
+    "tableScroll": []
+  }
+}

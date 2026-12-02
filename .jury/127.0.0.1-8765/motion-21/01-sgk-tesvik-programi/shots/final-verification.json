@@ -1,0 +1,61 @@
+{
+  "path": "/sgk-tesvik-programi/",
+  "postConsentKeyboard": {
+    "first": {
+      "tag": "A",
+      "class": "skip",
+      "label": "İçeriğe geç",
+      "href": "#main"
+    },
+    "focusAfterActivation": "main",
+    "passed": true
+  },
+  "reducedMainHiddenText": [],
+  "finalAccessibility": {
+    "path": "/sgk-tesvik-programi/",
+    "name": "No serious accessibility violations",
+    "passed": true,
+    "detail": []
+  },
+  "motionBehavior": [
+    {
+      "path": "/sgk-tesvik-programi/",
+      "name": "Exactly one subject-specific scene",
+      "passed": true
+    },
+    {
+      "path": "/sgk-tesvik-programi/",
+      "name": "Visible playback advances automatically",
+      "passed": true
+    },
+    {
+      "path": "/sgk-tesvik-programi/",
+      "name": "Tab visibility signal suspends playback",
+      "passed": true
+    },
+    {
+      "path": "/sgk-tesvik-programi/",
+      "name": "Keyboard stage selection pauses playback",
+      "passed": true
+    },
+    {
+      "path": "/sgk-tesvik-programi/",
+      "name": "Offscreen playback stops",
+      "passed": true
+    },
+    {
+      "path": "/sgk-tesvik-programi/",
+      "name": "Reduced motion leaves the scene still",
+      "passed": true,
+      "detail": {
+        "runningAnimations": 0
+      }
+    },
+    {
+      "path": "/sgk-tesvik-programi/",
+      "name": "Reduced motion removes the play control",
+      "passed": true
+    }
+  ],
+  "note": "Later verification after the stage accessible-name correction; earlier report.json a11y counts may predate this fix."
+}

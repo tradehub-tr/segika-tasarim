@@ -1,0 +1,85 @@
+{
+  "idea": "A calm green employer guide explains disability-employment premium support under notification code 14857 and directs readers toward Segika assistance.",
+  "criteria": {
+    "Design": {
+      "score": 7,
+      "evidence": "d-01-hero and s-keyboard-main: clear large headline, restrained dark/light green palette, aligned article/contents columns and legible hierarchy. d-03-scroll and r-02-mid: one related card left alone above an oversized generic conversion section weakens page rhythm. h-02 pairs show a filled hover surface and rotated chevron; h-01 shows only a modest opacity response."
+    },
+    "Usability": {
+      "score": 7,
+      "evidence": "s-mobile320-consented/content: clear heading, full-width CTA, stacked contents and legal summary with no overflow; supplement.keyboard confirms skip link reaches MAIN. k-01..04 show visible consent focus. m-01..04: persistent consent panel occupies a substantial part of the phone viewport until dismissed. mobile.vitals.lcpMs=3124; mobile.scrollFps.fps=60."
+    },
+    "Creativity": {
+      "score": 6,
+      "evidence": "d-01-hero, d-02-scroll and s-mobile320-content use familiar SaaS hero/article/contents patterns. Legal code and law summary provide subject context but do not substantially shape the visual idea. d-90..91 receipt motif is on the navigation destination and does not establish a distinctive concept for this guide."
+    },
+    "Content": {
+      "score": 7,
+      "evidence": "s-keyboard-main and s-mobile320-content name law 4857 article 30 and code 14857; d-02-scroll supplies preparation steps, source links and a checked date. The visible steps remain broad record-verification advice; no worked support example is demonstrated in the supplied frames."
+    }
+  },
+  "developer": {
+    "SemanticsSEO": {
+      "score": 7,
+      "evidence": "audit.txt: 0 FAIL across one crawled page, but no robots.txt or sitemap. report.desktop.h1 contains one meaningful heading and title is page-specific; supplement.keyboard confirms MAIN. Cross-page title uniqueness and real 404 behavior are untested by this evidence."
+    },
+    "Animations": {
+      "score": 6,
+      "evidence": "h-02 rest/hover has a background capsule and chevron rotation; h-01 has a subtle opacity response, with noHoverChange/colorOnly empty. d-90-a..c already show the destination, with consent fading in; a continuous page-to-page treatment is not demonstrated. Both scroll passes report 60fps; reduced.moving=false. Motion feel and unrecorded CTA hovers are untested."
+    },
+    "Accessibility": {
+      "score": 7,
+      "evidence": "a11y.serious=0 and violations=[]; k-01..04 show clear focus rings. supplement.keyboard starts with İçeriğe geç then MAIN, correcting the consent-trapped initial report interpretation. reduced.hiddenText=52 is not evidence of lost article text: supplement.mainHiddenText=[] and r frames retain content. 44 contrast checks remain unresolved; small source links are reported below 24px."
+    },
+    "WPO": {
+      "score": 7,
+      "evidence": "mobile throttled LCP=3124ms exceeds 2500ms, although its measured element is consent copy. CLS=0, no loader and 60fps are strong. audit.txt estimates 605KB total and 32KB gzipped JS, but 502KB fonts and multiple TTF files are avoidable weight. desktop LCP=260ms."
+    },
+    "Responsive": {
+      "score": 7,
+      "evidence": "m-01..04 and s-mobile320-consented/content show deliberate full-width CTAs and stacked content; report.mobile.overflowX=false and supplement.mobile320.overflow=false. mobile.smallTargets includes a 167x17 source link; desktop has several 17–21px links. Initial consent panel covers much of the mobile reading area."
+    },
+    "Metadata": {
+      "score": 6,
+      "evidence": "audit.txt records missing og:image and twitter:card. It reports 0 FAIL, but no working share image is demonstrated. Other absent failures should not be interpreted as proof of every metadata case."
+    }
+  },
+  "overall": 6.8,
+  "fixes": [
+    {
+      "issue": "Guide specificity stops short of a useful example.",
+      "evidence": "d-02-scroll preparation steps are broad record and period checks; legal summary in s-keyboard-main gives code and law but no calculation example in supplied frames.",
+      "change": "Add a compact, clearly labelled illustrative 14857 example and concrete document/checklist details next to the legal summary, with a direct official reference and relevant period caveats."
+    },
+    {
+      "issue": "Related-content and closing-section rhythm becomes sparse and generic.",
+      "evidence": "d-03-scroll and r-02-mid leave the final related card alone across a three-column region before the large closing CTA.",
+      "change": "Balance the related links into an intentional complete row or narrower grouped list, reduce the gap beneath it, and tighten the closing CTA spacing for this short guide."
+    },
+    {
+      "issue": "Initial phone consent occupies a large persistent reading area.",
+      "evidence": "m-01..04 show the same large overlay across hero, body and footer; s-keyboard-main and s-mobile320-consented show the content works after dismissal.",
+      "change": "Reduce initial consent copy and vertical padding while retaining equally clear accept, necessary-only and preferences actions; preserve the demonstrated keyboard focus behavior."
+    },
+    {
+      "issue": "Throttled mobile largest paint misses the target.",
+      "evidence": "mobile.vitals.lcpMs=3124, measured on consent copy; audit.txt fonts=502KB with multiple TTF resources.",
+      "change": "Ship subset WOFF2 fonts with fewer weights and prioritize the initial text/consent font path; remeasure throttled LCP after this targeted reduction."
+    },
+    {
+      "issue": "Small inline source targets miss the 24px baseline.",
+      "evidence": "mobile.smallTargets reports a 167x17 source link; desktop.smallTargets lists 17–21px links.",
+      "change": "Give standalone source links at least 24px line boxes or padded target areas while keeping the article text density."
+    },
+    {
+      "issue": "Share and crawl metadata are incomplete.",
+      "evidence": "audit.txt: missing og:image, twitter:card, robots.txt and sitemap.",
+      "change": "Add a loading page-relevant social image, Twitter card metadata, robots file and sitemap. Verify image response and crawl discovery."
+    },
+    {
+      "issue": "Interaction and accessibility coverage is incomplete, not proven broken.",
+      "evidence": "Only two header hover targets were sampled; 44 contrast checks remain for review; transition frames do not capture an identifiable connective page treatment. supplement.mainHiddenText=[] counters the raw reduced.hiddenText lead.",
+      "change": "Capture guide CTA/link hover and focus states, verify contrast manually, and record the full navigation transition before deciding whether additional motion or accessibility fixes are needed."
+    }
+  ]
+}

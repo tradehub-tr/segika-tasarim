@@ -22,6 +22,14 @@ module.exports = async function auditInteractions(page, root = 'http://127.0.0.1
   check('Report workplace filter recalculates total', await page.locator('[data-report-total]').textContent() === '27.000 TL');
   await choose('ap-period', 'Nisan – Haziran');
   check('Report period filter recalculates rows', await page.locator('[data-report-total]').textContent() === '36.000 TL' && (await page.locator('[data-report-rows]').textContent()).includes('Nisan'));
+  check('Chart labels follow report period and business filters', (await page.locator('[data-bar-period]').allTextContents()).join(',') === 'Nisan,Mayıs,Haziran' && (await page.locator('[data-bar-value]').allTextContents()).join(',') === '11.000 TL,12.000 TL,13.000 TL');
+  await page.locator('[data-ap-widget]').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.waw')).visibility === 'hidden');
+  check('Floating contact does not cover the mobile example', !await page.locator('.wa-fab').isVisible());
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.waw')).visibility === 'visible');
+  check('Floating contact returns after the reading area', await page.locator('.wa-fab').isVisible());
+  check('Comparison scene uses the actual selected report totals', await page.locator('[data-ax-calculated]').textContent() === '36.000 TL' && await page.locator('[data-ax-declared]').textContent() === '28.800 TL' && await page.locator('[data-ax-difference]').textContent() === 'Fark: 7.200 TL');
   const downloaded = page.waitForEvent('download');
   await page.locator('[data-ap-download]').click();
   const download = await downloaded;
@@ -60,9 +68,16 @@ module.exports = async function auditInteractions(page, root = 'http://127.0.0.1
   check('Sector selector updates relevant narrative', (await page.locator('[data-choice-heading]').textContent()).includes('Mükellef'));
   const trigger = page.getByRole('combobox');
   await trigger.press('Home'); await trigger.press('Escape');
-  check('Escape cancels selection', await trigger.getAttribute('data-value') === '10' && await trigger.getAttribute('aria-expanded') === 'false');
+  check('Escape cancels selection', await page.locator('#ap-choice').inputValue() === '10' && await trigger.getAttribute('aria-expanded') === 'false');
   await trigger.press('Home'); await trigger.press('Enter');
-  check('Home/Enter commits first sector', await trigger.getAttribute('data-value') === '0');
+  check('Home/Enter commits first sector', await page.locator('#ap-choice').inputValue() === '0');
+  let keyboardStable = true;
+  for (let i=0;i<5;i++) {
+    await choose('ap-choice', 'Mali müşavirlik');
+    await trigger.press('Home'); await trigger.press('Enter');
+    keyboardStable = keyboardStable && await page.locator('#ap-choice').inputValue() === '0';
+  }
+  check('Sector keyboard selection is stable under a stationary pointer', keyboardStable);
   await go('/sgk-vizite-programi/');
   await page.locator('#ap-tab-2').click();
   check('Vizite switches to accident workflow', (await page.locator('[data-choice-heading]').textContent()).includes('Yeni kayıtları'));
@@ -90,6 +105,13 @@ module.exports = async function auditInteractions(page, root = 'http://127.0.0.1
   check('Original incentive demo still synchronizes devices', await page.locator('[data-demo-count]').evaluateAll(es => es.every(e => e.textContent === '48')));
   const summary = page.locator('.at-faq summary').first(); await summary.focus(); await page.keyboard.press('Enter');
   check('FAQ remains keyboard operable', await page.locator('.at-faq details').first().getAttribute('open') !== null);
+  await go('/sgk-tesvik-programi/');
+  // macOS WebKit uses Option+Tab to include links when full keyboard access is off.
+  await page.keyboard.press(page.context().browser().browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab');
+  check('Full keyboard navigation starts at the skip link after consent', await page.evaluate(() => document.activeElement.matches('a.skip[href="#main"]')));
+  await page.keyboard.press('Enter');
+  check('Skip link moves focus into main', await page.evaluate(() => document.activeElement.id === 'main'));
+  check('Reduced motion leaves main text available', await page.evaluate(() => [...document.querySelectorAll('main :is(h1,h2,h3,p,a)')].every(e => { const s = getComputedStyle(e); return e.getBoundingClientRect().height === 0 || (s.visibility !== 'hidden' && parseFloat(s.opacity) >= .05); })));
   check('No JavaScript exceptions', exceptions.length === 0, exceptions);
   return { browser: page.context().browser().browserType().name(), checks, passed: checks.every(c => c.passed), exceptions };
 };

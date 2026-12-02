@@ -1,0 +1,104 @@
+{
+  "idea": "Segika connects sector-specific employee, payroll and reporting needs through a selectable workspace and a business-to-team workflow.",
+  "criteria": {
+    "Design": {
+      "score": 7,
+      "evidence": [
+        "s-desktop-consented.png: clear oversized headline, controlled green palette and balanced workspace illustration.",
+        "s-reduced-scene.png: legible connected cards and clear selected state; repeated rounded-card compositions remain familiar.",
+        "h-02-rest.png/h-02-hover.png: submenu gains a filled backing and rotates its chevron."
+      ]
+    },
+    "Usability": {
+      "score": 7,
+      "evidence": [
+        "s-mobile320-hero.png and s-mobile320-scene.png: readable single-column composition and usable stage controls.",
+        "final-verification.json: post-consent skip link reaches main; manual stage selection pauses playback.",
+        "report.json mobile.vitals.lcpMs=3288 exceeds 2500ms; m-01-hero.png consent panel covers the workspace until dismissed."
+      ]
+    },
+    "Creativity": {
+      "score": 7,
+      "evidence": [
+        "s-desktop-consented.png: sector selector directly supports the page subject.",
+        "s-scene-stage0.png/s-scene-stage2.png: business, workspace and team form a subject-related explanation, but generic boxes and broad labels limit distinctiveness."
+      ]
+    },
+    "Content": {
+      "score": 7,
+      "evidence": [
+        "s-desktop-consented.png: concrete employee movement, incentive and period-report terminology; mock workspace is explicitly disclosed.",
+        "m-02-scroll.png: relevant questions about missing sectors and incentive eligibility.",
+        "s-mobile320-scene.png: broad workflow descriptions lack a concrete sector example or demonstrated outcome."
+      ]
+    }
+  },
+  "developer": {
+    "SemanticsSEO": {
+      "score": 7,
+      "evidence": [
+        "audit.txt: 0 FAIL, but missing robots.txt and sitemap warnings; crawl covers one page.",
+        "report.json desktop.h1 contains one descriptive heading and title is Sektörel Faydalar | Segika."
+      ]
+    },
+    "Animations": {
+      "score": 7,
+      "evidence": [
+        "s-scene-stage0.png/s-scene-transition.png/s-scene-stage2.png show selected-stage changes; supplement.json records 10 active transition animations.",
+        "h-01 and h-02 pairs show button backing/chevron response; report.json hover.noHoverChange and colorOnly are empty.",
+        "report.json mobile.scrollFps.fps=60; final-verification.json confirms offscreen stop and zero reduced-motion scene animations. Page-transition continuity is not established by supplied frames."
+      ]
+    },
+    "Accessibility": {
+      "score": 7,
+      "evidence": [
+        "final-verification.json supersedes earlier serious violations: no serious violations and working post-consent skip link.",
+        "k-01-focus.png through k-04-focus.png show visible consent-control focus rings.",
+        "report.json reduced.hiddenText=52 remains unresolved; r-01-hero.png and s-reduced-scene.png show readable principal content, so missing content is not established."
+      ]
+    },
+    "WPO": {
+      "score": 7,
+      "evidence": [
+        "report.json throttled mobile LCP=3288ms, CLS=0, no loader and scroll FPS=60.",
+        "audit.txt: approximately 236KB total and 36KB gzipped JavaScript, comfortably within weight limits."
+      ]
+    },
+    "Responsive": {
+      "score": 8,
+      "evidence": [
+        "s-mobile320-hero.png and s-mobile320-scene.png preserve hierarchy and stack workflow cards with connected vertical lines.",
+        "report.json mobile.overflowX=false, mobile.smallTargets=[]; supplement.json mobile320.overflow=false and smallMainText=[]."
+      ]
+    },
+    "Metadata": {
+      "score": 7,
+      "evidence": [
+        "audit.txt reports 0 FAIL for the crawled page; report.json supplies a descriptive title. Audit summary does not individually establish loaded OG image, social tags or favicon, limiting stronger claims."
+      ]
+    }
+  },
+  "overall": 7.0,
+  "fixes": [
+    {
+      "issue": "The workflow explains broad categories without demonstrating the selected sector’s particular benefit.",
+      "evidence": "s-desktop-consented.png selects manufacturing; s-reduced-scene.png still uses generic business/workspace/team labels.",
+      "change": "Carry the selected sector into the three workflow cards with one concrete employee-change example, the relevant payroll task and the resulting team report."
+    },
+    {
+      "issue": "Throttled mobile first meaningful large content misses the performance target.",
+      "evidence": "report.json mobile.vitals.lcpMs=3288, lcpElement=p.at-lead; audit.txt fonts total 123KB.",
+      "change": "Prioritize the lead text paint, inspect font loading and defer noncritical work until after the first screen; target LCP below 2500ms."
+    },
+    {
+      "issue": "Reduced-motion text visibility measurement remains unresolved.",
+      "evidence": "report.json reduced.hiddenText=52; final-verification.json verifies stationary animation but does not replace this field.",
+      "change": "Recheck each reported text node under reduced motion; expose any essential hidden content and record a fresh hiddenText measurement distinguishing intentional hidden panels."
+    },
+    {
+      "issue": "Search discovery endpoints are missing.",
+      "evidence": "audit.txt warns no robots.txt and no sitemap.",
+      "change": "Provide robots.txt referencing a sitemap containing canonical public pages."
+    }
+  ]
+}

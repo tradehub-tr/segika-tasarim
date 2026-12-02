@@ -1,0 +1,46 @@
+{
+  "path": "/kategori/sgk-tesvikleri/",
+  "postConsentKeyboard": {
+    "first": {
+      "tag": "A",
+      "class": "skip",
+      "label": "İçeriğe geç",
+      "href": "#main"
+    },
+    "focusAfterActivation": "main",
+    "passed": true
+  },
+  "reducedMainHiddenText": [],
+  "finalAccessibility": {
+    "path": "/kategori/sgk-tesvikleri/",
+    "name": "No serious accessibility violations",
+    "passed": true,
+    "detail": []
+  },
+  "motionBehavior": [
+    {
+      "path": "/kategori/sgk-tesvikleri/",
+      "name": "Exactly one subject-specific scene",
+      "passed": true
+    },
+    {
+      "path": "/kategori/sgk-tesvikleri/",
+      "name": "Directory topic drives the actual content filter",
+      "passed": true
+    },
+    {
+      "path": "/kategori/sgk-tesvikleri/",
+      "name": "Reset restores the topic index",
+      "passed": true
+    },
+    {
+      "path": "/kategori/sgk-tesvikleri/",
+      "name": "Reduced motion leaves the scene still",
+      "passed": true,
+      "detail": {
+        "runningAnimations": 0
+      }
+    }
+  ],
+  "note": "Later verification after the stage accessible-name correction; earlier report.json a11y counts may predate this fix."
+}

@@ -1,0 +1,569 @@
+[
+  {
+    "path": "/sgk-tesvik-programi/",
+    "title": "SGK Teşvik Programı",
+    "kind": "ledger",
+    "score": 7.14,
+    "criteria": {
+      "Design": 7.4,
+      "Usability": 6.8,
+      "Creativity": 7.2,
+      "Content": 7.2
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 5,
+      "WPO": 7,
+      "Responsive": 7,
+      "Metadata": 8
+    },
+    "screenshots": 25,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/01-sgk-tesvik-programi",
+    "lcpMs": 2708,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+    "title": "SGK Teşvik Hesaplama",
+    "kind": "ledger",
+    "score": 7.35,
+    "criteria": {
+      "Design": 7.5,
+      "Usability": 7,
+      "Creativity": 7.5,
+      "Content": 7.5
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 5,
+      "WPO": 7,
+      "Responsive": 8,
+      "Metadata": 7
+    },
+    "screenshots": 25,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/02-sgk-tesvik-hesaplama",
+    "lcpMs": 3304,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+    "title": "SGK Teşvik Raporları",
+    "kind": "compare",
+    "score": 7,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 8,
+      "Animations": 7,
+      "Accessibility": 7,
+      "WPO": 7,
+      "Responsive": 8,
+      "Metadata": 8
+    },
+    "screenshots": 25,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/03-sgk-tesvik-raporlari",
+    "lcpMs": 3240,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+    "title": "SGK Teşvik Simülasyonu",
+    "kind": "allocation",
+    "score": 7.1,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 8
+    },
+    "developer": {
+      "SemanticsSEO": 8,
+      "Animations": 7,
+      "Accessibility": 7,
+      "WPO": 7,
+      "Responsive": 8,
+      "Metadata": 8
+    },
+    "screenshots": 25,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/04-sgk-tesvik-simulasyonu",
+    "lcpMs": 3292,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+    "title": "SGK Potansiyel Teşvik Sorgulama",
+    "kind": "ledger",
+    "score": 7.0,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 7,
+      "WPO": 7,
+      "Responsive": 7,
+      "Metadata": 8
+    },
+    "screenshots": 25,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/05-sgk-potansiyel-tesvik-sorgulama",
+    "lcpMs": 3084,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/program-ozellikleri/sgk-entegrasyonu/",
+    "title": "SGK Entegrasyonu",
+    "kind": "connect",
+    "score": 7,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 7,
+      "WPO": 7,
+      "Responsive": 8,
+      "Metadata": 7
+    },
+    "screenshots": 25,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/06-sgk-entegrasyonu",
+    "lcpMs": 3224,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/program-ozellikleri/sektorler/",
+    "title": "Sektörel Faydalar",
+    "kind": "connect",
+    "score": 7.0,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 7,
+      "WPO": 7,
+      "Responsive": 8,
+      "Metadata": 7
+    },
+    "screenshots": 25,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/07-sektorler",
+    "lcpMs": 3288,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/kategori/sgk-tesvikleri/",
+    "title": "SGK Teşvikleri",
+    "kind": "directory",
+    "score": 7.0,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 7,
+      "WPO": 7,
+      "Responsive": 7,
+      "Metadata": 8
+    },
+    "screenshots": 23,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/08-sgk-tesvikleri",
+    "lcpMs": 3164,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+    "title": "14857 SGK Teşvik",
+    "kind": "dossier",
+    "score": 7.0,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 7,
+      "WPO": 7,
+      "Responsive": 8,
+      "Metadata": 8
+    },
+    "screenshots": 23,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/09-14857-sgk-tesvik",
+    "lcpMs": 3184,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+    "title": "2828 SGK Teşvik",
+    "kind": "dossier",
+    "score": 7.0,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 7,
+      "WPO": 7,
+      "Responsive": 8,
+      "Metadata": 7
+    },
+    "screenshots": 23,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/10-2828-sgk-tesvik",
+    "lcpMs": 3176,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+    "title": "3294 SGK Teşvik",
+    "kind": "dossier",
+    "score": 7.0,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 8,
+      "WPO": 7,
+      "Responsive": 7,
+      "Metadata": 8
+    },
+    "screenshots": 23,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/11-3294-sgk-tesvik",
+    "lcpMs": 3116,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+    "title": "5510 SGK Teşvik",
+    "kind": "dossier",
+    "score": 7.0,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 8,
+      "WPO": 7,
+      "Responsive": 8,
+      "Metadata": 8
+    },
+    "screenshots": 23,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/12-5510-sgk-tesvik",
+    "lcpMs": 3172,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+    "title": "5746 SGK Teşvik",
+    "kind": "dossier",
+    "score": 7.0,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 8,
+      "Animations": 7,
+      "Accessibility": 8,
+      "WPO": 7,
+      "Responsive": 8,
+      "Metadata": 8
+    },
+    "screenshots": 23,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/13-5746-sgk-tesvik",
+    "lcpMs": 3272,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+    "title": "6111 SGK Teşvik",
+    "kind": "dossier",
+    "score": 7.0,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 8,
+      "WPO": 7,
+      "Responsive": 8,
+      "Metadata": 7
+    },
+    "screenshots": 23,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/14-6111-sgk-tesvik",
+    "lcpMs": 3104,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+    "title": "6322 SGK Teşvik",
+    "kind": "dossier",
+    "score": 7,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 6,
+      "Accessibility": 7,
+      "WPO": 7,
+      "Responsive": 8,
+      "Metadata": 8
+    },
+    "screenshots": 30,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/15-6322-sgk-tesvik",
+    "lcpMs": 3152,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/konu/sgk-tesvik-hesaplama/",
+    "title": "SGK Teşvik Hesaplama İçerikleri",
+    "kind": "directory",
+    "score": 7.0,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 7,
+      "WPO": 7,
+      "Responsive": 7,
+      "Metadata": 8
+    },
+    "screenshots": 30,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/16-sgk-tesvik-hesaplama",
+    "lcpMs": 3160,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/sgk-vizite-programi/",
+    "title": "SGK Vizite Programı",
+    "kind": "board",
+    "score": 7.1,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 8
+    },
+    "developer": {
+      "SemanticsSEO": 8,
+      "Animations": 7,
+      "Accessibility": 7,
+      "WPO": 7,
+      "Responsive": 8,
+      "Metadata": 8
+    },
+    "screenshots": 32,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/17-sgk-vizite-programi",
+    "lcpMs": 3184,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+    "title": "SGK Sağlık Raporu Takibi",
+    "kind": "board",
+    "score": 7.0,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 7,
+      "WPO": 7,
+      "Responsive": 8,
+      "Metadata": 8
+    },
+    "screenshots": 32,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/18-sgk-saglik-raporu-takibi",
+    "lcpMs": 3204,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+    "title": "SGK Sağlık Raporu Otomatik Onaylama",
+    "kind": "board",
+    "score": 7.0,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 7,
+      "WPO": 7,
+      "Responsive": 8,
+      "Metadata": 7
+    },
+    "screenshots": 32,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/19-sgk-saglik-raporu-otomatik-onaylama",
+    "lcpMs": 3196,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+    "title": "SGK İş Kazası Takibi",
+    "kind": "board",
+    "score": 7.0,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 8,
+      "WPO": 7,
+      "Responsive": 7,
+      "Metadata": 8
+    },
+    "screenshots": 32,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/20-sgk-is-kazasi-takibi",
+    "lcpMs": 3200,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  },
+  {
+    "path": "/konu/sgk-vizite-sistemi/",
+    "title": "SGK Vizite Sistemi İçerikleri",
+    "kind": "directory",
+    "score": 7,
+    "criteria": {
+      "Design": 7,
+      "Usability": 7,
+      "Creativity": 7,
+      "Content": 7
+    },
+    "developer": {
+      "SemanticsSEO": 7,
+      "Animations": 7,
+      "Accessibility": 8,
+      "WPO": 7,
+      "Responsive": 7,
+      "Metadata": 7
+    },
+    "screenshots": 30,
+    "evidence": ".jury/127.0.0.1-8765/motion-21/21-sgk-vizite-sistemi",
+    "lcpMs": 3148,
+    "cls": 0,
+    "finalSerious": 0,
+    "postConsentSkip": true,
+    "reducedMainHidden": []
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+  "postConsentKeyboard": {
+    "first": {
+      "tag": "A",
+      "class": "skip",
+      "label": "İçeriğe geç",
+      "href": "#main"
+    },
+    "focusAfterActivation": "main",
+    "passed": true
+  },
+  "reducedMainHiddenText": [],
+  "finalAccessibility": {
+    "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+    "name": "No serious accessibility violations",
+    "passed": true,
+    "detail": []
+  },
+  "motionBehavior": [
+    {
+      "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+      "name": "Exactly one subject-specific scene",
+      "passed": true
+    },
+    {
+      "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+      "name": "Guide chapter jump moves focus to reading content",
+      "passed": true
+    },
+    {
+      "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+      "name": "Reading progress and current chapter update",
+      "passed": true
+    },
+    {
+      "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+      "name": "Reduced motion leaves the scene still",
+      "passed": true,
+      "detail": {
+        "runningAnimations": 0
+      }
+    }
+  ],
+  "note": "Later verification after the stage accessible-name correction; earlier report.json a11y counts may predate this fix."
+}

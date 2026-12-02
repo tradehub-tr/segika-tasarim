@@ -1,0 +1,7 @@
+WARN  /sgk-tesvikleri/6111-sgk-tesvik/  sentence repeated 2x: "4447 sayılı Kanun, geçici madde 10"
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/sgk-tesvikleri/6111-sgk-tesvik/
+heaviest page /sgk-tesvikleri/6111-sgk-tesvik/: ~239 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 3 WARN

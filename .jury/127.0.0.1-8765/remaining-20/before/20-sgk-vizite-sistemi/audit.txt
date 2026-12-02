@@ -1,0 +1,19 @@
+WARN  /konu/sgk-vizite-sistemi/     missing og:image
+WARN  /konu/sgk-vizite-sistemi/     missing twitter:card
+WARN  /konu/sgk-vizite-sistemi/     sentence repeated 2x: "Siciller arasında tek tek geçiş yapmak yerine sağlık raporu takibi, ku"
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+WARN  /konu/sgk-vizite-sistemi/     ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_d_QF5e.ttf (use woff2)
+WARN  /konu/sgk-vizite-sistemi/     ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_dNQF5e.ttf (use woff2)
+WARN  /konu/sgk-vizite-sistemi/     ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_ehR15e.ttf (use woff2)
+WARN  /konu/sgk-vizite-sistemi/     ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_eYR15e.ttf (use woff2)
+WARN  /konu/sgk-vizite-sistemi/     ttf/otf font shipped: pxiByp8kv8JHgFVrLCz7V1s.ttf (use woff2)
+WARN  /konu/sgk-vizite-sistemi/     ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbmyWckg.ttf (use woff2)
+WARN  /konu/sgk-vizite-sistemi/     ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbl6Wckg.ttf (use woff2)
+WARN  /konu/sgk-vizite-sistemi/     ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbrKRckg.ttf (use woff2)
+WARN  /konu/sgk-vizite-sistemi/     ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbouRckg.ttf (use woff2)
+WARN  /konu/sgk-vizite-sistemi/     fonts 502 KB (fewer weights, variable font, subset)
+
+1 pages crawled from http://127.0.0.1:8765/konu/sgk-vizite-sistemi/
+heaviest page /konu/sgk-vizite-sistemi/: ~604 KB | html 2 | JS 32 (gz) | CSS 68 (gz) | fonts 502 | images 0
+0 FAIL, 15 WARN

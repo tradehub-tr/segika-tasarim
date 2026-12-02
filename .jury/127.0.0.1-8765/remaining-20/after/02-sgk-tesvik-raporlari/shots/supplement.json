@@ -1,0 +1,32 @@
+{
+  "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+  "consentDismissed": true,
+  "keyboard": [
+    {
+      "tag": "A",
+      "id": "",
+      "text": "İçeriğe geç"
+    },
+    {
+      "tag": "MAIN",
+      "id": "main",
+      "text": "Ana sayfa\n\nSGK Teşvik Raporları\n\n\n\n\nSGK Teşvik Rap"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "text": "Ana sayfa"
+    }
+  ],
+  "mainHiddenText": [],
+  "mobile320": {
+    "overflow": false,
+    "scrollY": 525,
+    "tableScroll": [
+      {
+        "width": 244,
+        "scrollWidth": 311
+      }
+    ]
+  }
+}

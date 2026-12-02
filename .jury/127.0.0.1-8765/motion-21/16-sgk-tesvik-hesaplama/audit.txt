@@ -1,0 +1,7 @@
+WARN  /konu/sgk-tesvik-hesaplama/   sentence repeated 2x: "SGK teşvik hesaplama, raporlama ve entegrasyon özelliklerini birlikte "
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/konu/sgk-tesvik-hesaplama/
+heaviest page /konu/sgk-tesvik-hesaplama/: ~234 KB | html 3 | JS 36 (gz) | CSS 72 (gz) | fonts 123 | images 0
+0 FAIL, 3 WARN

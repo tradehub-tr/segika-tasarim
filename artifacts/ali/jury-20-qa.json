@@ -1,0 +1,2168 @@
+{
+  "date": "2026-12-01",
+  "scope": "20 remaining Ali pages reviewed individually with independent blind jury critics; final regression covers all21 Ali routes.",
+  "passed": true,
+  "independentCritics": 20,
+  "beforeScreenshots": 560,
+  "scoresAreBeforeFixes": true,
+  "responsiveCases": 2142,
+  "interactionChecks": 114,
+  "firstVisitChecks": 3,
+  "compactConsentChecks": 3,
+  "engines": [
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "routeCount": 21,
+      "responsiveCases": 714,
+      "routes": [
+        {
+          "path": "/sgk-tesvik-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-entegrasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sektorler/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/kategori/sgk-tesvikleri/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-vizite-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-vizite-sistemi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        }
+      ],
+      "exceptions": [],
+      "passed": true,
+      "interactions": {
+        "browser": "chromium",
+        "checks": [
+          {
+            "name": "Report workplace filter recalculates total",
+            "passed": true
+          },
+          {
+            "name": "Report period filter recalculates rows",
+            "passed": true
+          },
+          {
+            "name": "Chart labels follow report period and business filters",
+            "passed": true
+          },
+          {
+            "name": "Floating contact does not cover the mobile example",
+            "passed": true
+          },
+          {
+            "name": "Floating contact returns after the reading area",
+            "passed": true
+          },
+          {
+            "name": "CSV reflects selected period and workplace",
+            "passed": true
+          },
+          {
+            "name": "Simulation multiplies user assumptions",
+            "passed": true
+          },
+          {
+            "name": "Distribution preserves remainder",
+            "passed": true
+          },
+          {
+            "name": "Unit and site controls update output",
+            "passed": true
+          },
+          {
+            "name": "Empty simulation input produces accessible error",
+            "passed": true
+          },
+          {
+            "name": "Negative simulation input rejected",
+            "passed": true
+          },
+          {
+            "name": "Zero is a valid simulation value",
+            "passed": true
+          },
+          {
+            "name": "Range keyboard and number field synchronize",
+            "passed": true
+          },
+          {
+            "name": "Out-of-range unit rejected",
+            "passed": true
+          },
+          {
+            "name": "Calculation methods support tab keyboard navigation",
+            "passed": true
+          },
+          {
+            "name": "Bulk candidate example changes content",
+            "passed": true
+          },
+          {
+            "name": "Integration choice updates device content",
+            "passed": true
+          },
+          {
+            "name": "Sector selector updates relevant narrative",
+            "passed": true
+          },
+          {
+            "name": "Escape cancels selection",
+            "passed": true
+          },
+          {
+            "name": "Home/Enter commits first sector",
+            "passed": true
+          },
+          {
+            "name": "Sector keyboard selection is stable under a stationary pointer",
+            "passed": true
+          },
+          {
+            "name": "Vizite switches to accident workflow",
+            "passed": true
+          },
+          {
+            "name": "Health report filter shows one matching record",
+            "passed": true
+          },
+          {
+            "name": "Manual approval preserves SMS distinction",
+            "passed": true
+          },
+          {
+            "name": "Accident workflow distinguishes official reporting",
+            "passed": true
+          },
+          {
+            "name": "/kategori/sgk-tesvikleri/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/kategori/sgk-tesvikleri/ reset search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-tesvik-hesaplama/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-tesvik-hesaplama/ reset search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-vizite-sistemi/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-vizite-sistemi/ reset search",
+            "passed": true
+          },
+          {
+            "name": "Search normalizes Turkish characters",
+            "passed": true
+          },
+          {
+            "name": "Original incentive demo still synchronizes devices",
+            "passed": true
+          },
+          {
+            "name": "FAQ remains keyboard operable",
+            "passed": true
+          },
+          {
+            "name": "Full keyboard navigation starts at the skip link after consent",
+            "passed": true
+          },
+          {
+            "name": "Skip link moves focus into main",
+            "passed": true
+          },
+          {
+            "name": "Reduced motion leaves main text available",
+            "passed": true
+          },
+          {
+            "name": "No JavaScript exceptions",
+            "passed": true,
+            "detail": []
+          }
+        ],
+        "passed": true,
+        "exceptions": []
+      },
+      "coldLoad": {
+        "scrollY": 0,
+        "headerBottom": 101,
+        "breadcrumbTop": 120,
+        "throttled": true,
+        "passed": true
+      },
+      "consentControls": {
+        "boxes": [
+          {
+            "text": "Kabul et",
+            "x": 26,
+            "y": 781,
+            "width": 130,
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "x": 164,
+            "y": 781,
+            "width": 130,
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "x": 26,
+            "y": 842,
+            "width": 84.65625,
+            "height": 44
+          },
+          {
+            "text": "Çerez Politikası",
+            "x": 118.65625,
+            "y": 842,
+            "width": 79.671875,
+            "height": 44
+          },
+          {
+            "text": "Gizlilik ve KVKK",
+            "x": 214.328125,
+            "y": 842,
+            "width": 79.671875,
+            "height": 44
+          }
+        ],
+        "overlap": false,
+        "height": 191.65625,
+        "preferencesOpened": true,
+        "passed": true
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "routeCount": 21,
+      "responsiveCases": 714,
+      "routes": [
+        {
+          "path": "/sgk-tesvik-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-entegrasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sektorler/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/kategori/sgk-tesvikleri/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-vizite-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-vizite-sistemi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        }
+      ],
+      "exceptions": [],
+      "passed": true,
+      "interactions": {
+        "browser": "firefox",
+        "checks": [
+          {
+            "name": "Report workplace filter recalculates total",
+            "passed": true
+          },
+          {
+            "name": "Report period filter recalculates rows",
+            "passed": true
+          },
+          {
+            "name": "Chart labels follow report period and business filters",
+            "passed": true
+          },
+          {
+            "name": "Floating contact does not cover the mobile example",
+            "passed": true
+          },
+          {
+            "name": "Floating contact returns after the reading area",
+            "passed": true
+          },
+          {
+            "name": "CSV reflects selected period and workplace",
+            "passed": true
+          },
+          {
+            "name": "Simulation multiplies user assumptions",
+            "passed": true
+          },
+          {
+            "name": "Distribution preserves remainder",
+            "passed": true
+          },
+          {
+            "name": "Unit and site controls update output",
+            "passed": true
+          },
+          {
+            "name": "Empty simulation input produces accessible error",
+            "passed": true
+          },
+          {
+            "name": "Negative simulation input rejected",
+            "passed": true
+          },
+          {
+            "name": "Zero is a valid simulation value",
+            "passed": true
+          },
+          {
+            "name": "Range keyboard and number field synchronize",
+            "passed": true
+          },
+          {
+            "name": "Out-of-range unit rejected",
+            "passed": true
+          },
+          {
+            "name": "Calculation methods support tab keyboard navigation",
+            "passed": true
+          },
+          {
+            "name": "Bulk candidate example changes content",
+            "passed": true
+          },
+          {
+            "name": "Integration choice updates device content",
+            "passed": true
+          },
+          {
+            "name": "Sector selector updates relevant narrative",
+            "passed": true
+          },
+          {
+            "name": "Escape cancels selection",
+            "passed": true
+          },
+          {
+            "name": "Home/Enter commits first sector",
+            "passed": true
+          },
+          {
+            "name": "Sector keyboard selection is stable under a stationary pointer",
+            "passed": true
+          },
+          {
+            "name": "Vizite switches to accident workflow",
+            "passed": true
+          },
+          {
+            "name": "Health report filter shows one matching record",
+            "passed": true
+          },
+          {
+            "name": "Manual approval preserves SMS distinction",
+            "passed": true
+          },
+          {
+            "name": "Accident workflow distinguishes official reporting",
+            "passed": true
+          },
+          {
+            "name": "/kategori/sgk-tesvikleri/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/kategori/sgk-tesvikleri/ reset search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-tesvik-hesaplama/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-tesvik-hesaplama/ reset search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-vizite-sistemi/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-vizite-sistemi/ reset search",
+            "passed": true
+          },
+          {
+            "name": "Search normalizes Turkish characters",
+            "passed": true
+          },
+          {
+            "name": "Original incentive demo still synchronizes devices",
+            "passed": true
+          },
+          {
+            "name": "FAQ remains keyboard operable",
+            "passed": true
+          },
+          {
+            "name": "Full keyboard navigation starts at the skip link after consent",
+            "passed": true
+          },
+          {
+            "name": "Skip link moves focus into main",
+            "passed": true
+          },
+          {
+            "name": "Reduced motion leaves main text available",
+            "passed": true
+          },
+          {
+            "name": "No JavaScript exceptions",
+            "passed": true,
+            "detail": []
+          }
+        ],
+        "passed": true,
+        "exceptions": []
+      },
+      "coldLoad": {
+        "scrollY": 0,
+        "headerBottom": 101,
+        "breadcrumbTop": 120,
+        "throttled": false,
+        "passed": true
+      },
+      "consentControls": {
+        "boxes": [
+          {
+            "text": "Kabul et",
+            "x": 26,
+            "y": 781,
+            "width": 130,
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "x": 164,
+            "y": 781,
+            "width": 130,
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "x": 26,
+            "y": 842,
+            "width": 84.64999389648438,
+            "height": 44
+          },
+          {
+            "text": "Çerez Politikası",
+            "x": 118.64999389648438,
+            "y": 842,
+            "width": 79.66667175292969,
+            "height": 44
+          },
+          {
+            "text": "Gizlilik ve KVKK",
+            "x": 214.31666564941406,
+            "y": 842,
+            "width": 79.68333435058594,
+            "height": 44
+          }
+        ],
+        "overlap": false,
+        "height": 191.68333435058594,
+        "preferencesOpened": true,
+        "passed": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "routeCount": 21,
+      "responsiveCases": 714,
+      "routes": [
+        {
+          "path": "/sgk-tesvik-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-entegrasyonu/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sektorler/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/kategori/sgk-tesvikleri/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-tesvik-hesaplama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/sgk-vizite-programi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        },
+        {
+          "path": "/konu/sgk-vizite-sistemi/",
+          "cases": 34,
+          "passed": true,
+          "errors": []
+        }
+      ],
+      "exceptions": [],
+      "passed": true,
+      "interactions": {
+        "browser": "webkit",
+        "checks": [
+          {
+            "name": "Report workplace filter recalculates total",
+            "passed": true
+          },
+          {
+            "name": "Report period filter recalculates rows",
+            "passed": true
+          },
+          {
+            "name": "Chart labels follow report period and business filters",
+            "passed": true
+          },
+          {
+            "name": "Floating contact does not cover the mobile example",
+            "passed": true
+          },
+          {
+            "name": "Floating contact returns after the reading area",
+            "passed": true
+          },
+          {
+            "name": "CSV reflects selected period and workplace",
+            "passed": true
+          },
+          {
+            "name": "Simulation multiplies user assumptions",
+            "passed": true
+          },
+          {
+            "name": "Distribution preserves remainder",
+            "passed": true
+          },
+          {
+            "name": "Unit and site controls update output",
+            "passed": true
+          },
+          {
+            "name": "Empty simulation input produces accessible error",
+            "passed": true
+          },
+          {
+            "name": "Negative simulation input rejected",
+            "passed": true
+          },
+          {
+            "name": "Zero is a valid simulation value",
+            "passed": true
+          },
+          {
+            "name": "Range keyboard and number field synchronize",
+            "passed": true
+          },
+          {
+            "name": "Out-of-range unit rejected",
+            "passed": true
+          },
+          {
+            "name": "Calculation methods support tab keyboard navigation",
+            "passed": true
+          },
+          {
+            "name": "Bulk candidate example changes content",
+            "passed": true
+          },
+          {
+            "name": "Integration choice updates device content",
+            "passed": true
+          },
+          {
+            "name": "Sector selector updates relevant narrative",
+            "passed": true
+          },
+          {
+            "name": "Escape cancels selection",
+            "passed": true
+          },
+          {
+            "name": "Home/Enter commits first sector",
+            "passed": true
+          },
+          {
+            "name": "Sector keyboard selection is stable under a stationary pointer",
+            "passed": true
+          },
+          {
+            "name": "Vizite switches to accident workflow",
+            "passed": true
+          },
+          {
+            "name": "Health report filter shows one matching record",
+            "passed": true
+          },
+          {
+            "name": "Manual approval preserves SMS distinction",
+            "passed": true
+          },
+          {
+            "name": "Accident workflow distinguishes official reporting",
+            "passed": true
+          },
+          {
+            "name": "/kategori/sgk-tesvikleri/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/kategori/sgk-tesvikleri/ reset search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-tesvik-hesaplama/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-tesvik-hesaplama/ reset search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-vizite-sistemi/ empty search",
+            "passed": true
+          },
+          {
+            "name": "/konu/sgk-vizite-sistemi/ reset search",
+            "passed": true
+          },
+          {
+            "name": "Search normalizes Turkish characters",
+            "passed": true
+          },
+          {
+            "name": "Original incentive demo still synchronizes devices",
+            "passed": true
+          },
+          {
+            "name": "FAQ remains keyboard operable",
+            "passed": true
+          },
+          {
+            "name": "Full keyboard navigation starts at the skip link after consent",
+            "passed": true
+          },
+          {
+            "name": "Skip link moves focus into main",
+            "passed": true
+          },
+          {
+            "name": "Reduced motion leaves main text available",
+            "passed": true
+          },
+          {
+            "name": "No JavaScript exceptions",
+            "passed": true,
+            "detail": []
+          }
+        ],
+        "passed": true,
+        "exceptions": []
+      },
+      "coldLoad": {
+        "scrollY": 0,
+        "headerBottom": 101,
+        "breadcrumbTop": 120,
+        "throttled": false,
+        "passed": true
+      },
+      "consentControls": {
+        "boxes": [
+          {
+            "text": "Kabul et",
+            "x": 26,
+            "y": 781,
+            "width": 130,
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "x": 164,
+            "y": 781,
+            "width": 130,
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "x": 26,
+            "y": 842,
+            "width": 84.65625,
+            "height": 44
+          },
+          {
+            "text": "Çerez Politikası",
+            "x": 118.65625,
+            "y": 842,
+            "width": 79.671875,
+            "height": 44
+          },
+          {
+            "text": "Gizlilik ve KVKK",
+            "x": 214.328125,
+            "y": 842,
+            "width": 79.671875,
+            "height": 44
+          }
+        ],
+        "overlap": false,
+        "height": 191.640625,
+        "preferencesOpened": true,
+        "passed": true
+      }
+    }
+  ],
+  "pages": [
+    {
+      "id": "01-sgk-tesvik-hesaplama",
+      "title": "SGK Teşvik Hesaplama",
+      "path": "/program-ozellikleri/sgk-tesvik-hesaplama/",
+      "overallBefore": 6.95,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6.5,
+        "Content": 7.5
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/01-sgk-tesvik-hesaplama/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2924,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/01-sgk-tesvik-hesaplama"
+    },
+    {
+      "id": "02-sgk-tesvik-raporlari",
+      "title": "SGK Teşvik Raporları",
+      "path": "/program-ozellikleri/sgk-tesvik-raporlari/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/02-sgk-tesvik-raporlari/scorecard.md",
+      "afterAudit": "0 FAIL, 3 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2992,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/02-sgk-tesvik-raporlari"
+    },
+    {
+      "id": "03-sgk-tesvik-simulasyonu",
+      "title": "SGK Teşvik Simülasyonu",
+      "path": "/program-ozellikleri/sgk-tesvik-simulasyonu/",
+      "overallBefore": 6.6,
+      "criteriaBefore": {
+        "Design": 6,
+        "Usability": 7,
+        "Creativity": 7,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/03-sgk-tesvik-simulasyonu/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2912,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/03-sgk-tesvik-simulasyonu"
+    },
+    {
+      "id": "04-sgk-potansiyel-tesvik-sorgulama",
+      "title": "SGK Potansiyel Teşvik Sorgulama",
+      "path": "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/04-sgk-potansiyel-tesvik-sorgulama/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2984,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/04-sgk-potansiyel-tesvik-sorgulama"
+    },
+    {
+      "id": "05-sgk-entegrasyonu",
+      "title": "SGK Entegrasyonu",
+      "path": "/program-ozellikleri/sgk-entegrasyonu/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/05-sgk-entegrasyonu/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2908,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/05-sgk-entegrasyonu"
+    },
+    {
+      "id": "06-sektorler",
+      "title": "Sektörel Faydalar",
+      "path": "/program-ozellikleri/sektorler/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/06-sektorler/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2992,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/06-sektorler"
+    },
+    {
+      "id": "07-sgk-tesvikleri",
+      "title": "SGK Teşvikleri",
+      "path": "/kategori/sgk-tesvikleri/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/07-sgk-tesvikleri/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2976,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/07-sgk-tesvikleri"
+    },
+    {
+      "id": "08-14857-sgk-tesvik",
+      "title": "14857 SGK Teşvik",
+      "path": "/sgk-tesvikleri/14857-sgk-tesvik/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/08-14857-sgk-tesvik/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2980,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/08-14857-sgk-tesvik"
+    },
+    {
+      "id": "09-2828-sgk-tesvik",
+      "title": "2828 SGK Teşvik",
+      "path": "/sgk-tesvikleri/2828-sgk-tesvik/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/09-2828-sgk-tesvik/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2900,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/09-2828-sgk-tesvik"
+    },
+    {
+      "id": "10-3294-sgk-tesvik",
+      "title": "3294 SGK Teşvik",
+      "path": "/sgk-tesvikleri/3294-sgk-tesvik/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/10-3294-sgk-tesvik/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2900,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/10-3294-sgk-tesvik"
+    },
+    {
+      "id": "11-5510-sgk-tesvik",
+      "title": "5510 SGK Teşvik",
+      "path": "/sgk-tesvikleri/5510-sgk-tesvik/",
+      "overallBefore": 6.5,
+      "criteriaBefore": {
+        "Design": 6.5,
+        "Usability": 7,
+        "Creativity": 5.5,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/11-5510-sgk-tesvik/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 3000,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/11-5510-sgk-tesvik"
+    },
+    {
+      "id": "12-5746-sgk-tesvik",
+      "title": "5746 SGK Teşvik",
+      "path": "/sgk-tesvikleri/5746-sgk-tesvik/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/12-5746-sgk-tesvik/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2988,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/12-5746-sgk-tesvik"
+    },
+    {
+      "id": "13-6111-sgk-tesvik",
+      "title": "6111 SGK Teşvik",
+      "path": "/sgk-tesvikleri/6111-sgk-tesvik/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/13-6111-sgk-tesvik/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2896,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/13-6111-sgk-tesvik"
+    },
+    {
+      "id": "14-6322-sgk-tesvik",
+      "title": "6322 SGK Teşvik",
+      "path": "/sgk-tesvikleri/6322-sgk-tesvik/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/14-6322-sgk-tesvik/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2980,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/14-6322-sgk-tesvik"
+    },
+    {
+      "id": "15-sgk-tesvik-hesaplama",
+      "title": "SGK Teşvik Hesaplama",
+      "path": "/konu/sgk-tesvik-hesaplama/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/15-sgk-tesvik-hesaplama/scorecard.md",
+      "afterAudit": "0 FAIL, 3 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2900,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/15-sgk-tesvik-hesaplama"
+    },
+    {
+      "id": "16-sgk-vizite-programi",
+      "title": "SGK Vizite Programı",
+      "path": "/sgk-vizite-programi/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/16-sgk-vizite-programi/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2988,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/16-sgk-vizite-programi"
+    },
+    {
+      "id": "17-sgk-saglik-raporu-takibi",
+      "title": "SGK Sağlık Raporu Takibi",
+      "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/17-sgk-saglik-raporu-takibi/scorecard.md",
+      "afterAudit": "0 FAIL, 3 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 3000,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/17-sgk-saglik-raporu-takibi"
+    },
+    {
+      "id": "18-sgk-saglik-raporu-otomatik-onaylama",
+      "title": "SGK Sağlık Raporu Otomatik Onaylama",
+      "path": "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/18-sgk-saglik-raporu-otomatik-onaylama/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2996,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/18-sgk-saglik-raporu-otomatik-onaylama"
+    },
+    {
+      "id": "19-sgk-is-kazasi-takibi",
+      "title": "SGK İş Kazası Takibi",
+      "path": "/program-ozellikleri/sgk-is-kazasi-takibi/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/19-sgk-is-kazasi-takibi/scorecard.md",
+      "afterAudit": "0 FAIL, 2 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2992,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/19-sgk-is-kazasi-takibi"
+    },
+    {
+      "id": "20-sgk-vizite-sistemi",
+      "title": "SGK Vizite Sistemi",
+      "path": "/konu/sgk-vizite-sistemi/",
+      "overallBefore": 6.8,
+      "criteriaBefore": {
+        "Design": 7,
+        "Usability": 7,
+        "Creativity": 6,
+        "Content": 7
+      },
+      "screenshotsBefore": 28,
+      "scorecard": "/Users/ali/Desktop/segika-tasarim/.jury/127.0.0.1-8765/remaining-20/before/20-sgk-vizite-sistemi/scorecard.md",
+      "afterAudit": "0 FAIL, 3 WARN",
+      "postcheck": {
+        "vitals": {
+          "lcp": 2976,
+          "cls": 0
+        },
+        "scrollY": 0,
+        "overflow": false,
+        "cookieHeight": 191.65625,
+        "cookieButtons": [
+          {
+            "text": "Kabul et",
+            "height": 44
+          },
+          {
+            "text": "Yalnızca zorunlu",
+            "height": 44
+          },
+          {
+            "text": "Tercihleri yönet",
+            "height": 44
+          }
+        ],
+        "externalFontSheets": [],
+        "throttle": "4x CPU; slow 4G; sequential pages, sample through 1.6s after fonts.ready",
+        "ctaHover": {
+          "rest": {
+            "background": "rgb(30, 215, 96)",
+            "transform": "none"
+          },
+          "hover": {
+            "background": "rgb(64, 232, 122)",
+            "transform": "none"
+          }
+        },
+        "passed": true
+      },
+      "afterEvidence": ".jury/127.0.0.1-8765/remaining-20/after/20-sgk-vizite-sistemi"
+    }
+  ],
+  "sourceSha256": {
+    "scripts/build-ali-pages.py": "a0a9c554de365361d63b85cc2640e50be44a77d59a26a9a7c9c2820acaeb4ee9",
+    "scripts/build-ali-social.cjs": "1afe0bb504dc028a5fb30aec9c3ee5b1e45189374aca8a77e0549f6277a6c29b",
+    "site/assets/css/ali-fonts.css": "da2952565d49c2e281b18897abcc5a3aeea17dc032a59948fc17939448943dec",
+    "site/assets/css/ali-pages-base.css": "2a4e8a1f7c71e26f96bebfbf70b962b958d74c8db263dd756ad928a43a22d332",
+    "site/assets/css/ali-pages.css": "61c0e5418cf4520b5004f718c7124e9dc2aeff274e2608d18dcf1fa14cc686cb",
+    "site/assets/fonts/ali/Figtree-OFL.txt": "140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268",
+    "site/assets/fonts/ali/Poppins-OFL.txt": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573",
+    "site/assets/fonts/ali/RedHatDisplay-OFL.txt": "435fbfb7e66988b2a06686a4cb966faec733f35d8fe100a1601573c27f3e0bb8",
+    "site/assets/fonts/ali/RobotoMono-OFL.txt": "50ab8dd54680d3473f649c9db86fece88434d097c7834475c1c72d2f8c429215",
+    "site/assets/fonts/ali/SOURCES.md": "564f89a26f247b971d4580859b717ccb362773f5231137c1059383a7fd46ffdb",
+    "site/assets/fonts/ali/figtree-latin-ext.woff2": "f153aa07c1b16fbb12391c2512860c97819a0a9fd014f338b2b3f12496479d13",
+    "site/assets/fonts/ali/figtree-latin.woff2": "8330490a01c60c196eae00b823de8102275aaa5862e7b76a7af21b8745338928",
+    "site/assets/fonts/ali/poppins-latin-ext.woff2": "2477683a4b1200680780a759cc1b93b816410362dc5f4c74ebfeafa212bcb74d",
+    "site/assets/fonts/ali/poppins-latin.woff2": "197a3cbd7290c242c5c765268cdd69a9a39867fdc80cd13071f243a81c56fb76",
+    "site/assets/fonts/ali/red-hat-display-latin-ext.woff2": "bacbe6f55aa267503b6668a57bb7803b29c32d3bc2f6f7c84effd99ddae17a97",
+    "site/assets/fonts/ali/red-hat-display-latin.woff2": "39d2ddd13759cf61a3342d25f1f342d220e379f0e157bd963ee9cd5dd461d718",
+    "site/assets/fonts/ali/roboto-mono-latin-ext.woff2": "4a9ab7a85c8a9821db7a82f01be7d1dbc01a158fc4b42acc427d9bdff9eac357",
+    "site/assets/fonts/ali/roboto-mono-latin.woff2": "c49e5f206c0ba05fab722703bcfc6c83d517b15cb50dd56b5ce4e4d9fafa49a4",
+    "site/assets/js/ali-pages.js": "e97bf783189bd42b18f6e401deeeac661bc647aab11736a8541b377d678aadd2",
+    "site/assets/js/ali-ui.js": "d2ea08926e35464865d65ae2e98405ff5518ecada686afc5f598afc5596f17eb",
+    "site/assets/js/layout.js": "61a0965aa81d584af952e05c46aa55a846c06c6e157f655958ddce8ee565a361",
+    "site/assets/media/ali-social/kategori-sgk-tesvikleri.png": "6f41ac11172c67eef0dec5f79af24f99f387618f4ba5c9e690cd5d2ca3a13c16",
+    "site/assets/media/ali-social/konu-sgk-tesvik-hesaplama.png": "e90e13352f97f4c1adcac67b10351d54016126bd0dfc1a57073f73294616b03b",
+    "site/assets/media/ali-social/konu-sgk-vizite-sistemi.png": "f7b8cd33b371f5d77f4e1c2f641a01097a8a160a2223ec1a2f5a267996135d03",
+    "site/assets/media/ali-social/program-ozellikleri-sektorler.png": "8be65a08981022e681885b08bde8b0707437b72f126d6decc06f655d5126ed7a",
+    "site/assets/media/ali-social/program-ozellikleri-sgk-entegrasyonu.png": "17fc38f7268569c68a944e41ae10c16942c2287c0527e54359c29f8fb11092c9",
+    "site/assets/media/ali-social/program-ozellikleri-sgk-is-kazasi-takibi.png": "79c182c93f9ce3272bf39773f8534877995f93c2b5e1d98155a06dae78187e79",
+    "site/assets/media/ali-social/program-ozellikleri-sgk-potansiyel-tesvik-sorgulama.png": "784be3d27d950e125f055e16c12ea09b3f516c0600ac7458f23f47f71815aebe",
+    "site/assets/media/ali-social/program-ozellikleri-sgk-saglik-raporu-otomatik-onaylama.png": "97d0ac87016358ab27cbcf62ba79c8d3e07b5a0350f1ff73828c783bc7e9bc2f",
+    "site/assets/media/ali-social/program-ozellikleri-sgk-saglik-raporu-takibi.png": "a8b335dc6521886b7c7f3b491e18b8b059ffc3294a58d45dfe6a99c766872e58",
+    "site/assets/media/ali-social/program-ozellikleri-sgk-tesvik-hesaplama.png": "fe1b31a7195c17e7ac2bdb04a8866d9ca738dd05191e87de0f583c215d219470",
+    "site/assets/media/ali-social/program-ozellikleri-sgk-tesvik-raporlari.png": "850265c77bdf9c982ab518fa30006f0aed9ba7c200edb1c9049576b42b08abf0",
+    "site/assets/media/ali-social/program-ozellikleri-sgk-tesvik-simulasyonu.png": "9ecc43c8e0b2fd18bf1b38c224a7ead55086a719d9178b103bc160a24c33cc31",
+    "site/assets/media/ali-social/sgk-tesvikleri-14857-sgk-tesvik.png": "a9968ce213db038b9d1ca0c3902cd20916d361197111cd7b1b0688fedd5163b0",
+    "site/assets/media/ali-social/sgk-tesvikleri-2828-sgk-tesvik.png": "1a643e9788a10c15fdf6400e961bde9f27de46c81fddc0469e1485d49b6d90b5",
+    "site/assets/media/ali-social/sgk-tesvikleri-3294-sgk-tesvik.png": "fa7cd5bdbfb77d9ac6c264cc5fcc22ae7f3db1764c9a9d8417c806bf7c2b469d",
+    "site/assets/media/ali-social/sgk-tesvikleri-5510-sgk-tesvik.png": "72288051b9d32760b0dbd87534d800cd3e5f6aa8b4df4a7515e2f52304104a63",
+    "site/assets/media/ali-social/sgk-tesvikleri-5746-sgk-tesvik.png": "75c724788ba1aa4dbd624632da906c21c9a53d8a282e0815503024dd985f0ae6",
+    "site/assets/media/ali-social/sgk-tesvikleri-6111-sgk-tesvik.png": "61ff9f16cc5de310f8058fa1f0b6045c3308eeadeadf97ce01b34d6faf393392",
+    "site/assets/media/ali-social/sgk-tesvikleri-6322-sgk-tesvik.png": "1d4793bab82221828a55688006f3ceb605b24cf72cee46c6b44992864610fd44",
+    "site/assets/media/ali-social/sgk-vizite-programi.png": "9c5a6fb7dab912e0dd1bab1513d73321863ad3e1b5c770b37d83eceb144612e6",
+    "site/assets/vendor/cookieconsent/PATCHES.md": "e9eb64105028709d0a4bc694a97947c17852ad8bc3e12f215feac61f333a8814",
+    "site/assets/vendor/cookieconsent/cookieconsent.umd.js": "539024ff646665fd6d1a957c24653c5e0787a2719c5fa05ec4ffeae978000ef3",
+    "site/kategori/sgk-tesvikleri/index.html": "e71eacfea339d739d35b2e6e753b82887d49e422ed4c30dd451a8c7b0008b9bf",
+    "site/konu/sgk-tesvik-hesaplama/index.html": "8f955e32b050b0d6c8789c62ead19c8820084c0916dea8745df7d1129f8de3b7",
+    "site/konu/sgk-vizite-sistemi/index.html": "7dc4a99ce623ad64d25a1ec6e29cd69f8404ae04d508b0452681351eaa692664",
+    "site/program-ozellikleri/sektorler/index.html": "50bfcaf409aec03d1f1d1cd5bca243f2c2140cb5221c75f10ee0d76fb6f30d99",
+    "site/program-ozellikleri/sgk-entegrasyonu/index.html": "f7ab3d04dcd53c74a1cfd4a445a57331da2a5e72c1df476a6e1ff1e39cabd1f3",
+    "site/program-ozellikleri/sgk-is-kazasi-takibi/index.html": "d704cf5e155f4aa91cebe225eb1cbf9e55a81b682c92db0b9f5d2a34a4bb4213",
+    "site/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/index.html": "0619588a84b1737b2b68dcaa654cb0d38e44acacfb96378e2cca6ae95dec279a",
+    "site/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/index.html": "019f143cf926ba99b545bdeb8f8089271c80bbd754f1454b4ec5187c62d870a1",
+    "site/program-ozellikleri/sgk-saglik-raporu-takibi/index.html": "93149002377fe847d6342513e5ce66aee6f79a9129eb86c44fbebe2423ae2815",
+    "site/program-ozellikleri/sgk-tesvik-hesaplama/index.html": "a9391ff5b2d1191b7195c9380b28844cbcf5e3890fb009e705a0c0861db39b3c",
+    "site/program-ozellikleri/sgk-tesvik-raporlari/index.html": "141ba5327097f9479bfff705a0102008e7d0c7bced003723d44e74754821da2c",
+    "site/program-ozellikleri/sgk-tesvik-simulasyonu/index.html": "7e914976686fad0b3abe6bf3e8cb5d2e8fef525dce6309482d9babeabd813af1",
+    "site/sgk-tesvik-programi/index.html": "9b67d711b0c5b70cf42ff72b4bdf30706994bedb960772517fdb6ae993e998b4",
+    "site/sgk-tesvikleri/14857-sgk-tesvik/index.html": "f22a87e943e4f888698b1db3b5a12fbd69b1e244d33321e8e787bf9fb12039ea",
+    "site/sgk-tesvikleri/2828-sgk-tesvik/index.html": "89da9745410a5a4062e8fdd8649f18420089f669b176cc35ce081f945bd3367b",
+    "site/sgk-tesvikleri/3294-sgk-tesvik/index.html": "d25c570a63bf049ca54c8caaf05cf019bdce95c2ed06860328c850e974743d2f",
+    "site/sgk-tesvikleri/5510-sgk-tesvik/index.html": "e15094783943227c079fa63224b6ff22b9be3f2cd59a53610c50d37ae7e8138e",
+    "site/sgk-tesvikleri/5746-sgk-tesvik/index.html": "c1ddbe6e2baafc4052f9885d961f5bf0bba9a246566bfba710fed30276860d8b",
+    "site/sgk-tesvikleri/6111-sgk-tesvik/index.html": "a3a87cd29ddc4fc0ea101844235065f34aa533e2e70484f9a3dbb8dc0df7c6f3",
+    "site/sgk-tesvikleri/6322-sgk-tesvik/index.html": "cffc63374698adf20303e440ace5bfdc5cdb63319e49ee988c4c6a0da8bcff6e",
+    "site/sgk-vizite-programi/index.html": "f068e9b95e7d500ec22e43cba415f807a073544c669874822b0ed574458d028b",
+    "tests/ali-interactions-audit.cjs": "7d89ebf82c34b5ca73fb46f6b50ded0d08f9a6923b82843f65698ca83a30fa8a",
+    "tests/ali-pages-audit.cjs": "b3067299dc372046c780c9774b19c249da28bd5ea731b8180fe1d8c385d15cb7"
+  },
+  "limitations": [
+    "No post-fix independent score was assigned.",
+    "Local uncompressed HTTP and headless sequential 4xCPU/slow4G measurements are not real-device production benchmarks.",
+    "Mobile LCP remains above2.5s in these local measurements; CLS0.",
+    "robots.txt/sitemap warnings are shared publishing concerns; URL policy was preserved."
+  ]
+}

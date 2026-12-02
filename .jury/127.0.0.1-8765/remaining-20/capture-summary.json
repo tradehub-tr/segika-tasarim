@@ -1,0 +1,122 @@
+[
+  {
+    "id": "01-sgk-tesvik-hesaplama",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 79
+  },
+  {
+    "id": "02-sgk-tesvik-raporlari",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 79
+  },
+  {
+    "id": "03-sgk-tesvik-simulasyonu",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 78
+  },
+  {
+    "id": "04-sgk-potansiyel-tesvik-sorgulama",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 78
+  },
+  {
+    "id": "05-sgk-entegrasyonu",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 78
+  },
+  {
+    "id": "06-sektorler",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 78
+  },
+  {
+    "id": "07-sgk-tesvikleri",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 79
+  },
+  {
+    "id": "08-14857-sgk-tesvik",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 78
+  },
+  {
+    "id": "09-2828-sgk-tesvik",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 79
+  },
+  {
+    "id": "10-3294-sgk-tesvik",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 78
+  },
+  {
+    "id": "11-5510-sgk-tesvik",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 66
+  },
+  {
+    "id": "12-5746-sgk-tesvik",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 78
+  },
+  {
+    "id": "13-6111-sgk-tesvik",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 78
+  },
+  {
+    "id": "14-6322-sgk-tesvik",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 78
+  },
+  {
+    "id": "15-sgk-tesvik-hesaplama",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 79
+  },
+  {
+    "id": "16-sgk-vizite-programi",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 78
+  },
+  {
+    "id": "17-sgk-saglik-raporu-takibi",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 78
+  },
+  {
+    "id": "18-sgk-saglik-raporu-otomatik-onaylama",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 77
+  },
+  {
+    "id": "19-sgk-is-kazasi-takibi",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 81
+  },
+  {
+    "id": "20-sgk-vizite-sistemi",
+    "captureExit": 0,
+    "auditExit": 0,
+    "seconds": 77
+  }
+]

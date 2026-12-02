@@ -1,0 +1,6 @@
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/sgk-tesvik-programi/
+heaviest page /sgk-tesvik-programi/: ~235 KB | html 5 | JS 33 (gz) | CSS 72 (gz) | fonts 99 | images 25
+0 FAIL, 2 WARN

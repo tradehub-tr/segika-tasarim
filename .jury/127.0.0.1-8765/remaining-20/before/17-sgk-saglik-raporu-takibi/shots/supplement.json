@@ -1,0 +1,27 @@
+{
+  "path": "/program-ozellikleri/sgk-saglik-raporu-takibi/",
+  "consentDismissed": true,
+  "keyboard": [
+    {
+      "tag": "A",
+      "id": "",
+      "text": "İçeriğe geç"
+    },
+    {
+      "tag": "MAIN",
+      "id": "main",
+      "text": "Ana sayfa\n\nSGK Sağlık Raporu Takibi\n\n\n\n\nSGK Sağlık"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "text": "Ana sayfa"
+    }
+  ],
+  "mainHiddenText": [],
+  "mobile320": {
+    "overflow": false,
+    "scrollY": 406,
+    "tableScroll": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "path": "/kategori/sgk-tesvikleri/",
+  "consentDismissed": true,
+  "keyboard": [
+    {
+      "tag": "A",
+      "id": "",
+      "text": "İçeriğe geç"
+    },
+    {
+      "tag": "MAIN",
+      "id": "main",
+      "text": "Ana sayfa\n\nSGK Teşvikleri\n\n\n\n\nSGK Teşvikleri\nTeşvi"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "text": "Ana sayfa"
+    }
+  ],
+  "mainHiddenText": [],
+  "mobile320": {
+    "overflow": false,
+    "scrollY": 424,
+    "tableScroll": []
+  }
+}

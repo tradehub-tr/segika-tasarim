@@ -36,10 +36,24 @@ module.exports = async function audit(page, paths, root = 'http://127.0.0.1:8765
       main: document.querySelectorAll('main').length,
       canonical: document.querySelector('link[rel="canonical"]').href,
       og: document.querySelector('meta[property="og:url"]').content,
-      selects: document.querySelectorAll('select').length,
+      family: document.body.dataset.aliFamily,
+      socialImage: document.querySelector('meta[property="og:image"]')?.content,
+      twitter: document.querySelector('meta[name="twitter:card"]')?.content,
+      externalFontSheet: Boolean(document.querySelector('link[href*="fonts.googleapis.com"]')),
+      headingOrder: [...document.querySelectorAll('main :is(h1,h2,h3,h4,h5,h6)')].map(e => Number(e.tagName[1])).every((n,i,a) => i === 0 || n <= a[i-1]+1),
+      nativeSelects: document.querySelectorAll('select:not(.dd-native)').length,
+      dropdowns: [...document.querySelectorAll('select[data-ali-select]')].every(s => s.tabIndex === -1 && s.getAttribute('aria-hidden') === 'true' && s.closest('.dd')?.querySelector('[role=combobox]')),
       offers: [...document.querySelectorAll('a')].filter(e => e.textContent.trim() === 'Teklif alın').map(e => e.href),
     }));
-    if (httpStatus !== 200 || ![200, 304].includes(response.status()) || semantic.h1 !== 1 || semantic.main !== 1 || semantic.canonical !== 'https://www.segika.com' + path || semantic.og !== semantic.canonical || semantic.selects !== 0 || !semantic.offers.every(u => u === root + '/#teklif')) errors.push({ semantic, httpStatus, navigationStatus: response.status() });
+    if (httpStatus !== 200 || ![200, 304].includes(response.status()) || semantic.h1 !== 1 || semantic.main !== 1 || semantic.canonical !== 'https://www.segika.com' + path || semantic.og !== semantic.canonical || semantic.nativeSelects !== 0 || !semantic.dropdowns || !semantic.offers.every(u => u === root + '/#teklif')) errors.push({ semantic, httpStatus, navigationStatus: response.status() });
+    if (semantic.family) {
+      if (!semantic.socialImage || semantic.twitter !== 'summary_large_image' || !semantic.headingOrder || semantic.externalFontSheet) errors.push({ reviewMetadata: semantic });
+      else {
+        const preview = await page.request.get(root + new URL(semantic.socialImage).pathname);
+        const png = await preview.body();
+        if (preview.status() !== 200 || png.length < 24 || png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) errors.push({ socialImageStatus: preview.status(), path: semantic.socialImage });
+      }
+    }
     routes.push({ path, cases: 34, passed: errors.length === 0, errors });
   }
   return { browser: page.context().browser().browserType().name(), version: page.context().browser().version(), routeCount: routes.length, responsiveCases: routes.length * 34, routes, exceptions, passed: routes.every(r => r.passed) && exceptions.length === 0 };
@@ -57,11 +71,49 @@ if (require.main === module) {
     const browser = await playwright[name].launch(options);
     try {
       const page = await browser.newPage();
+      // A first visit must stay at the top when the asynchronous consent UI loads.
+      // Throttling catches its CSS/script race, which a consented layout audit misses.
+      let cdp;
+      if (name === 'chromium') {
+        cdp = await page.context().newCDPSession(page);
+        await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+        await cdp.send('Network.enable');
+        await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 });
+      }
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto((process.env.SEGIKA_QA_URL || 'http://127.0.0.1:8765') + '/sgk-tesvik-programi/');
+      await page.getByRole('button', { name: 'Yalnızca zorunlu', exact: true }).waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      const coldLoad = await page.evaluate(() => ({ scrollY, headerBottom: document.querySelector('.hdr').getBoundingClientRect().bottom, breadcrumbTop: document.querySelector('.at-breadcrumb').getBoundingClientRect().top }));
+      coldLoad.throttled = Boolean(cdp);
+      coldLoad.passed = coldLoad.scrollY < 2 && coldLoad.breadcrumbTop >= coldLoad.headerBottom;
+      if (cdp) { await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }); await cdp.detach(); }
+      // Compact consent controls must remain distinct, reachable and usable at 320px.
+      const fresh = await browser.newContext({ viewport: { width: 320, height: 900 }, reducedMotion: 'reduce' });
+      const consentPage = await fresh.newPage();
+      await consentPage.goto((process.env.SEGIKA_QA_URL || 'http://127.0.0.1:8765') + '/program-ozellikleri/sgk-tesvik-raporlari/');
+      await consentPage.getByRole('button', { name: 'Yalnızca zorunlu', exact: true }).waitFor();
+      await consentPage.evaluate(() => document.fonts.ready);
+      const consentControls = await consentPage.evaluate(() => {
+        const boxes = [...document.querySelectorAll('#cc-main .cm :is(button,a)')].map(e => { const r=e.getBoundingClientRect(); return { text:e.textContent.trim(), x:r.x, y:r.y, width:r.width, height:r.height }; });
+        const overlap = boxes.some((a,i) => boxes.slice(i+1).some(b => Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x)>1 && Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y)>1));
+        return { boxes, overlap, height:document.querySelector('#cc-main .cm').getBoundingClientRect().height };
+      });
+      await consentPage.getByRole('button', { name: 'Tercihleri yönet', exact: true }).press('Enter');
+      await consentPage.getByRole('dialog', { name: 'Çerez tercihleri', exact: true }).waitFor();
+      consentControls.preferencesOpened = true;
+      await consentPage.getByRole('button', { name: 'Kapat', exact: true }).click();
+      await consentPage.getByRole('button', { name: 'Yalnızca zorunlu', exact: true }).click();
+      consentControls.passed = !consentControls.overlap && consentControls.boxes.length === 5 && consentControls.boxes.every(b => b.height >= 44 && b.width >= 44 && b.x >= 0 && b.x+b.width <= 320);
+      await fresh.close();
       const plan = require('../seo/ali-pages.json');
       const result = await module.exports(page, plan.pages.map(p => p.path), process.env.SEGIKA_QA_URL || 'http://127.0.0.1:8765');
       const interactions = await require('./ali-interactions-audit.cjs')(page, process.env.SEGIKA_QA_URL || 'http://127.0.0.1:8765');
+      result.experience = await require('./ali-experience-audit.cjs')(page, plan.pages.map(p => p.path), process.env.SEGIKA_QA_URL || 'http://127.0.0.1:8765');
       result.interactions = interactions;
-      result.passed = result.passed && interactions.passed;
+      result.coldLoad = coldLoad;
+      result.consentControls = consentControls;
+      result.passed = result.passed && interactions.passed && coldLoad.passed && consentControls.passed && result.experience.passed;
       const output = process.env.SEGIKA_QA_OUTPUT || '/tmp/segika-ali-complete-qa';
       await fs.mkdir(output, { recursive: true });
       await fs.writeFile(path.join(output, `${name}.json`), JSON.stringify(result, null, 2) + '\n');

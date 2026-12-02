@@ -1,0 +1,197 @@
+
+# /sgk-tesvik-programi/
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/sgk-tesvik-programi/
+heaviest page /sgk-tesvik-programi/: ~240 KB | html 5 | JS 33 (gz) | CSS 77 (gz) | fonts 99 | images 25
+0 FAIL, 2 WARN
+
+
+# /program-ozellikleri/sgk-tesvik-hesaplama/
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/program-ozellikleri/sgk-tesvik-hesaplama/
+heaviest page /program-ozellikleri/sgk-tesvik-hesaplama/: ~239 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 2 WARN
+
+
+# /program-ozellikleri/sgk-tesvik-raporlari/
+WARN  /program-ozellikleri/sgk-tesvik-raporlari/  4 em/en dash(es) in visible text (read as AI tell; rewrite)
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/program-ozellikleri/sgk-tesvik-raporlari/
+heaviest page /program-ozellikleri/sgk-tesvik-raporlari/: ~240 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 3 WARN
+
+
+# /program-ozellikleri/sgk-tesvik-simulasyonu/
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/program-ozellikleri/sgk-tesvik-simulasyonu/
+heaviest page /program-ozellikleri/sgk-tesvik-simulasyonu/: ~239 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 2 WARN
+
+
+# /program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/
+heaviest page /program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/: ~239 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 2 WARN
+
+
+# /program-ozellikleri/sgk-entegrasyonu/
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/program-ozellikleri/sgk-entegrasyonu/
+heaviest page /program-ozellikleri/sgk-entegrasyonu/: ~239 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 2 WARN
+
+
+# /program-ozellikleri/sektorler/
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/program-ozellikleri/sektorler/
+heaviest page /program-ozellikleri/sektorler/: ~240 KB | html 5 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 2 WARN
+
+
+# /kategori/sgk-tesvikleri/
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/kategori/sgk-tesvikleri/
+heaviest page /kategori/sgk-tesvikleri/: ~238 KB | html 3 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 2 WARN
+
+
+# /sgk-tesvikleri/14857-sgk-tesvik/
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/sgk-tesvikleri/14857-sgk-tesvik/
+heaviest page /sgk-tesvikleri/14857-sgk-tesvik/: ~239 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 2 WARN
+
+
+# /sgk-tesvikleri/2828-sgk-tesvik/
+WARN  /sgk-tesvikleri/2828-sgk-tesvik/  sentence repeated 2x: "2828 sayılı Kanun, ek madde 1"
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/sgk-tesvikleri/2828-sgk-tesvik/
+heaviest page /sgk-tesvikleri/2828-sgk-tesvik/: ~239 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 3 WARN
+
+
+# /sgk-tesvikleri/3294-sgk-tesvik/
+WARN  /sgk-tesvikleri/3294-sgk-tesvik/  sentence repeated 2x: "3294 sayılı Kanun, ek madde 5"
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/sgk-tesvikleri/3294-sgk-tesvik/
+heaviest page /sgk-tesvikleri/3294-sgk-tesvik/: ~239 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 3 WARN
+
+
+# /sgk-tesvikleri/5510-sgk-tesvik/
+WARN  /sgk-tesvikleri/5510-sgk-tesvik/  sentence repeated 2x: "5510 sayılı Kanun, madde 81/ı ve geçici madde 108"
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/sgk-tesvikleri/5510-sgk-tesvik/
+heaviest page /sgk-tesvikleri/5510-sgk-tesvik/: ~239 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 3 WARN
+
+
+# /sgk-tesvikleri/5746-sgk-tesvik/
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/sgk-tesvikleri/5746-sgk-tesvik/
+heaviest page /sgk-tesvikleri/5746-sgk-tesvik/: ~239 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 2 WARN
+
+
+# /sgk-tesvikleri/6111-sgk-tesvik/
+WARN  /sgk-tesvikleri/6111-sgk-tesvik/  sentence repeated 2x: "4447 sayılı Kanun, geçici madde 10"
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/sgk-tesvikleri/6111-sgk-tesvik/
+heaviest page /sgk-tesvikleri/6111-sgk-tesvik/: ~239 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 3 WARN
+
+
+# /sgk-tesvikleri/6322-sgk-tesvik/
+WARN  /sgk-tesvikleri/6322-sgk-tesvik/  sentence repeated 2x: "5510 sayılı Kanun, ek madde 2 ve ilgili yatırım kararları"
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/sgk-tesvikleri/6322-sgk-tesvik/
+heaviest page /sgk-tesvikleri/6322-sgk-tesvik/: ~239 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 3 WARN
+
+
+# /konu/sgk-tesvik-hesaplama/
+WARN  /konu/sgk-tesvik-hesaplama/   sentence repeated 2x: "SGK teşvik hesaplama, raporlama ve entegrasyon özelliklerini birlikte "
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/konu/sgk-tesvik-hesaplama/
+heaviest page /konu/sgk-tesvik-hesaplama/: ~239 KB | html 3 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 3 WARN
+
+
+# /sgk-vizite-programi/
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/sgk-vizite-programi/
+heaviest page /sgk-vizite-programi/: ~240 KB | html 5 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 2 WARN
+
+
+# /program-ozellikleri/sgk-saglik-raporu-takibi/
+WARN  /program-ozellikleri/sgk-saglik-raporu-takibi/  6 em/en dash(es) in visible text (read as AI tell; rewrite)
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/program-ozellikleri/sgk-saglik-raporu-takibi/
+heaviest page /program-ozellikleri/sgk-saglik-raporu-takibi/: ~240 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 3 WARN
+
+
+# /program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/
+heaviest page /program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/: ~240 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 2 WARN
+
+
+# /program-ozellikleri/sgk-is-kazasi-takibi/
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/program-ozellikleri/sgk-is-kazasi-takibi/
+heaviest page /program-ozellikleri/sgk-is-kazasi-takibi/: ~240 KB | html 4 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 2 WARN
+
+
+# /konu/sgk-vizite-sistemi/
+WARN  /konu/sgk-vizite-sistemi/     sentence repeated 2x: "Siciller arasında tek tek geçiş yapmak yerine sağlık raporu takibi, ku"
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/konu/sgk-vizite-sistemi/
+heaviest page /konu/sgk-vizite-sistemi/: ~238 KB | html 3 | JS 36 (gz) | CSS 77 (gz) | fonts 123 | images 0
+0 FAIL, 3 WARN

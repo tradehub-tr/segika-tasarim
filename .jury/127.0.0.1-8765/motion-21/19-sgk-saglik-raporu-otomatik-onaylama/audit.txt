@@ -1,0 +1,6 @@
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+1 pages crawled from http://127.0.0.1:8765/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/
+heaviest page /program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/: ~235 KB | html 4 | JS 36 (gz) | CSS 72 (gz) | fonts 123 | images 0
+0 FAIL, 2 WARN

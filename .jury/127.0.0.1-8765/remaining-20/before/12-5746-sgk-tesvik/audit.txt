@@ -1,0 +1,18 @@
+WARN  /sgk-tesvikleri/5746-sgk-tesvik/  missing og:image
+WARN  /sgk-tesvikleri/5746-sgk-tesvik/  missing twitter:card
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+WARN  /sgk-tesvikleri/5746-sgk-tesvik/  ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_d_QF5e.ttf (use woff2)
+WARN  /sgk-tesvikleri/5746-sgk-tesvik/  ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_dNQF5e.ttf (use woff2)
+WARN  /sgk-tesvikleri/5746-sgk-tesvik/  ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_ehR15e.ttf (use woff2)
+WARN  /sgk-tesvikleri/5746-sgk-tesvik/  ttf/otf font shipped: _Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_eYR15e.ttf (use woff2)
+WARN  /sgk-tesvikleri/5746-sgk-tesvik/  ttf/otf font shipped: pxiByp8kv8JHgFVrLCz7V1s.ttf (use woff2)
+WARN  /sgk-tesvikleri/5746-sgk-tesvik/  ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbmyWckg.ttf (use woff2)
+WARN  /sgk-tesvikleri/5746-sgk-tesvik/  ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbl6Wckg.ttf (use woff2)
+WARN  /sgk-tesvikleri/5746-sgk-tesvik/  ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbrKRckg.ttf (use woff2)
+WARN  /sgk-tesvikleri/5746-sgk-tesvik/  ttf/otf font shipped: 8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbouRckg.ttf (use woff2)
+WARN  /sgk-tesvikleri/5746-sgk-tesvik/  fonts 502 KB (fewer weights, variable font, subset)
+
+1 pages crawled from http://127.0.0.1:8765/sgk-tesvikleri/5746-sgk-tesvik/
+heaviest page /sgk-tesvikleri/5746-sgk-tesvik/: ~605 KB | html 3 | JS 32 (gz) | CSS 68 (gz) | fonts 502 | images 0
+0 FAIL, 14 WARN
