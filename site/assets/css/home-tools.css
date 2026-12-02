@@ -37,6 +37,11 @@
 .share-panel > p { margin: 6px 0 0; color: var(--sg-muted); font-size: .8rem; text-align: center; }
 .reset-workplace { display: block; min-height: 36px; margin: 4px auto 0; padding: 0 8px; border: 0; background: none; color: var(--sg-ink); font: 500 .82rem var(--fb); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .reset-workplace:disabled { opacity: .5; cursor: default; }
+/* Üzerine gelince yalnız renk değil: hafif dolgu, kalın alt çizgi ve 1px kalkış */
+.reset-workplace { border-radius: 8px; transition: background-color .15s ease, text-decoration-thickness .15s ease, transform .15s ease; }
+.reset-workplace:focus-visible { outline: 2px solid var(--sg-focus, #14683a); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .reset-workplace:not(:disabled):hover { background: var(--sg-wash, rgba(20, 104, 58, .08)); text-decoration-thickness: 2px; transform: translateY(-1px); } }
+@media (prefers-reduced-motion: reduce) { .reset-workplace, .reset-workplace:hover { transition: none; transform: none !important; } }
 /* JS yokken ya da grafik yüklenmeden önce: grafik alanları yer kaplamasın, tablo yeterli. */
 .analytics:not(.has-charts) .echart { display: grid; place-items: center; background: repeating-linear-gradient(0deg, transparent 0 59px, var(--sg-line) 59px 60px); opacity: .5; }
 

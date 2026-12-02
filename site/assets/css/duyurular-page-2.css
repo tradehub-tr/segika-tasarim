@@ -211,6 +211,8 @@ nav.sg-crumb[aria-label] ol { display: flex; flex-wrap: wrap; align-items: cente
 nav.sg-crumb[aria-label] li { display: inline-flex; align-items: center; gap: .4rem; color: var(--sg-muted); }
 nav.sg-crumb[aria-label] li + li::before { content: "›"; width: auto; height: auto; margin: 0; background: none; opacity: 1; -webkit-mask: none; mask: none; color: var(--sg-control-line); }
 nav.sg-crumb[aria-label] a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0; color: var(--sg-muted); text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: .2em; border-radius: 2px; }
-nav.sg-crumb[aria-label] a:hover { color: var(--sg-ink); }
+nav.sg-crumb[aria-label] a { transition: color .15s ease, text-decoration-color .15s ease; }
+/* Üzerine gelince: renk koyulaşır, alt çizgi kalınlaşıp yeşile döner ve biraz aşağı iner (yalnız renk değişimi değil). */
+nav.sg-crumb[aria-label] a:is(:hover, :focus-visible) { color: var(--sg-ink); text-decoration-thickness: 2px; text-decoration-color: var(--sg-accent); text-underline-offset: .3em; }
 nav.sg-crumb[aria-label] a:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 2px; }
 nav.sg-crumb[aria-label] [aria-current="page"] { color: var(--sg-ink); font-weight: 500; }

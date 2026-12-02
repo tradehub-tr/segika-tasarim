@@ -62,6 +62,12 @@ p { margin: 0 0 1em; }
 .btn-lg { height: 56px; padding: 0 28px; font-size: 1.05rem; }
 .link { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 500; }
 .link:hover { color: var(--o2); }
+/* Metin bağlantısı: üzerine gelince yalnız renk değil, 2px alt çizgi; simge varsa 2px kayar (pages.css ile aynı dil) */
+a.link { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: transparent; text-underline-offset: .3em; transition: color .15s ease, text-decoration-color .15s ease; }
+a.link:is(:hover, :focus-visible), .nx a.mc:hover .link { text-decoration-color: currentColor; }
+a.link :is(svg, [data-icon]) { transition: translate .2s ease; }
+a.link:is(:hover, :focus-visible) :is(svg, [data-icon]) { translate: 2px -2px; }
+@media (prefers-reduced-motion: reduce) { a.link :is(svg, [data-icon]) { transition: none; translate: none !important; } }
 .dark .link { color: var(--cream); }
 
 /* ===== MASTER HEADER ===== */
@@ -326,7 +332,7 @@ p { margin: 0 0 1em; }
 .cards2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .mc { background: var(--card); border-radius: 20px; padding: 22px; border: 1px solid rgba(255,255,255,.8); box-shadow: 0 14px 40px -30px rgba(17, 39, 27,.5); transition: transform .4s var(--ease); }
-.mc:hover { transform: translateY(-3px); }
+.mc:hover { transform: translateY(-2px); }
 .mc h3 { font-family: var(--fb); font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
 .mc p { font-size: .92rem; margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -400,8 +406,10 @@ p { margin: 0 0 1em; }
 @media (max-width: 960px) { .deliv { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .deliv { grid-template-columns: 1fr; } }
 
-/* Kaydırınca belirme */
-.fu { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+/* Açılışta belirme: layout.js yüklenince tüm .fu öğelerine .in ekler (kaydırma gözlemcisi yok).
+   Opaklık 0'dan başlamaz: ilk ekran başlığı/paragrafı ilk boyamada görünür (mobil LCP), JS gelmese de metin kaybolmaz.
+   Giriş yalnız küçük bir kaydırma (transform) hareketidir. */
+.fu { transform: translateY(40px); transition: transform .9s var(--ease); }
 .fu.in { opacity: 1; transform: none; }
 .fu.d1 { transition-delay: .1s; } .fu.d2 { transition-delay: .2s; } .fu.d3 { transition-delay: .3s; }
 @media (prefers-reduced-motion: reduce) {
@@ -1200,6 +1208,14 @@ dialog.pmodal { z-index: 2147483647; }
 #cc-main#cc-main .cm--bar .cm__btn:not(.cm__btn--secondary):hover { box-shadow: none; transform: none; }
 #cc-main#cc-main .cm--bar .cm__btn[data-role="show"] { min-height: 40px; padding: 0 6px; }
 #cc-main#cc-main .cm--bar .cm__btn:focus-visible { outline: 2px solid var(--sg-focus, #14683a); outline-offset: 2px; }
+/* Bant düğmeleri: üzerine gelince yalnız renk değil; halka + 1px kalkış ("Kabul et", "Yalnızca zorunlu").
+   theme.css'teki html[data-brand] kuralları transform/gölgeyi sıfırladığı için seçici bir kademe daha güçlü. */
+@media (hover: hover) and (pointer: fine) {
+  html #cc-main#cc-main#cc-main .cm--bar .cm__btn:not([data-role="show"]):hover { transform: translateY(-1px); }
+  html #cc-main#cc-main#cc-main .cm--bar .cm__btn:not(.cm__btn--secondary):hover { box-shadow: 0 0 0 2px var(--cc-bg, #fff), 0 0 0 4px var(--sg-action, #14683a); }
+  html #cc-main#cc-main#cc-main .cm--bar .cm__btn--secondary:not([data-role="show"]):hover { border-color: var(--sg-ink, #11271b); box-shadow: inset 0 0 0 1px var(--sg-ink, #11271b); }
+}
+@media (prefers-reduced-motion: reduce) { html #cc-main#cc-main#cc-main .cm--bar .cm__btn:hover { transform: none; } }
 /* Bant açıkken WhatsApp düğmesi bandın üstüne binmesin */
 html.show--consent .waw { bottom: calc(var(--cc-bar-h, 72px) + 12px + env(safe-area-inset-bottom, 0px)); }
 /* Dar ekran: metin üstte, düğmeler tek satırda (kütüphanenin ≤640 px dikey yığın kuralları !important ile ezilir) */
@@ -1367,13 +1383,13 @@ html.show--consent .waw { bottom: calc(var(--cc-bar-h, 72px) + 12px + env(safe-a
 /* Dokunmatikte yapışan hover dönüşümlerini fareye bağla */
 .bx:hover, .mc:hover, .plan:hover, .bdg2:hover, .mf-n:hover, .ig-t:not(.ghost):hover, .bx:hover .i3d img { transform: none; }
 @media (hover: hover) and (pointer: fine) {
-  .bx:hover { transform: translateY(-4px); } .mc:hover, .plan:hover, .bdg2:hover { transform: translateY(-3px); }
+  .bx:hover { transform: translateY(-4px); } .mc:hover { transform: translateY(-2px); } .plan:hover, .bdg2:hover { transform: translateY(-3px); }
   .mf-n:hover { transform: translateY(-2px); } .ig-t:not(.ghost):hover { transform: translateY(-4px); }
   .bx:hover .i3d img { transform: translateY(-4px) rotate(-4deg); }
 }
 
 /* Kaydırınca belirme: daha kısa yol, daha güçlü eğri, doğal kademeler */
-.fu { transform: translateY(16px); transition: opacity .6s var(--e-out), transform .6s var(--e-out); }
+.fu { transform: translateY(16px); transition: transform .6s var(--e-out); }
 .fu.d1 { transition-delay: .08s; } .fu.d2 { transition-delay: .14s; } .fu.d3 { transition-delay: .18s; }
 
 /* Mega menü: giriş ve çıkış animasyonu (keyframe değil, kesilebilir geçiş) */
@@ -1445,6 +1461,7 @@ html.show--consent .waw { bottom: calc(var(--cc-bar-h, 72px) + 12px + env(safe-a
 /* Hareketi azalt: hareket kalkar, anlamı taşıyan soluklaşmalar kalır */
 @media (prefers-reduced-motion: reduce) {
   .mega, .pmodal, .dd-list, .fu { transform: none !important; }
+  .mc:hover { transform: none !important; } /* kart kalkışı yok; gölge/kenar geri bildirimi kalır */
   .dd-list, .hdr.open .mnav { animation: cn-fade .2s ease; }
   .sv-tp:not([hidden]) { animation: cn-fade .2s ease; }
   .stepper[data-auto] .st-panel, .pacc-slide { transform: none !important; transition: opacity .2s ease, visibility 0s .2s; }
@@ -2316,9 +2333,15 @@ a.link[href="#kayit"] { display: inline-flex; align-items: center; }
 .dia svg.lines path { stroke: rgba(230, 251, 238, .82); stroke-width: 1.7; filter: drop-shadow(0 0 3px rgba(30, 215, 96, .55)); }
 
 /* Sayfa geçişi (aynı site içi gezinme): kısa kök çapraz geçiş, header sabit kalır. Hareketi azalt açıkken kapalı.
-   Tema düğmesinin mürekkep geçişi (html.ink-vt, document.startViewTransition) header'ı ayrı katmana almaz. */
+   Tema düğmesinin mürekkep geçişi (html.ink-vt, document.startViewTransition) header'ı ayrı katmana almaz.
+   ÖNEMLİ: "@view-transition { navigation: auto; }" bu dosyada DEĞİL, her sayfanın <head>'inde satır içi <style> olarak
+   durur. Harici dosyada iken Chromium yeni sayfanın ilk stil güncellemesini base.css yüklenmeden yapabiliyor; kural
+   o an yok sayılıyor ve geçiş "Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+   hatasıyla atlanıyor (sert kesme). Satır içi kural ilk stil güncellemesinde hazırdır. Kural TÜM sayfalarda olmalı:
+   yalnız eski sayfada olursa da aynı hata çıkar. Şu an hiçbir sayfada yok (geçiş kapalı); açmak için her sayfanın
+   <head>'ine, <meta charset> hemen ardına:
+   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style> */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; animation-timing-function: ease; }
   .hdr { view-transition-name: site-header; }
   ::view-transition-group(site-header) { animation-duration: .22s; }

@@ -306,7 +306,9 @@ html[data-green-pages] .ftr .ftr-bot > span { color: var(--sg-muted); }
 :is(nav.sg-crumb, nav.crumb)[aria-label] li { display: inline-flex; align-items: center; gap: .4rem; color: var(--sg-muted); }
 :is(nav.sg-crumb, nav.crumb)[aria-label] li + li::before { content: "›"; width: auto; height: auto; margin: 0; background: none; opacity: 1; -webkit-mask: none; mask: none; color: var(--sg-control-line); }
 :is(nav.sg-crumb, nav.crumb)[aria-label] a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0; color: var(--sg-muted); text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: .2em; border-radius: 2px; }
-:is(nav.sg-crumb, nav.crumb)[aria-label] a:hover { color: var(--sg-ink); }
+:is(nav.sg-crumb, nav.crumb)[aria-label] a { transition: color .15s ease, text-decoration-color .15s ease; }
+/* Üzerine gelince: renk koyulaşır, alt çizgi kalınlaşıp yeşile döner ve biraz aşağı iner (yalnız renk değişimi değil). */
+:is(nav.sg-crumb, nav.crumb)[aria-label] a:is(:hover, :focus-visible) { color: var(--sg-ink); text-decoration-thickness: 2px; text-decoration-color: var(--sg-accent); text-underline-offset: .3em; }
 :is(nav.sg-crumb, nav.crumb)[aria-label] a:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 2px; }
 :is(nav.sg-crumb, nav.crumb)[aria-label] [aria-current="page"] { color: var(--sg-ink); font-weight: 500; }
 /* Eski .crumb işaretlemesindeki ev simgesi tek biçimde yer almaz. */
@@ -326,6 +328,29 @@ nav.crumb[aria-label] a svg { display: none; }
 }
 html[data-green-pages] main .pacc-it { border-radius: 0 10px 10px 0; padding-right: 16px; transition: background-color .2s ease; }
 html[data-green-pages] main :is(.sv-tabbar button, .pacc-it):focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 2px; }
+/* Metin bağlantıları (.link: "Fiyatları görün", "Teklif alın"): üzerine gelince yalnız renk değil, 2px alt çizgi
+   belirir ve ok simgesi çapraz yönde 2px kayar. Klavye odağında aynı tepki. */
+html[data-green-pages] main a.link { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: transparent; text-underline-offset: .3em; transition: color .15s ease, text-decoration-color .15s ease; }
+html[data-green-pages] main a.link:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+html[data-green-pages] main a.link [data-icon] { transition: translate .2s ease; }
+html[data-green-pages] main a.link:is(:hover, :focus-visible) [data-icon] { translate: 2px -2px; }
+html[data-green-pages] main a.link:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 3px; border-radius: 4px; }
+/* Bağlantı kartları (404 "Bunlara göz atın" vb. a.mc): kartların ortak tepkisi; 2px kalkış, kenar yeşile döner, hafif gölge. */
+html[data-green-pages] main a.mc { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+html[data-green-pages] main a.mc:is(:hover, :focus-visible) { transform: translateY(-2px); border-color: var(--sg-paper-accent); box-shadow: 0 18px 40px -26px var(--sg-shadow); }
+html[data-green-pages] main a.mc:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 3px; }
+/* SSS başlıkları: üzerine gelince soru metninin altı çizilir, artı simgesi yeşil halka alır. */
+html[data-green-pages] main .faq summary { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: transparent; text-underline-offset: .3em; transition: text-decoration-color .15s ease; }
+html[data-green-pages] main .faq summary:is(:hover, :focus-visible) { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+html[data-green-pages] main .faq summary:is(:hover, :focus-visible)::after { box-shadow: 0 0 0 2px var(--sg-paper-accent); }
+html[data-green-pages] main .faq summary:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 2px; }
+/* İletişim satırı ve onay metnindeki bağlantılar: kalınlaşan alt çizgi; onay bağlantısında dokunma alanı ≥24px (dolgu). */
+html[data-green-pages] main :is(.sv-cinfo a, .cons a) { text-decoration-thickness: 1px; transition: text-decoration-thickness .15s ease; }
+html[data-green-pages] main :is(.sv-cinfo a, .cons a):is(:hover, :focus-visible) { text-decoration-thickness: 2px; text-underline-offset: 5px; }
+html[data-green-pages] main .cons a { padding-block: 5px; }
 @media (prefers-reduced-motion: reduce) {
   html[data-green-pages] main .pacc-it { transition: none; }
+  html[data-green-pages] main a.link [data-icon] { transition: none; translate: none !important; }
+  html[data-green-pages] main a.mc { transition: none; }
+  html[data-green-pages] main a.mc:is(:hover, :focus-visible) { transform: none; }
 }

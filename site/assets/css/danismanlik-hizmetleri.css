@@ -85,10 +85,12 @@ body[data-page="danismanlik-hizmetleri"] .dnh-files ol {
 body[data-page="danismanlik-hizmetleri"] .dnh-files li {
   position: relative;
   min-width: 0;
-  /* Her dosya bir öncekinin üstüne biner; sekmeler yatayda kademeli durur. */
-  margin-top: calc(var(--i) * -18px);
+  /* Dosyalar üst üste binmez: her sekme kendi 30px'lik bandında durur, kartlar arasında net boşluk kalır.
+     Sekmeler yatayda kademeli dizilerek dosya ayracı görünümünü korur. */
+  margin-top: 0;
   z-index: calc(1 + var(--i));
 }
+body[data-page="danismanlik-hizmetleri"] .dnh-files li + li { margin-top: 12px; }
 body[data-page="danismanlik-hizmetleri"] .dnh-file {
   position: relative;
   display: grid;
@@ -395,7 +397,7 @@ body[data-page="danismanlik-hizmetleri"] .dnh-close-link:hover { text-decoration
 @media (max-width: 640px) {
   body[data-page="danismanlik-hizmetleri"] .dnh-hero h1 { font-size: clamp(2.35rem, 11.5vw, 3.2rem); }
   body[data-page="danismanlik-hizmetleri"] .dnh-acts .btn { flex: 1 1 100%; }
-  body[data-page="danismanlik-hizmetleri"] .dnh-files li { margin-top: 0; }
+  body[data-page="danismanlik-hizmetleri"] .dnh-files li + li { margin-top: 10px; }
   body[data-page="danismanlik-hizmetleri"] .dnh-tab { left: 14px; }
   body[data-page="danismanlik-hizmetleri"] .dnh-file { padding: 18px 16px 20px; }
   body[data-page="danismanlik-hizmetleri"] .dnh-why-list li { grid-template-columns: 2.6rem minmax(0, 1fr); }

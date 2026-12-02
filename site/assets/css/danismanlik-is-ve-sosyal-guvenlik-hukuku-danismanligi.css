@@ -310,12 +310,17 @@ body[data-page="danismanlik-isg-hukuku"] .isg-more-head h2 {
 }
 body[data-page="danismanlik-isg-hukuku"] .isg-more-head > p:last-child { margin: 14px 0 0; color: var(--muted); }
 body[data-page="danismanlik-isg-hukuku"] .isg-more-head a {
+  /* Dokunma alanı en az 24px: dikey dolgu (satır içi; satır düzeni değişmez). */
+  padding-block: 4px;
   color: var(--sg-paper-accent);
   font-weight: 600;
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: .25em;
   white-space: nowrap;
+  transition: text-decoration-thickness .15s ease;
 }
+body[data-page="danismanlik-isg-hukuku"] .isg-more-head a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; text-underline-offset: .32em; }
 body[data-page="danismanlik-isg-hukuku"] .isg-more-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
