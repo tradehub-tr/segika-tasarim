@@ -359,7 +359,7 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
     const offer = homeOffer ? "#teklif" : sitePath("#teklif");
     document.getElementById("header-slot").outerHTML = header(page, layout, offer);
     // Footer başlıklarındaki mono yazı (v2: Roboto Mono). Sayfalarda yüklü değilse bir kez eklenir.
-    if (!document.querySelector('link[href*="Roboto+Mono"]')) {
+    if (!document.querySelector('link[href*="Roboto+Mono"], link[data-segika-local-fonts]')) {
       const mono = document.createElement("link");
       mono.rel = "stylesheet";
       mono.href = "https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap";
@@ -550,7 +550,7 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
     (() => {
       const V = sitePath("assets/vendor/cookieconsent/");
       const css = document.createElement("link"); css.rel = "stylesheet"; css.href = V + "cookieconsent.css?v=3.1.0"; document.head.appendChild(css);
-      const js = document.createElement("script"); js.src = V + "cookieconsent.umd.js?v=3.1.0"; js.defer = true;
+      const js = document.createElement("script"); js.src = V + "cookieconsent.umd.js?v=3.1.0-focus1"; js.defer = true;
       js.onload = () => window.CookieConsent && window.CookieConsent.run({
         hideFromBots: false, // otomasyonla açılan tarayıcılarda da bant ve "Çerez Ayarları" çalışsın
         guiOptions: { consentModal: { layout: "box", position: "bottom right", equalWeightButtons: false }, preferencesModal: { layout: "box", equalWeightButtons: false } },
@@ -558,7 +558,7 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
         language: { default: "tr", translations: { tr: {
           consentModal: {
             title: '<span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle cx="12.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="16" cy="12" r="1" fill="currentColor"/></svg></span>Çerez tercihiniz',
-            description: "Zorunlu çerezler sitenin çalışması içindir. İzin verirseniz deneyiminizi geliştiren ek çerezler de kullanırız; seçiminizi sayfa altındaki “Çerez Ayarları”ndan değiştirebilirsiniz.",
+            description: b.hasAttribute("data-ali-page") ? "Zorunlu çerezler sitenin çalışmasını sağlar. Ek çerezler izninize bağlıdır." : "Zorunlu çerezler sitenin çalışması içindir. İzin verirseniz deneyiminizi geliştiren ek çerezler de kullanırız; seçiminizi sayfa altındaki “Çerez Ayarları”ndan değiştirebilirsiniz.",
             acceptAllBtn: "Kabul et", acceptNecessaryBtn: "Yalnızca zorunlu", showPreferencesBtn: "Tercihleri yönet",
             footer: `<a href="${sitePath("cerez-politikasi.html")}" data-modal="cerez">Çerez Politikası</a><a href="${sitePath("gizlilik.html")}" data-modal="gizlilik">Gizlilik ve KVKK</a>`,
           },
@@ -1076,22 +1076,23 @@ c*=mix(.72,1.,smoothstep(1.25,.25,length(uv-vec2(.55,.45))));gl_FragColor=vec4(c
       opts.forEach((o, i) => { const li = document.createElement("li"); li.id = id + "o" + i; li.setAttribute("role", "option"); li.textContent = o.text; li.dataset.v = o.value; list.appendChild(li); });
       wrap.append(btn, list);
       const lis = [...list.children], v = btn.querySelector(".dd-v");
-      let act = -1, typed = "", typedT;
+      let act = -1, typed = "", typedT, keyboardMode = false;
       const sync = () => { const i = opts.findIndex((o) => o.value === sel.value && sel.value !== ""); v.textContent = i > -1 ? opts[i].text : (ph ? ph.text : ""); btn.classList.toggle("ph", i < 0); lis.forEach((li, j) => li.setAttribute("aria-selected", String(j === i))); return i; };
       const mark = (i) => { act = Math.max(0, Math.min(lis.length - 1, i)); lis.forEach((li, j) => li.classList.toggle("on", j === act)); btn.setAttribute("aria-activedescendant", lis[act].id); lis[act].scrollIntoView({ block: "nearest" }); };
       const open = () => { if (!list.hidden) return; list.hidden = false; wrap.classList.add("open"); btn.setAttribute("aria-expanded", "true"); const i = sync(); mark(i > -1 ? i : 0); };
       const close = () => { if (list.hidden) return; list.hidden = true; wrap.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.removeAttribute("aria-activedescendant"); };
       const pick = (i) => { sel.value = opts[i].value; sync(); sel.dispatchEvent(new Event("input", { bubbles: true })); sel.dispatchEvent(new Event("change", { bubbles: true })); const fl = sel.closest(".fld"); if (fl) fl.classList.remove("bad"); sel.setAttribute("aria-invalid", "false"); close(); btn.focus(); };
-      btn.addEventListener("click", () => (list.hidden ? open() : close()));
+      btn.addEventListener("click", () => { keyboardMode = false; list.hidden ? open() : close(); });
       btn.addEventListener("keydown", (e) => {
         const k = e.key, isOpen = !list.hidden;
+        keyboardMode = true;
         if (["ArrowDown", "ArrowUp", "Home", "End", "Enter", " "].includes(k)) e.preventDefault();
         if (!isOpen) { if (["ArrowDown", "ArrowUp", "Enter", " ", "Home", "End"].includes(k)) { open(); if (k === "ArrowUp" || k === "End") mark(lis.length - 1); if (k === "Home") mark(0); } return; }
         if (k === "ArrowDown") mark(act + 1); else if (k === "ArrowUp") mark(act - 1); else if (k === "Home") mark(0); else if (k === "End") mark(lis.length - 1);
         else if (k === "Enter" || k === " ") pick(act); else if (k === "Escape") { e.preventDefault(); close(); } else if (k === "Tab") { pick(act); }
         else if (k.length === 1) { clearTimeout(typedT); typed += k.toLocaleLowerCase("tr"); typedT = setTimeout(() => (typed = ""), 600); const j = opts.findIndex((o) => o.text.toLocaleLowerCase("tr").startsWith(typed)); if (j > -1) mark(j); }
       });
-      lis.forEach((li, i) => { li.addEventListener("mouseenter", () => mark(i)); li.addEventListener("mousedown", (e) => e.preventDefault()); li.addEventListener("click", () => pick(i)); });
+      lis.forEach((li, i) => { li.addEventListener("mouseenter", () => { if (!keyboardMode) mark(i); }); li.addEventListener("mousemove", (e) => { if (e.movementX || e.movementY) { keyboardMode = false; mark(i); } }); li.addEventListener("mousedown", (e) => e.preventDefault()); li.addEventListener("click", () => pick(i)); });
       document.addEventListener("pointerdown", (e) => { if (!wrap.contains(e.target)) close(); });
       btn.addEventListener("blur", () => setTimeout(() => { if (!wrap.contains(document.activeElement)) close(); }, 0));
       sel.addEventListener("focus", () => btn.focus());
