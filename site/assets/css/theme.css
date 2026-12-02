@@ -437,8 +437,18 @@ html[data-brand="segika-green"] .hdr .hdr-cta .btn:focus-visible { outline: 2px 
   letter-spacing: .07em;
   text-transform: uppercase;
 }
-a.mm-head { transition: color .16s ease; }
-a.mm-head:hover { color: var(--sg-ink); }
+/* Hover rengi --sg-ink idi ama başlığın dinlenme rengi de --sg-ink'e geliyor:
+   imleç üstüne gelince hiçbir şey değişmiyordu (ölçüldü, piksel farkı yok).
+   Metin bağlantılarının dilindeki ikinci sinyal eklendi: accent rengi ve
+   2 px alt çizgi. Çizgi dinlenmede saydam durur, kutu boyu değişmez. */
+a.mm-head {
+  transition: color .16s ease, text-decoration-color .16s ease;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .32em;
+}
+a.mm-head:is(:hover, :focus-visible) { color: var(--sg-accent); text-decoration-color: var(--sg-accent); }
 .mm-row {
   display: flex;
   align-items: center;
